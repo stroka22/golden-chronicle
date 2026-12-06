@@ -1,11 +1,21 @@
 import type { ComponentProps } from "react";
 
-export type AffiliateVerificationTag = {
-  /** Meta `name`, for example `impact-site-verification`. */
+type MetaProps = ComponentProps<"meta"> & { value?: string };
+
+/** Impact-style tag. `content` defaults to `value` when omitted. */
+type VerificationWithValue = {
   name: string;
-  /** Token from the network. Rendered as both `value` and `content`. */
   value: string;
+  content?: string;
 };
+
+/** Networks that verify with the standard `content` attribute only. */
+type VerificationWithContent = {
+  name: string;
+  content: string;
+};
+
+export type AffiliateVerificationTag = VerificationWithValue | VerificationWithContent;
 
 // Affiliate site-verification tags, rendered on every page from the root layout.
 // Impact.com requires the non-standard `value` attribute. Next's Metadata API
@@ -16,23 +26,29 @@ export const affiliateVerificationTags: readonly AffiliateVerificationTag[] = [
     name: "impact-site-verification",
     value: "425770d3-3aa5-4cf6-a83e-2b4e4d50ef5a",
   },
+  {
+    name: "fo-verify",
+    content: "fe90ab73-01eb-40ee-a453-4a6d4779251f",
+  },
 ];
 
-// React's <meta> props omit `value`. The intersection keeps that attribute
-// in the element TypeScript emits.
-type MetaWithValue = ComponentProps<"meta"> & { value: string };
+function verificationMetaProps(tag: AffiliateVerificationTag): MetaProps {
+  if ("value" in tag) {
+    return {
+      name: tag.name,
+      value: tag.value,
+      content: tag.content ?? tag.value,
+    };
+  }
+  return { name: tag.name, content: tag.content };
+}
 
 export function AffiliateVerificationTags() {
   return (
     <>
-      {affiliateVerificationTags.map((tag) => {
-        const props = {
-          name: tag.name,
-          value: tag.value,
-          content: tag.value,
-        } satisfies MetaWithValue;
-        return <meta key={tag.name} {...props} />;
-      })}
+      {affiliateVerificationTags.map((tag) => (
+        <meta key={tag.name} {...verificationMetaProps(tag)} />
+      ))}
     </>
   );
 }
