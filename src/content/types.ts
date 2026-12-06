@@ -1,0 +1,92 @@
+export type IsoDate = `${number}-${number}-${number}`;
+
+export type Source = {
+  title: string;
+  publisher: string;
+  url: string;
+};
+
+export type Section = {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+};
+
+export type SiteLink = {
+  href: string;
+  label: string;
+  description: string;
+};
+
+export type LifeStage = "puppy" | "adolescent" | "adult" | "senior" | "all";
+
+export type StageInfo = {
+  id: LifeStage;
+  label: string;
+  ages: string;
+  title: string;
+  description: string;
+  milestone: string;
+};
+
+export type ArticleSlug =
+  | "healthy-growth-puppy-feeding"
+  | "crate-and-house-training"
+  | "puppy-socialization"
+  | "teething-and-mouthing"
+  | "training-the-teenage-golden"
+  | "exercise-while-growing"
+  | "hip-and-elbow-clearances-at-24-months"
+  | "weight-exercise-and-lean-living"
+  | "grooming-and-shedding"
+  | "eyes-and-pigmentary-uveitis"
+  | "cancer-awareness-in-goldens"
+  | "senior-comfort-and-mobility"
+  | "quality-of-life-and-saying-goodbye"
+  | "reading-a-health-clearance";
+
+export type ChapterSlug =
+  | "is-a-golden-right-for-you"
+  | "breeder-or-rescue"
+  | "reading-health-clearances"
+  | "questions-and-red-flags"
+  | "getting-the-home-ready"
+  | "the-first-week"
+  | "vet-visits-nutrition-and-growth"
+  | "training-and-socialization"
+  | "the-first-year-month-by-month"
+  | "gotcha-day-start-a-chronicle";
+
+type Entry<Slug extends string> = {
+  slug: Slug;
+  title: string;
+  summary: string;
+  reviewed: IsoDate;
+  readingMinutes: number;
+  sections: Section[];
+  sources: Source[];
+  links?: SiteLink[];
+};
+
+export type Article = Entry<ArticleSlug> & {
+  stage: LifeStage;
+  related?: ArticleSlug[];
+};
+
+export type ChapterCta = {
+  title?: string;
+  text: string;
+  action?: string;
+};
+
+export type GuideChapter = Entry<ChapterSlug> & {
+  chapter: number;
+  healthNote: boolean;
+  library?: ArticleSlug[];
+  cta?: ChapterCta;
+};
+
+export type ChecklistGroup = {
+  heading: string;
+  items: string[];
+};
