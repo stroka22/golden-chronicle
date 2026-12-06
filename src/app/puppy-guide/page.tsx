@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { PageIntro } from "@/components/article-parts";
+import { buttonClass } from "@/components/ui";
+import { puppyChapterPath, puppyChapters, puppyReadingMinutes } from "@/content/puppy-chapters";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Puppy Guide",
+  description:
+    "Ten chapters on bringing home a Golden Retriever puppy: the house, the first two days, feeding, crate and potty training, socialization, vaccines, teething, commands, grooming, and the first year.",
+  path: "/puppy-guide",
+});
+
+export default function PuppyGuidePage() {
+  const first = puppyChapters[0];
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+      <PageIntro kicker="Puppy Guide" title="Bringing home a Golden puppy">
+        <p>
+          Ten chapters, in the order most families need them. Read straight through or open the one that matches this week.
+          The guidance is general. Your veterinarian, and the breeder or rescue who knows your puppy, can tailor it.
+        </p>
+      </PageIntro>
+      {first ? (
+        <p className="mt-8">
+          <Link href={puppyChapterPath(first.slug)} className={`${buttonClass} no-underline`}>
+            Start with chapter 1
+          </Link>
+        </p>
+      ) : null}
+
+      <ol className="mt-12 grid gap-4">
+        {puppyChapters.map((chapter) => (
+          <li key={chapter.slug}>
+            <Link
+              href={puppyChapterPath(chapter.slug)}
+              className="flex gap-5 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 text-inherit no-underline transition-colors hover:border-[var(--gc-gold)]"
+            >
+              <span aria-hidden="true" className="w-8 shrink-0 font-serif text-3xl leading-none text-[var(--gc-gold)]">
+                {chapter.chapter}
+              </span>
+              <span>
+                <span className="block text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+                  Chapter {chapter.chapter} · {puppyReadingMinutes(chapter)} min read
+                </span>
+                <span className="mt-1 block font-serif text-2xl text-[var(--gc-brown-deep)]">{chapter.title}</span>
+                <span className="mt-2 block text-sm leading-6 text-[var(--gc-brown-soft)]">{chapter.description}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

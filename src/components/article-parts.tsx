@@ -246,11 +246,13 @@ export function ArticleJsonLd({
   description,
   path,
   reviewed,
+  published,
 }: {
   title: string;
   description: string;
   path: string;
   reviewed: string;
+  published?: string;
 }) {
   const url = new URL(path, siteConfig.url).toString();
   const organization = { "@type": "Organization", name: siteConfig.name, url: siteConfig.url };
@@ -259,6 +261,7 @@ export function ArticleJsonLd({
     "@type": "Article",
     headline: title,
     description,
+    datePublished: published ?? reviewed,
     dateModified: reviewed,
     url,
     mainEntityOfPage: url,

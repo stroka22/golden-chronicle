@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Affiliate disclosure",
   description:
-    "Golden Chronicle has no active affiliate links. If Golden Gear ever earns commissions, those links will be labelled, and they will never affect which products we choose.",
+    "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases. No product links are published yet.",
   path: "/affiliate-disclosure",
 });
 
@@ -14,13 +14,16 @@ const updated = "2026-12-06";
 
 const sections: Section[] = [
   {
-    heading: "Today: no affiliate links",
-    paragraphs: ["At launch, Golden Chronicle has no active affiliate links. Nothing on the site earns us a commission."],
+    heading: "The short version",
+    paragraphs: [
+      "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases.",
+      "No affiliate product links are published on the site today. When a link can earn a commission, it will be labeled where it appears. A commission will not decide what an article says.",
+    ],
   },
   {
-    heading: "In the future: labelled links in Golden Gear",
+    heading: "In the future: labelled links",
     paragraphs: [
-      "Golden Chronicle may in future earn commissions from some product links in Golden Gear, our planned list of products we actually use. Any such link will be clearly labelled where it appears.",
+      "Golden Chronicle may later earn commissions from some product links, including in a planned gear list of products we actually use. Any such link will be clearly labelled where it appears.",
     ],
   },
   {

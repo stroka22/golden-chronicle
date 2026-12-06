@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { EntryCards, PageIntro } from "@/components/article-parts";
+import { articlesInTopic, libraryCard, topicOrder } from "@/content/site-library";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Golden Knowledge Library",
+  description:
+    "Original guides for Golden Retriever owners, organized by topic and life stage: coat care, feeding, health, training, safety, and the senior years.",
+  path: "/library",
+});
+
+export default function LibraryPage() {
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+      <PageIntro kicker="The Library" title="Golden Knowledge Library">
+        <p>
+          Practical guides for living with a Golden Retriever, from choosing a dog through the senior years. Each article
+          is general information, names its sources, and asks you to talk with your veterinarian about your own dog.
+        </p>
+      </PageIntro>
+
+      <nav aria-label="Topics" className="mt-8">
+        <ul className="flex flex-wrap gap-2">
+          {topicOrder.map((topic) => (
+            <li key={topic}>
+              <a
+                href={`#${topic.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-[var(--gc-line)] bg-white/70 px-4 text-sm font-semibold text-[var(--gc-accent)] no-underline hover:border-[var(--gc-gold)]"
+              >
+                {topic}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {topicOrder.map((topic) => {
+        const articles = articlesInTopic(topic);
+        if (articles.length === 0) return null;
+        const id = topic.toLowerCase().replace(/[^a-z]+/g, "-");
+        return (
+          <section key={topic} aria-labelledby={id} className="mt-14 scroll-mt-6">
+            <h2 id={id} className="text-3xl">
+              {topic}
+            </h2>
+            <EntryCards items={articles.map(libraryCard)} />
+          </section>
+        );
+      })}
+
+      <p className="mt-14 text-sm leading-7 text-[var(--gc-brown-soft)]">
+        Bringing a puppy home? Start with the{" "}
+        <Link href="/puppy-guide" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          Puppy Guide
+        </Link>
+        . How these articles are written is on the{" "}
+        <Link href="/editorial-standards" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          editorial standards
+        </Link>{" "}
+        page.
+      </p>
+    </div>
+  );
+}

@@ -12,7 +12,17 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
 
   const columns: FooterColumn[] = [
     {
-      heading: "Registry",
+      heading: "Read",
+      links: [
+        { href: "/", label: "Home" },
+        { href: "/library", label: "Library" },
+        { href: "/puppy-guide", label: "Puppy Guide" },
+        { href: "/leo", label: "Leo’s Corner" },
+        { href: "/history", label: "History" },
+      ],
+    },
+    {
+      heading: "Chronicles",
       links: [
         { href: "/registry", label: "The Registry" },
         { href: signedIn ? "/dashboard/chronicles/new" : "/signup", label: "Start a Chronicle" },
@@ -21,29 +31,20 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       ],
     },
     {
-      heading: "Learn",
+      heading: "Around the house",
       links: [
-        { href: "/knowledge", label: "Library" },
-        { href: "/history", label: "History" },
-        { href: "/puppies", label: "Puppy Guide" },
-        { href: "/leo", label: "Leo’s Corner" },
         { href: "/tools", label: "Tools" },
         { href: "/games", label: "Games" },
-      ],
-    },
-    {
-      heading: "Coming soon",
-      links: [
-        { href: "/directory", label: "Breeders & Rescues" },
-        { href: "/gear", label: "Golden Gear" },
-        { href: "/events", label: "Events" },
+        { href: "/editorial-standards", label: "Editorial standards" },
       ],
     },
     {
       heading: "About",
       links: [
-        { href: "/editorial-standards", label: "Editorial standards" },
-        { href: "/affiliate-disclosure", label: "Affiliate disclosure" },
+        { href: "/about", label: "About" },
+        { href: "/privacy", label: "Privacy Policy" },
+        { href: "/affiliate-disclosure", label: "Affiliate Disclosure" },
+        { href: "/contact", label: "Contact" },
       ],
     },
   ];
@@ -71,11 +72,17 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
           ))}
         </nav>
         <div className="mt-10 border-t border-[var(--gc-line)] pt-6 text-center">
-          <p className="text-sm text-[var(--gc-brown-soft)]">© {year} Golden Chronicle. For extraordinary companions.</p>
-          <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">Everything Golden Retriever. Guides, tools, stories and gear. Not a social feed.</p>
+          <p className="mx-auto max-w-2xl text-sm leading-6 text-[var(--gc-brown-soft)]">
+            Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying
+            purchases.
+          </p>
+          <p className="mt-4 text-sm text-[var(--gc-brown-soft)]">© {year} Golden Chronicle. For extraordinary companions.</p>
+          <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">
+            Everything Golden Retriever. Guides, stories, and the Chronicle registry. Not a social feed.
+          </p>
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[var(--gc-brown-soft)]">
-            Golden Chronicle is not affiliated with the GRCA, AKC, OFA or Morris Animal Foundation. Nothing here is veterinary
-            advice.
+            Golden Chronicle is not affiliated with the GRCA, AKC, OFA, or Morris Animal Foundation. Nothing here is
+            veterinary advice.
           </p>
         </div>
       </div>
