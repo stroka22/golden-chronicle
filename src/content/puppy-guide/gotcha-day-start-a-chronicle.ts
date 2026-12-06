@@ -19,7 +19,7 @@ export const gotchaDayStartAChronicle: GuideChapter = {
     {
       heading: "What a Chronicle is",
       paragraphs: [
-        "Golden Chronicle is a heritage registry for Golden Retrievers, and each Golden’s Chronicle is an edited life story rather than a social profile. There are no comments, reactions, or follower counts: just a dignified record of one extraordinary companion, written by the people who know them best. A Chronicle has:",
+        "Golden Chronicle is the home of everything Golden Retriever, and each Golden’s Chronicle is an edited life story rather than a social profile, kept in the registry. There are no comments, reactions, or follower counts: just a dignified record of one extraordinary companion, written by the people who know them best. A Chronicle has:",
       ],
       bullets: [
         "A title page with your Golden’s name, birthday or adoption day, home, a dedication, and a portrait.",

@@ -201,7 +201,7 @@ export function ChronicleView({
       ) : null}
 
       <footer className="mt-20 border-t border-[var(--gc-line)] pt-6 text-center text-sm leading-6 text-[var(--gc-brown-soft)]">
-        <p>Published in the Golden Chronicle, a heritage registry for Golden Retrievers.</p>
+        <p>Published in the Golden Chronicle registry for Golden Retrievers.</p>
       </footer>
     </article>
   );

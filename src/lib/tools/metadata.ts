@@ -8,5 +8,6 @@ export function toolMetadata(title: string, description: string, path: string): 
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "website", siteName: siteConfig.name },
+    twitter: { card: "summary_large_image", title, description },
   };
 }

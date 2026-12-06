@@ -17,7 +17,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ slu
     ? chronicle.status === "in_loving_memory"
       ? "In Loving Memory"
       : "Living"
-    : "A heritage registry for Golden Retrievers";
+    : "The Golden Chronicle registry";
   const dates = chronicle?.birth_date
     ? `${chronicle.date_kind === "adoption" ? "Adopted" : "Born"} ${formatIsoDate(chronicle.birth_date)}`
     : "An edited life story";

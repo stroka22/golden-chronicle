@@ -25,7 +25,7 @@ export default async function OpenGraphImage() {
         <img src={seal} alt="" width={340} height={340} />
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 560 }}>
           <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: "#6a4b2a" }}>
-            A heritage registry
+            Everything Golden Retriever
           </div>
           <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, marginTop: 16 }}>Golden Chronicle</div>
           <div style={{ display: "flex", width: 160, height: 6, background: "#d9a441", marginTop: 28 }} />

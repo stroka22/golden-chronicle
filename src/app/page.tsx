@@ -6,10 +6,9 @@ import { leo } from "@/content/leo";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Golden Chronicle · A Heritage Registry for Golden Retrievers",
+  title: "Golden Chronicle: Everything Golden Retriever",
   absoluteTitle: true,
-  description:
-    "Everything Golden Retriever in one calm place: a heritage registry of edited life stories called Chronicles, a plain-English library for every life stage, and a guide to bringing a puppy home.",
+  description: "Guides, tools, stories and gear for Golden Retriever lovers.",
   path: "/",
 });
 
@@ -31,14 +30,36 @@ const comingSoon = [
     text: "A curated, link-out directory of rescues and guidance on finding a responsible breeder, drawn from official sources.",
   },
   {
-    href: "/gear",
-    title: "Golden Gear",
-    text: "A short, honest list of products we actually use, with any affiliate links clearly labelled.",
-  },
-  {
     href: "/events",
     title: "Events",
     text: "GRCA National and Regional Specialties and local club events, each linking to its organizer.",
+  },
+];
+
+const explore = [
+  {
+    href: "/tools",
+    title: "Tools",
+    eyebrow: "Care and planning",
+    text: "A growth and weight tracker, feeding and age calculators, a first-year cost planner, a planning quiz, and a name finder.",
+  },
+  {
+    href: "/games",
+    title: "Games",
+    eyebrow: "A short break",
+    text: "Daily Golden trivia, memory match, and a round of fetch. Scores stay in this browser.",
+  },
+  {
+    href: "/tools/leo-videos",
+    title: "Leo’s videos",
+    eyebrow: "Watch",
+    text: "Leo’s YouTube Shorts from Leo Says No, collected in one place.",
+  },
+  {
+    href: "/gear",
+    title: "Golden Gear",
+    eyebrow: "Coming soon",
+    text: "A short, honest list of products we actually use, with any affiliate links clearly labelled.",
   },
 ];
 
@@ -54,15 +75,15 @@ export default function Home() {
         <div className="mb-6 flex justify-center">
           <BrandSeal size="hero" priority />
         </div>
-        <p className={kickerClass}>A Heritage Registry for Golden Retrievers</p>
+        <p className={kickerClass}>Everything Golden Retriever</p>
         <h1 className="mt-3 text-4xl text-balance text-[var(--gc-brown-deep)] sm:text-5xl">
-          Everything Golden, and a Chronicle for every one
+          The home of everything Golden Retriever
         </h1>
         <div className="mx-auto my-6 h-[3px] w-20 bg-gradient-to-r from-transparent via-[var(--gc-gold)] to-transparent" />
         <p className="mx-auto max-w-xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-          Golden Chronicle is a home for everything Golden Retriever: plain-English guidance for every stage of life, a guide
-          to bringing a puppy home, and at its heart, the Golden Registry, where each Golden’s life story is preserved with
-          warmth, dignity, and timeless care.
+          Golden Chronicle is a home for the library, the puppy guide, breed history, care tools, games, Leo’s videos, and
+          gear. The signature of the house is the Chronicle: an edited life story, preserved with warmth, dignity, and
+          timeless care.
         </p>
         <p className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/signup" className={`${buttonClass} no-underline`}>
@@ -76,9 +97,9 @@ export default function Home() {
 
       <section aria-labelledby="registry-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
         <div className="rounded-2xl border-2 border-[rgba(217,164,65,0.25)] bg-white/70 p-6 shadow-[0_4px_20px_rgba(59,42,26,0.08)] sm:p-10">
-          <p className={kickerClass}>The centerpiece</p>
+          <p className={kickerClass}>The signature</p>
           <h2 id="registry-heading" className="mt-3 text-3xl sm:text-4xl">
-            The Golden Registry
+            Chronicles
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
             Publish a dignified Chronicle for your Golden: not a profile, a permanent record. Each Chronicle is an edited life
@@ -178,6 +199,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="explore-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
+        <p className={kickerClass}>Explore</p>
+        <h2 id="explore-heading" className="mt-3 text-3xl sm:text-4xl">
+          Tools, games, videos, and gear
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
+          Calculators and planners for everyday care, a small games room, Leo’s videos, and a gear list still being set.
+        </p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {explore.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className={cardClass}>
+                <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+                  {item.eyebrow}
+                </span>
+                <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">{item.title}</span>
+                <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">{item.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="leo-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
         <div className="grid items-center gap-6 rounded-2xl bg-[var(--gc-accent)] p-6 text-[var(--gc-surface)] sm:p-10 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
@@ -191,12 +235,20 @@ export default function Home() {
             </p>
             <p className="mt-3 font-serif text-lg italic">{leo.tagline}</p>
           </div>
-          <Link
-            href="/leo"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-gold)] px-5 text-sm font-semibold text-[var(--gc-brown-deep)] no-underline"
-          >
-            Visit Leo’s Corner
-          </Link>
+          <p className="flex flex-wrap gap-3">
+            <Link
+              href="/leo"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-gold)] px-5 text-sm font-semibold text-[var(--gc-brown-deep)] no-underline"
+            >
+              Visit Leo’s Corner
+            </Link>
+            <Link
+              href="/tools/leo-videos"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[rgba(252,247,238,0.4)] px-5 text-sm font-semibold text-[var(--gc-surface)] no-underline"
+            >
+              Watch Leo’s videos
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -205,7 +257,7 @@ export default function Home() {
         <h2 id="coming-soon-heading" className="mt-3 text-3xl">
           Coming soon
         </h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {comingSoon.map((item) => (
             <li key={item.href}>
               <Link
