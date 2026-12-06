@@ -39,6 +39,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const session = await getSession();
+  const signedIn = Boolean(session.userId);
 
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
@@ -49,9 +50,9 @@ export default async function RootLayout({
         >
           Skip to content
         </a>
-        <SiteHeader signedIn={Boolean(session.userId)} />
+        <SiteHeader signedIn={signedIn} />
         <main id="main">{children}</main>
-        <SiteFooter />
+        <SiteFooter signedIn={signedIn} />
       </body>
     </html>
   );

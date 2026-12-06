@@ -1,0 +1,111 @@
+import { EntryBody, PageIntro, SiteLinks } from "@/components/article-parts";
+import type { Section, SiteLink } from "@/content/types";
+import { formatIsoDate } from "@/lib/dates";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Editorial standards",
+  description:
+    "How the Golden Knowledge Library and Puppy Guide are written: plain English, named public sources, a review date on every article, no statistic without a source, and never veterinary advice.",
+  path: "/editorial-standards",
+});
+
+const updated = "2026-12-06";
+
+const sections: Section[] = [
+  {
+    heading: "Plain English, for owners",
+    paragraphs: [
+      "The Golden Knowledge Library and the Puppy Guide are written for people who love Golden Retrievers, not for specialists. We write in plain English, keep a calm tone, and explain technical terms when they first appear.",
+      "Our articles offer general guidance. They are not a diagnosis, a treatment plan, or a replacement for your veterinarian.",
+    ],
+  },
+  {
+    heading: "Sourced from named public organizations",
+    paragraphs: [
+      "Our information comes from named public organizations, such as the Golden Retriever Club of America (GRCA), the American Kennel Club (AKC), the Orthopedic Foundation for Animals (OFA), the Morris Animal Foundation, the Golden Retriever Foundation, and the American Veterinary Medical Association (AVMA). Where it reads naturally, we name the organization in the text, so you always know who is saying what.",
+      "Every Library article lists its sources, linked to the organizations’ own pages, and so does every guide chapter that draws on outside guidance, so you can read the original for yourself.",
+    ],
+  },
+  {
+    heading: "No statistic without a source",
+    paragraphs: [
+      "We do not publish a number, percentage, or prevalence figure unless it comes from a source we cite. When the evidence cannot honestly be reduced to a number, we describe it in words instead: for example, that Goldens are known to be at higher risk of certain cancers.",
+    ],
+  },
+  {
+    heading: "Where experts disagree, we say so",
+    paragraphs: [
+      "Some questions have no single settled answer. The timing of spaying or neutering is one example: experts weigh the evidence differently, and the right choice can depend on the individual dog. In those cases we say that opinions differ, and we defer to your veterinarian.",
+    ],
+  },
+  {
+    heading: "Not veterinary advice",
+    paragraphs: [
+      "Nothing on Golden Chronicle is veterinary advice. We do not give doses, recommend medicines, or explain how to diagnose a condition at home. Our articles close with a reminder to talk to your veterinarian, who knows your dog and their history. If you are worried about your Golden, call your vet.",
+    ],
+  },
+  {
+    heading: "Reviewed at least every 12 months",
+    paragraphs: [
+      "Every article and guide chapter shows the date it was last reviewed. We review each one at least every 12 months, and sooner when a source we rely on changes its guidance.",
+    ],
+  },
+  {
+    heading: "No paid placement",
+    paragraphs: [
+      "No one can pay to appear in our articles, guides, or listings, or to shape what they say. If Golden Gear ever includes affiliate links, they will be labelled, as our affiliate disclosure explains, and they will never decide what we write or recommend.",
+    ],
+  },
+  {
+    heading: "No comments or reactions",
+    paragraphs: [
+      "Like the Golden Registry, the Library has no comments, reactions, ratings, or follower counts. It is a reference shelf, not a feed.",
+    ],
+  },
+  {
+    heading: "Independence",
+    paragraphs: [
+      "Golden Chronicle is not affiliated with the GRCA, AKC, OFA, or Morris Animal Foundation. Citing an organization does not mean that it endorses Golden Chronicle.",
+    ],
+  },
+  {
+    heading: "Corrections",
+    paragraphs: [
+      "If you spot an error or guidance that has gone out of date, please contact us. We check every report against the original source, correct what needs correcting, and update the review date.",
+    ],
+  },
+];
+
+const links: SiteLink[] = [
+  {
+    href: "/knowledge",
+    label: "Golden Knowledge Library",
+    description: "Plain-English guidance for every stage of a Golden’s life.",
+  },
+  {
+    href: "/puppies",
+    label: "The Puppy Guide",
+    description: "Ten chapters on bringing a Golden puppy home, with a printable checklist.",
+  },
+  {
+    href: "/affiliate-disclosure",
+    label: "Affiliate disclosure",
+    description: "How product links will be handled if Golden Gear ever earns a commission.",
+  },
+];
+
+export default function EditorialStandardsPage() {
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
+      <PageIntro kicker="About Golden Chronicle" title="Editorial standards">
+        <p>How we write, source, and review the Golden Knowledge Library and the Puppy Guide.</p>
+        <p className="text-sm">
+          Last updated <time dateTime={updated}>{formatIsoDate(updated)}</time>
+        </p>
+      </PageIntro>
+      <EntryBody sections={sections} />
+      <SiteLinks links={links} />
+    </article>
+  );
+}

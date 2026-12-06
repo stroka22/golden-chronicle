@@ -7,6 +7,17 @@ import { formatIsoDate } from "@/lib/dates";
 
 export type Crumb = { label: string; href?: string };
 
+export function PageIntro({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) {
+  return (
+    <header>
+      <p className={kickerClass}>{kicker}</p>
+      <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{title}</h1>
+      <div className="my-6 h-px w-16 bg-[var(--gc-gold)]" />
+      {children ? <div className="max-w-2xl space-y-4 text-lg leading-8 text-[var(--gc-brown-soft)]">{children}</div> : null}
+    </header>
+  );
+}
+
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-[var(--gc-brown-soft)]">
