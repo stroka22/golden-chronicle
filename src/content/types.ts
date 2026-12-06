@@ -57,7 +57,7 @@ export type ChapterSlug =
   | "the-first-year-month-by-month"
   | "gotcha-day-start-a-chronicle";
 
-type Entry<Slug extends string> = {
+export type Entry<Slug extends string> = {
   slug: Slug;
   title: string;
   summary: string;
@@ -89,4 +89,30 @@ export type GuideChapter = Entry<ChapterSlug> & {
 export type ChecklistGroup = {
   heading: string;
   items: string[];
+};
+
+export type HistorySlug =
+  | "origins-in-the-scottish-highlands"
+  | "recognition-in-britain"
+  | "arrival-in-north-america"
+  | "the-golden-retriever-club-of-america"
+  | "notable-goldens-and-milestones"
+  | "guisachan-gatherings";
+
+/** A historical image is included only when a Wikimedia Commons file page
+ *  explicitly marks it as public domain (e.g. PD-old, or a US federal
+ *  government work via NARA). The caption shows credit, a source link, and
+ *  the license, as required by the History section spec. */
+export type HistoryImage = {
+  src: string;
+  alt: string;
+  credit: string;
+  sourceUrl: string;
+  sourceLabel: string;
+  license: string;
+};
+
+export type HistoryPage = Entry<HistorySlug> & {
+  era: string;
+  image?: HistoryImage;
 };

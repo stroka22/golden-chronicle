@@ -24,6 +24,7 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       heading: "Learn",
       links: [
         { href: "/knowledge", label: "Library" },
+        { href: "/history", label: "History" },
         { href: "/puppies", label: "Puppy Guide" },
         { href: "/leo", label: "Leo’s Corner" },
       ],

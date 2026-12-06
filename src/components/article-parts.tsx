@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonClass, kickerClass } from "@/components/ui";
-import type { Section, SiteLink, Source, StageInfo } from "@/content/types";
+import type { HistoryImage, Section, SiteLink, Source, StageInfo } from "@/content/types";
 import { siteConfig } from "@/lib/config";
 import { formatIsoDate } from "@/lib/dates";
 
@@ -161,6 +161,38 @@ export function SourceList({ sources }: { sources: Source[] }) {
 }
 
 export type CardItem = { href: string; title: string; summary: string; meta: string };
+
+export function HistoryFigure({ image }: { image: HistoryImage }) {
+  return (
+    <figure className="mt-10">
+      <div className="overflow-hidden rounded-2xl border border-[var(--gc-line)] bg-white/70">
+        {/* Local public-domain historical image; a plain <img> keeps it off the image optimizer. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={image.src}
+          alt={image.alt}
+          loading="lazy"
+          decoding="async"
+          className="mx-auto block h-auto w-full max-w-md"
+        />
+      </div>
+      <figcaption className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
+        <span className="block text-[var(--gc-brown-deep)]">{image.credit}</span>
+        <span className="block">
+          Source:{" "}
+          <a
+            href={image.sourceUrl}
+            rel="noopener"
+            className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
+          >
+            {image.sourceLabel}
+          </a>
+          . {image.license}.
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
 
 export function EntryCards({ items }: { items: CardItem[] }) {
   return (

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { articlePath, articles, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
+import { historyPath, historyPages } from "@/content/history";
 import { siteConfig } from "@/lib/config";
 
 function absolute(path: string) {
@@ -16,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/knowledge"),
     ...stages.map((stage) => page(stagePath(stage.id))),
     ...articles.map((article) => ({ url: absolute(articlePath(article.slug)), lastModified: article.reviewed })),
+    page("/history"),
+    ...historyPages.map((entry) => ({ url: absolute(historyPath(entry.slug)), lastModified: entry.reviewed })),
     page("/puppies"),
     ...chapters.map((chapter) => ({ url: absolute(chapterPath(chapter.slug)), lastModified: chapter.reviewed })),
     page("/leo"),

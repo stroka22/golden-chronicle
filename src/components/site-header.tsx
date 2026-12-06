@@ -10,6 +10,7 @@ type NavLink = { href: string; label: string };
 const primaryLinks: NavLink[] = [
   { href: "/registry", label: "Registry" },
   { href: "/knowledge", label: "Library" },
+  { href: "/history", label: "History" },
   { href: "/puppies", label: "Puppy Guide" },
   { href: "/leo", label: "Leo’s Corner" },
 ];

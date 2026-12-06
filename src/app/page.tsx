@@ -145,7 +145,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
           <Link href="/puppies" className={cardClass}>
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
               Bringing a puppy home
@@ -154,6 +154,16 @@ export default function Home() {
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
               Ten chapters, from deciding whether a Golden is right for you to Gotcha Day, with a printable checklist for the
               first week.
+            </span>
+          </Link>
+          <Link href="/history" className={cardClass}>
+            <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+              Where the breed began
+            </span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">The History of the Golden</span>
+            <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+              From Guisachan in the Scottish Highlands to the AKC, the GRCA, and a Golden in the White House — every fact
+              sourced.
             </span>
           </Link>
           <Link href="/knowledge" className={cardClass}>

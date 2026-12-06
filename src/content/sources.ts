@@ -71,4 +71,70 @@ export const sources = {
     publisher: "Antech Imaging Services",
     url: "https://www.antechimagingservices.com/antechweb/pennhip",
   },
+  // History section sources
+  grcaBreedHistory: {
+    title: "Breed History",
+    publisher: grca,
+    url: "https://grca.org/about-the-breed/breed-history/",
+  },
+  grcaOriginYellow: {
+    title: "Origin of the Yellow Retriever (Country Life, July 25, 1952, by the Earl of Ilchester)",
+    publisher: grca,
+    url: "https://grca.org/about-the-breed/breed-history/origin-of-the-yellow-retriever/",
+  },
+  grcaEarlyAncestors: {
+    title: "Early Ancestors of the Golden Retriever (by Mrs. Mark D. Elliott)",
+    publisher: grca,
+    url: "https://grca.org/about-the-breed/breed-history/early-ancestors-of-the-golden-retriever/",
+  },
+  grcaAbout: {
+    title: "About GRCA",
+    publisher: grca,
+    url: "https://grca.org/about-grca/",
+  },
+  norcalGrcHistory: {
+    title: "Field History of the Norcal Golden Retriever Club",
+    publisher: "Norcal Golden Retriever Club",
+    url: "https://norcalgrc.org/wp-content/uploads/2020/09/NORCAL-GRC-History.pdf",
+  },
+  grcaFindAGoldenRescue: {
+    title: "Find a Golden — National Rescue Committee",
+    publisher: grca,
+    url: "https://www.grca-nrc.org/",
+  },
+  goldenRetrieverFoundation: {
+    title: "The Golden Retriever Foundation",
+    publisher: "Golden Retriever Foundation",
+    url: "https://www.goldenretrieverfoundation.org/",
+  },
+  fordLibraryPets: {
+    title: "Pets — Liberty (from President Ford's memoir A Time to Heal and Mrs. Ford's The Times of My Life)",
+    publisher: "Gerald R. Ford Presidential Library and Museum (NARA)",
+    url: "https://www.fordlibrarymuseum.gov/the-fords/pets",
+  },
+  whhaLiberty: {
+    title: "Liberty: America's Dog",
+    publisher: "White House Historical Association",
+    url: "https://www.whitehousehistory.org/liberty-americas-dog",
+  },
+  friendsOfGuisachan: {
+    title: "2013 Guisachan Gathering (by Doreen McGugan, Chairman, Golden Retriever Club of Scotland)",
+    publisher: "Friends of Guisachan",
+    url: "https://friendsofguisachan.org/main/events-2/",
+  },
+  grccEarlyDays: {
+    title: "The Early Days of the Golden Retriever in Canada (by Jennifer Abramson, GRNews)",
+    publisher: "Golden Retriever Club of Canada (a Canadian Kennel Club national breed club)",
+    url: "https://grcc.net/the-early-days-of-the-golden-retriever-in-canada/",
+  },
+  wikipediaGolden: {
+    title: "Golden Retriever (secondary reference)",
+    publisher: "Wikipedia",
+    url: "https://en.wikipedia.org/wiki/Golden_Retriever",
+  },
+  wikipediaLiberty: {
+    title: "Liberty (dog) (secondary reference)",
+    publisher: "Wikipedia",
+    url: "https://en.wikipedia.org/wiki/Liberty_(dog)",
+  },
 } as const satisfies Record<string, Source>;
