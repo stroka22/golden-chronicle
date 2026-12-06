@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandSeal } from "@/components/brand-seal";
 
 const sections = [
   {
@@ -36,15 +36,8 @@ export default function Home() {
   return (
     <div>
       <header className="mx-auto max-w-3xl px-4 pt-12 pb-10 text-center sm:px-8">
-        <div className="mx-auto mb-6 grid size-36 place-items-center overflow-hidden rounded-full border-[3px] border-[var(--gc-gold)] bg-[var(--gc-surface)] shadow-[0_8px_32px_rgba(217,164,65,0.3)]">
-          <Image
-            src="/Golden-Chronicle-logo.png"
-            alt=""
-            width={120}
-            height={120}
-            priority
-            className="object-contain"
-          />
+        <div className="mb-6 flex justify-center">
+          <BrandSeal size="hero" priority />
         </div>
         <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">
           A Heritage Registry for Golden Retrievers
