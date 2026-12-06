@@ -8,7 +8,7 @@ export const teethingAndMouthing: Article = {
     "Goldens were bred to carry things, and puppies explore the world with their teeth. How to teach a soft mouth, get through teething, and keep your puppy and your shoes safe.",
   stage: "puppy",
   reviewed: "2026-12-06",
-  readingMinutes: 3,
+  readingMinutes: 2,
   sections: [
     {
       heading: "A mouth made for carrying",

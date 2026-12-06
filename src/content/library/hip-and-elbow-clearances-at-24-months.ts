@@ -8,7 +8,7 @@ export const hipAndElbowClearancesAt24Months: Article = {
     "Why OFA final hip and elbow certification waits until a dog is at least 24 months old, how PennHIP differs, and what that means for owners and for anyone choosing a puppy.",
   stage: "adolescent",
   reviewed: "2026-12-06",
-  readingMinutes: 4,
+  readingMinutes: 3,
   sections: [
     {
       heading: "Hip and elbow dysplasia in brief",

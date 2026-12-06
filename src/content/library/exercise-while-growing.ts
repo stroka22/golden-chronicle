@@ -8,7 +8,7 @@ export const exerciseWhileGrowing: Article = {
     "Young Goldens need daily exercise, but growing joints do best with moderate, self-paced activity. What that looks like, what to postpone, and what to ask your vet.",
   stage: "adolescent",
   reviewed: "2026-12-06",
-  readingMinutes: 3,
+  readingMinutes: 2,
   sections: [
     {
       heading: "Growing bodies, big enthusiasm",

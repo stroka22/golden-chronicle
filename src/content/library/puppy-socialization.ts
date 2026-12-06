@@ -8,7 +8,7 @@ export const puppySocialization: Article = {
     "Gentle, positive experiences with people, places, and sounds in the first months help a Golden grow into a steady adult. Here is how to do it safely while vaccines are still under way.",
   stage: "puppy",
   reviewed: "2026-12-06",
-  readingMinutes: 3,
+  readingMinutes: 2,
   sections: [
     {
       heading: "Why the early months matter",
