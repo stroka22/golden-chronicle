@@ -27,6 +27,8 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
         { href: "/history", label: "History" },
         { href: "/puppies", label: "Puppy Guide" },
         { href: "/leo", label: "Leo’s Corner" },
+        { href: "/tools", label: "Tools" },
+        { href: "/games", label: "Games" },
       ],
     },
     {
