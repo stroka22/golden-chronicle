@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Notice, buttonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
+import { getSession, loadDashboard } from "@/lib/data";
+import { updateDisplayName } from "@/server/actions";
+
+export const metadata: Metadata = { title: "Your Chronicles", robots: { index: false, follow: false } };
+
+const privacyLabel = {
+  private: "Private",
+  link: "Secret link",
+  public: "Public",
+} as const;
+
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ notice?: string }>;
+}) {
+  const params = await searchParams;
+  const session = await getSession();
+  if (!session.supabase || !session.userId) redirect("/login");
+  const desk = await loadDashboard(session.supabase, session.userId);
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Your desk</p>
+          <h1 className="mt-3 text-5xl">Your Chronicles</h1>
+          {session.email ? <p className="mt-2 text-[var(--gc-brown-soft)]">{session.email}</p> : null}
+        </div>
+        <form action="/auth/signout" method="post">
+          <button type="submit" className={quietButtonClass}>
+            Sign out
+          </button>
+        </form>
+      </div>
+
+      <div className="mt-6">
+        <Notice notice={params.notice} />
+      </div>
+
+      <form action={updateDisplayName} className="mt-8 max-w-xl rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5">
+        <label className={labelClass} htmlFor="display_name">
+          Name in your private colophon
+          <input
+            id="display_name"
+            name="display_name"
+            maxLength={80}
+            defaultValue={desk.displayName ?? ""}
+            className={inputClass}
+          />
+          <span className="font-normal text-[var(--gc-brown-soft)]">Kept for you. It is not printed on a public Chronicle.</span>
+        </label>
+        <button type="submit" className={`${quietButtonClass} mt-4`}>
+          Save name
+        </button>
+      </form>
+
+      <div className="mt-10 flex items-center justify-between gap-4">
+        <h2 className="text-3xl">On the desk</h2>
+        <Link href="/dashboard/chronicles/new" className={`${buttonClass} no-underline`}>
+          Begin a Chronicle
+        </Link>
+      </div>
+
+      {desk.chronicles.length === 0 ? (
+        <p className="mt-6 text-lg leading-8 text-[var(--gc-brown-soft)]">You have not begun a Chronicle yet.</p>
+      ) : (
+        <ul className="mt-6 grid gap-4">
+          {desk.chronicles.map((chronicle) => (
+            <li key={chronicle.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--gc-line)] bg-white/75 p-4">
+              {chronicle.portraitUrl ? (
+                <Image src={chronicle.portraitUrl} alt="" width={72} height={72} unoptimized className="size-16 rounded-full object-cover" />
+              ) : (
+                <span aria-hidden="true" className="grid size-16 place-items-center rounded-full border border-[var(--gc-gold)] font-serif text-2xl">
+                  {chronicle.name.charAt(0).toUpperCase()}
+                </span>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="font-serif text-2xl">{chronicle.name}</p>
+                <p className="text-sm text-[var(--gc-brown-soft)]">
+                  {chronicle.status === "in_loving_memory" ? "In Loving Memory" : "Living"} · {privacyLabel[chronicle.privacy]}
+                  {chronicle.location ? ` · ${chronicle.location}` : ""}
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <Link href={`/registry/${chronicle.slug}`} className={`${quietButtonClass} no-underline`}>
+                  Open
+                </Link>
+                <Link href={`/dashboard/chronicles/${chronicle.id}`} className={`${buttonClass} no-underline`}>
+                  Edit
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
