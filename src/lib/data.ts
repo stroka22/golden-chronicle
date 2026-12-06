@@ -343,4 +343,4 @@ export async function loadBrowse(supabase: SupabaseServer, month: number) {
   return { recent, remembered, birthdays, error: Boolean(recentResult.error || memoryResult.error || birthdayResult.error) };
 }
 
-export { sortEvents, sortMedia, sortSections };
+export { signPaths, sortEvents, sortMedia, sortSections };

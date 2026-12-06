@@ -1,0 +1,71 @@
+/* Shared rules for the games room, mirroring tools.css. */
+.gc-games button,
+.gc-games select,
+.gc-games input:not([type="radio"]):not([type="checkbox"]),
+.gc-games textarea {
+  min-height: 44px;
+}
+
+.gc-games button {
+  cursor: pointer;
+}
+
+.gc-games button:disabled,
+.gc-games fieldset:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.gc-games input[type="radio"],
+.gc-games input[type="checkbox"],
+.gc-games progress {
+  accent-color: #143047;
+}
+
+/* Memory match card flip: a short 3D flip, disabled under reduced motion. */
+.gc-games .memory-card {
+  perspective: 600px;
+}
+
+.gc-games .memory-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.32s ease;
+  transform-style: preserve-3d;
+}
+
+.gc-games .memory-card.flipped .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.gc-games .memory-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.gc-games .memory-face-front {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.gc-games) {
+    scroll-behavior: auto;
+  }
+
+  .gc-games *,
+  .gc-games *::before,
+  .gc-games *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
