@@ -1,22 +1,57 @@
 import type { Metadata } from "next";
+import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { siteConfig } from "@/lib/config";
+import { getSession } from "@/lib/data";
 import "./globals.css";
 
+const sans = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-source-sans",
+  display: "swap",
+});
+
+const serif = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Golden Chronicle",
-  description: "A modern heritage registry for extraordinary Golden Retrievers.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "Golden Chronicle",
+    template: "%s · Golden Chronicle",
+  },
+  description: siteConfig.description,
+  openGraph: {
+    title: "Golden Chronicle",
+    description: siteConfig.description,
+    siteName: "Golden Chronicle",
+    type: "website",
+  },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const session = await getSession();
+
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <main className="mx-auto max-w-5xl px-4 py-10 sm:px-8 lg:px-12">
-          {children}
-        </main>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[var(--gc-accent)] focus:px-4 focus:py-2 focus:text-[var(--gc-surface)]"
+        >
+          Skip to content
+        </a>
+        <SiteHeader signedIn={Boolean(session.userId)} />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
