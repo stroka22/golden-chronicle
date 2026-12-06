@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { FeaturedChronicle } from "@/components/featured-chronicle";
 import { formatIsoDate, monthName, currentMonth } from "@/lib/dates";
 import { loadBrowse } from "@/lib/data";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -97,6 +98,8 @@ export default async function RegistryPage() {
           The registry could not be read just now.
         </p>
       ) : null}
+
+      <FeaturedChronicle />
 
       <Shelf
         id="recent"
