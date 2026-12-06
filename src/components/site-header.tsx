@@ -8,16 +8,19 @@ import { BrandSeal } from "@/components/brand-seal";
 type NavLink = { href: string; label: string };
 
 const primaryLinks: NavLink[] = [
-  { href: "/registry", label: "Registry" },
-  { href: "/knowledge", label: "Library" },
-  { href: "/history", label: "History" },
-  { href: "/puppies", label: "Puppy Guide" },
+  { href: "/", label: "Home" },
+  { href: "/library", label: "Library" },
+  { href: "/puppy-guide", label: "Puppy Guide" },
   { href: "/leo", label: "Leo’s Corner" },
-  { href: "/tools", label: "Tools" },
-  { href: "/games", label: "Games" },
+  { href: "/registry", label: "Chronicles" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const comingSoonLinks: NavLink[] = [
+  { href: "/history", label: "History" },
+  { href: "/tools", label: "Tools" },
+  { href: "/games", label: "Games" },
   { href: "/directory", label: "Breeders & Rescues" },
   { href: "/gear", label: "Golden Gear" },
   { href: "/events", label: "Events" },
@@ -26,6 +29,7 @@ const comingSoonLinks: NavLink[] = [
 const moreMenuId = "site-more-menu";
 
 function isCurrentSection(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -144,7 +148,9 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
                     className="flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 text-[var(--gc-accent)] no-underline hover:bg-white/80 aria-[current=page]:bg-white/80"
                   >
                     {link.label}
-                    <span className="text-xs font-normal text-[var(--gc-brown-soft)]">Coming soon</span>
+                    {link.href === "/directory" || link.href === "/gear" || link.href === "/events" ? (
+                      <span className="text-xs font-normal text-[var(--gc-brown-soft)]">Coming soon</span>
+                    ) : null}
                   </Link>
                 </li>
               ))}

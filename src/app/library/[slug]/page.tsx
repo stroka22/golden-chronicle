@@ -1,0 +1,94 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import {
+  ArticleJsonLd,
+  Breadcrumbs,
+  EntryBody,
+  EntryCards,
+  ReviewedLine,
+  SourceList,
+  VetNote,
+} from "@/components/article-parts";
+import {
+  getLibraryArticle,
+  libraryArticles,
+  libraryCard,
+  libraryPath,
+  libraryReadingMinutes,
+  relatedLibraryArticles,
+} from "@/content/site-library";
+import { stageLabels } from "@/content/site-library/types";
+import { pageMetadata } from "@/lib/metadata";
+
+type ArticlePageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return libraryArticles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const article = getLibraryArticle((await params).slug);
+  if (!article) return {};
+  return pageMetadata({
+    title: article.title,
+    description: article.description,
+    path: libraryPath(article.slug),
+    modifiedTime: article.updated,
+  });
+}
+
+export default async function LibraryArticlePage({ params }: ArticlePageProps) {
+  const article = getLibraryArticle((await params).slug);
+  if (!article) notFound();
+  const stage = stageLabels[article.stage];
+  const related = relatedLibraryArticles(article);
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
+      <Breadcrumbs
+        items={[
+          { label: "Library", href: "/library" },
+          { label: article.topic },
+          { label: article.title },
+        ]}
+      />
+      <article className="mt-6">
+        <header>
+          <p className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+            {stage.label}
+            <span aria-hidden="true"> · </span>
+            {article.topic}
+          </p>
+          <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{article.title}</h1>
+          <p className="mt-4 text-xl leading-8 text-[var(--gc-brown-soft)]">{article.description}</p>
+          <ReviewedLine reviewed={article.updated} minutes={libraryReadingMinutes(article)} />
+          <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
+        </header>
+        <EntryBody sections={article.sections} />
+        <VetNote subject="article" />
+        <SourceList sources={article.sources} />
+      </article>
+
+      {related.length > 0 ? (
+        <section aria-labelledby="related-heading" className="mt-14">
+          <h2 id="related-heading" className="text-2xl">
+            Related articles
+          </h2>
+          <EntryCards items={related.map(libraryCard)} />
+        </section>
+      ) : null}
+
+      <ArticleJsonLd
+        title={article.title}
+        description={article.description}
+        path={libraryPath(article.slug)}
+        reviewed={article.updated}
+        published={article.published}
+      />
+    </div>
+  );
+}

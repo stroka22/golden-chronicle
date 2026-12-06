@@ -22,9 +22,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [{ source: "/care-plan", destination: "/knowledge", permanent: true }];
-  },
 };
 
 export default nextConfig;
