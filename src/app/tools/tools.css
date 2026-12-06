@@ -1,0 +1,56 @@
+.gc-tools button,
+.gc-tools select,
+.gc-tools input:not([type="radio"]):not([type="checkbox"]),
+.gc-tools textarea {
+  min-height: 44px;
+}
+
+.gc-tools button {
+  cursor: pointer;
+}
+
+.gc-tools button:disabled,
+.gc-tools fieldset:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.gc-tools input[type="radio"],
+.gc-tools input[type="checkbox"],
+.gc-tools progress {
+  accent-color: #143047;
+}
+
+.gc-tools .tool-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.gc-tools .tool-table th,
+.gc-tools .tool-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e4d3b0;
+  vertical-align: top;
+}
+
+.gc-tools .tool-table caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.gc-tools) {
+    scroll-behavior: auto;
+  }
+
+  .gc-tools *,
+  .gc-tools *::before,
+  .gc-tools *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
