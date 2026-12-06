@@ -5,6 +5,7 @@ export const buttonClass =
   "inline-flex min-h-11 items-center justify-center rounded-full bg-[#143047] px-5 text-sm font-semibold text-[#fcf7ee]";
 export const quietButtonClass =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-[#143047] px-4 text-sm font-semibold text-[#143047]";
+export const kickerClass = "text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase";
 export const dangerButtonClass =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-[#7a3030] px-4 text-sm font-semibold text-[#7a3030]";
 

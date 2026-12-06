@@ -1,13 +1,19 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { quietButtonClass } from "@/components/ui";
 
 export function ComingSoon({
   kicker = "In preparation",
   title,
   lede,
+  secondaryLink,
+  children,
 }: {
   kicker?: string;
   title: string;
   lede: string;
+  secondaryLink?: { href: string; label: string };
+  children?: ReactNode;
 }) {
   return (
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-8">
@@ -20,13 +26,19 @@ export function ComingSoon({
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
         This chapter is still being set. The Golden Registry is open.
       </p>
-      <p className="mt-8">
+      {children ? <div className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">{children}</div> : null}
+      <p className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/registry"
           className="inline-flex min-h-11 items-center rounded-full bg-[var(--gc-accent)] px-5 text-sm font-semibold text-[var(--gc-surface)] no-underline"
         >
           Visit the registry
         </Link>
+        {secondaryLink ? (
+          <Link href={secondaryLink.href} className={`${quietButtonClass} no-underline`}>
+            {secondaryLink.label}
+          </Link>
+        ) : null}
       </p>
     </article>
   );
