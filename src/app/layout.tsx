@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { AffiliateVerificationTags } from "@/lib/affiliate-verifications";
 import { siteConfig } from "@/lib/config";
 import { getSession } from "@/lib/data";
 import "./globals.css";
@@ -48,6 +49,9 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+      <head>
+        <AffiliateVerificationTags />
+      </head>
       <body>
         <a
           href="#main"
