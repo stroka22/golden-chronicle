@@ -30,5 +30,6 @@ export function pageMetadata({
     description,
     alternates: { canonical: path },
     openGraph,
+    twitter: { card: "summary_large_image", title, description },
   };
 }

@@ -21,15 +21,20 @@ const serif = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Golden Chronicle",
+    default: `${siteConfig.name}: ${siteConfig.tagline}`,
     template: "%s · Golden Chronicle",
   },
   description: siteConfig.description,
   openGraph: {
-    title: "Golden Chronicle",
+    title: `${siteConfig.name}: ${siteConfig.tagline}`,
     description: siteConfig.description,
-    siteName: "Golden Chronicle",
+    siteName: siteConfig.name,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name}: ${siteConfig.tagline}`,
+    description: siteConfig.description,
   },
 };
 

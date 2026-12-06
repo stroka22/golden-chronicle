@@ -26,8 +26,8 @@ export const registryConfig = {
 
 export const siteConfig = {
   name: "Golden Chronicle",
-  description:
-    "A heritage registry for Golden Retrievers. Each Chronicle is an edited life story, not a social profile.",
+  tagline: "Everything Golden Retriever",
+  description: "Guides, tools, stories and gear for Golden Retriever lovers.",
   url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://goldenchronicle.com",
 } as const;
 

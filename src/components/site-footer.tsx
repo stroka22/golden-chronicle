@@ -72,7 +72,7 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
         </nav>
         <div className="mt-10 border-t border-[var(--gc-line)] pt-6 text-center">
           <p className="text-sm text-[var(--gc-brown-soft)]">© {year} Golden Chronicle. For extraordinary companions.</p>
-          <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">A heritage registry and publishing house. Not a social feed.</p>
+          <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">Everything Golden Retriever. Guides, tools, stories and gear. Not a social feed.</p>
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[var(--gc-brown-soft)]">
             Golden Chronicle is not affiliated with the GRCA, AKC, OFA or Morris Animal Foundation. Nothing here is veterinary
             advice.

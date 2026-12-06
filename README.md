@@ -1,6 +1,6 @@
 # Golden Chronicle
 
-A heritage registry for Golden Retrievers. Each dog receives an edited life-story page called a Chronicle. This is not a social feed: there are no comments, reactions, or follower counts.
+Golden Chronicle: Everything Golden Retriever. Guides, tools, stories and gear for Golden Retriever lovers. The signature feature is the Chronicle: an edited life-story page for each dog. This is not a social feed: there are no comments, reactions, or follower counts.
 
 Registry v1 uses [Supabase](https://supabase.com) Auth, Postgres, and Storage from the Next.js App Router.
 
