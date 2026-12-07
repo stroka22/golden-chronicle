@@ -9,7 +9,7 @@ export const petInsuranceBasics: LibraryArticle = {
   stage: "all",
   topic: "Planning",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-07",
   related: ["common-health-issues", "choosing-a-breeder-or-rescue", "end-of-life-and-memorials"],
   sources: [s.naicPetInsurance, s.naicConsumer, s.avmaPetOwners],
   sections: [
@@ -54,6 +54,13 @@ export const petInsuranceBasics: LibraryArticle = {
         "Insurance is optional. Some families insure and also keep a savings cushion for deductibles and exclusions. Some self-fund and accept that a large bill will be a large bill. The worst arrangement is assuming you are covered and discovering the exclusion at the clinic door. Estimate, honestly, what you could pay on a bad week. Then read one accident-and-illness policy closely enough to see whether it would have helped with the conditions Goldens actually see: a skin workup, an ear that recurs, a limp that needs imaging, a dental, a surgery, a cancer diagnosis. If the policy excludes the things you are afraid of, it is not the policy you think it is.",
         "Keep records either way. Vaccine history, invoices, and notes from visits are what you will need for a claim and what a new vet will ask for if you move. The American Veterinary Medical Association’s pet-owner resources can help you prepare questions for the clinic. They will not choose your deductible. If you already have a policy, read the renewal each year. Terms change, and a dog’s medical history changes, and the intersection of those two is the whole product.",
       ],
+    },
+    {
+      heading: "A sourced guide on this site",
+      paragraphs: [
+        "Golden Chronicle also publishes a Golden Retriever pet insurance guide. It lines up published research figures and official plan terms, each with its source and date. It does not calculate a premium, and it does not rank a policy. This article still does not link out to insurers. A price, an exclusion, and a waiting period still have to be read in a policy.",
+      ],
+      links: [{ href: "/tools/pet-insurance", label: "Golden Retriever pet insurance guide" }],
     },
   ],
 };

@@ -6,10 +6,16 @@ export type Source = {
   url: string;
 };
 
+export type SectionLink = {
+  href: string;
+  label: string;
+};
+
 export type Section = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  links?: SectionLink[];
 };
 
 export type SiteLink = {

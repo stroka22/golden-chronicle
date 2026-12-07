@@ -20,6 +20,7 @@ const primaryLinks: NavLink[] = [
 const exploreLinks: NavLink[] = [
   { href: "/history", label: "History" },
   { href: "/tools", label: "Tools" },
+  { href: "/tools/pet-insurance", label: "Pet insurance guide" },
   { href: "/games", label: "Games" },
 ];
 
