@@ -86,6 +86,16 @@ export function EntryBody({ sections }: { sections: Section[] }) {
               ))}
             </ul>
           ) : null}
+          {section.links?.map((link) => (
+            <p key={link.href} className="mt-4">
+              <Link
+                href={link.href}
+                className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
+              >
+                {link.label}
+              </Link>
+            </p>
+          ))}
         </section>
       ))}
     </div>

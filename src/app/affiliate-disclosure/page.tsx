@@ -6,18 +6,18 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Affiliate disclosure",
   description:
-    "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases. No product links are published yet.",
+    "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases. The pet insurance guide links to insurers’ own quote pages, which are not affiliate tracking links today.",
   path: "/affiliate-disclosure",
 });
 
-const updated = "2026-12-06";
+const updated = "2026-12-07";
 
 const sections: Section[] = [
   {
     heading: "The short version",
     paragraphs: [
       "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases.",
-      "No affiliate product links are published on the site today. When a link can earn a commission, it will be labeled where it appears. A commission will not decide what an article says.",
+      "No affiliate tracking links are published on the site today. The pet insurance guide links to insurers’ own public quote pages. Those buttons are labeled, and they are not affiliate links yet. If one is later replaced with an approved affiliate link, the guide will say so beside the button and this page will be updated. A commission will not decide what an article says, and it will not change a sourced figure.",
     ],
   },
   {
@@ -45,6 +45,11 @@ const sections: Section[] = [
 ];
 
 const links: SiteLink[] = [
+  {
+    href: "/tools/pet-insurance",
+    label: "Golden Retriever pet insurance guide",
+    description: "Published research and official plan terms. The quote buttons open insurers’ own pages.",
+  },
   {
     href: "/gear",
     label: "Golden Gear (coming soon)",

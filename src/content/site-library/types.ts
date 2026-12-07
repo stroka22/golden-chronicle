@@ -1,4 +1,4 @@
-import type { Section, Source } from "@/content/types";
+import type { IsoDate, Section, Source } from "@/content/types";
 
 export type LibraryStage = "puppy" | "adult" | "senior" | "all";
 
@@ -17,8 +17,8 @@ export type LibraryArticle = {
   description: string;
   stage: LibraryStage;
   topic: LibraryTopic;
-  published: "2026-12-06";
-  updated: "2026-12-06";
+  published: IsoDate;
+  updated: IsoDate;
   sections: Section[];
   sources: Source[];
   related: string[];

@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/tools/feeding-calculator"),
     page("/tools/golden-age-calculator"),
     page("/tools/first-year-cost-planner"),
+    page("/tools/pet-insurance"),
     page("/tools/is-a-golden-right-for-me"),
     page("/tools/golden-name-finder"),
     page("/tools/leo-videos"),
