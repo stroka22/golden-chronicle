@@ -1,59 +1,73 @@
 import type { MetadataRoute } from "next";
 import { historyPath, historyPages } from "@/content/history";
-import { articlePath, articles, stagePath, stages } from "@/content/library";
+import { articlePath, articles, articlesByStage, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
+
+const editorial = "2026-12-06";
+const copyTouch = "2026-12-07";
 
 function absolute(path: string) {
   return new URL(path, siteConfig.url).toString();
 }
 
+function latest(dates: readonly string[]) {
+  return dates.reduce((max, date) => (date > max ? date : max));
+}
+
+function entry(path: string, lastModified: string): MetadataRoute.Sitemap[number] {
+  return { url: absolute(path), lastModified };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const page = (path: string) => ({ url: absolute(path) });
+  const libraryUpdated = latest(libraryArticles.map((article) => article.updated));
+  const knowledgeUpdated = latest(articles.map((article) => article.reviewed));
+  const puppyGuideUpdated = latest(puppyChapters.map((chapter) => chapter.updated));
+  const puppiesUpdated = latest(chapters.map((chapter) => chapter.reviewed));
+  const historyUpdated = latest(historyPages.map((page) => page.reviewed));
 
   return [
-    page("/"),
-    page("/registry"),
-    page("/knowledge"),
-    ...stages.map((stage) => page(stagePath(stage.id))),
-    ...articles.map((article) => ({ url: absolute(articlePath(article.slug)), lastModified: article.reviewed })),
-    page("/library"),
-    ...libraryArticles.map((article) => ({ url: absolute(libraryPath(article.slug)), lastModified: article.updated })),
-    page("/puppy-guide"),
-    ...puppyChapters.map((chapter) => ({
-      url: absolute(puppyChapterPath(chapter.slug)),
-      lastModified: chapter.updated,
-    })),
-    page("/history"),
-    ...historyPages.map((entry) => ({ url: absolute(historyPath(entry.slug)), lastModified: entry.reviewed })),
-    page("/puppies"),
-    ...chapters.map((chapter) => ({ url: absolute(chapterPath(chapter.slug)), lastModified: chapter.reviewed })),
-    page("/leo"),
-    page("/tools"),
-    page("/tools/growth-tracker"),
-    page("/tools/feeding-calculator"),
-    page("/tools/golden-age-calculator"),
-    page("/tools/first-year-cost-planner"),
-    page("/tools/pet-insurance"),
-    page("/tools/is-a-golden-right-for-me"),
-    page("/tools/golden-name-finder"),
-    page("/tools/leo-videos"),
-    page("/tools/leo-photos"),
-    page("/games"),
-    page("/games/daily-trivia"),
-    page("/games/memory-match"),
-    page("/games/fetch"),
-    page("/directory"),
-    page("/gear"),
-    page("/events"),
-    page("/editorial-standards"),
-    page("/about"),
-    page("/privacy"),
-    page("/affiliate-disclosure"),
-    page("/contact"),
-    page("/memory-book"),
-    page("/pricing"),
+    entry("/", copyTouch),
+    entry("/registry", editorial),
+    entry("/knowledge", latest([knowledgeUpdated, copyTouch])),
+    ...stages.map((stage) =>
+      entry(stagePath(stage.id), latest([editorial, ...articlesByStage(stage.id).map((article) => article.reviewed)])),
+    ),
+    ...articles.map((article) => entry(articlePath(article.slug), article.reviewed)),
+    entry("/library", latest([libraryUpdated, copyTouch])),
+    ...libraryArticles.map((article) => entry(libraryPath(article.slug), article.updated)),
+    entry("/puppy-guide", latest([puppyGuideUpdated, copyTouch])),
+    ...puppyChapters.map((chapter) => entry(puppyChapterPath(chapter.slug), chapter.updated)),
+    entry("/history", historyUpdated),
+    ...historyPages.map((page) => entry(historyPath(page.slug), page.reviewed)),
+    entry("/puppies", latest([puppiesUpdated, copyTouch])),
+    ...chapters.map((chapter) => entry(chapterPath(chapter.slug), chapter.reviewed)),
+    entry("/leo", editorial),
+    entry("/tools", copyTouch),
+    entry("/tools/growth-tracker", editorial),
+    entry("/tools/feeding-calculator", editorial),
+    entry("/tools/golden-age-calculator", editorial),
+    entry("/tools/first-year-cost-planner", editorial),
+    entry("/tools/pet-insurance", LAST_REVIEWED),
+    entry("/tools/is-a-golden-right-for-me", editorial),
+    entry("/tools/golden-name-finder", editorial),
+    entry("/tools/leo-videos", editorial),
+    entry("/tools/leo-photos", editorial),
+    entry("/games", copyTouch),
+    entry("/games/daily-trivia", copyTouch),
+    entry("/games/memory-match", copyTouch),
+    entry("/games/fetch", copyTouch),
+    entry("/directory", copyTouch),
+    entry("/gear", copyTouch),
+    entry("/events", copyTouch),
+    entry("/editorial-standards", copyTouch),
+    entry("/about", copyTouch),
+    entry("/privacy", copyTouch),
+    entry("/affiliate-disclosure", copyTouch),
+    entry("/contact", editorial),
+    entry("/memory-book", editorial),
   ];
 }

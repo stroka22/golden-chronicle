@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SiteJsonLd } from "@/components/json-ld";
+import { GoogleAnalytics, OutboundClickTracker } from "@/components/measurement";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { AffiliateVerificationTags } from "@/lib/affiliate-verifications";
 import { siteConfig } from "@/lib/config";
 import { getSession } from "@/lib/data";
+import { gaMeasurementId, publicToken } from "@/lib/public-tokens";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -18,6 +23,10 @@ const serif = Fraunces({
   variable: "--font-fraunces",
   display: "swap",
 });
+
+const googleVerification = publicToken(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION);
+const bingVerification = publicToken(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION);
+const gaId = gaMeasurementId(process.env.NEXT_PUBLIC_GA_ID);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -37,6 +46,25 @@ export const metadata: Metadata = {
     title: `${siteConfig.name}: ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
 };
 
 export default async function RootLayout({
@@ -51,8 +79,11 @@ export default async function RootLayout({
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <head>
         <AffiliateVerificationTags />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full text for language models" />
       </head>
       <body>
+        <SiteJsonLd />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-[var(--gc-accent)] focus:px-4 focus:py-2 focus:text-[var(--gc-surface)]"
@@ -62,6 +93,10 @@ export default async function RootLayout({
         <SiteHeader signedIn={signedIn} />
         <main id="main">{children}</main>
         <SiteFooter signedIn={signedIn} />
+        <Analytics />
+        <SpeedInsights />
+        <OutboundClickTracker />
+        {gaId ? <GoogleAnalytics measurementId={gaId} /> : null}
       </body>
     </html>
   );

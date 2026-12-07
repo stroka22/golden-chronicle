@@ -42,7 +42,10 @@ export default async function HistoryEntryPage({ params }: HistoryEntryProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs items={[{ label: "History", href: "/history" }, { label: page.title }]} />
+      <Breadcrumbs
+        currentPath={historyPath(page.slug)}
+        items={[{ label: "History", href: "/history" }, { label: page.title }]}
+      />
       <article className="mt-6">
         <header>
           <p className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">

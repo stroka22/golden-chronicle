@@ -5,7 +5,7 @@ import { chapterPath, chapters, checklist } from "@/content/puppy-guide";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "The Golden Puppy Guide",
+  title: "Puppy Guide: choosing and the first weeks",
   description:
     "Ten chapters on bringing home a Golden Retriever puppy, from deciding whether a Golden is right for you to Gotcha Day, with a printable checklist.",
   path: "/puppies",
@@ -15,7 +15,7 @@ export default function PuppiesPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8 print:max-w-none print:p-0">
       <div className="print:hidden">
-        <PageIntro kicker="The Puppy Guide" title="Bringing home a Golden puppy">
+        <PageIntro kicker="The Puppy Guide" title="Choosing and the first weeks">
           <p>
             Ten short chapters, in the order most families need them: deciding whether a Golden is right for you, choosing a
             breeder or rescue, reading health clearances, getting your home ready, and the first week, the first vet visits,
@@ -24,6 +24,13 @@ export default function PuppiesPage() {
           <p>
             Read straight through or start wherever you are. Everything here is general guidance drawn from named public
             sources. Your veterinarian, and your breeder or rescue, know your puppy best.
+          </p>
+          <p>
+            Day-to-day chapters for the house, feeding, crate training, and the first year are in the{" "}
+            <Link href="/puppy-guide" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+              first-year Puppy Guide
+            </Link>
+            .
           </p>
         </PageIntro>
         <p className="mt-8 flex flex-wrap gap-3">

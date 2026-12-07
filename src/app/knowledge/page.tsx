@@ -5,9 +5,9 @@ import { articleCard, articlesByStage, stagePath, stages } from "@/content/libra
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Golden Knowledge Library",
+  title: "Life-stage guides",
   description:
-    "Plain-English guidance for every stage of a Golden Retriever’s life, from the puppy months to the senior years. Every article names its sources and shows when it was last reviewed.",
+    "Plain-English guidance arranged by age, from the puppy months to the senior years. Every article names its sources and shows when it was last reviewed. Topic guides live in the Library.",
   path: "/knowledge",
 });
 
@@ -17,11 +17,18 @@ const panelLinkClass =
 export default function KnowledgePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <PageIntro kicker="The Library" title="Golden Knowledge Library">
+      <PageIntro kicker="By age" title="Life-stage guides">
         <p>
           Plain-English guidance for every stage of a Golden’s life, from the first weeks home to the senior years. Every
           article names its sources and shows when it was last reviewed. It is general information, never a substitute for
           your veterinarian.
+        </p>
+        <p>
+          Topic guides on coat, feeding, health, training, and insurance are in the{" "}
+          <Link href="/library" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            Library
+          </Link>
+          .
         </p>
       </PageIntro>
 

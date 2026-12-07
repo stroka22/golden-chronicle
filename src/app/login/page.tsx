@@ -5,9 +5,17 @@ import { buttonClass, inputClass, labelClass } from "@/components/ui";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getSession } from "@/lib/data";
 import { safeNextPath } from "@/lib/http";
+import { pageMetadata } from "@/lib/metadata";
 import { sendMagicLink } from "@/server/actions";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Sign in",
+    description: "Sign in to Golden Chronicle with an email link. There is no password.",
+    path: "/login",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default async function LoginPage({
   searchParams,

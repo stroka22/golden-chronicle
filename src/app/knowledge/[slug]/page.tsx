@@ -53,8 +53,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
       <Breadcrumbs
+        currentPath={articlePath(article.slug)}
         items={[
-          { label: "Library", href: "/knowledge" },
+          { label: "Life-stage guides", href: "/knowledge" },
           { label: stage.label, href: stagePath(stage.id) },
           { label: article.title },
         ]}

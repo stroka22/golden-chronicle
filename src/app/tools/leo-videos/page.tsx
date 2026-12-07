@@ -31,7 +31,7 @@ export default function LeoVideosPage() {
   };
 
   return (
-    <ToolPage title="Leo’s videos" description={description} path="/tools/leo-videos" eyebrow="Leo Says No">
+    <ToolPage title="Leo’s videos" description={description} path="/tools/leo-videos" eyebrow="Leo Says No" schema={{ type: "none" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection).replaceAll("<", "\\u003c") }} />
       <section className={panelClass} aria-labelledby="about-leo-videos">
         <h2 id="about-leo-videos" className="text-3xl">A little time with Leo</h2>

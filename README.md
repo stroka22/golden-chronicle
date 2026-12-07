@@ -10,7 +10,9 @@ Copy `.env.example` to `.env.local`:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `NEXT_PUBLIC_SITE_URL` (optional; defaults to `https://goldenchronicle.com`)
+- `NEXT_PUBLIC_SITE_URL` (optional; defaults to `https://www.goldenchronicle.com`)
+- `NEXT_PUBLIC_GA_ID` (optional GA4 measurement ID; leave unset until a cookie notice is appropriate)
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` (optional webmaster tokens)
 
 `NEXT_PUBLIC_` values are read when the app is built. Set them in Vercel before the production build. The marketing pages still render when the variables are missing. Do not commit a service-role key.
 

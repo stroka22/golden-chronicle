@@ -64,8 +64,13 @@ export default function AboutPage() {
           endorse this site.
         </p>
         <p>
-          Product recommendations are not part of this phase of the site. If affiliate links are added later, they will be
-          labeled. The disclosure is on the{" "}
+          The{" "}
+          <Link href="/tools/pet-insurance" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            pet insurance guide
+          </Link>{" "}
+          is research, not a product recommendation. It links to insurers’ own quote pages, and those are not affiliate
+          tracking links today. Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we
+          earn from qualifying purchases. Any commission link is labeled. The details are on the{" "}
           <Link href="/affiliate-disclosure" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
             affiliate disclosure
           </Link>{" "}

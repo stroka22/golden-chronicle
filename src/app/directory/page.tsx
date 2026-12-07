@@ -18,7 +18,7 @@ export default function DirectoryPage() {
       kicker="Coming soon"
       title="Breeders & Rescues"
       lede="We are preparing a curated directory of Golden Retriever rescues, with plain guidance on how to find a responsible breeder. Every entry will come from official pages, such as those of the Golden Retriever Club of America, and will link out to the organization itself. There will be no paid placements, and no listing we cannot source."
-      secondaryLink={{ href: "/knowledge", label: "Browse the Library" }}
+      secondaryLink={{ href: "/library", label: "Browse the Library" }}
     >
       <p>
         Until then, the Golden Retriever Club of America’s{" "}

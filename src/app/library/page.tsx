@@ -50,7 +50,11 @@ export default function LibraryPage() {
       })}
 
       <p className="mt-14 text-sm leading-7 text-[var(--gc-brown-soft)]">
-        Bringing a puppy home? Start with the{" "}
+        The same life in age order is in the{" "}
+        <Link href="/knowledge" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          life-stage guides
+        </Link>
+        . Bringing a puppy home? Start with the{" "}
         <Link href="/puppy-guide" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
           Puppy Guide
         </Link>

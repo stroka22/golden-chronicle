@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: StagePageProps): Promise<Meta
   const stage = getStage((await params).stage);
   if (!stage) return {};
   return pageMetadata({
-    title: `${stage.title} · Golden Knowledge Library`,
+    title: `${stage.title} · Life-stage guides`,
     description: stage.description,
     path: stagePath(stage.id),
   });
@@ -32,7 +32,10 @@ export default async function StagePage({ params }: StagePageProps) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <Breadcrumbs items={[{ label: "Library", href: "/knowledge" }, { label: stage.label }]} />
+      <Breadcrumbs
+        currentPath={stagePath(stage.id)}
+        items={[{ label: "Life-stage guides", href: "/knowledge" }, { label: stage.label }]}
+      />
       <div className="mt-6">
         <PageIntro kicker={`${stage.label} · ${stage.ages}`} title={stage.title}>
           <p>{stage.description}</p>

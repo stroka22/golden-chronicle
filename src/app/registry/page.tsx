@@ -1,17 +1,19 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FeaturedChronicle } from "@/components/featured-chronicle";
 import { formatIsoDate, monthName, currentMonth } from "@/lib/dates";
 import { loadBrowse } from "@/lib/data";
+import { pageMetadata } from "@/lib/metadata";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 import type { BrowseCard } from "@/lib/view-model";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "The Golden Registry",
-  description: "Public Chronicles of Golden Retrievers: recently registered, birthdays this month, and those held in loving memory.",
-};
+  description:
+    "Public Chronicles of Golden Retrievers: recently registered, birthdays this month, and those held in loving memory.",
+  path: "/registry",
+});
 
 function Card({ card, detail }: { card: BrowseCard; detail: string }) {
   return (

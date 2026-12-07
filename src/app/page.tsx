@@ -41,7 +41,7 @@ const explore = [
     href: "/tools",
     title: "Tools",
     eyebrow: "Care and planning",
-    text: "A growth and weight tracker, feeding and age calculators, a first-year cost planner, a planning quiz, and a name finder.",
+    text: "A growth and weight tracker, feeding and age calculators, a first-year cost planner, a pet insurance research guide, a planning quiz, and a name finder.",
   },
   {
     href: "/games",
@@ -147,10 +147,10 @@ export default function Home() {
       <section aria-labelledby="learn-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
         <p className={kickerClass}>Learn</p>
         <h2 id="learn-heading" className="mt-3 text-3xl sm:text-4xl">
-          The Golden Knowledge Library
+          Guides for every Golden
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-          A curated archive of breed foundations, health, training, senior care, and end-of-life guidance, written in plain
+          Life-stage guides for health, training, and senior care, plus topic articles in the Library. Written in plain
           English from named public sources, with a review date on every article.
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -167,11 +167,29 @@ export default function Home() {
           ))}
         </ul>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Link href="/library" className={cardClass}>
+            <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+              Topic guides
+            </span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">The Library</span>
+            <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+              Coat, feeding, health, training, safety, senior care, and how pet insurance generally works.
+            </span>
+          </Link>
+          <Link href="/puppy-guide" className={cardClass}>
+            <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+              The first year
+            </span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Puppy Guide</span>
+            <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+              Ten chapters from preparing the house through feeding, crate training, socialization, and the first year.
+            </span>
+          </Link>
           <Link href="/puppies" className={cardClass}>
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
               Bringing a puppy home
             </span>
-            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">The Puppy Guide</span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Choosing and the first weeks</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
               Ten chapters, from deciding whether a Golden is right for you to Gotcha Day, with a printable checklist for the
               first week.
@@ -191,9 +209,9 @@ export default function Home() {
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
               Every stage
             </span>
-            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Browse the Library</span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Life-stage guides</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-              Every article, including how to read a health clearance.
+              Every age-based article, including how to read a health clearance.
             </span>
           </Link>
         </div>

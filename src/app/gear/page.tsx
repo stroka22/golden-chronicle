@@ -15,7 +15,7 @@ export default function GearPage() {
       kicker="Coming soon"
       title="Golden Gear"
       lede="Golden Gear will be a short, honest list of products we actually use, from brushes to beds, each with a plain note on why it earned its place. If a link ever earns us a commission, it will be clearly labelled, and that will never decide what makes the list. Nothing is listed yet."
-      secondaryLink={{ href: "/knowledge", label: "Browse the Library" }}
+      secondaryLink={{ href: "/library", label: "Browse the Library" }}
     >
       <p>
         Read our{" "}
