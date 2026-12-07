@@ -90,7 +90,7 @@ const aboutLinks = [
   linkLine(
     "Affiliate disclosure",
     "/affiliate-disclosure",
-    "Commission policy. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links today.",
+    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, and Memory Book Press. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
   ),
   linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
   linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),
@@ -104,9 +104,17 @@ const aboutLinks = [
 
 const comingSoonLinks = [
   linkLine("Breeders & Rescues", "/directory", "Coming soon. Not a directory yet."),
-  linkLine("Golden Gear", "/gear", "Coming soon. No product list is published yet."),
+  linkLine(
+    "Golden Gear",
+    "/gear",
+    "The curated list of products we use is not published yet. The page includes labelled eBay Partner Network searches for used gear.",
+  ),
   linkLine("Events", "/events", "Coming soon. No event calendar is published yet."),
-  linkLine("Memory Book", "/memory-book", "Coming soon. Highlights from a Chronicle are not exportable yet."),
+  linkLine(
+    "Memory Book",
+    "/memory-book",
+    "Coming soon. Highlights from a Chronicle are not exportable yet. The page includes labelled eBay searches for frames, albums, and keepsakes.",
+  ),
 ];
 
 export function llmsText() {
@@ -171,7 +179,7 @@ export function llmsText() {
     linkLine(
       "The History of the Golden Retriever",
       "/history",
-      "From Guisachan to recognition in Britain, North America, the GRCA, and later milestones. Each page names its sources.",
+      "From Guisachan to recognition in Britain, North America, the GRCA, and later milestones. Each page names its sources. The overview also has labelled eBay searches for books, prints, and collectibles. The six chapters do not.",
     ),
     ...historyPages.map((page) => linkLine(page.title, historyPath(page.slug), page.summary)),
     "",
@@ -181,7 +189,7 @@ export function llmsText() {
     "",
     "## Optional",
     "",
-    "These pages describe work that is not published yet. Do not cite them as if the directory, gear list, event calendar, or memory book exists.",
+    "These pages describe work that is not published yet. Do not cite them as if the directory, the curated gear list, the event calendar, or the memory-book export exists. Golden Gear and Memory Book Press do include labelled eBay Partner Network search links.",
     "",
     ...comingSoonLinks,
     "",

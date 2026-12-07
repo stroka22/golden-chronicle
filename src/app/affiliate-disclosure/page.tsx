@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Affiliate disclosure",
   description:
-    "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases. The pet insurance guide links to insurers’ own quote pages, which are not affiliate tracking links today.",
+    "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network; as an Amazon Associate we earn from qualifying purchases. Insurance quote buttons are not affiliate links.",
   path: "/affiliate-disclosure",
 });
 
@@ -16,20 +16,29 @@ const sections: Section[] = [
   {
     heading: "The short version",
     paragraphs: [
-      "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases.",
-      "No affiliate tracking links are published on the site today. The pet insurance guide links to insurers’ own public quote pages. Those buttons are labeled, and they are not affiliate links yet. If one is later replaced with an approved affiliate link, the guide will say so beside the button and this page will be updated. A commission will not decide what an article says, and it will not change a sourced figure.",
+      "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network; as an Amazon Associate we earn from qualifying purchases.",
+      "eBay links on this site open a search for a kind of item, such as a used crate, a breed book, or a photo frame. They are not links to one listing. A listing expires, and a search does not. We may earn a commission if you buy something after using one of those links. The link is labelled where it appears. It does not name a price, a rating, or a seller we prefer.",
+      "The pet insurance guide links to insurers’ own public quote pages. Those buttons are labeled, and they are not affiliate links. If one is later replaced with an approved affiliate link, the guide will say so beside the button and this page will be updated. A commission will not decide what an article says, and it will not change a sourced figure.",
+    ],
+  },
+  {
+    heading: "Where the eBay links are",
+    paragraphs: [
+      "Golden Gear links to eBay searches for used and hard-to-find gear: brushes, crates, beds, and life jackets. That page is not yet the short list of products we actually use. Those searches are a way to look, not a recommendation of a particular item.",
+      "The history overview links to searches for breed books, prints, and collectibles. The six history chapters do not.",
+      "Memory Book Press links to searches for frames, albums, and keepsakes. Library articles, the puppy guide, and Chronicles do not carry these links.",
     ],
   },
   {
     heading: "In the future: labelled links",
     paragraphs: [
-      "Golden Chronicle may later earn commissions from some product links, including in a planned gear list of products we actually use. Any such link will be clearly labelled where it appears.",
+      "Golden Chronicle may later earn commissions from some product links, including in a planned gear list of products we actually use. No Amazon product links are published today. Any such link will be clearly labelled where it appears.",
     ],
   },
   {
     heading: "Commissions never choose the products",
     paragraphs: [
-      "A commission will never affect which products we choose. We list only things we actually use, and we would rather leave a product off the list than recommend something we do not believe in.",
+      "A commission will never affect which products we choose, or what an article says. The curated gear list will include only things we actually use. An eBay search is not that list. We would rather leave a product off the list than recommend something we do not believe in.",
     ],
   },
   {
@@ -52,8 +61,18 @@ const links: SiteLink[] = [
   },
   {
     href: "/gear",
-    label: "Golden Gear (coming soon)",
-    description: "A short, honest list of products we actually use.",
+    label: "Golden Gear",
+    description: "eBay searches for used gear. The list of products we use is not published yet.",
+  },
+  {
+    href: "/history",
+    label: "History of the Golden Retriever",
+    description: "The sourced history, plus eBay searches for books, prints, and collectibles.",
+  },
+  {
+    href: "/memory-book",
+    label: "Memory Book Press",
+    description: "Not ready to print a Chronicle. The page links to eBay searches for frames, albums, and keepsakes.",
   },
   {
     href: "/editorial-standards",

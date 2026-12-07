@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Breadcrumbs, ChronicleCta, EntryCards, PageIntro, ReviewedLine, SourceList } from "@/components/article-parts";
+import { EbaySearches } from "@/components/ebay-searches";
 import { kickerClass } from "@/components/ui";
+import { historyEbaySearches } from "@/content/ebay-searches";
 import { historyCard, historyPages, historyPath } from "@/content/history";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -139,6 +141,13 @@ export default function HistoryPage() {
       </section>
 
       <SourceList sources={overviewSources} />
+
+      <EbaySearches
+        headingId="memorabilia-heading"
+        heading="Books, prints, and collectibles"
+        intro="Out-of-print breed books, older prints, and small Golden Retriever collectibles are easier to find used than new. These open eBay searches. They are not part of the sourced history above, and we do not vouch for a seller or for what a listing claims about age."
+        searches={historyEbaySearches}
+      />
 
       <ChronicleCta title="Start a Chronicle" action="Start a Chronicle">
         The Golden’s story began at Guisachan, and it is still being written — add your Golden to the story. A Chronicle keeps

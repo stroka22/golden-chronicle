@@ -36,7 +36,7 @@ const sections: Section[] = [
     heading: "Cookies and advertising",
     paragraphs: [
       "The site uses cookies that are needed to keep a signed-in session working. It does not run third-party advertising cookies. The pet insurance guide links to insurers’ own quote pages. Those buttons are not affiliate tracking links today. If you follow one, that insurer receives the visit. Golden Chronicle counts the click as a measurement event: the insurer’s site name and the page you left from. It does not receive a quote, a premium, or information about your dog.",
-      "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases. No Amazon product links are published today. If a link can earn a commission later, the affiliate disclosure says so, and a merchant may learn that you arrived from Golden Chronicle.",
+      "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network; as an Amazon Associate we earn from qualifying purchases. No Amazon product links are published today. Some pages link to eBay searches. If you follow one, eBay receives the visit and can tell that you came from Golden Chronicle. Golden Chronicle counts that click as a measurement event: eBay’s site name, the page you left from, and the text of the link. It does not receive a price, a seller, or what you bought.",
     ],
   },
   {

@@ -59,7 +59,7 @@ const explore = [
     href: "/gear",
     title: "Golden Gear",
     eyebrow: "Coming soon",
-    text: "A short, honest list of products we actually use, with any affiliate links clearly labelled.",
+    text: "The list of products we actually use is still being written. The page has labelled eBay searches for used gear.",
   },
 ];
 
