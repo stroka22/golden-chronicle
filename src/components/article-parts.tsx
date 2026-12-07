@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { articleLd, breadcrumbLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
 import type { HistoryImage, Section, SiteLink, Source, StageInfo } from "@/content/types";
-import { siteConfig } from "@/lib/config";
 import { formatIsoDate } from "@/lib/dates";
 
 export type Crumb = { label: string; href?: string };
@@ -18,9 +18,15 @@ export function PageIntro({ kicker, title, children }: { kicker: string; title: 
   );
 }
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+export function Breadcrumbs({ items, currentPath }: { items: Crumb[]; currentPath?: string }) {
+  const trail = items.map((item, index) => ({
+    name: item.label,
+    path: item.href ?? (index === items.length - 1 ? currentPath : undefined),
+  }));
+
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-[var(--gc-brown-soft)]">
+      {items.length > 1 ? <JsonLd data={breadcrumbLd(trail)} /> : null}
       <ol className="flex flex-wrap items-center gap-x-2">
         {items.map((item, index) => (
           <li key={`${index}-${item.label}`} className="flex items-center gap-2">
@@ -264,26 +270,5 @@ export function ArticleJsonLd({
   reviewed: string;
   published?: string;
 }) {
-  const url = new URL(path, siteConfig.url).toString();
-  const organization = { "@type": "Organization", name: siteConfig.name, url: siteConfig.url };
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: title,
-    description,
-    datePublished: published ?? reviewed,
-    dateModified: reviewed,
-    url,
-    mainEntityOfPage: url,
-    author: organization,
-    publisher: organization,
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      // Escaping "<" keeps the JSON from ever closing the script element early.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
-  );
+  return <JsonLd data={articleLd({ title, description, path, reviewed, published })} />;
 }

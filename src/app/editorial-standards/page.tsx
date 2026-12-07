@@ -79,13 +79,23 @@ const sections: Section[] = [
 
 const links: SiteLink[] = [
   {
-    href: "/knowledge",
+    href: "/library",
     label: "Golden Knowledge Library",
+    description: "Topic guides on coat, feeding, health, training, safety, and the senior years.",
+  },
+  {
+    href: "/knowledge",
+    label: "Life-stage guides",
     description: "Plain-English guidance for every stage of a Golden’s life.",
   },
   {
+    href: "/puppy-guide",
+    label: "Puppy Guide: the first year at home",
+    description: "Ten chapters from preparing the house through the first year.",
+  },
+  {
     href: "/puppies",
-    label: "The Puppy Guide",
+    label: "Puppy Guide: choosing and the first weeks",
     description: "Ten chapters on bringing a Golden puppy home, with a printable checklist.",
   },
   {

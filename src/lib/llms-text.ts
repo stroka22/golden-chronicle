@@ -1,0 +1,305 @@
+import { historyPages, historyPath } from "@/content/history";
+import { articlePath, articles, stagePath, stages } from "@/content/library";
+import { chapterPath, chapters } from "@/content/puppy-guide";
+import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
+import { libraryArticles, libraryPath } from "@/content/site-library";
+import type { Section, Source } from "@/content/types";
+import { LAST_REVIEWED } from "@/data/pet-insurance";
+import { siteConfig } from "@/lib/config";
+
+function absolute(path: string) {
+  return new URL(path, siteConfig.url).toString();
+}
+
+function linkLine(title: string, path: string, description: string) {
+  return `- [${title}](${absolute(path)}): ${description}`;
+}
+
+function renderSections(sections: Section[]) {
+  return sections
+    .map((section) => {
+      const parts = [`### ${section.heading}`, "", ...section.paragraphs];
+      if (section.bullets?.length) parts.push("", ...section.bullets.map((bullet) => `- ${bullet}`));
+      if (section.links?.length) {
+        parts.push("", ...section.links.map((link) => `- [${link.label}](${absolute(link.href)})`));
+      }
+      return parts.join("\n");
+    })
+    .join("\n\n");
+}
+
+function renderSources(sources: Source[]) {
+  if (sources.length === 0) return "";
+  return ["### Sources", "", ...sources.map((source) => `- [${source.title}](${source.url}) (${source.publisher})`)].join(
+    "\n",
+  );
+}
+
+const toolLinks = [
+  linkLine(
+    "Tools",
+    "/tools",
+    "Free browser tools: weight, feeding, age, a first-year budget, a pet insurance research guide, a planning quiz, and a name finder.",
+  ),
+  linkLine("Growth & weight tracker", "/tools/growth-tracker", "Dated weights, a chart, and an export to take to a vet."),
+  linkLine("Feeding calculator", "/tools/feeding-calculator", "AAHA calorie ranges, with food-label and equal-meal arithmetic."),
+  linkLine(
+    "Golden age calculator",
+    "/tools/golden-age-calculator",
+    "A published aging equation, and why it is not Golden-specific.",
+  ),
+  linkLine(
+    "First-year cost planner",
+    "/tools/first-year-cost-planner",
+    "A budget built from the reader’s own quotes. The page does not suggest prices.",
+  ),
+  linkLine(
+    "Golden Retriever pet insurance guide",
+    "/tools/pet-insurance",
+    "Published research on costs and official plan terms, with sources and dates. Educational only. Not a quote, a ranking, or a policy recommendation.",
+  ),
+  linkLine(
+    "Is a Golden right for me?",
+    "/tools/is-a-golden-right-for-me",
+    "Ten planning questions with transparent scoring. A conversation starter, not a scientific assessment.",
+  ),
+  linkLine("Golden name finder", "/tools/golden-name-finder", "A curated name list with a shortlist kept in the browser."),
+  linkLine("Leo’s videos", "/tools/leo-videos", "YouTube Shorts about Leo, the Golden on the Leo Says No channel."),
+  linkLine("Leo’s photos", "/tools/leo-photos", "Photographs of Leo supplied for the site."),
+  linkLine(
+    "Golden games",
+    "/games",
+    "Daily trivia, memory match, and fetch. Scores stay in the browser and are not uploaded.",
+  ),
+  linkLine(
+    "Daily Golden trivia",
+    "/games/daily-trivia",
+    "Five questions a day from a sourced fact bank, chosen by the reader’s local date.",
+  ),
+  linkLine("Memory match", "/games/memory-match", "A pairs game. Scores stay in this browser."),
+  linkLine("Fetch", "/games/fetch", "A short steering game. Scores stay in this browser."),
+];
+
+const aboutLinks = [
+  linkLine("About", "/about", "What Golden Chronicle is: guides, a life-story registry, and Leo’s Corner. Not a social feed."),
+  linkLine(
+    "Editorial standards",
+    "/editorial-standards",
+    "Plain English, named public sources, a review date, and no statistic without a source. Not veterinary advice.",
+  ),
+  linkLine(
+    "Affiliate disclosure",
+    "/affiliate-disclosure",
+    "Commission policy. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links today.",
+  ),
+  linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
+  linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),
+  linkLine("Leo’s Corner", "/leo", "Leo, Brian’s Golden Retriever, and the Leo Says No YouTube channel."),
+  linkLine(
+    "The Golden Registry",
+    "/registry",
+    "Public Chronicles: life stories of individual Goldens. Private Chronicles are not listed.",
+  ),
+];
+
+const comingSoonLinks = [
+  linkLine("Breeders & Rescues", "/directory", "Coming soon. Not a directory yet."),
+  linkLine("Golden Gear", "/gear", "Coming soon. No product list is published yet."),
+  linkLine("Events", "/events", "Coming soon. No event calendar is published yet."),
+  linkLine("Memory Book", "/memory-book", "Coming soon. Highlights from a Chronicle are not exportable yet."),
+];
+
+export function llmsText() {
+  const lifeStages = stages
+    .filter((stage) => stage.id !== "all")
+    .map((stage) => linkLine(stage.title, stagePath(stage.id), `${stage.label} (${stage.ages}). ${stage.description}`));
+
+  const lines = [
+    `# ${siteConfig.name}`,
+    "",
+    `> ${siteConfig.name}: ${siteConfig.tagline}. ${siteConfig.description} Canonical site: ${siteConfig.url}. This is an editorial site and a life-story registry, not a social feed. There are no comments, reactions, or follower counts.`,
+    "",
+    "Golden Chronicle publishes sourced guides for people who live with Golden Retrievers, free browser tools, a short history of the breed, and the Golden Registry. Health pages are general information and always defer to the reader’s veterinarian. The site is not affiliated with the Golden Retriever Club of America, the American Kennel Club, the Orthopedic Foundation for Animals, or Morris Animal Foundation.",
+    "",
+    "Two guide collections cover overlapping seasons of a dog’s life and are not copies of each other. The Library at /library is organized by topic. The life-stage guides at /knowledge are organized by age. The Puppy Guide at /puppy-guide is the first year at home. A second puppy guide at /puppies is about choosing a dog, health clearances, and the first weeks, and it includes a checklist.",
+    "",
+    "Do not invent ratings, premiums, prices, authors, or statistics from this summary. Numbers live on the cited pages, next to their sources. The pet insurance guide does not produce a quote.",
+    "",
+    "## Start here",
+    "",
+    linkLine("Home", "/", siteConfig.description),
+    ...aboutLinks,
+    "",
+    "## Library (by topic)",
+    "",
+    linkLine(
+      "Golden Knowledge Library",
+      "/library",
+      "Topic guides: choosing a dog, coat, feeding, exercise, dental care, health, training, heat, swimming, senior care, goodbye, and pet insurance basics.",
+    ),
+    ...libraryArticles.map((article) => linkLine(article.title, libraryPath(article.slug), article.description)),
+    "",
+    "## Life-stage guides",
+    "",
+    linkLine(
+      "Life-stage guides",
+      "/knowledge",
+      "Guides arranged from the puppy months through the senior years, including how to read a health clearance.",
+    ),
+    ...lifeStages,
+    ...articles.map((article) => linkLine(article.title, articlePath(article.slug), article.summary)),
+    "",
+    "## Puppy guides",
+    "",
+    linkLine(
+      "Puppy Guide: the first year at home",
+      "/puppy-guide",
+      "Ten chapters: the house, the first two days, feeding, crate and potty training, socialization, vaccines, teething, commands, grooming, and the first year.",
+    ),
+    ...puppyChapters.map((chapter) =>
+      linkLine(`${chapter.chapter}. ${chapter.title}`, puppyChapterPath(chapter.slug), chapter.description),
+    ),
+    linkLine(
+      "Puppy Guide: choosing and the first weeks",
+      "/puppies",
+      "Ten chapters from deciding whether a Golden is right for you through Gotcha Day, with a checklist.",
+    ),
+    ...chapters.map((chapter) => linkLine(`${chapter.chapter}. ${chapter.title}`, chapterPath(chapter.slug), chapter.summary)),
+    "",
+    "## History",
+    "",
+    linkLine(
+      "The History of the Golden Retriever",
+      "/history",
+      "From Guisachan to recognition in Britain, North America, the GRCA, and later milestones. Each page names its sources.",
+    ),
+    ...historyPages.map((page) => linkLine(page.title, historyPath(page.slug), page.summary)),
+    "",
+    "## Tools and games",
+    "",
+    ...toolLinks,
+    "",
+    "## Optional",
+    "",
+    "These pages describe work that is not published yet. Do not cite them as if the directory, gear list, event calendar, or memory book exists.",
+    "",
+    ...comingSoonLinks,
+    "",
+    "Sign-in, the dashboard, and unpublished Chronicles are private and are not useful citations.",
+    "",
+  ];
+
+  return lines.join("\n");
+}
+
+export function llmsFullText() {
+  const library = libraryArticles.map((article) =>
+    [
+      `## ${article.title}`,
+      "",
+      `URL: ${absolute(libraryPath(article.slug))}`,
+      `Published: ${article.published}`,
+      `Updated: ${article.updated}`,
+      `Section: Library · ${article.topic}`,
+      "",
+      article.description,
+      "",
+      renderSections(article.sections),
+      "",
+      renderSources(article.sources),
+    ].join("\n"),
+  );
+
+  const lifeStage = articles.map((article) =>
+    [
+      `## ${article.title}`,
+      "",
+      `URL: ${absolute(articlePath(article.slug))}`,
+      `Reviewed: ${article.reviewed}`,
+      `Section: Life-stage guides · ${article.stage}`,
+      "",
+      article.summary,
+      "",
+      renderSections(article.sections),
+      "",
+      renderSources(article.sources),
+    ].join("\n"),
+  );
+
+  const firstYear = puppyChapters.map((chapter) =>
+    [
+      `## Puppy Guide (first year), chapter ${chapter.chapter}: ${chapter.title}`,
+      "",
+      `URL: ${absolute(puppyChapterPath(chapter.slug))}`,
+      `Published: ${chapter.published}`,
+      `Updated: ${chapter.updated}`,
+      "",
+      chapter.description,
+      "",
+      renderSections(chapter.sections),
+      "",
+      renderSources(chapter.sources),
+    ].join("\n"),
+  );
+
+  const choosing = chapters.map((chapter) =>
+    [
+      `## Puppy Guide (choosing and the first weeks), chapter ${chapter.chapter}: ${chapter.title}`,
+      "",
+      `URL: ${absolute(chapterPath(chapter.slug))}`,
+      `Reviewed: ${chapter.reviewed}`,
+      "",
+      chapter.summary,
+      "",
+      renderSections(chapter.sections),
+      "",
+      renderSources(chapter.sources),
+    ].join("\n"),
+  );
+
+  const history = historyPages.map((page) =>
+    [
+      `## ${page.title}`,
+      "",
+      `URL: ${absolute(historyPath(page.slug))}`,
+      `Reviewed: ${page.reviewed}`,
+      `Era: ${page.era}`,
+      "",
+      page.summary,
+      "",
+      page.image
+        ? `Figure: ${page.image.alt} ${page.image.credit} Source: ${page.image.sourceLabel} (${page.image.sourceUrl}). ${page.image.license}.`
+        : "",
+      renderSections(page.sections),
+      "",
+      renderSources(page.sources),
+    ].join("\n"),
+  );
+
+  const insuranceNote = [
+    "## Golden Retriever pet insurance guide",
+    "",
+    `URL: ${absolute("/tools/pet-insurance")}`,
+    `Reviewed: ${LAST_REVIEWED}`,
+    "",
+    "This page lines up published research and official plan terms. Every figure on the HTML page is attributed to a named source and date. It does not calculate a premium, rank a carrier, or offer coverage. Quote buttons open each insurer’s own page. The full tables are on the page so a citation can include the source printed beside the number. Do not reconstruct a premium from this file.",
+    "",
+    `How deductibles, waiting periods, and pre-existing conditions work, without insurer links, is in ${absolute("/library/pet-insurance-basics")}.`,
+  ].join("\n");
+
+  return [
+    llmsText(),
+    "# Full text of the guides",
+    "",
+    "The pages below are the guide text. Tool calculators run in the browser and are summarized in the link list above rather than copied here. The pet insurance comparison tables stay on their page, next to their citations.",
+    "",
+    insuranceNote,
+    "",
+    ...library,
+    ...lifeStage,
+    ...firstYear,
+    ...choosing,
+    ...history,
+    "",
+  ].join("\n\n");
+}

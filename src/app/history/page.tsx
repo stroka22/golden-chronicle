@@ -47,7 +47,7 @@ const overviewSources = [
 export default function HistoryPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <Breadcrumbs items={[{ label: "History" }]} />
+      <Breadcrumbs currentPath="/history" items={[{ label: "History" }]} />
       <div className="mt-6">
         <PageIntro kicker="The History" title="The history of the Golden Retriever">
           <p>

@@ -13,7 +13,7 @@ export function GamesDataNote({
   const [message, setMessage] = useState("");
   return (
     <div className="rounded-xl border border-[var(--gc-line)] bg-[#fcf7ee] p-4 text-sm leading-6">
-      <p><strong>Your scores stay in this browser.</strong> No accounts, no leaderboards, nothing is sent anywhere. {scopeNote}</p>
+      <p><strong>Your scores stay in this browser.</strong> No accounts, no leaderboards, and scores are not uploaded. {scopeNote}</p>
       {!ready ? <p role="status">Loading saved scores…</p> : null}
       {error ? <p role="alert" className="mt-2 font-semibold text-[#7a3030]">{error}</p> : null}
       <div className="mt-3 flex flex-wrap items-center gap-3">

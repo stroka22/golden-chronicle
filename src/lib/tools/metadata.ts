@@ -1,13 +1,5 @@
-import type { Metadata } from "next";
-import { siteConfig } from "@/lib/config";
+import { pageMetadata } from "@/lib/metadata";
 
-export function toolMetadata(title: string, description: string, path: string): Metadata {
-  const url = new URL(path, siteConfig.url).toString();
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", siteName: siteConfig.name },
-    twitter: { card: "summary_large_image", title, description },
-  };
+export function toolMetadata(title: string, description: string, path: string) {
+  return pageMetadata({ title, description, path });
 }

@@ -28,7 +28,7 @@ export const siteConfig = {
   name: "Golden Chronicle",
   tagline: "Everything Golden Retriever",
   description: "Guides, tools, stories and gear for Golden Retriever lovers.",
-  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://goldenchronicle.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.goldenchronicle.com",
 } as const;
 
 export const photoContentTypes = {

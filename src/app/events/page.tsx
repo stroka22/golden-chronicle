@@ -14,7 +14,7 @@ export default function EventsPage() {
       kicker="Coming soon"
       title="Events"
       lede="We are preparing a calendar of Golden Retriever events: the Golden Retriever Club of America’s National Specialty and Regional Specialties, and local club events, each linking to its organizer for dates, details, and entries. We will list an event only when we can point you to the organizer’s own page."
-      secondaryLink={{ href: "/knowledge", label: "Browse the Library" }}
+      secondaryLink={{ href: "/library", label: "Browse the Library" }}
     />
   );
 }

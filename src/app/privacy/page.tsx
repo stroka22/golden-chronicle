@@ -10,13 +10,13 @@ export const metadata = pageMetadata({
   path: "/privacy",
 });
 
-const updated = "2026-12-06";
+const updated = "2026-12-07";
 
 const sections: Section[] = [
   {
     heading: "Who this policy covers",
     paragraphs: [
-      "This policy describes Golden Chronicle, the website at goldenchronicle.com. It is a general explanation for readers and for people who create a Chronicle. It is not a complete legal notice for every future feature, and it will be updated if the way the site handles information changes.",
+      "This policy describes Golden Chronicle, the website at www.goldenchronicle.com. It is a general explanation for readers and for people who create a Chronicle. It is not a complete legal notice for every future feature, and it will be updated if the way the site handles information changes.",
     ],
   },
   {
@@ -35,7 +35,15 @@ const sections: Section[] = [
   {
     heading: "Cookies and advertising",
     paragraphs: [
-      "The site uses cookies that are needed to keep a signed-in session working. It does not currently run third-party advertising cookies. There are no affiliate product links on the site today. If affiliate links are added later, a merchant such as Amazon may learn that you arrived from Golden Chronicle when you follow that link. The affiliate disclosure explains that relationship.",
+      "The site uses cookies that are needed to keep a signed-in session working. It does not run third-party advertising cookies. The pet insurance guide links to insurers’ own quote pages. Those buttons are not affiliate tracking links today. If you follow one, that insurer receives the visit. Golden Chronicle counts the click as a measurement event: the insurer’s site name and the page you left from. It does not receive a quote, a premium, or information about your dog.",
+      "Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying purchases. No Amazon product links are published today. If a link can earn a commission later, the affiliate disclosure says so, and a merchant may learn that you arrived from Golden Chronicle.",
+    ],
+  },
+  {
+    heading: "Page measurement",
+    paragraphs: [
+      "Golden Chronicle uses Vercel Web Analytics and Vercel Speed Insights to see which pages are read and how quickly they load. Those tools are for site measurement. They are not used to build an advertising profile, and this information is not sold.",
+      "Google Analytics is not part of the site unless a measurement ID has been configured for that deployment. No measurement ID is written into the public source code. If Google Analytics is switched on, it can store a cookie in your browser so repeat visits can be counted. A cookie notice belongs in front of that switch for visitors in places that require consent. This page will be updated when that happens. Until then, do not assume a cookie banner is on the site.",
     ],
   },
   {

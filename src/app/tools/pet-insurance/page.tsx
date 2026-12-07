@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   title: "Golden Retriever pet insurance guide",
   description,
   path: "/tools/pet-insurance",
+  modifiedTime: LAST_REVIEWED,
 });
 
 const jumps = [
@@ -30,6 +31,7 @@ export default function PetInsuranceGuidePage() {
       title="Golden Retriever pet insurance guide"
       description={description}
       path="/tools/pet-insurance"
+      schema={{ type: "article", modified: LAST_REVIEWED }}
     >
       <nav aria-label="On this page" className="flex flex-wrap gap-x-4 gap-y-1">
         {jumps.map((jump) => (

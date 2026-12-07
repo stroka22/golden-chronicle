@@ -1,4 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: false },
+};
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/library", label: "Library" },
+  { href: "/registry", label: "Registry" },
+];
 
 export default function NotFound() {
   return (
@@ -8,11 +20,15 @@ export default function NotFound() {
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
         The address may be private, mistyped, or not yet set.
       </p>
-      <p className="mt-8">
-        <Link href="/registry" className="font-semibold text-[var(--gc-accent)] underline-offset-4 hover:underline">
-          Return to the registry
-        </Link>
-      </p>
+      <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className="font-semibold text-[var(--gc-accent)] underline-offset-4 hover:underline">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }

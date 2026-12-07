@@ -1,32 +1,36 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { siteConfig } from "@/lib/config";
+import { articleLd, breadcrumbLd, JsonLd, webApplicationLd } from "@/components/json-ld";
 import type { ToolSource } from "@/data/tool-sources";
 
 export const panelClass = "rounded-2xl border border-[var(--gc-line)] bg-white/75 p-5 sm:p-7";
 export const textLinkClass = "inline-flex min-h-11 items-center text-[#143047] underline decoration-[#9a6b22] underline-offset-4";
 
+export type ToolSchema =
+  | { type: "application" }
+  | { type: "article"; modified: string; published?: string }
+  | { type: "none" };
+
 export function ToolPage({
-  title, description, path, children, eyebrow = "The Golden toolkit",
+  title, description, path, children, eyebrow = "The Golden toolkit", schema = { type: "application" },
 }: {
-  title: string; description: string; path: string; children: ReactNode; eyebrow?: string;
+  title: string; description: string; path: string; children: ReactNode; eyebrow?: string; schema?: ToolSchema;
 }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: title,
-    description,
-    url: new URL(path, siteConfig.url).toString(),
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Any",
-    browserRequirements: "Requires JavaScript",
-    isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    publisher: { "@type": "Organization", name: siteConfig.name },
-  };
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Tools", path: "/tools" },
+    ...(path === "/tools" ? [] : [{ name: title, path }]),
+  ];
+  const structured =
+    schema.type === "article"
+      ? articleLd({ title, description, path, reviewed: schema.modified, published: schema.published })
+      : schema.type === "application"
+        ? webApplicationLd({ title, description, path, applicationCategory: "UtilitiesApplication" })
+        : null;
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll("<", "\\u003c") }} />
+      <JsonLd data={breadcrumbLd(crumbs)} />
+      {structured ? <JsonLd data={structured} /> : null}
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-x-3 text-sm">
         <Link href="/" className={textLinkClass}>Home</Link>
         <span aria-hidden="true">/</span>

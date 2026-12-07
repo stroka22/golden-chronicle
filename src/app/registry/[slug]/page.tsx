@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ChronicleView } from "@/components/chronicle-view";
-import { siteConfig } from "@/lib/config";
 import {
   getSession,
   loadChronicleBySlug,
@@ -59,15 +58,25 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const description =
     readable.model.dedication ||
     `${readable.model.name} — a Chronicle in the Golden Registry.`;
+  const title = readable.model.name;
+  const path = `/registry/${slug}`;
   return {
-    title: readable.model.name,
+    title,
     description,
+    alternates: { canonical: path },
     robots: readable.indexable ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
-      title: `${readable.model.name} · Golden Chronicle`,
+      title: `${title} · Golden Chronicle`,
       description,
-      url: `${siteConfig.url}/registry/${slug}`,
+      url: path,
       type: "article",
+      images: [{ url: `${path}/opengraph-image`, width: 1200, height: 630, alt: `${title} · Golden Chronicle` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`${path}/opengraph-image`],
     },
   };
 }

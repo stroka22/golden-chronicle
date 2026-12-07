@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
 import { ComingSoon } from "@/components/coming-soon";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Memory Book Press" };
+export const metadata = pageMetadata({
+  title: "Memory Book Press",
+  description: "Coming soon: highlights from a Chronicle gathered into an elegant digital or print-ready book.",
+  path: "/memory-book",
+});
 
 export default function MemoryBookPage() {
   return (

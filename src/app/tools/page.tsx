@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ToolPage, panelClass } from "@/components/tools/tool-page";
 import { toolMetadata } from "@/lib/tools/metadata";
 
-const description = "Practical, free tools for life with a Golden: keep a weight record, explore feeding estimates, plan a budget, and think through the everyday details.";
+const description = "Practical, free tools for life with a Golden: keep a weight record, explore feeding estimates, plan a budget, read the pet insurance research, and think through the everyday details.";
 export const metadata = toolMetadata("Tools for a Golden life", description, "/tools");
 
 const cards = [

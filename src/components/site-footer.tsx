@@ -81,6 +81,15 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
           </p>
           <p className="mt-4 text-sm text-[var(--gc-brown-soft)]">© {year} Golden Chronicle. For extraordinary companions.</p>
           <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">
+            <Link href="/llms.txt" className="underline-offset-4 hover:underline">
+              Site summary for AI assistants
+            </Link>
+            <span aria-hidden="true"> · </span>
+            <Link href="/llms-full.txt" className="underline-offset-4 hover:underline">
+              Full guide text
+            </Link>
+          </p>
+          <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">
             Everything Golden Retriever. Guides, stories, and the Chronicle registry. Not a social feed.
           </p>
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[var(--gc-brown-soft)]">

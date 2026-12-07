@@ -3,7 +3,7 @@ import { GamePage, panelClass, textLinkClass } from "@/components/games/game-pag
 import { ResetScores } from "@/components/games/reset-scores";
 import { toolMetadata } from "@/lib/tools/metadata";
 
-const description = "Three small Golden games — daily trivia, memory match, and fetch. Scores stay in this browser: no accounts, no leaderboards, nothing sent anywhere.";
+const description = "Three small Golden games — daily trivia, memory match, and fetch. Scores stay in this browser: no accounts and no leaderboards.";
 export const metadata = toolMetadata("Golden games", description, "/games");
 
 const cards = [
@@ -50,7 +50,7 @@ export default function GamesPage() {
       <h2 id="games-data" className="text-2xl">Scores live in this browser only</h2>
       <p className="mt-3 text-sm leading-7">
         Every game saves its scores in local storage under keys starting with <code>gc:games:</code>.
-        There are no accounts, no leaderboards, and no network calls — trivia sets are computed on your device, and clearing your browser storage removes all saved scores.
+        There are no accounts and no leaderboards. Trivia sets are computed on your device, and clearing your browser storage removes all saved scores. Scores are not uploaded.
       </p>
       <div className="mt-4"><ResetScores /></div>
     </section>
@@ -59,7 +59,7 @@ export default function GamesPage() {
       <div className="mt-4 grid gap-5 text-sm leading-7 sm:grid-cols-3">
         <div><h3 className="text-xl">Playable however you move</h3><p className="mt-2">Each game works with a keyboard, with touch, and with a mouse. Live regions announce scores and progress, and reduced-motion settings are respected everywhere.</p></div>
         <div><h3 className="text-xl">Facts with sources</h3><p className="mt-2">Trivia questions come from a bank built only from cited sources — kennel-club histories, the breed standard, and published research — and every answer links to its source. It is a game, not veterinary guidance.</p></div>
-        <div><h3 className="text-xl">Nothing to install</h3><p className="mt-2">The games run entirely in your browser, the same as the <Link href="/tools" className={textLinkClass}>tools</Link> they live beside. No downloads, no sign-ups, no tracking.</p></div>
+        <div><h3 className="text-xl">Nothing to install</h3><p className="mt-2">The games run entirely in your browser, the same as the <Link href="/tools" className={textLinkClass}>tools</Link> they live beside. No downloads and no sign-ups. Scores stay on this device.</p></div>
       </div>
     </section>
   </GamePage>;
