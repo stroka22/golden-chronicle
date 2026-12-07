@@ -27,6 +27,10 @@ export const affiliateVerificationTags: readonly AffiliateVerificationTag[] = [
     value: "425770d3-3aa5-4cf6-a83e-2b4e4d50ef5a",
   },
   {
+    name: "impact-site-verification",
+    value: "a170e6cf-1d11-45e6-bd7b-20bdf7de80c1",
+  },
+  {
     name: "fo-verify",
     content: "fe90ab73-01eb-40ee-a453-4a6d4779251f",
   },
@@ -47,7 +51,10 @@ export function AffiliateVerificationTags() {
   return (
     <>
       {affiliateVerificationTags.map((tag) => (
-        <meta key={tag.name} {...verificationMetaProps(tag)} />
+        <meta
+          key={`${tag.name}-${"value" in tag ? tag.value : tag.content}`}
+          {...verificationMetaProps(tag)}
+        />
       ))}
     </>
   );
