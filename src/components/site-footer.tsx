@@ -35,6 +35,9 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       links: [
         { href: "/tools", label: "Tools" },
         { href: "/games", label: "Games" },
+        { href: "/directory", label: "Breeders & Rescues" },
+        { href: "/gear", label: "Golden Gear" },
+        { href: "/events", label: "Events" },
         { href: "/editorial-standards", label: "Editorial standards" },
       ],
     },
