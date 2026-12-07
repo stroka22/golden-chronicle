@@ -25,7 +25,8 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
 
 /**
  * Counts clicks on outbound links marked rel="sponsored" or data-affiliate="true".
- * The insurer quote buttons use rel="sponsored". No quote details are sent.
+ * Insurer quote buttons and eBay Partner Network searches use rel="sponsored".
+ * The event is the site name, the page left from, and the link text. No quote or price is sent.
  */
 export function OutboundClickTracker() {
   useEffect(() => {

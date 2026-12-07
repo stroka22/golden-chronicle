@@ -8,12 +8,15 @@ export function ComingSoon({
   lede,
   secondaryLink,
   children,
+  below,
 }: {
   kicker?: string;
   title: string;
   lede: string;
   secondaryLink?: { href: string; label: string };
   children?: ReactNode;
+  /** Sits after the actions, outside the lede color. Used for labelled affiliate searches. */
+  below?: ReactNode;
 }) {
   return (
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-8">
@@ -40,6 +43,7 @@ export function ComingSoon({
           </Link>
         ) : null}
       </p>
+      {below}
     </article>
   );
 }

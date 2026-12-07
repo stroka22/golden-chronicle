@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ComingSoon } from "@/components/coming-soon";
+import { EbaySearches } from "@/components/ebay-searches";
+import { gearEbaySearches } from "@/content/ebay-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Golden Gear",
   description:
-    "Coming soon: a short, honest list of products we actually use with Golden Retrievers, with clear disclosure of any affiliate links.",
+    "eBay searches for used dog gear, while a short list of products we actually use with Golden Retrievers is still being written. Affiliate links are disclosed.",
   path: "/gear",
 });
 
@@ -14,8 +16,16 @@ export default function GearPage() {
     <ComingSoon
       kicker="Coming soon"
       title="Golden Gear"
-      lede="Golden Gear will be a short, honest list of products we actually use, from brushes to beds, each with a plain note on why it earned its place. If a link ever earns us a commission, it will be clearly labelled, and that will never decide what makes the list. Nothing is listed yet."
+      lede="Golden Gear will be a short, honest list of products we actually use, from brushes to beds, each with a plain note on why it earned its place. That list is not written yet. The searches below are a way to look for used and hard-to-find gear. A search is not an endorsement, and a commission will never decide what makes the list."
       secondaryLink={{ href: "/library", label: "Browse the Library" }}
+      below={
+        <EbaySearches
+          headingId="used-gear-heading"
+          heading="Used and hard-to-find gear"
+          intro="These open eBay searches for kinds of gear a Golden’s household often needs. They are searches, not specific listings, because listings expire. We have not tested the items that come up."
+          searches={gearEbaySearches}
+        />
+      }
     >
       <p>
         Read our{" "}
@@ -25,7 +35,7 @@ export default function GearPage() {
         >
           affiliate disclosure
         </Link>{" "}
-        to see how product links will be handled.
+        to see how product links are handled.
       </p>
     </ComingSoon>
   );

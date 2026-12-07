@@ -28,7 +28,7 @@ const links = [
   {
     href: "/affiliate-disclosure",
     label: "Affiliate disclosure",
-    description: "How commissions work, and the fact that product links are not on the site yet.",
+    description: "How commissions work, including eBay Partner Network search links and the Amazon Associates notice.",
   },
   {
     href: "/contact",
@@ -69,8 +69,9 @@ export default function AboutPage() {
             pet insurance guide
           </Link>{" "}
           is research, not a product recommendation. It links to insurers’ own quote pages, and those are not affiliate
-          tracking links today. Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we
-          earn from qualifying purchases. Any commission link is labeled. The details are on the{" "}
+          tracking links today. Golden Chronicle may earn a commission from links on this site, including through the
+          eBay Partner Network; as an Amazon Associate we earn from qualifying purchases. eBay links are labelled
+          searches, not endorsements of a particular listing. The details are on the{" "}
           <Link href="/affiliate-disclosure" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
             affiliate disclosure
           </Link>{" "}

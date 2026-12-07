@@ -76,8 +76,8 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
         </nav>
         <div className="mt-10 border-t border-[var(--gc-line)] pt-6 text-center">
           <p className="mx-auto max-w-2xl text-sm leading-6 text-[var(--gc-brown-soft)]">
-            Golden Chronicle may earn a commission from links on this site; as an Amazon Associate we earn from qualifying
-            purchases.
+            Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network; as
+            an Amazon Associate we earn from qualifying purchases.
           </p>
           <p className="mt-4 text-sm text-[var(--gc-brown-soft)]">© {year} Golden Chronicle. For extraordinary companions.</p>
           <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">

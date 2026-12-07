@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/editorial-standards",
 });
 
-const updated = "2026-12-06";
+const updated = "2026-12-07";
 
 const sections: Section[] = [
   {
@@ -54,7 +54,7 @@ const sections: Section[] = [
   {
     heading: "No paid placement",
     paragraphs: [
-      "No one can pay to appear in our articles, guides, or listings, or to shape what they say. If Golden Gear ever includes affiliate links, they will be labelled, as our affiliate disclosure explains, and they will never decide what we write or recommend.",
+      "No one can pay to appear in our articles, guides, or listings, or to shape what they say. Golden Gear, the history overview, and Memory Book Press include labelled eBay Partner Network search links, as the affiliate disclosure explains. Those links are searches, not paid placement of a product, and they do not decide what we write. A future list of products we actually use will be labelled the same way, and a commission will never decide what makes that list.",
     ],
   },
   {
@@ -101,7 +101,7 @@ const links: SiteLink[] = [
   {
     href: "/affiliate-disclosure",
     label: "Affiliate disclosure",
-    description: "How product links will be handled if Golden Gear ever earns a commission.",
+    description: "How eBay Partner Network search links are labelled, and how a future gear list would be handled.",
   },
 ];
 
