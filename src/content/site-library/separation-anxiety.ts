@@ -76,6 +76,10 @@ export const separationAnxiety: LibraryArticle = {
           href: "/library/house-training-an-adult",
           label: "House training an adult rescue Golden",
         },
+        {
+          href: "/library/fireworks",
+          label: "Fireworks and the Fourth of July",
+        },
       ],
     },
     {

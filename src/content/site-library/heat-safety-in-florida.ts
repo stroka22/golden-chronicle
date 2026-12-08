@@ -9,7 +9,7 @@ export const heatSafetyInFlorida: LibraryArticle = {
   stage: "all",
   topic: "Safety",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["traveling-with-a-golden-retriever", "exercise-needs", "swimming-safety", "senior-golden-care"],
   sources: [s.avmaFirstAid, s.avmaPetOwners, s.akcLargeBreed, s.akcRightForYou],
   sections: [
@@ -26,6 +26,10 @@ export const heatSafetyInFlorida: LibraryArticle = {
         "Do not leave a Golden in a parked car. Not for a minute with the windows cracked, not in the shade, not because the errand is short. The American Veterinary Medical Association’s first aid guidance treats heatstroke as an emergency that begins with getting the animal out of the heat. A car is a greenhouse. If you cannot take the dog inside the shop, the dog stays home. That rule is stricter than it feels the first summer you live with it, and it is the rule.",
         "Pavement, sand, metal grates, and boat decks heat faster than the air. If the surface is uncomfortable against your palm, it is a poor place for paws. Walk on grass when you can. Booties help some dogs and annoy others; introduce them at home before you need them on a hot sidewalk. Midday yards without shade and without fresh water are not “free exercise.” A dog left on a lanai in direct sun, or in a yard whose only shade disappeared at noon, can overheat in their own backyard. Provide shade that actually blocks the sun, water that is refilled, and a way to come indoors.",
         "Afternoon thunderstorms are a Florida pattern. They are not a reason to squeeze the walk into the hottest hour before the rain. They are a reason to go early, go late, or skip the outing and do training indoors. Lightning and a dog tied outside are a separate danger. Bring the dog in.",
+      ],
+      links: [
+        { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
+        { href: "/library/hot-pavement", label: "Hot pavement" },
       ],
     },
     {

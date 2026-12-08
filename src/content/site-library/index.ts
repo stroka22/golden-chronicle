@@ -7,6 +7,7 @@ import { choosingABreederOrRescue } from "@/content/site-library/choosing-a-bree
 import { commonHealthIssues } from "@/content/site-library/common-health-issues";
 import { costOfOwning } from "@/content/site-library/cost-of-owning";
 import { dentalCare } from "@/content/site-library/dental-care";
+import { dockDiving } from "@/content/site-library/dock-diving";
 import { earInfections } from "@/content/site-library/ear-infections";
 import { elbowDysplasia } from "@/content/site-library/elbow-dysplasia";
 import { endOfLifeAndMemorials } from "@/content/site-library/end-of-life-and-memorials";
@@ -14,15 +15,20 @@ import { englishCream } from "@/content/site-library/english-cream";
 import { exerciseNeeds } from "@/content/site-library/exercise-needs";
 import { feedingByLifeStage } from "@/content/site-library/feeding-by-life-stage";
 import { fieldAndShow } from "@/content/site-library/field-and-show";
+import { fireworks } from "@/content/site-library/fireworks";
 import { goldenVsGoldendoodle } from "@/content/site-library/golden-vs-goldendoodle";
 import { goldenVsLabrador } from "@/content/site-library/golden-vs-labrador";
 import { goldensAndChildren } from "@/content/site-library/goldens-and-children";
 import { grainFreeDietsAndDcm } from "@/content/site-library/grain-free-diets-and-dcm";
 import { groomingAndShedding } from "@/content/site-library/grooming-and-shedding";
+import { harmfulAlgae } from "@/content/site-library/harmful-algae";
 import { heatSafetyInFlorida } from "@/content/site-library/heat-safety-in-florida";
 import { hemangiosarcoma } from "@/content/site-library/hemangiosarcoma";
 import { hipDysplasia } from "@/content/site-library/hip-dysplasia";
+import { holidayFoods } from "@/content/site-library/holiday-foods";
+import { hotPavement } from "@/content/site-library/hot-pavement";
 import { houseTrainingAnAdult } from "@/content/site-library/house-training-an-adult";
+import { huntTests } from "@/content/site-library/hunt-tests";
 import { hypothyroidism } from "@/content/site-library/hypothyroidism";
 import { ichthyosis } from "@/content/site-library/ichthyosis";
 import { jumping } from "@/content/site-library/jumping";
@@ -33,14 +39,20 @@ import { lymphoma } from "@/content/site-library/lymphoma";
 import { pennhipAndOfa } from "@/content/site-library/pennhip-and-ofa";
 import { petInsuranceBasics } from "@/content/site-library/pet-insurance-basics";
 import { recall } from "@/content/site-library/recall";
+import { repetitiveFetch } from "@/content/site-library/repetitive-fetch";
 import { resourceGuarding } from "@/content/site-library/resource-guarding";
+import { running } from "@/content/site-library/running";
 import { seniorGoldenCare } from "@/content/site-library/senior-golden-care";
 import { seniorTraining } from "@/content/site-library/senior-training";
 import { separationAnxiety } from "@/content/site-library/separation-anxiety";
 import { subvalvularAorticStenosis } from "@/content/site-library/subvalvular-aortic-stenosis";
+import { summerHeat } from "@/content/site-library/summer-heat";
 import { swimmingSafety } from "@/content/site-library/swimming-safety";
+import { therapyDogs } from "@/content/site-library/therapy-dogs";
+import { tickSeason } from "@/content/site-library/tick-season";
 import { trainingBasics } from "@/content/site-library/training-basics";
 import { traveling } from "@/content/site-library/traveling";
+import { winterPaws } from "@/content/site-library/winter-paws";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -56,6 +68,10 @@ export const libraryArticles: LibraryArticle[] = [
   feedingByLifeStage,
   grainFreeDietsAndDcm,
   exerciseNeeds,
+  running,
+  repetitiveFetch,
+  huntTests,
+  therapyDogs,
   dentalCare,
   commonHealthIssues,
   hemangiosarcoma,
@@ -81,7 +97,15 @@ export const libraryArticles: LibraryArticle[] = [
   leashGreetings,
   seniorTraining,
   heatSafetyInFlorida,
+  summerHeat,
+  hotPavement,
+  winterPaws,
+  holidayFoods,
+  fireworks,
+  tickSeason,
+  harmfulAlgae,
   swimmingSafety,
+  dockDiving,
   traveling,
   seniorGoldenCare,
   lifespan,

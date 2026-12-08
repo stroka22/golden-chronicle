@@ -72,6 +72,10 @@ export const bloatAndGdv: LibraryArticle = {
           href: "/library/exercise-needs",
           label: "Exercise needs through a Golden’s life",
         },
+        {
+          href: "/library/running",
+          label: "Running with a Golden Retriever",
+        },
       ],
     },
     {
