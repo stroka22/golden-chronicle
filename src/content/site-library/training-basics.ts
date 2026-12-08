@@ -10,7 +10,7 @@ export const trainingBasics: LibraryArticle = {
   topic: "Training",
   published: "2026-12-06",
   updated: "2026-12-08",
-  related: ["recall", "jumping", "exercise-needs", "choosing-a-breeder-or-rescue"],
+  related: ["loose-leash-walking", "recall", "jumping", "exercise-needs"],
   sources: [s.akcPuppyTimeline, s.akcCrate, s.akcRightForYou, s.akcBreed],
   sections: [
     {
@@ -38,6 +38,10 @@ export const trainingBasics: LibraryArticle = {
         {
           href: "/library/recall",
           label: "Recall for a Golden who loves everyone",
+        },
+        {
+          href: "/library/loose-leash-walking",
+          label: "Loose-leash walking for a Golden Retriever",
         },
       ],
     },

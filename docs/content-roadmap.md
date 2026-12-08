@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 90 are published. 324 are planned.
+This map holds **414** topics across 18 clusters. 94 are published. 320 are planned.
 
 ## Batch 2
 
@@ -151,9 +151,9 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 ### Training and behavior
 
-Published guides are gathered on the Training hub at `/training`. That page does not add article text. Loose-leash walking still has no article, so the hub does not link it.
+Published guides are gathered on the Training hub at `/training`. That page does not add article text.
 
-40 topics. 18 published.
+40 topics. 22 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -169,11 +169,11 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Training the teenage Golden | `/knowledge/training-the-teenage-golden` | Informational | P1 | Published |
 | Basic commands | `/puppy-guide/basic-commands` | Informational | P2 | Published |
 | Recall for a Golden who loves everyone | `/library/recall` | Informational | P1 | Published |
-| Loose-leash walking | `/library/loose-leash-walking` | Informational | P1 | Planned |
+| Loose-leash walking | `/library/loose-leash-walking` | Informational | P1 | Published |
 | Jumping on people | `/library/jumping` | Informational | P1 | Published |
-| Pulling toward other dogs | `/library/leash-greetings` | Informational | P2 | Planned |
+| Pulling toward other dogs | `/library/leash-greetings` | Informational | P2 | Published |
 | Separation anxiety | `/library/separation-anxiety` | Informational | P1 | Published |
-| Alone-time training for puppies | `/library/alone-time` | Informational | P1 | Planned |
+| Alone-time training for puppies | `/library/alone-time` | Informational | P1 | Published |
 | Resource guarding | `/library/resource-guarding` | Informational | P1 | Published |
 | Mouthing and bite inhibition after teething | `/library/bite-inhibition` | Informational | P1 | Published |
 | Counter surfing and stealing food | `/library/counter-surfing` | Informational | P2 | Planned |
@@ -193,7 +193,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Retrieving as a trained behavior, not only a game | `/library/trained-retrieve` | Informational | P2 | Planned |
 | Drop it and leave it | `/library/drop-it-and-leave-it` | Informational | P1 | Planned |
 | House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Published |
-| Training and behavior for a senior Golden | `/library/senior-training` | Informational | P2 | Planned |
+| Training and behavior for a senior Golden | `/library/senior-training` | Informational | P2 | Published |
 | Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Planned |
 | Night waking in puppies | `/library/night-waking` | Informational | P2 | Planned |
 | Submissive urination | `/library/submissive-urination` | Informational | P3 | Planned |

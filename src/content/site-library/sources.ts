@@ -339,6 +339,36 @@ export const librarySources = {
     publisher: "American College of Veterinary Behaviorists",
     url: "https://www.dacvb.org/search/custom.asp?id=5985",
   },
+  akcLooseLeashPuppy: {
+    title: "How to Teach a Puppy to Walk on a Leash",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/teach-puppy-walk-leash/",
+  },
+  akcStopPulling: {
+    title: "How to Stop Your Dog From Pulling on the Leash",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/expert-tips-dog-leash-issues/",
+  },
+  akcDogGreetings: {
+    title: "Dog-to-Dog Greetings: Your Dog Doesn't Need To Say Hi",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/dog-to-dog-greetings/",
+  },
+  akcLeashAggression: {
+    title: "Leash Aggression in Dogs: What to Know",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/leash-aggression/",
+  },
+  akcLeavingPuppyAlone: {
+    title: "The Importance of Teaching Your Puppy How to Be Alone",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/leaving-puppy-alone/",
+  },
+  aahaSeniorCare: {
+    title: "2023 AAHA Senior Care Guidelines for Dogs and Cats",
+    publisher: aaha,
+    url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2023-aaha-senior-care-guidelines-for-dogs-and-cats/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats.pdf",
+  },
   akcCome: {
     title: "How to Teach Your Dog to Come When Called",
     publisher: akc,

@@ -8,7 +8,7 @@ export const trainingPath = "/training";
 export const trainingTitle = "Training a Golden Retriever";
 
 export const trainingDescription =
-  "Training and behavior guides for Golden Retrievers, gathered in one place: by age, from a new puppy through an adopted adult, and by problem, including jumping, mouthing, recall, and house training.";
+  "Training and behavior guides for Golden Retrievers, gathered in one place: by age, from a new puppy through the senior years, and by problem, including leash pulling, jumping, recall, alone time, and house training.";
 
 export type TrainingCollection = "Library" | "Life-stage guide" | "Puppy Guide" | "Choosing guide";
 
@@ -117,6 +117,10 @@ const teethingChapter = fromPuppy("teething");
 const commandsChapter = fromPuppy("basic-commands");
 
 const choosingTraining = fromChoosing("training-and-socialization");
+const looseLeash = fromLibrary("loose-leash-walking");
+const otherDogs = fromLibrary("leash-greetings");
+const alone = fromLibrary("alone-time");
+const seniorTraining = fromLibrary("senior-training");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -137,6 +141,9 @@ export const trainingStages: TrainingStage[] = [
       teethingKnowledge,
       teethingChapter,
       commandsChapter,
+      looseLeash,
+      otherDogs,
+      alone,
     ],
   },
   {
@@ -144,8 +151,8 @@ export const trainingStages: TrainingStage[] = [
     title: "Teenager",
     ages: "6–24 months",
     description:
-      "From about six months to two years: the teenage stretch of training, plus recall, jumping, and mouthing once the baby teeth are gone.",
-    guides: [teenage, recall, jumping, biteInhibition],
+      "From about six months to two years: the teenage stretch of training, plus recall, jumping, mouthing, and the leash.",
+    guides: [teenage, recall, jumping, biteInhibition, looseLeash, otherDogs],
   },
   {
     id: "adult",
@@ -153,7 +160,7 @@ export const trainingStages: TrainingStage[] = [
     ages: "2–7 years",
     description:
       "From two to about seven years. These guides are written for every age. They are the behavior shelf for an adult Golden.",
-    guides: [recall, jumping, biteInhibition, resourceGuarding, separation, children],
+    guides: [recall, jumping, biteInhibition, resourceGuarding, separation, children, looseLeash, otherDogs],
   },
   {
     id: "rescue",
@@ -174,8 +181,8 @@ export const trainingStages: TrainingStage[] = [
     title: "Senior",
     ages: "8+ years",
     description:
-      "There is no training article written for a senior Golden yet. Accidents in a dog who was reliable, and a dog who seems grumpy when touched, are questions for a veterinarian in the senior care guide. Manners written for every age are under By problem.",
-    guides: [],
+      "Short practice that still fits an older Golden, and the changes in mind or habits that belong to a veterinarian. Comfort, mobility, and daily care are in the senior care guide.",
+    guides: [seniorTraining],
     links: [
       {
         href: seniorCare.href,
@@ -199,6 +206,17 @@ export const trainingProblems: TrainingProblem[] = [
     guides: [teethingKnowledge, teethingChapter, biteInhibition],
   },
   {
+    id: "pulling",
+    title: "Pulling on the leash",
+    guides: [looseLeash],
+  },
+  {
+    id: "other-dogs",
+    title: "Other dogs on walks",
+    description: "Passing other dogs without a greeting, and what to do when the leash turns a hello into barking or lunging.",
+    guides: [otherDogs],
+  },
+  {
     id: "recall",
     title: "Recall",
     description: "The recall guide, and the puppy chapter that introduces come with sit, down, leave it, and a place to settle.",
@@ -212,7 +230,8 @@ export const trainingProblems: TrainingProblem[] = [
   {
     id: "alone-time",
     title: "Alone time",
-    guides: [separation],
+    description: "Short practice so a puppy can be comfortable alone, and the separation-anxiety guide for when the absence is already panic.",
+    guides: [alone, separation],
   },
   {
     id: "house-training",
@@ -268,4 +287,35 @@ const knowledgeTrainingSlugs = [
 const missingKnowledge = knowledgeTrainingSlugs.filter((slug) => !articles.some((article) => article.slug === slug));
 if (missingKnowledge.length > 0) {
   throw new Error(`Training hub knowledge slugs are not published: ${missingKnowledge.join(", ")}`);
+}
+
+const trainingIndexPaths = new Set(["/library", "/knowledge", "/puppy-guide", "/puppies", trainingPath]);
+
+function trainingHrefExists(href: string) {
+  if (trainingIndexPaths.has(href)) return true;
+  if (href.startsWith("/library/")) return Boolean(getLibraryArticle(href.slice("/library/".length)));
+  if (href.startsWith("/knowledge/")) return Boolean(getArticle(href.slice("/knowledge/".length)));
+  if (href.startsWith("/puppy-guide/")) return Boolean(getPuppyChapter(href.slice("/puppy-guide/".length)));
+  if (href.startsWith("/puppies/")) return Boolean(getChapter(href.slice("/puppies/".length)));
+  return false;
+}
+
+const trainingPageHrefs = [
+  ...trainingIndexPaths,
+  ...trainingStartHere.map((guide) => guide.href),
+  ...trainingStages.flatMap((stage) => [...stage.guides.map((guide) => guide.href), ...(stage.links?.map((link) => link.href) ?? [])]),
+  ...trainingProblems.flatMap((problem) => problem.guides.map((guide) => guide.href)),
+];
+
+const deadTrainingLinks = [...new Set(trainingPageHrefs)].filter((href) => !trainingHrefExists(href));
+if (deadTrainingLinks.length > 0) {
+  throw new Error(`Training hub links do not resolve: ${deadTrainingLinks.join(", ")}`);
+}
+
+const emptyTrainingGroups = [
+  ...trainingStages.filter((stage) => stage.guides.length === 0).map((stage) => `age:${stage.id}`),
+  ...trainingProblems.filter((problem) => problem.guides.length === 0).map((problem) => `problem:${problem.id}`),
+];
+if (emptyTrainingGroups.length > 0) {
+  throw new Error(`Training hub groups have no article: ${emptyTrainingGroups.join(", ")}`);
 }

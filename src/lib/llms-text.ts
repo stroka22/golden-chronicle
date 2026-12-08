@@ -175,8 +175,6 @@ export function llmsText() {
       (problem) => `- ${problem.title}: ${problem.guides.map((guide) => guide.title).join("; ")}`,
     ),
     "",
-    "Not linked from the hub, because the article is not written yet: loose-leash walking, pulling toward other dogs, a puppy-only alone-time guide, and a senior-specific training guide (/library/senior-training, planned).",
-    "",
     "## Library (by topic)",
     "",
     linkLine(
