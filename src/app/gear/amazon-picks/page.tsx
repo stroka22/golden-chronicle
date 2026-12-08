@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { Breadcrumbs, PageIntro } from "@/components/article-parts";
+import { AmazonPicksNav } from "@/components/amazon-picks-nav";
+import { Breadcrumbs } from "@/components/article-parts";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { JsonLd } from "@/components/json-ld";
-import { buttonClass } from "@/components/ui";
+import { buttonClass, kickerClass } from "@/components/ui";
 import {
   amazonPickCategories,
   amazonPicks,
@@ -10,7 +10,6 @@ import {
   amazonPicksLastChecked,
   type AmazonPick,
 } from "@/data/amazon-picks";
-import { formatIsoDate } from "@/lib/dates";
 import {
   AMAZON_AFFILIATE_REL,
   AMAZON_PICKS_PATH,
@@ -65,7 +64,7 @@ export default function AmazonPicksPage() {
   const populated = amazonPickCategories.filter((category) => amazonPicksInCategory(category.id).length > 0);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+    <article className="mx-auto max-w-5xl px-4 pt-6 pb-28 sm:px-8 sm:py-12">
       <Breadcrumbs
         currentPath={AMAZON_PICKS_PATH}
         items={[
@@ -73,54 +72,34 @@ export default function AmazonPicksPage() {
           { label: "Best Amazon picks" },
         ]}
       />
-      <div className="mt-6">
-        <PageIntro kicker="Golden Gear" title={AMAZON_PICKS_TITLE}>
+      <header className="mt-3 sm:mt-6">
+        <p className={kickerClass}>Golden Gear</p>
+        <h1 className="mt-2 text-3xl leading-tight text-[var(--gc-brown-deep)] sm:mt-3 sm:text-5xl">
+          {AMAZON_PICKS_TITLE}
+        </h1>
+        <div className="my-3 h-px w-16 bg-[var(--gc-gold)] sm:my-6" />
+        <div className="max-w-2xl space-y-3 text-base leading-6 text-[var(--gc-brown-soft)] sm:space-y-4 sm:text-lg sm:leading-8">
           <p>
-            {amazonPicks.length} products checked on Amazon on{" "}
-            <time dateTime={amazonPicksLastChecked}>{formatIsoDate(amazonPicksLastChecked)}</time>, grouped by what a
-            Golden’s household uses them for. Each card has the size that fits a Golden, why it suits the breed, and a
-            note when the listing needs one.
+            {amazonPicks.length} products, grouped by what a Golden’s household uses them for. Each card has the size
+            that fits a Golden, why it suits the breed, and a note when one is needed.
           </p>
           <p>
-            Prices are not shown. A rating is the figure the product page showed on that date, not a live score. This is
-            not the short list of products we use at home. That list is still unwritten.
+            These are Amazon best sellers in each category, checked on{" "}
+            <time dateTime={amazonPicksLastChecked}>Dec 8, 2026</time>, with products vets warn against for Goldens left
+            out. Prices are not shown. A rating is the figure Amazon showed that day, not a live score.
           </p>
           <AmazonDisclosure />
-          <p>
-            <Link
-              href="/gear"
-              className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
-            >
-              Back to Golden Gear
-            </Link>
-          </p>
-        </PageIntro>
-      </div>
+        </div>
+      </header>
 
-      <nav
-        aria-label="Product categories"
-        className="sticky top-0 z-20 -mx-4 mt-8 border-y border-[var(--gc-line)] bg-[var(--gc-background)]/95 px-4 py-3 backdrop-blur-sm sm:-mx-8 sm:px-8"
-      >
-        <ul className="flex gap-2 overflow-x-auto">
-          {populated.map((category) => (
-            <li key={category.id} className="shrink-0">
-              <a
-                href={`#amazon-${category.id}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-[var(--gc-line)] bg-white/80 px-4 text-sm font-semibold whitespace-nowrap text-[var(--gc-accent)] no-underline hover:border-[var(--gc-gold)]"
-              >
-                {category.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <AmazonPicksNav categories={populated.map(({ id, title }) => ({ id, title }))} />
 
       {populated.map((category) => {
         const picks = amazonPicksInCategory(category.id);
         const headingId = `amazon-${category.id}`;
         return (
-          <section key={category.id} aria-labelledby={headingId} className="mt-12 scroll-mt-24">
-            <h2 id={headingId} className="text-2xl text-[var(--gc-brown-deep)] sm:text-3xl">
+          <section key={category.id} aria-labelledby={headingId} className="mt-10 sm:mt-12">
+            <h2 id={headingId} className="scroll-mt-28 text-2xl text-[var(--gc-brown-deep)] sm:text-3xl">
               {category.title}
             </h2>
             <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">

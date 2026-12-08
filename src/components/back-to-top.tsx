@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const SHOW_AFTER = 480;
+const SHOW_AFTER = 1400;
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -39,11 +39,11 @@ export function BackToTop() {
       aria-hidden={visible ? undefined : true}
       tabIndex={visible ? 0 : -1}
       onClick={scrollToTop}
-      className={`fixed right-4 z-20 inline-flex size-12 items-center justify-center rounded-full bg-[var(--gc-gold)] text-[var(--gc-accent)] shadow-[0_8px_24px_rgba(59,42,26,0.18)] transition-opacity duration-200 motion-reduce:transition-none print:hidden ${
-        lifted ? "bottom-28" : "bottom-[max(1rem,env(safe-area-inset-bottom))]"
+      className={`fixed right-3 z-20 inline-flex size-9 items-center justify-center rounded-full bg-[var(--gc-gold)] text-[var(--gc-accent)] shadow-[0_6px_16px_rgba(59,42,26,0.16)] transition-opacity duration-200 motion-reduce:transition-none print:hidden ${
+        lifted ? "bottom-28" : "bottom-[max(0.75rem,env(safe-area-inset-bottom))]"
       } ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
         <path
           d="M6 14.5 12 8.5l6 6"
           fill="none"
