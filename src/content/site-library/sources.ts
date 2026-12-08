@@ -809,4 +809,19 @@ export const librarySources = {
     publisher: "UC Davis School of Veterinary Medicine",
     url: "https://healthtopics.vetmed.ucdavis.edu/health-topics/foxtails",
   },
+  akcCgcAbout: {
+    title: "What is Canine Good Citizen?",
+    publisher: akc,
+    url: "https://www.akc.org/products-services/training-programs/canine-good-citizen/what-is-canine-good-citizen/",
+  },
+  akcCgcItems: {
+    title: "Canine Good Citizen Test Items",
+    publisher: akc,
+    url: "https://www.akc.org/products-services/training-programs/canine-good-citizen/canine-good-citizen-test-items/",
+  },
+  merckAdrenal: {
+    title: "Disorders of the Adrenal Glands in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/hormonal-disorders-of-dogs/disorders-of-the-adrenal-glands-in-dogs",
+  },
 } as const satisfies Record<string, Source>;

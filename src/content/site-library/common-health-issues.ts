@@ -62,6 +62,8 @@ export const commonHealthIssues: LibraryArticle = {
         { href: "/library/osteosarcoma", label: "Osteosarcoma in dogs" },
         { href: "/library/lumps-and-bumps", label: "Lumps and bumps: when to see a vet" },
         { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer awareness in Golden Retrievers" },
+        { href: "/library/why-cancer", label: "Why do Goldens get cancer?" },
+        { href: "/library/lifetime-study-guide", label: "The Golden Retriever Lifetime Study, a reader’s guide" },
       ],
     },
     {
