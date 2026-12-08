@@ -245,6 +245,24 @@ import { springShedding } from "@/content/site-library/spring-shedding";
 import { swimmingLessons } from "@/content/site-library/swimming-lessons";
 import { wellnessPlansVsInsurance } from "@/content/site-library/wellness-plans-vs-insurance";
 import { winterExercise } from "@/content/site-library/winter-exercise";
+import { bikingWithADog } from "@/content/site-library/biking-with-a-dog";
+import { fosteringAGolden } from "@/content/site-library/fostering-a-golden";
+import { freshFoodDiets } from "@/content/site-library/fresh-food-diets";
+import { goldenVsAustralianShepherd } from "@/content/site-library/golden-vs-australian-shepherd";
+import { goldenVsBernese } from "@/content/site-library/golden-vs-bernese";
+import { goldenVsFlatCoated } from "@/content/site-library/golden-vs-flat-coated";
+import { goldenVsToller } from "@/content/site-library/golden-vs-toller";
+import { guideDogs } from "@/content/site-library/guide-dogs";
+import { hunting } from "@/content/site-library/hunting";
+import { importingAPuppy } from "@/content/site-library/importing-a-puppy";
+import { internationalPetTravel } from "@/content/site-library/international-pet-travel";
+import { liverDisease } from "@/content/site-library/liver-disease";
+import { obedience } from "@/content/site-library/obedience";
+import { puppyGrowthCalories } from "@/content/site-library/puppy-growth-calories";
+import { rally } from "@/content/site-library/rally";
+import { scentWork } from "@/content/site-library/scent-work";
+import { trainedRetrieve } from "@/content/site-library/trained-retrieve";
+import { whyGoldensEnterRescue } from "@/content/site-library/why-goldens-enter-rescue";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -260,6 +278,7 @@ export const libraryArticles: LibraryArticle[] = [
   twoPuppiesAtOnce,
   puppyListingRedFlags,
   puppyScams,
+  importingAPuppy,
   ofaLookup,
   whatChicMeans,
   cardiacClearances,
@@ -267,6 +286,8 @@ export const libraryArticles: LibraryArticle[] = [
   adoptingAGolden,
   rescuePuppies,
   rehoming,
+  whyGoldensEnterRescue,
+  fosteringAGolden,
   grcaCare,
   adoptingASenior,
   first30DaysRescue,
@@ -287,6 +308,10 @@ export const libraryArticles: LibraryArticle[] = [
   goldenVsGoldendoodle,
   goldenVsLabradoodle,
   goldenVsStandardPoodle,
+  goldenVsFlatCoated,
+  goldenVsToller,
+  goldenVsBernese,
+  goldenVsAustralianShepherd,
   maleVsFemale,
   puppyVsAdult,
   howBigDoGoldensGet,
@@ -312,6 +337,7 @@ export const libraryArticles: LibraryArticle[] = [
   areGoldensHypoallergenic,
   feedingByLifeStage,
   largeBreedPuppyFood,
+  puppyGrowthCalories,
   howMuchToFeedAnAdult,
   feedingASenior,
   bodyConditionScore,
@@ -323,6 +349,7 @@ export const libraryArticles: LibraryArticle[] = [
   mealSizeAndBowls,
   rawDiets,
   homeCookedDiets,
+  freshFoodDiets,
   taurineAndPulses,
   grainFreeDietsAndDcm,
   exerciseNeeds,
@@ -334,11 +361,14 @@ export const libraryArticles: LibraryArticle[] = [
   stairsAndGrowthPlates,
   exerciseByAge,
   running,
+  bikingWithADog,
   hiking,
   repetitiveFetch,
   huntTests,
+  hunting,
   therapyDogs,
   serviceDogsAndEsas,
+  guideDogs,
   canineGoodCitizen,
   dentalCare,
   dentalChewsAndBrushing,
@@ -352,6 +382,7 @@ export const libraryArticles: LibraryArticle[] = [
   lymphomaQuestionsForTheOncologist,
   cushingsDisease,
   kidneyDisease,
+  liverDisease,
   osteosarcoma,
   mastCellTumors,
   lumpsAndBumps,
@@ -409,6 +440,7 @@ export const libraryArticles: LibraryArticle[] = [
   panosteitis,
   trainingBasics,
   markerTraining,
+  trainedRetrieve,
   forceFreeTraining,
   whenToHireATrainer,
   dropItAndLeaveIt,
@@ -456,10 +488,14 @@ export const libraryArticles: LibraryArticle[] = [
   swimmingSafety,
   swimmingLessons,
   agility,
+  obedience,
+  rally,
+  scentWork,
   lifeJackets,
   whenPuppiesCanSwim,
   dockDiving,
   traveling,
+  internationalPetTravel,
   petFriendlyHotels,
   roadTripPacking,
   disasterEvacuation,
