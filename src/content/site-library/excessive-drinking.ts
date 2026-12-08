@@ -67,6 +67,7 @@ export const excessiveDrinking: LibraryArticle = {
       links: [
         { href: "/library/vomiting-and-diarrhea", label: "Vomiting and diarrhea: when it is urgent" },
         { href: "/library/addisons-disease", label: "Addison’s disease" },
+        { href: "/library/kidney-disease", label: "Kidney disease in older Goldens" },
       ],
     },
   ],
