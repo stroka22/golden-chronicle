@@ -9,7 +9,7 @@ export const endOfLifeAndMemorials: LibraryArticle = {
   stage: "senior",
   topic: "Senior years",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["senior-golden-care", "common-health-issues", "pet-insurance-basics"],
   sources: [s.avmaEuthanasia, s.avmaPetOwners, s.grcaHealth],
   sections: [
@@ -55,6 +55,11 @@ export const endOfLifeAndMemorials: LibraryArticle = {
       paragraphs: [
         "Planning is not the same as giving up. The senior-care article is about the living years: pain control, teeth, shorter walks, a bed they can get into. Do those things. Take the photograph on a normal Tuesday. Note the vet’s name and the emergency clinic on the same page as the microchip number. Talk with the other people in the house about who may authorize treatment if you are traveling. If you live alone, tell a friend what you would want.",
         "When a decision comes, you will not feel ready. Almost no one does. You can still be prepared enough to ask good questions, to refuse treatment that is not for the dog, and to stay kind. Call your veterinarian when you are unsure. That call is the point of the relationship you have been building at the ordinary visits. This article can only keep you company until you make it.",
+      ],
+      links: [
+        { href: "/library/quality-of-life-scales", label: "Quality-of-life scales" },
+        { href: "/library/after-euthanasia", label: "After the euthanasia appointment" },
+        { href: "/library/children-and-grief", label: "Children and the death of a dog" },
       ],
     },
   ],

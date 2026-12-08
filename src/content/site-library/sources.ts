@@ -744,4 +744,39 @@ export const librarySources = {
     publisher: akc,
     url: "https://www.akc.org/expert-advice/training/does-your-dog-steal-things/",
   },
+  ofaEye: {
+    title: "Eye Certification",
+    publisher: ofa,
+    url: "https://ofa.org/diseases/eye-disease/",
+  },
+  ofaCaerIneligible: {
+    title: "CAER Ineligible Codes",
+    publisher: ofa,
+    url: "https://ofa.org/diseases/eye-disease/caer-ineligible-codes/",
+  },
+  ofaBreederOption: {
+    title: "Breeder Option Codes",
+    publisher: ofa,
+    url: "https://ofa.org/diseases/eye-disease/breeder-option-codes/",
+  },
+  grcaGrpu: {
+    title: "Pigmentary Uveitis Alert for Breeders, Buyers, and Owners (2024)",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2024/02/GRPU-Alert-for-Breeders-Buyers-Owners-2024.pdf",
+  },
+  merckLens: {
+    title: "Disorders of the Lens in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-lens-in-dogs",
+  },
+  merckPyoderma: {
+    title: "Pyoderma in Dogs and Cats",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/integumentary-system/pyoderma/pyoderma-in-dogs-and-cats",
+  },
+  ucdavisFoxtails: {
+    title: "Foxtails and Dogs",
+    publisher: "UC Davis School of Veterinary Medicine",
+    url: "https://healthtopics.vetmed.ucdavis.edu/health-topics/foxtails",
+  },
 } as const satisfies Record<string, Source>;

@@ -1,12 +1,19 @@
 import { adoptingAGolden } from "@/content/site-library/adopting-a-golden";
 import { adolescentRegression } from "@/content/site-library/adolescent-regression";
+import { afterEuthanasia } from "@/content/site-library/after-euthanasia";
 import { aloneTime } from "@/content/site-library/alone-time";
 import { allergiesAndItchySkin } from "@/content/site-library/allergies-and-itchy-skin";
 import { arthritis } from "@/content/site-library/arthritis";
 import { biteInhibition } from "@/content/site-library/bite-inhibition";
 import { bodyConditionScore } from "@/content/site-library/body-condition-score";
 import { bloatAndGdv } from "@/content/site-library/bloat-and-gdv";
+import { boardingVsSitter } from "@/content/site-library/boarding-vs-sitter";
+import { britishVsAmerican } from "@/content/site-library/british-vs-american";
 import { choosingABreederOrRescue } from "@/content/site-library/choosing-a-breeder-or-rescue";
+import { canadianGoldenRetrievers } from "@/content/site-library/canadian-golden-retrievers";
+import { carHarnesses } from "@/content/site-library/car-harnesses";
+import { cataractsAndNuclearSclerosis } from "@/content/site-library/cataracts-and-nuclear-sclerosis";
+import { childrenAndGrief } from "@/content/site-library/children-and-grief";
 import { choosingAVeterinarian } from "@/content/site-library/choosing-a-veterinarian";
 import { cognitiveDysfunction } from "@/content/site-library/cognitive-dysfunction";
 import { collapseEmergencies } from "@/content/site-library/collapse-emergencies";
@@ -17,6 +24,7 @@ import { costOfOwning } from "@/content/site-library/cost-of-owning";
 import { counterSurfing } from "@/content/site-library/counter-surfing";
 import { cruciateLigament } from "@/content/site-library/cruciate-ligament";
 import { dentalCare } from "@/content/site-library/dental-care";
+import { dentalChewsAndBrushing } from "@/content/site-library/dental-chews-and-brushing";
 import { dockDiving } from "@/content/site-library/dock-diving";
 import { dogAndNewBaby } from "@/content/site-library/dog-and-new-baby";
 import { dropItAndLeaveIt } from "@/content/site-library/drop-it-and-leave-it";
@@ -31,6 +39,9 @@ import { feedingASenior } from "@/content/site-library/feeding-a-senior";
 import { feedingByLifeStage } from "@/content/site-library/feeding-by-life-stage";
 import { fieldAndShow } from "@/content/site-library/field-and-show";
 import { fireworks } from "@/content/site-library/fireworks";
+import { flying } from "@/content/site-library/flying";
+import { foodAllergyVsEnvironmental } from "@/content/site-library/food-allergy-vs-environmental";
+import { foxtails } from "@/content/site-library/foxtails";
 import { fleaAndTickPrevention } from "@/content/site-library/flea-and-tick-prevention";
 import { goldenVsGoldendoodle } from "@/content/site-library/golden-vs-goldendoodle";
 import { goldenVsLabrador } from "@/content/site-library/golden-vs-labrador";
@@ -62,6 +73,7 @@ import { lumpsAndBumps } from "@/content/site-library/lumps-and-bumps";
 import { lymphoma } from "@/content/site-library/lymphoma";
 import { mastCellTumors } from "@/content/site-library/mast-cell-tumors";
 import { mealSizeAndBowls } from "@/content/site-library/meal-size-and-bowls";
+import { motionSickness } from "@/content/site-library/motion-sickness";
 import { noiseFear } from "@/content/site-library/noise-fear";
 import { obesity } from "@/content/site-library/obesity";
 import { osteosarcoma } from "@/content/site-library/osteosarcoma";
@@ -72,13 +84,19 @@ import { puppyDiarrhea } from "@/content/site-library/puppy-diarrhea";
 import { puppyLimping } from "@/content/site-library/puppy-limping";
 import { puppyMonths3To4 } from "@/content/site-library/puppy-months-3-to-4";
 import { puppyMonths4To6 } from "@/content/site-library/puppy-months-4-to-6";
+import { progressiveRetinalAtrophy } from "@/content/site-library/progressive-retinal-atrophy";
+import { puppyCoat } from "@/content/site-library/puppy-coat";
 import { puppyProofing } from "@/content/site-library/puppy-proofing";
+import { pyoderma } from "@/content/site-library/pyoderma";
+import { qualityOfLifeScales } from "@/content/site-library/quality-of-life-scales";
 import { puppyWeeks8To10 } from "@/content/site-library/puppy-weeks-8-to-10";
 import { rawDiets } from "@/content/site-library/raw-diets";
+import { readingAnEyeClearance } from "@/content/site-library/reading-an-eye-clearance";
 import { recall } from "@/content/site-library/recall";
 import { repetitiveFetch } from "@/content/site-library/repetitive-fetch";
 import { resourceGuarding } from "@/content/site-library/resource-guarding";
 import { running } from "@/content/site-library/running";
+import { seniorEyeExams } from "@/content/site-library/senior-eye-exams";
 import { seniorGoldenCare } from "@/content/site-library/senior-golden-care";
 import { seniorTraining } from "@/content/site-library/senior-training";
 import { separationAnxiety } from "@/content/site-library/separation-anxiety";
@@ -107,11 +125,15 @@ export const libraryArticles: LibraryArticle[] = [
   choosingABreederOrRescue,
   adoptingAGolden,
   englishCream,
+  britishVsAmerican,
+  canadianGoldenRetrievers,
   fieldAndShow,
   goldenVsLabrador,
   goldenVsGoldendoodle,
   pennhipAndOfa,
+  readingAnEyeClearance,
   groomingAndShedding,
+  puppyCoat,
   howOftenToBrush,
   sheddingSeason,
   howOftenToBathe,
@@ -134,6 +156,7 @@ export const libraryArticles: LibraryArticle[] = [
   huntTests,
   therapyDogs,
   dentalCare,
+  dentalChewsAndBrushing,
   commonHealthIssues,
   hemangiosarcoma,
   lymphoma,
@@ -150,7 +173,12 @@ export const libraryArticles: LibraryArticle[] = [
   ichthyosis,
   earInfections,
   allergiesAndItchySkin,
+  foodAllergyVsEnvironmental,
+  pyoderma,
   hotSpots,
+  cataractsAndNuclearSclerosis,
+  progressiveRetinalAtrophy,
+  seniorEyeExams,
   epilepsyAndSeizures,
   heartworm,
   fleaAndTickPrevention,
@@ -188,6 +216,7 @@ export const libraryArticles: LibraryArticle[] = [
   seniorTraining,
   heatSafetyInFlorida,
   summerHeat,
+  foxtails,
   hotPavement,
   winterPaws,
   holidayFoods,
@@ -197,6 +226,10 @@ export const libraryArticles: LibraryArticle[] = [
   swimmingSafety,
   dockDiving,
   traveling,
+  carHarnesses,
+  motionSickness,
+  flying,
+  boardingVsSitter,
   whenIsAGoldenASenior,
   cognitiveDysfunction,
   painSigns,
@@ -204,6 +237,9 @@ export const libraryArticles: LibraryArticle[] = [
   seniorGoldenCare,
   lifespan,
   endOfLifeAndMemorials,
+  qualityOfLifeScales,
+  afterEuthanasia,
+  childrenAndGrief,
   petInsuranceBasics,
   costOfOwning,
 ];

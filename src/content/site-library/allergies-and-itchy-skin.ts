@@ -72,6 +72,10 @@ export const allergiesAndItchySkin: LibraryArticle = {
           href: "/library/grain-free-diets-and-dcm",
           label: "Grain-free diets and dilated cardiomyopathy",
         },
+        {
+          href: "/library/food-allergy-vs-environmental",
+          label: "Food allergy and environmental allergy",
+        },
         { href: "/library/hot-spots", label: "Hot spots" },
       ],
     },
