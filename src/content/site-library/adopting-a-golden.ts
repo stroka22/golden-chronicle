@@ -16,7 +16,7 @@ export const adoptingAGolden: LibraryArticle = {
     {
       question: "Where should I look for a Golden rescue?",
       answer:
-        "Start with GRCA CARE, the club’s Committee to Assist Rescue Efforts. GRCA publishes criteria for affiliated rescues and a way to find them, rather than a generic online ad. Golden Chronicle’s own directory is not open yet. Until it is, the club’s pages are the list this site is willing to point to.",
+        "Start with GRCA CARE, the club’s Committee to Assist Rescue Efforts. GRCA publishes criteria for affiliated rescues and a way to find them, rather than a generic online ad. Golden Chronicle’s rescue directory repeats that public list and links each group’s own site. It is not a second, separate network.",
     },
     {
       question: "Why do rescues require an application and a home visit?",
@@ -39,7 +39,7 @@ export const adoptingAGolden: LibraryArticle = {
       heading: "Adoption is a match, not a discount puppy",
       paragraphs: [
         "A Golden in rescue is often an adult, sometimes a young dog who outgrew a first home’s patience, sometimes a senior, sometimes a dog with a medical note attached. The Golden Retriever Club of America’s Committee to Assist Rescue Efforts, GRCA CARE, exists because that work is common enough to need standards. The club publishes criteria for affiliated rescues and a way to find them. Start there. A social-media post with a sad photograph and a payment app is not the same thing as a CARE-affiliated group, and this site will not pretend it can tell them apart from a screenshot.",
-        "Golden Chronicle is preparing a directory and does not have one yet. The directory page says so. Until that page is a real list, GRCA’s Find a Golden page and the CARE page are the doors. The puppy-guide chapter on breeder or rescue is the shorter version of the same fork. This article is the adoption side, in more detail.",
+        "Golden Chronicle’s rescue directory is that CARE list, checked against each group’s site, with a separate page for finding a breeder through GRCA member clubs. Neither page is an endorsement. GRCA’s own CARE page remains the primary list. The puppy-guide chapter on breeder or rescue is the shorter version of the same fork. This article is the adoption side, in more detail.",
       ],
       links: [
         {
@@ -51,8 +51,8 @@ export const adoptingAGolden: LibraryArticle = {
           label: "Breeder or rescue?",
         },
         {
-          href: "/directory",
-          label: "Breeders and rescues directory (not open yet)",
+          href: "/golden-retriever-rescues",
+          label: "Golden Retriever rescues by state",
         },
       ],
     },

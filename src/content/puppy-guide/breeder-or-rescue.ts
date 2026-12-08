@@ -39,18 +39,23 @@ export const breederOrRescue: GuideChapter = {
       ],
     },
     {
-      heading: "Our directory is coming",
+      heading: "Where to look on this site",
       paragraphs: [
-        "Golden Chronicle is preparing a curated directory of breeders and rescues, drawn from official sources and linking out to each organization. Until it is ready, GRCA’s Find a Golden and CARE pages are the best places to start.",
+        "Golden Chronicle’s rescue directory repeats the GRCA CARE list and links each group’s own site. The breeder page explains the health clearances GRCA asks about and links member clubs’ referral pages. Neither page names individual breeders, and neither is an endorsement. GRCA’s own pages remain the primary sources.",
       ],
     },
   ],
   sources: [sources.grcaFindAGolden, sources.grcaCare],
   links: [
     {
-      href: "/directory",
-      label: "Breeders & Rescues (coming soon)",
-      description: "Our curated, link-out directory, sourced from official pages, is in preparation.",
+      href: "/golden-retriever-rescues",
+      label: "Golden Retriever rescues",
+      description: "The GRCA CARE list by state, each card linking to the group’s own site.",
+    },
+    {
+      href: "/golden-retriever-breeders",
+      label: "Finding a responsible breeder",
+      description: "GRCA health clearances, questions to ask, and member-club referral pages. No individual breeders.",
     },
     {
       href: "/library/adopting-a-golden-retriever",

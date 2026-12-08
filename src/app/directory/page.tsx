@@ -1,45 +1,62 @@
 import Link from "next/link";
-import { ComingSoon } from "@/components/coming-soon";
-import { sources } from "@/content/sources";
+import { Breadcrumbs, PageIntro } from "@/components/article-parts";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Breeders & Rescues",
+  title: "Rescues and breeders",
   description:
-    "Coming soon: a curated, link-out directory of Golden Retriever rescues and guidance on finding a responsible breeder, drawn from official sources.",
+    "Two directories: Golden Retriever rescues from the GRCA CARE list, and guidance on finding a responsible breeder through GRCA member clubs. Informational, not endorsements.",
   path: "/directory",
 });
 
 const linkClass = "font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
 
+const cards = [
+  {
+    href: "/golden-retriever-rescues",
+    title: "Golden Retriever rescues",
+    text: "The GRCA CARE list, grouped by state, with each group’s own website. No phone numbers.",
+  },
+  {
+    href: "/golden-retriever-breeders",
+    title: "Finding a responsible breeder",
+    text: "Health clearances, questions, and GRCA member clubs with their referral pages. No individual breeders.",
+  },
+];
+
 export default function DirectoryPage() {
   return (
-    <ComingSoon
-      kicker="Coming soon"
-      title="Breeders & Rescues"
-      lede="We are preparing a curated directory of Golden Retriever rescues, with plain guidance on how to find a responsible breeder. Every entry will come from official pages, such as those of the Golden Retriever Club of America, and will link out to the organization itself. There will be no paid placements, and no listing we cannot source."
-      secondaryLink={{ href: "/library", label: "Browse the Library" }}
-    >
-      <p>
-        Until then, the Golden Retriever Club of America’s{" "}
-        <a href={sources.grcaFindAGolden.url} rel="noopener" className={linkClass}>
-          Find a Golden
-        </a>{" "}
-        page points to local club puppy referrals, and its{" "}
-        <a href={sources.grcaCare.url} rel="noopener" className={linkClass}>
-          CARE committee
-        </a>{" "}
-        lists affiliated rescues. Our Puppy Guide chapter{" "}
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+      <Breadcrumbs currentPath="/directory" items={[{ label: "Home", href: "/" }, { label: "Rescues and breeders" }]} />
+      <div className="mt-6">
+        <PageIntro kicker="Directories" title="Rescues and breeders">
+          <p>
+            These pages link out to organizations. They are not endorsements, and they are not a placement service. The
+            rescue list follows the Golden Retriever Club of America’s CARE table. The breeder page follows GRCA’s member
+            clubs and does not name individual breeders.
+          </p>
+        </PageIntro>
+      </div>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        {cards.map((card) => (
+          <li key={card.href}>
+            <Link
+              href={card.href}
+              className="flex h-full flex-col rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 text-inherit no-underline hover:border-[var(--gc-gold)]"
+            >
+              <span className="font-serif text-2xl text-[var(--gc-brown-deep)]">{card.title}</span>
+              <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">{card.text}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 max-w-2xl text-base leading-7 text-[var(--gc-brown-soft)]">
+        The shorter version of the same choice is the Puppy Guide chapter{" "}
         <Link href="/puppies/breeder-or-rescue" className={linkClass}>
           Breeder or rescue?
-        </Link>{" "}
-        explains both paths. Public Facebook follower counts for the Golden Retriever Club of America and several Golden
-        rescues are listed with other large Golden accounts on{" "}
-        <Link href="/most-followed-golden-retrievers" className={linkClass}>
-          Most-followed Golden Retrievers
         </Link>
         .
       </p>
-    </ComingSoon>
+    </div>
   );
 }
