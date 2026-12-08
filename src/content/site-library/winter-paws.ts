@@ -43,6 +43,7 @@ export const winterPaws: LibraryArticle = {
       ],
       links: [
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
+        { href: "/library/antifreeze-and-ice-melt", label: "Antifreeze and ice melt" },
       ],
     },
     {

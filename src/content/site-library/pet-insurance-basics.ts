@@ -60,7 +60,12 @@ export const petInsuranceBasics: LibraryArticle = {
       paragraphs: [
         "Golden Chronicle also publishes a Golden Retriever pet insurance guide. It lines up published research figures and official plan terms, each with its source and date. It does not calculate a premium, and it does not rank a policy. This article still does not link out to insurers. A price, an exclusion, and a waiting period still have to be read in a policy.",
       ],
-      links: [{ href: "/tools/pet-insurance", label: "Golden Retriever pet insurance guide" }],
+      links: [
+        { href: "/tools/pet-insurance", label: "Golden Retriever pet insurance guide" },
+        { href: "/library/insurance-waiting-periods", label: "Pet insurance waiting periods" },
+        { href: "/library/pre-existing-conditions", label: "Pre-existing conditions" },
+        { href: "/library/emergency-fund", label: "An emergency fund" },
+      ],
     },
   ],
 };
