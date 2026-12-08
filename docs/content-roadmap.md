@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 226 are published. 188 are planned.
+This map holds **414** topics across 18 clusters. 244 are published. 170 are planned.
 
 ## Batch 2
 
@@ -35,6 +35,8 @@ The buyer, rescue, and money shelf is published as well: OFA lookup, what a CHIC
 The health, senior, puppy, and everyday-care detail shelf is published as well: lipomas, ear hematomas, anal glands, urinary infections, pancreatitis, ears that keep returning, how to use a wellness visit, senior bloodwork questions, leaking in older dogs, failing senses, the car and the stairs, nail trims, mats in the feathering, night waking, puppy naps, non-core vaccines, microchips, and when a puppy can swim.
 
 The next shelf is published as well: the search questions owners ask before they bring a dog home (shedding, allergies, kids, size, being left alone, first-time owners, and why cancer comes up), Golden versus Standard Poodle, male versus female, puppy versus adult, Canine Good Citizen, hiking, service dogs versus emotional support animals, grapes, Addison’s disease, door barking, living with a cat, bones and antlers, and a reader’s guide to the Golden Retriever Lifetime Study.
+
+The search-question shelf is published as well: aggression, trainability, when the teenage months ease, when a Golden is full grown, energy, yellow Lab versus Golden, parent health tests, barking, water, apartments, and bathing, plus leash reactivity, crate size, evening biting, stairs, excessive drinking, supplements, and puppy classes.
 
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
@@ -105,7 +107,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 ### Nutrition
 
-24 topics. 15 published.
+24 topics. 17 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -127,10 +129,10 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Weight-loss feeding | `/library/weight-loss-feeding` | Informational | P1 | Published |
 | Feeding after surgery | `/library/feeding-after-surgery` | Informational | P3 | Planned |
 | Bones, antlers, and broken teeth | `/library/bones-and-chews` | Informational | P2 | Published |
-| Water intake and excessive drinking | `/library/excessive-drinking` | Informational | P2 | Planned |
+| Water intake and excessive drinking | `/library/excessive-drinking` | Informational | P2 | Published |
 | Puppy growth rate and calories | `/library/puppy-growth-calories` | Informational | P2 | Planned |
 | Pregnant and nursing Golden nutrition | `/library/pregnancy-nutrition` | Informational | P3 | Planned |
-| Supplements: what not to add on your own | `/library/supplements` | Informational | P2 | Planned |
+| Supplements: what not to add on your own | `/library/supplements` | Informational | P2 | Published |
 | Fish oil, questions for a vet | `/library/fish-oil` | Informational | P3 | Planned |
 | Raised bowls and meal size | `/library/meal-size-and-bowls` | Informational | P2 | Published |
 
@@ -163,7 +165,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 Published guides are gathered on the Training hub at `/training`. That page does not add article text.
 
-40 topics. 31 published.
+40 topics. 33 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -190,7 +192,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Digging | `/library/digging` | Informational | P3 | Planned |
 | Barking at the door | `/library/barking` | Informational | P2 | Published |
 | Fear of thunderstorms and fireworks | `/library/noise-fear` | Informational | P1 | Published |
-| Reactivity on walks | `/library/leash-reactivity` | Informational | P2 | Planned |
+| Reactivity on walks | `/library/leash-reactivity` | Informational | P2 | Published |
 | Introduction to a new baby | `/library/dog-and-new-baby` | Informational | P1 | Published |
 | Golden Retrievers and children | `/library/goldens-and-children` | Informational | P1 | Published |
 | Living with a cat | `/library/goldens-and-cats` | Informational | P2 | Published |
@@ -204,13 +206,13 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Drop it and leave it | `/library/drop-it-and-leave-it` | Informational | P1 | Published |
 | House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Published |
 | Training and behavior for a senior Golden | `/library/senior-training` | Informational | P2 | Published |
-| Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Planned |
+| Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Published |
 | Night waking in puppies | `/library/night-waking` | Informational | P2 | Published |
 | Submissive urination | `/library/submissive-urination` | Informational | P3 | Planned |
 
 ### Puppy stages
 
-31 topics. 25 published.
+31 topics. 28 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -231,15 +233,15 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Months 3 to 4 | `/library/puppy-months-3-to-4` | Informational | P1 | Published |
 | Months 4 to 6 | `/library/puppy-months-4-to-6` | Informational | P1 | Published |
 | The vaccination window and socialization | `/library/socialization-and-vaccines` | Informational | P1 | Published |
-| Puppy classes | `/library/puppy-classes` | Commercial | P2 | Planned |
-| Puppy biting in the evening | `/library/puppy-witching-hour` | Informational | P2 | Planned |
+| Puppy classes | `/library/puppy-classes` | Commercial | P2 | Published |
+| Puppy biting in the evening | `/library/puppy-witching-hour` | Informational | P2 | Published |
 | Sleep, enforced naps, and overtired puppies | `/library/puppy-naps` | Informational | P2 | Published |
 | Puppy-proofing a house | `/library/puppy-proofing` | Informational | P1 | Published |
 | Choosing a veterinarian | `/library/choosing-a-veterinarian` | Informational | P1 | Published |
 | First vaccines, what AAHA calls core | `/library/core-vaccines` | Informational | P1 | Published |
 | Leptospirosis, Lyme, and other non-core vaccines | `/library/non-core-vaccines` | Informational | P2 | Published |
 | Microchips | `/library/microchips` | Informational | P2 | Published |
-| Puppy growth plates and stairs | `/library/stairs-and-growth-plates` | Informational | P2 | Planned |
+| Puppy growth plates and stairs | `/library/stairs-and-growth-plates` | Informational | P2 | Published |
 | When a Golden puppy can swim | `/library/when-puppies-can-swim` | Informational | P2 | Published |
 | Littermate syndrome, what is known | `/library/two-puppies-at-once` | Informational | P2 | Planned |
 | Bringing a puppy home to resident dogs | `/library/puppy-and-resident-dog` | Informational | P2 | Planned |
@@ -488,29 +490,29 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### FAQs
 
-20 topics. 7 published.
+20 topics. 18 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Do Golden Retrievers shed? | `/library/do-goldens-shed` | Informational | P1 | Published |
 | Are Golden Retrievers hypoallergenic? | `/library/are-goldens-hypoallergenic` | Informational | P1 | Published |
 | Are Golden Retrievers good with kids? | `/library/good-with-kids` | Informational | P1 | Published |
-| Are Golden Retrievers aggressive? | `/library/are-goldens-aggressive` | Informational | P1 | Planned |
-| Do Golden Retrievers bark a lot? | `/library/do-goldens-bark` | Informational | P2 | Planned |
-| Are Golden Retrievers easy to train? | `/library/easy-to-train` | Informational | P1 | Planned |
+| Are Golden Retrievers aggressive? | `/library/are-goldens-aggressive` | Informational | P1 | Published |
+| Do Golden Retrievers bark a lot? | `/library/do-goldens-bark` | Informational | P2 | Published |
+| Are Golden Retrievers easy to train? | `/library/easy-to-train` | Informational | P1 | Published |
 | How big do Golden Retrievers get? | `/library/how-big-do-goldens-get` | Informational | P1 | Published |
-| When do Goldens calm down? | `/library/when-do-goldens-calm-down` | Informational | P1 | Planned |
-| When is a Golden full grown? | `/library/when-full-grown` | Informational | P1 | Planned |
-| Do Goldens like water? | `/library/do-goldens-like-water` | Informational | P2 | Planned |
+| When do Goldens calm down? | `/library/when-do-goldens-calm-down` | Informational | P1 | Published |
+| When is a Golden full grown? | `/library/when-full-grown` | Informational | P1 | Published |
+| Do Goldens like water? | `/library/do-goldens-like-water` | Informational | P2 | Published |
 | Can Goldens be left alone? | `/library/can-goldens-be-left-alone` | Informational | P1 | Published |
-| Are Goldens high energy? | `/library/energy-level` | Informational | P1 | Planned |
+| Are Goldens high energy? | `/library/energy-level` | Informational | P1 | Published |
 | Do Goldens smell? | `/library/do-goldens-smell` | Informational | P3 | Planned |
-| What is the difference between a Golden and a yellow Lab? | `/library/golden-vs-yellow-lab` | Comparison | P1 | Planned |
+| What is the difference between a Golden and a yellow Lab? | `/library/golden-vs-yellow-lab` | Comparison | P1 | Published |
 | Why do Goldens get cancer? | `/library/why-cancer` | Informational | P1 | Published |
-| What health tests should parents have? | `/library/parent-health-tests` | Informational | P1 | Planned |
-| Are Goldens good apartment dogs? | `/library/apartment-dogs` | Informational | P2 | Planned |
+| What health tests should parents have? | `/library/parent-health-tests` | Informational | P1 | Published |
+| Are Goldens good apartment dogs? | `/library/apartment-dogs` | Informational | P2 | Published |
 | Are Goldens good for first-time owners? | `/library/first-time-owners` | Informational | P1 | Published |
-| How often do Goldens need a bath? | `/library/faq-bathing` | Informational | P2 | Planned |
+| How often do Goldens need a bath? | `/library/faq-bathing` | Informational | P2 | Published |
 | What age is a Golden a puppy? | `/library/faq-puppy-age` | Informational | P3 | Planned |
 
 ### State and region resources

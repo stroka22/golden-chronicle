@@ -173,6 +173,24 @@ import { maleVsFemale } from "@/content/site-library/male-vs-female";
 import { puppyVsAdult } from "@/content/site-library/puppy-vs-adult";
 import { serviceDogsAndEsas } from "@/content/site-library/service-dogs-and-esas";
 import { whyCancer } from "@/content/site-library/why-cancer";
+import { apartmentDogs } from "@/content/site-library/apartment-dogs";
+import { areGoldensAggressive } from "@/content/site-library/are-goldens-aggressive";
+import { crateSize } from "@/content/site-library/crate-size";
+import { doGoldensBark } from "@/content/site-library/do-goldens-bark";
+import { doGoldensLikeWater } from "@/content/site-library/do-goldens-like-water";
+import { easyToTrain } from "@/content/site-library/easy-to-train";
+import { energyLevel } from "@/content/site-library/energy-level";
+import { excessiveDrinking } from "@/content/site-library/excessive-drinking";
+import { faqBathing } from "@/content/site-library/faq-bathing";
+import { goldenVsYellowLab } from "@/content/site-library/golden-vs-yellow-lab";
+import { leashReactivity } from "@/content/site-library/leash-reactivity";
+import { parentHealthTests } from "@/content/site-library/parent-health-tests";
+import { puppyClasses } from "@/content/site-library/puppy-classes";
+import { puppyWitchingHour } from "@/content/site-library/puppy-witching-hour";
+import { stairsAndGrowthPlates } from "@/content/site-library/stairs-and-growth-plates";
+import { supplements } from "@/content/site-library/supplements";
+import { whenDoGoldensCalmDown } from "@/content/site-library/when-do-goldens-calm-down";
+import { whenFullGrown } from "@/content/site-library/when-full-grown";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -197,6 +215,8 @@ export const libraryArticles: LibraryArticle[] = [
   canadianGoldenRetrievers,
   fieldAndShow,
   goldenVsLabrador,
+  goldenVsYellowLab,
+  parentHealthTests,
   goldenVsGoldendoodle,
   goldenVsStandardPoodle,
   maleVsFemale,
@@ -212,6 +232,7 @@ export const libraryArticles: LibraryArticle[] = [
   howOftenToBrush,
   sheddingSeason,
   howOftenToBathe,
+  faqBathing,
   shavingAGolden,
   doGoldensShed,
   areGoldensHypoallergenic,
@@ -221,6 +242,7 @@ export const libraryArticles: LibraryArticle[] = [
   feedingASenior,
   bodyConditionScore,
   treatsAndTableScraps,
+  supplements,
   bonesAndChews,
   switchingDogFood,
   weightLossFeeding,
@@ -228,6 +250,8 @@ export const libraryArticles: LibraryArticle[] = [
   rawDiets,
   grainFreeDietsAndDcm,
   exerciseNeeds,
+  energyLevel,
+  stairsAndGrowthPlates,
   exerciseByAge,
   running,
   hiking,
@@ -265,6 +289,7 @@ export const libraryArticles: LibraryArticle[] = [
   hotSpots,
   analGlands,
   urinaryTractInfections,
+  excessiveDrinking,
   pancreatitis,
   cataractsAndNuclearSclerosis,
   progressiveRetinalAtrophy,
@@ -282,6 +307,9 @@ export const libraryArticles: LibraryArticle[] = [
   puppyMonths4To6,
   socializationAndVaccines,
   puppyProofing,
+  puppyClasses,
+  puppyWitchingHour,
+  whenFullGrown,
   microchips,
   nightWaking,
   puppyNaps,
@@ -301,10 +329,17 @@ export const libraryArticles: LibraryArticle[] = [
   counterSurfing,
   separationAnxiety,
   aloneTime,
+  apartmentDogs,
+  crateSize,
   canGoldensBeLeftAlone,
   recall,
   jumping,
   barking,
+  doGoldensBark,
+  doGoldensLikeWater,
+  areGoldensAggressive,
+  easyToTrain,
+  whenDoGoldensCalmDown,
   biteInhibition,
   resourceGuarding,
   goldensAndChildren,
@@ -313,6 +348,7 @@ export const libraryArticles: LibraryArticle[] = [
   houseTrainingAnAdult,
   looseLeashWalking,
   leashGreetings,
+  leashReactivity,
   seniorTraining,
   heatSafetyInFlorida,
   summerHeat,

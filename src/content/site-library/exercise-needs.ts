@@ -41,6 +41,7 @@ export const exerciseNeeds: LibraryArticle = {
         { href: "/library/repetitive-fetch", label: "Fetch, shoulders, and repetition" },
         { href: "/library/running", label: "Running with a Golden Retriever" },
         { href: "/library/hiking", label: "Hiking with a Golden Retriever" },
+        { href: "/library/energy-level", label: "Are Goldens high energy?" },
         { href: "/library/exercise-by-age", label: "Daily exercise by age" },
       ],
     },
