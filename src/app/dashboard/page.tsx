@@ -87,9 +87,12 @@ export default async function DashboardPage({
                   {chronicle.location ? ` · ${chronicle.location}` : ""}
                 </p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Link href={`/registry/${chronicle.slug}`} className={`${quietButtonClass} no-underline`}>
                   Open
+                </Link>
+                <Link href={`/dashboard/chronicles/${chronicle.id}/book`} className={`${quietButtonClass} no-underline`}>
+                  Book
                 </Link>
                 <Link href={`/dashboard/chronicles/${chronicle.id}`} className={`${buttonClass} no-underline`}>
                   Edit

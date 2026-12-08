@@ -5,6 +5,7 @@ import { ChronicleView } from "@/components/chronicle-view";
 import {
   getSession,
   loadChronicleBySlug,
+  loadChroniclePhotos,
   loadSharedChronicle,
   sortEvents,
   sortMedia,
@@ -24,12 +25,14 @@ const loadReadable = cache(async function loadReadable(slug: string, token?: str
   const session = await getSession();
   const direct = await loadChronicleBySlug(supabase, slug);
   if (direct && (direct.privacy === "public" || direct.owner_id === session.userId)) {
+    const photoLoad = await loadChroniclePhotos(supabase, direct.id);
     const model = await toViewModel(
       supabase,
       direct,
       sortSections(direct.chronicle_sections),
       sortEvents(direct.life_events),
       sortMedia(direct.media),
+      photoLoad.photos,
     );
     return {
       model,
@@ -41,7 +44,14 @@ const loadReadable = cache(async function loadReadable(slug: string, token?: str
   if (token) {
     const shared = await loadSharedChronicle(supabase, slug, token);
     if (shared) {
-      const model = await toViewModel(supabase, shared.chronicle, shared.sections, shared.events, shared.media);
+      const model = await toViewModel(
+        supabase,
+        shared.chronicle,
+        shared.sections,
+        shared.events,
+        shared.media,
+        shared.photos,
+      );
       return { model, privacy: "link" as const, preview: null, indexable: false };
     }
   }

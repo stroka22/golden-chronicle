@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PhotoTimeline } from "@/components/photos/photo-timeline";
 import { formatIsoDate, yearsBetween } from "@/lib/dates";
 import type { ChronicleViewModel } from "@/lib/view-model";
 
@@ -114,6 +115,8 @@ export function ChronicleView({
           </div>
         </section>
       ) : null}
+
+      <PhotoTimeline name={model.name} photos={model.photos} />
 
       {model.events.length > 0 ? (
         <section className="mt-16" aria-labelledby="life-heading">

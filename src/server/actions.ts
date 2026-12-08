@@ -7,6 +7,7 @@ import { registryConfig } from "@/lib/config";
 import { parseChronicleForm, parseTitledBody } from "@/lib/chronicle-form";
 import { requestOrigin } from "@/lib/http";
 import { checkMediaMetadata, type MediaRegistration } from "@/lib/media-file";
+import { relocateChroniclePhotos } from "@/lib/keepsake/relocate";
 import { storagePath } from "@/lib/media-path";
 import { isValidSlug, randomSlugSuffix, slugify } from "@/lib/slug";
 import { getVerifiedUser } from "@/lib/data";
@@ -158,6 +159,13 @@ export async function updateChronicle(formData: FormData) {
   if (parsed.value.privacy !== context.chronicle.privacy) {
     const relocation = await relocateMedia(context, parsed.value.privacy, context.shareToken);
     if (relocation) redirect(noticePath(back, relocation));
+    const photoMove = await relocateChroniclePhotos(context.supabase, {
+      ownerId: context.user.id,
+      chronicleId: context.chronicle.id,
+      privacy: parsed.value.privacy,
+      shareToken: context.shareToken,
+    });
+    if (photoMove) redirect(noticePath(back, photoMove));
   }
 
   const { error } = await context.supabase
@@ -193,6 +201,13 @@ export async function rotateShareToken(formData: FormData) {
   if (context.chronicle.privacy === "link") {
     const relocation = await relocateMedia(context, "link", nextToken);
     if (relocation) redirect(noticePath(back, relocation));
+    const photoMove = await relocateChroniclePhotos(context.supabase, {
+      ownerId: context.user.id,
+      chronicleId: context.chronicle.id,
+      privacy: "link",
+      shareToken: nextToken,
+    });
+    if (photoMove) redirect(noticePath(back, photoMove));
   }
   const { error } = await context.supabase
     .from("chronicle_share_tokens")
@@ -214,6 +229,16 @@ export async function deleteChronicle(formData: FormData) {
   const paths = (media ?? []).map((item) => item.storage_path as string);
   if (paths.length > 0) {
     await context.supabase.storage.from(registryConfig.bucket).remove(paths);
+  }
+  const { data: library, error: libraryError } = await context.supabase
+    .from("chronicle_photos")
+    .select("storage_path")
+    .eq("chronicle_id", id);
+  if (!libraryError) {
+    const photoPaths = (library ?? []).map((item) => item.storage_path as string);
+    if (photoPaths.length > 0) {
+      await context.supabase.storage.from(registryConfig.photoBucket).remove(photoPaths);
+    }
   }
   const { error } = await context.supabase.from("chronicles").delete().eq("id", id);
   if (error) redirect(noticePath(`/dashboard/chronicles/${id}`, "The Chronicle could not be removed."));

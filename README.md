@@ -20,6 +20,8 @@ Copy `.env.example` to `.env.local`:
 
 Apply `supabase/migrations/20261206095044_registry_v1.sql` in the Supabase SQL editor, or with `supabase db push`, on an empty project. The migration creates the tables, Row Level Security, the private `chronicle-media` bucket, and the share-link function.
 
+Then apply `supabase/migrations/20261208120000_keepsake_photos.sql`. It adds the photograph library, keepsake book tables, the private `chronicle-photos` bucket, and Row Level Security. That migration is not applied by deploying the app. Until it is, Chronicle pages keep working and the desk explains that the library is waiting.
+
 Manual dashboard steps are listed in the pull request for this release: Auth redirect URLs, the magic-link email template, and a reminder not to expose the `private` schema.
 
 ## Scripts
@@ -30,4 +32,4 @@ npm run lint
 npm run build
 ```
 
-The specimen Chronicle at `/registry/preview` is available only while `next dev` is running.
+The specimen Chronicle at `/registry/preview`, and the sample photograph desk at `/keepsake/preview`, are available only while `next dev` is running.

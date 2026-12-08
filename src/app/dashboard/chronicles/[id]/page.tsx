@@ -5,6 +5,8 @@ import { notFound, redirect } from "next/navigation";
 import { ChronicleFields } from "@/components/chronicle-fields";
 import { CopyLink } from "@/components/copy-link";
 import { MediaUploader } from "@/components/media-uploader";
+import { PhotoGrid } from "@/components/photos/photo-grid";
+import { PhotoUploader } from "@/components/photos/photo-uploader";
 import { QuotaMeter } from "@/components/quota-meter";
 import { Notice, buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { registryConfig } from "@/lib/config";
@@ -58,9 +60,14 @@ export default async function EditChroniclePage({
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Editing</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-4xl">{owned.chronicle.name}</h1>
-        <Link href={`/registry/${owned.chronicle.slug}`} className={`${quietButtonClass} no-underline`}>
-          Open the page
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/registry/${owned.chronicle.slug}`} className={`${quietButtonClass} no-underline`}>
+            Open the page
+          </Link>
+          <Link href={`/dashboard/chronicles/${owned.chronicle.id}/book`} className={`${buttonClass} no-underline`}>
+            Keepsake book
+          </Link>
+        </div>
       </div>
       <div className="mt-6">
         <Notice notice={query.notice} />
@@ -232,6 +239,31 @@ export default async function EditChroniclePage({
             Add milestone
           </button>
         </form>
+      </section>
+
+      <section id="photographs" className="mt-14">
+        <h2 className="text-3xl">Photographs</h2>
+        <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+          These make the timeline and the keepsake book. Captions, dates, and milestone tags stay with the photograph. Plates below remain with the written life.
+        </p>
+        {owned.photoProblem ? (
+          <p className="mt-4 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6">
+            {owned.photoProblem === "missing"
+              ? "The photograph library is waiting on the keepsake migration. Apply it in Supabase, then reload this page."
+              : "The photographs could not be loaded."}
+          </p>
+        ) : (
+          <div className="mt-6 grid gap-8">
+            <PhotoUploader
+              chronicleId={owned.chronicle.id}
+              ownerId={session.userId}
+              privacy={owned.chronicle.privacy}
+              shareToken={owned.shareToken}
+              photosLeft={registryConfig.photoLibraryPerChronicle - owned.photos.length}
+            />
+            <PhotoGrid photos={owned.photos} chronicleId={owned.chronicle.id} />
+          </div>
+        )}
       </section>
 
       <section id="plates" className="mt-14">
