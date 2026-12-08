@@ -41,7 +41,7 @@ export const breederOrRescue: GuideChapter = {
     {
       heading: "Where to look on this site",
       paragraphs: [
-        "Golden Chronicle’s rescue directory repeats the GRCA CARE list and links each group’s own site. The breeder page explains the health clearances GRCA asks about and links member clubs’ referral pages. Neither page names individual breeders, and neither is an endorsement. GRCA’s own pages remain the primary sources.",
+        "Golden Chronicle’s rescue directory lists the GRCA CARE groups and additional groups whose own sites were checked, and it links each group’s own site. The breeder page explains the health clearances GRCA asks about and links member clubs’ referral pages. Neither page names individual breeders, and neither is an endorsement. GRCA’s own pages remain the primary sources.",
       ],
     },
   ],
@@ -50,7 +50,7 @@ export const breederOrRescue: GuideChapter = {
     {
       href: "/golden-retriever-rescues",
       label: "Golden Retriever rescues",
-      description: "The GRCA CARE list by state, each card linking to the group’s own site.",
+      description: "Golden Retriever rescues by state, each card linking to the group’s own site.",
     },
     {
       href: "/golden-retriever-breeders",

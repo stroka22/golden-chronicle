@@ -7,6 +7,8 @@ export type DirectoryCard = {
   linkLabel: string;
   note: string | null;
   placement: "based-here" | "also-serves";
+  /** Shown when placement is also-serves. Example: “Serves this state, based in Ohio”. */
+  placementLabel?: string | null;
 };
 
 export type DirectorySection = {

@@ -75,6 +75,16 @@ h4 {
   outline-offset: 3px;
 }
 
+.us-rescue-map a:focus-visible {
+  outline: none;
+}
+
+.us-rescue-map a:focus-visible path,
+.us-rescue-map a:focus-visible circle {
+  stroke: #143047;
+  stroke-width: 3px;
+}
+
 ::selection {
   background: #f0c977;
   color: #3b2a1a;
