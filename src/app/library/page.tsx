@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "All guides",
   description:
-    "Every Golden Chronicle guide, A to Z and grouped by section: Get a Golden, Life Stages, Health & Care, Training & Activities, and Golden World.",
+    "Every Golden Chronicle guide, A to Z and grouped by section: Get a Golden, Life Stages, Health & Care, Training & Activities, History & Heritage, and Golden World.",
   path: "/library",
 });
 

@@ -242,7 +242,7 @@ export default function Home() {
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
               Where the breed began
             </span>
-            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">The History of the Golden</span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">History & Heritage</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
               From Guisachan in the Scottish Highlands to the AKC, the GRCA, and a Golden in the White House — every fact
               sourced.

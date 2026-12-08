@@ -12,7 +12,9 @@ import {
 } from "@/components/article-parts";
 import { EbaySearches } from "@/components/ebay-searches";
 import { faqLd, JsonLd } from "@/components/json-ld";
+import { BreedHistoryLink, HistoryMore } from "@/components/history-links";
 import { TrainingHubLink } from "@/components/training-hub";
+import { guides } from "@/content/guides";
 import { isTrainingHubHref } from "@/content/training-hub";
 import {
   getLibraryArticle,
@@ -53,6 +55,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
   const stage = stageLabels[article.stage];
   const related = relatedLibraryArticles(article);
   const searches = libraryEbaySearches[article.slug];
+  const guide = guides.find((item) => item.href === libraryPath(article.slug));
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
@@ -92,6 +95,8 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           <EntryCards items={related.map(libraryCard)} />
         </section>
       ) : null}
+      {guide?.section === "history" ? <HistoryMore href={libraryPath(article.slug)} guide={guide} /> : null}
+      <BreedHistoryLink slug={article.slug} />
 
       <ArticleJsonLd
         title={article.title}

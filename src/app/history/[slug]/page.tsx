@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
+import { HistoryMore } from "@/components/history-links";
 import {
   ArticleJsonLd,
   ChronicleCta,
@@ -11,7 +11,8 @@ import {
   SiteLinks,
   SourceList,
 } from "@/components/article-parts";
-import { getHistoryPage, historyCard, historyPages, historyPath } from "@/content/history";
+import { guides } from "@/content/guides";
+import { getHistoryPage, historyPages, historyPath } from "@/content/history";
 import { pageMetadata } from "@/lib/metadata";
 
 type HistoryEntryProps = {
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: HistoryEntryProps): Promise<M
 export default async function HistoryEntryPage({ params }: HistoryEntryProps) {
   const page = getHistoryPage((await params).slug);
   if (!page) notFound();
-  const others = historyPages.filter((other) => other.slug !== page.slug);
+  const href = historyPath(page.slug);
+  const guide = guides.find((item) => item.href === href);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
@@ -59,30 +61,7 @@ export default async function HistoryEntryPage({ params }: HistoryEntryProps) {
         <SourceList sources={page.sources} />
       </article>
 
-      <nav aria-labelledby="more-history-heading" className="mt-14 print:hidden">
-        <h2 id="more-history-heading" className="text-2xl">
-          More from the history
-        </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {others.map((other) => {
-            const card = historyCard(other);
-            return (
-              <li key={other.slug}>
-                <Link
-                  href={historyPath(other.slug)}
-                  className="block h-full rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5 text-inherit no-underline hover:border-[var(--gc-gold)]"
-                >
-                  <span className="block text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
-                    {other.era}
-                  </span>
-                  <span className="mt-1 block font-serif text-xl text-[var(--gc-accent)]">{card.title}</span>
-                  <span className="mt-1 block text-sm leading-6 text-[var(--gc-brown-soft)]">{card.summary}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <HistoryMore href={href} guide={guide} />
 
       <ChronicleCta title="Start a Chronicle" action="Start a Chronicle">
         The breed’s long story is still being written — add your Golden to the story. A Chronicle keeps their life record,

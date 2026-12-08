@@ -13,6 +13,10 @@ export type NavSection = {
   id: string;
   label: string;
   href: string;
+  /** Shorter desktop bar label, used only when the full name does not fit. */
+  barLabel?: string;
+  /** Footer row of the mega menu, and the phone accordion's hub link. */
+  hubLabel?: string;
   /** Product item. Drawn with a gold dot, and as a card on a phone. */
   gold?: boolean;
   groups: NavGroup[];
@@ -270,6 +274,74 @@ export const primaryNav: NavSection[] = [
     ],
   },
   {
+    id: "history",
+    label: "History & Heritage",
+    href: "/history",
+    barLabel: "History",
+    hubLabel: "All history",
+    groups: [
+      {
+        id: "origins",
+        label: "Origins",
+        href: "/history#origins",
+        links: [
+          link("/history/origins-in-the-scottish-highlands", "Origins at Guisachan"),
+          link("/library/lord-tweedmouth", "Lord Tweedmouth"),
+          link("/library/nous", "Nous and Belle"),
+          link("/history/guisachan-gatherings", "Guisachan gatherings"),
+        ],
+      },
+      {
+        id: "clubs",
+        label: "Kennel clubs & standards",
+        href: "/history#clubs",
+        links: [
+          link("/history/recognition-in-britain", "Recognition in Britain"),
+          link("/history/arrival-in-north-america", "Arrival in North America"),
+          link("/history/the-golden-retriever-club-of-america", "The GRCA"),
+          link("/library/akc-recognition", "When the AKC recognized the breed"),
+          link("/library/national-specialty", "The national specialty"),
+        ],
+      },
+      {
+        id: "types",
+        label: "Types & colors",
+        href: "/history#types",
+        links: [
+          link("/library/english-cream-golden-retrievers", "English Cream"),
+          link("/library/british-vs-american", "British and American"),
+          link("/library/canadian-golden-retrievers", "Canadian Goldens"),
+          link("/library/field-and-show-golden-retrievers", "Field and show"),
+          link("/library/akc-color-standard", "The color standard"),
+        ],
+      },
+      {
+        id: "famous",
+        label: "Famous Goldens",
+        href: "/history#famous",
+        links: [
+          link("/history/notable-goldens-and-milestones", "Notable Goldens"),
+          link("/library/liberty-the-white-house-golden", "Liberty, the White House Golden"),
+          link("/library/famous-sporting-goldens", "Famous Goldens in sport"),
+          link("/library/goldens-in-popular-culture", "Goldens in popular culture"),
+          link("/most-followed-golden-retrievers", "Most-followed Goldens"),
+        ],
+      },
+      {
+        id: "work",
+        label: "Field, show & work",
+        href: "/history#work",
+        links: [
+          link("/library/hunting", "Hunting"),
+          link("/library/hunt-tests", "Hunt tests"),
+          link("/library/conformation-for-pet-owners", "Conformation shows"),
+          link("/library/guide-dogs", "Guide dogs"),
+          link("/library/obedience", "Obedience"),
+        ],
+      },
+    ],
+  },
+  {
     id: "golden-world",
     label: "Golden World",
     href: "/explore",
@@ -282,18 +354,6 @@ export const primaryNav: NavSection[] = [
           link("/leo", "Meet Leo"),
           link("/tools/leo-videos", "Leo’s videos"),
           link("/tools/leo-photos", "Leo’s photos"),
-        ],
-      },
-      {
-        id: "history",
-        label: "History & famous Goldens",
-        href: "/history",
-        links: [
-          link("/history", "Breed history"),
-          link("/most-followed-golden-retrievers", "Most-followed Goldens"),
-          link("/history/origins-in-the-scottish-highlands", "Origins at Guisachan"),
-          link("/history/the-golden-retriever-club-of-america", "The GRCA"),
-          link("/library/lord-tweedmouth", "Lord Tweedmouth"),
         ],
       },
       {

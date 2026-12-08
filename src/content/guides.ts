@@ -50,15 +50,34 @@ const page = (
   also: flags.also,
 });
 
+const libraryAlso: Record<string, { section: SectionId; subgroup: string }[]> = {
+  "senior-training": [{ section: "life-stages", subgroup: "senior" }],
+  "english-cream-golden-retrievers": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "field-and-show-golden-retrievers": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "dark-goldens": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "red-golden-retrievers": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "akc-color-standard": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "white-markings": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "off-color-hair": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "color-and-temperament": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "cream-vs-field": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "british-vs-american": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "canadian-golden-retrievers": [{ section: "get-a-golden", subgroup: "compare-choose" }],
+  "national-specialty": [{ section: "training", subgroup: "activities" }],
+  hunting: [{ section: "history", subgroup: "work" }],
+  "hunt-tests": [{ section: "history", subgroup: "work" }],
+  "conformation-for-pet-owners": [{ section: "history", subgroup: "work" }],
+  "guide-dogs": [{ section: "history", subgroup: "work" }],
+  obedience: [{ section: "history", subgroup: "work" }],
+};
+
 function fromLibrary(): Guide[] {
   return libraryArticles.map((article) => {
     const place = libraryPlacement[article.slug];
     if (!place) throw new Error(`Library article "${article.slug}" has no section or subgroup.`);
-    const also =
-      article.slug === "senior-training"
-        ? [{ section: "life-stages" as const, subgroup: "senior" }]
-        : undefined;
-    return page(libraryPath(article.slug), article.title, article.description, place.section, place.subgroup, { also });
+    return page(libraryPath(article.slug), article.title, article.description, place.section, place.subgroup, {
+      also: libraryAlso[article.slug],
+    });
   });
 }
 
@@ -92,10 +111,21 @@ function fromChapters(): Guide[] {
   return [...part1, ...part2];
 }
 
+const historySubgroup: Record<string, string> = {
+  "origins-in-the-scottish-highlands": "origins",
+  "guisachan-gatherings": "origins",
+  "recognition-in-britain": "clubs",
+  "arrival-in-north-america": "clubs",
+  "the-golden-retriever-club-of-america": "clubs",
+  "notable-goldens-and-milestones": "famous",
+};
+
 function fromHistory(): Guide[] {
-  return historyPages.map((entry) =>
-    page(historyPath(entry.slug), entry.title, entry.summary, "golden-world", "history"),
-  );
+  return historyPages.map((entry) => {
+    const subgroup = historySubgroup[entry.slug];
+    if (!subgroup) throw new Error(`History page "${entry.slug}" has no subgroup.`);
+    return page(historyPath(entry.slug), entry.title, entry.summary, "history", subgroup);
+  });
 }
 
 const standalone: Guide[] = [
@@ -138,8 +168,8 @@ const standalone: Guide[] = [
     "/most-followed-golden-retrievers",
     "Most-followed Golden Retrievers",
     "Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X.",
-    "golden-world",
     "history",
+    "famous",
   ),
   page(
     "/leo",
@@ -234,8 +264,10 @@ const standalone: Guide[] = [
   page("/games/fetch", "Fetch", "A short steering game. Scores stay in this browser.", "golden-world", "games", {
     inIndex: false,
   }),
-  page("/history", "The history of the Golden Retriever", "Six sourced chapters, from Guisachan to the present.", "golden-world", "history", {
+  page("/history", "History & Heritage", "From Guisachan to the kennel clubs, the color standard, and the Goldens people still talk about.", "history", "origins", {
     inIndex: false,
+    inHub: false,
+    inSearch: false,
   }),
 ];
 

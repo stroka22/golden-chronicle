@@ -7,7 +7,7 @@
 
 export const SPLIT_AT = 12;
 
-export const sectionIds = ["get-a-golden", "life-stages", "health", "training", "golden-world"] as const;
+export const sectionIds = ["get-a-golden", "life-stages", "health", "training", "history", "golden-world"] as const;
 export type SectionId = (typeof sectionIds)[number];
 
 export type Subgroup = {
@@ -163,23 +163,52 @@ export const siteSections: SiteSection[] = [
     ],
   },
   {
+    id: "history",
+    label: "History & Heritage",
+    href: "/history",
+    kicker: "Where the breed began",
+    description:
+      "From Guisachan and Lord Tweedmouth to the kennel clubs, the color standard, and the Goldens people still talk about. Six sourced chapters, and the guides that belong with them.",
+    subgroups: [
+      {
+        id: "origins",
+        label: "Origins",
+        description: "Guisachan, Lord Tweedmouth, Nous and Belle, and the litter of 1868.",
+      },
+      {
+        id: "clubs",
+        label: "Kennel clubs & standards",
+        description: "Recognition in Britain and North America, the AKC, the GRCA, and the foundation.",
+      },
+      {
+        id: "types",
+        label: "Types & colors",
+        description: "Cream and red, British and American, Canadian Goldens, and field and show lines.",
+      },
+      {
+        id: "famous",
+        label: "Famous Goldens",
+        description: "Milestones, sport, popular culture, the White House, and the most-followed accounts.",
+      },
+      {
+        id: "work",
+        label: "Field, show & work",
+        description: "The hunting dog in the standard, and the sports and jobs that grew from it. The how-to guides stay in Training.",
+      },
+    ],
+  },
+  {
     id: "golden-world",
     label: "Golden World",
     href: "/explore",
     kicker: "The wider breed",
-    description: "Leo’s Corner, the breed’s history, famous Goldens, the calculators, and a short games room.",
+    description: "Leo’s Corner, the calculators, and a short games room.",
     subgroups: [
       {
         id: "leo",
         label: "Leo’s Corner",
         description: "Leo, and the videos and photographs supplied for the site.",
         home: "/leo",
-      },
-      {
-        id: "history",
-        label: "History & famous Goldens",
-        description: "From Guisachan to the GRCA, plus the most-followed accounts.",
-        home: "/history",
       },
       {
         id: "tools",
@@ -256,5 +285,13 @@ export const startHereHrefs: Record<SectionId, string[]> = {
     "/library/exercise-needs",
     "/library/traveling-with-a-golden-retriever",
   ],
-  "golden-world": ["/leo", "/history", "/most-followed-golden-retrievers", "/tools", "/games"],
+  history: [
+    "/history/origins-in-the-scottish-highlands",
+    "/library/lord-tweedmouth",
+    "/history/the-golden-retriever-club-of-america",
+    "/library/british-vs-american",
+    "/history/notable-goldens-and-milestones",
+    "/most-followed-golden-retrievers",
+  ],
+  "golden-world": ["/leo", "/tools/leo-videos", "/tools", "/games", "/tools/golden-name-finder"],
 };

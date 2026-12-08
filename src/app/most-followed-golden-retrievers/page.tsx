@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { Breadcrumbs, PageIntro } from "@/components/article-parts";
+import { PageIntro } from "@/components/article-parts";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
+import { HistoryMore } from "@/components/history-links";
+import { guides } from "@/content/guides";
 import { absoluteUrl, JsonLd, websiteId } from "@/components/json-ld";
 import { SocialRankings } from "@/components/social-rankings";
 import {
@@ -76,10 +79,7 @@ export default function MostFollowedGoldenRetrieversPage() {
   return (
     <div data-page="social-rankings" className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
       <JsonLd data={socialJsonLd()} />
-      <Breadcrumbs
-        currentPath={socialAccountsPath}
-        items={[{ label: "Home", href: "/" }, { label: "Most-followed Goldens" }]}
-      />
+      <GuideBreadcrumbs href={socialAccountsPath} title={socialAccountsTitle} />
       <div className="mt-6">
         <PageIntro kicker="Social accounts" title={socialAccountsTitle}>
           <p>
@@ -140,6 +140,7 @@ export default function MostFollowedGoldenRetrieversPage() {
           </p>
         </div>
       </section>
+      <HistoryMore href={socialAccountsPath} guide={guides.find((item) => item.href === socialAccountsPath)} />
     </div>
   );
 }

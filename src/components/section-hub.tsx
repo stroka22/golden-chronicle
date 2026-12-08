@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Breadcrumbs, EntryCards, PageIntro } from "@/components/article-parts";
 import { guides, guidesIn, primaryCount, type Guide } from "@/content/guides";
@@ -21,7 +22,7 @@ function questionChips() {
     .slice(0, 12);
 }
 
-export function SectionHub({ sectionId }: { sectionId: SectionId }) {
+export function SectionHub({ sectionId, children }: { sectionId: SectionId; children?: ReactNode }) {
   const section = sectionById(sectionId);
   if (!section) return null;
   const startGuides = startHereHrefs[sectionId].flatMap((href) => guides.find((guide) => guide.href === href) ?? []);
@@ -109,6 +110,8 @@ export function SectionHub({ sectionId }: { sectionId: SectionId }) {
           </section>
         );
       })}
+
+      {children}
 
       <p className="mt-14 text-sm leading-7 text-[var(--gc-brown-soft)]">
         Every guide on the site, A to Z, is in the{" "}

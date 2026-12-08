@@ -109,7 +109,7 @@ function MegaMenu({ section, pathname, onNavigate }: { section: NavSection; path
       </div>
       <p className="mt-2 flex flex-wrap gap-x-4 border-t border-[var(--gc-line)] px-3 pt-2">
         <Link href={section.href} onClick={onNavigate} className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--gc-accent)] no-underline hover:underline">
-          All {section.label}
+          {section.hubLabel ?? `All ${section.label}`}
         </Link>
         <Link href="/library" onClick={onNavigate} className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--gc-accent)] no-underline hover:underline">
           All guides A–Z
@@ -287,7 +287,7 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
                       className={`${barClass(current)} cursor-pointer ${open ? "bg-white/80" : ""}`}
                     >
                       {section.gold ? <GoldDot /> : null}
-                      {section.label}
+                      {section.barLabel ?? section.label}
                       <Chevron open={open} />
                     </button>
                   </li>
@@ -378,6 +378,11 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
                     </button>
                     {open ? (
                       <div id={panelId} className="pb-2">
+                        {section.hubLabel ? (
+                          <Link href={section.href} onClick={closeMobile} className={`${menuLinkClass} font-semibold`}>
+                            {section.hubLabel}
+                          </Link>
+                        ) : null}
                         {section.groups.map((group) => (
                           <div key={group.id}>
                             <p className="px-1 pt-2 text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
