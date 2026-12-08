@@ -282,6 +282,26 @@ import { submissiveUrination } from "@/content/site-library/submissive-urination
 import { vonWillebrand } from "@/content/site-library/von-willebrand";
 import { yellowRetrieverInBritain } from "@/content/site-library/yellow-retriever-in-britain";
 import { libraryPlacement } from "@/content/library-placement";
+import { bondedPairs } from "@/content/site-library/bonded-pairs";
+import { coOwnership } from "@/content/site-library/co-ownership";
+import { conformationForPetOwners } from "@/content/site-library/conformation-for-pet-owners";
+import { dewclaws } from "@/content/site-library/dewclaws";
+import { feedingAfterSurgery } from "@/content/site-library/feeding-after-surgery";
+import { findingAGoldenInCanada } from "@/content/site-library/finding-a-golden-in-canada";
+import { findingAGoldenInTheUk } from "@/content/site-library/finding-a-golden-in-the-uk";
+import { goldenVsChessie } from "@/content/site-library/golden-vs-chessie";
+import { goldenVsGreatPyrenees } from "@/content/site-library/golden-vs-great-pyrenees";
+import { groomingCosts } from "@/content/site-library/grooming-costs";
+import { memorialChronicle } from "@/content/site-library/memorial-chronicle";
+import { nationalSpecialty } from "@/content/site-library/national-specialty";
+import { nous } from "@/content/site-library/nous";
+import { searchAndRescue } from "@/content/site-library/search-and-rescue";
+import { tearStains } from "@/content/site-library/tear-stains";
+import { tracking } from "@/content/site-library/tracking";
+import { trainingCosts } from "@/content/site-library/training-costs";
+import { trickTitles } from "@/content/site-library/trick-titles";
+import { famousSportingGoldens } from "@/content/site-library/famous-sporting-goldens";
+import { goldensInPopularCulture } from "@/content/site-library/goldens-in-popular-culture";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
@@ -297,6 +317,10 @@ const libraryArticleRecords: LibraryArticle[] = [
   grcaCodeOfEthics,
   whatAParentClubDoes,
   lordTweedmouth,
+  nous,
+  famousSportingGoldens,
+  goldensInPopularCulture,
+  nationalSpecialty,
   yellowRetrieverInBritain,
   akcRecognition,
   libertyTheWhiteHouseGolden,
@@ -304,6 +328,7 @@ const libraryArticleRecords: LibraryArticle[] = [
   akcRegistration,
   breederVisitQuestions,
   breederContracts,
+  coOwnership,
   oneOrTwoGoldens,
   twoPuppiesAtOnce,
   puppyListingRedFlags,
@@ -314,11 +339,14 @@ const libraryArticleRecords: LibraryArticle[] = [
   cardiacClearances,
   dnaTests,
   adoptingAGolden,
+  bondedPairs,
   rescuePuppies,
   rehoming,
   whyGoldensEnterRescue,
   fosteringAGolden,
   grcaCare,
+  findingAGoldenInCanada,
+  findingAGoldenInTheUk,
   adoptingASenior,
   first30DaysRescue,
   adoptionMedicalRecords,
@@ -344,6 +372,8 @@ const libraryArticleRecords: LibraryArticle[] = [
   goldenVsToller,
   goldenVsBernese,
   goldenVsAustralianShepherd,
+  goldenVsChessie,
+  goldenVsGreatPyrenees,
   maleVsFemale,
   puppyVsAdult,
   howBigDoGoldensGet,
@@ -355,6 +385,7 @@ const libraryArticleRecords: LibraryArticle[] = [
   earHair,
   pawCare,
   nailTrims,
+  dewclaws,
   matsAndFeathering,
   puppyCoat,
   howOftenToBrush,
@@ -369,6 +400,7 @@ const libraryArticleRecords: LibraryArticle[] = [
   doGoldensSmell,
   coatTexture,
   deskunking,
+  tearStains,
   areGoldensHypoallergenic,
   feedingByLifeStage,
   largeBreedPuppyFood,
@@ -387,6 +419,7 @@ const libraryArticleRecords: LibraryArticle[] = [
   freshFoodDiets,
   fishOil,
   pregnancyNutrition,
+  feedingAfterSurgery,
   taurineAndPulses,
   grainFreeDietsAndDcm,
   exerciseNeeds,
@@ -534,6 +567,10 @@ const libraryArticleRecords: LibraryArticle[] = [
   obedience,
   rally,
   scentWork,
+  tracking,
+  trickTitles,
+  conformationForPetOwners,
+  searchAndRescue,
   lifeJackets,
   whenPuppiesCanSwim,
   dockDiving,
@@ -562,6 +599,7 @@ const libraryArticleRecords: LibraryArticle[] = [
   endOfLifeAndMemorials,
   qualityOfLifeScales,
   afterEuthanasia,
+  memorialChronicle,
   childrenAndGrief,
   petInsuranceBasics,
   wellnessPlansVsInsurance,
@@ -573,6 +611,8 @@ const libraryArticleRecords: LibraryArticle[] = [
   insuranceWaitingPeriods,
   preExistingConditions,
   costOfOwning,
+  trainingCosts,
+  groomingCosts,
   firstYearVetCosts,
   emergencyFund,
 ];
