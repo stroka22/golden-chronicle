@@ -10,7 +10,7 @@ export const groomingAndShedding: LibraryArticle = {
   topic: "Everyday care",
   published: "2026-12-06",
   updated: "2026-12-06",
-  related: ["dental-care", "swimming-safety", "common-health-issues"],
+  related: ["allergies-and-itchy-skin", "ear-infections", "ichthyosis", "dental-care", "swimming-safety"],
   sources: [s.akcGrooming, s.akcBreed, s.akcPuppyTimeline],
   sections: [
     {

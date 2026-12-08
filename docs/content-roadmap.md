@@ -1,0 +1,568 @@
+# Golden Chronicle content roadmap
+
+A map of Golden Retriever topics owners search for, and the URL each one should live at. Batch 1 is the first set of new Library articles on this branch. Later batches should follow the same rules: named sources, no invented statistics, a review date, and health pages that defer to a veterinarian.
+
+Status is **Published** when the URL exists in the site today, including the life-stage guides, both puppy guides, history, tools, and the Library articles added in batch 1. **Planned** means the slug is reserved and the page is not written yet.
+
+Priority is a search and usefulness rank, not a promise of order. **P1** is what owners ask first and what an authoritative site is incomplete without. **P2** is the next shelf of useful detail. **P3** is long-tail, local, or nice to have.
+
+Intent is why the search exists: **Informational** (learn), **Commercial** (choose, budget, or buy), **Comparison** (this versus that), **Local** (a place), or **Navigational** (find a page on this site).
+
+## How many topics
+
+This map holds **412** topics across 18 clusters. 82 are published. 330 are planned.
+
+## Batch 2
+
+Batch 1 covered the health conditions people search by name, diet and DCM, lifespan, color and type, the Labrador and Goldendoodle comparisons, hip-screening methods, adoption, cost categories, and car travel.
+
+Batch 2 should take the next P1 gaps that are not yet articles:
+
+- Training and behavior: separation anxiety, recall, jumping, bite inhibition, resource guarding, Goldens and children, and when an adult rescue is learning the house.
+- Activities: dock diving, hunt tests, therapy work, and repetitive fetch.
+- Seasonal care: summer heat outside Florida, hot pavement, winter paws, holiday foods, fireworks, and lake algae.
+- Puppy detail that the existing chapters do not isolate: the vaccine-and-socialization window, months 3 to 6, and puppy diarrhea in the first week.
+- Senior detail: cognitive dysfunction, missed pain signs, and hospice questions to ask a vet.
+- Grooming mechanics: shedding season, how often to bathe, and why shaving a double coat is not routine care.
+
+State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
+
+## Clusters
+
+### Health conditions
+
+56 topics. 16 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Common health issues in Golden Retrievers | `/library/common-health-issues` | Informational | P1 | Published |
+| Cancer awareness in Golden Retrievers | `/knowledge/cancer-awareness-in-goldens` | Informational | P1 | Published |
+| Hemangiosarcoma in Golden Retrievers | `/library/hemangiosarcoma` | Informational | P1 | Published |
+| Lymphoma in Golden Retrievers | `/library/lymphoma` | Informational | P1 | Published |
+| Hip dysplasia in Golden Retrievers | `/library/hip-dysplasia` | Informational | P1 | Published |
+| Elbow dysplasia in Golden Retrievers | `/library/elbow-dysplasia` | Informational | P1 | Published |
+| Subvalvular aortic stenosis | `/library/subvalvular-aortic-stenosis` | Informational | P1 | Published |
+| Eyes and pigmentary uveitis | `/knowledge/eyes-and-pigmentary-uveitis` | Informational | P1 | Published |
+| Hypothyroidism in Golden Retrievers | `/library/hypothyroidism` | Informational | P1 | Published |
+| Ichthyosis in Golden Retrievers | `/library/ichthyosis` | Informational | P1 | Published |
+| Ear infections in Golden Retrievers | `/library/ear-infections` | Informational | P1 | Published |
+| Allergies and itchy skin | `/library/allergies-and-itchy-skin` | Informational | P1 | Published |
+| Bloat and GDV | `/library/bloat-and-gdv` | Informational | P1 | Published |
+| Grain-free diets and dilated cardiomyopathy | `/library/grain-free-diets-and-dcm` | Informational | P1 | Published |
+| Dental care | `/library/dental-care` | Informational | P1 | Published |
+| Hip and elbow clearances at 24 months | `/knowledge/hip-and-elbow-clearances-at-24-months` | Informational | P1 | Published |
+| Osteosarcoma in Golden Retrievers | `/library/osteosarcoma` | Informational | P1 | Planned |
+| Mast cell tumors in Golden Retrievers | `/library/mast-cell-tumors` | Informational | P1 | Planned |
+| Lumps and bumps: when to see a vet | `/library/lumps-and-bumps` | Informational | P1 | Planned |
+| Hot spots (acute moist dermatitis) | `/library/hot-spots` | Informational | P1 | Planned |
+| Cruciate ligament tears | `/library/cruciate-ligament` | Informational | P1 | Planned |
+| Arthritis in Golden Retrievers | `/library/arthritis` | Informational | P1 | Planned |
+| Epilepsy and seizures | `/library/epilepsy-and-seizures` | Informational | P1 | Planned |
+| Heartworm disease | `/library/heartworm` | Informational | P1 | Planned |
+| Flea and tick prevention | `/library/flea-and-tick-prevention` | Informational | P1 | Planned |
+| Vomiting and diarrhea: when it is urgent | `/library/vomiting-and-diarrhea` | Informational | P1 | Planned |
+| Bloat vs heatstroke vs collapse | `/library/collapse-emergencies` | Informational | P1 | Planned |
+| Spay and neuter timing | `/library/spay-and-neuter-timing` | Informational | P1 | Planned |
+| Hemangiosarcoma research updates | `/library/hemangiosarcoma-research` | Informational | P2 | Planned |
+| Lymphoma treatment questions to ask | `/library/lymphoma-questions-for-the-oncologist` | Informational | P2 | Planned |
+| Skin lumps vs lipomas | `/library/lipomas` | Informational | P2 | Planned |
+| Ear hematomas | `/library/ear-hematomas` | Informational | P2 | Planned |
+| Anal gland problems | `/library/anal-glands` | Informational | P2 | Planned |
+| Urinary tract infections | `/library/urinary-tract-infections` | Informational | P2 | Planned |
+| Kidney disease in older Goldens | `/library/kidney-disease` | Informational | P2 | Planned |
+| Liver problems owners ask about | `/library/liver-disease` | Informational | P2 | Planned |
+| Pancreatitis | `/library/pancreatitis` | Informational | P2 | Planned |
+| Addison's disease | `/library/addisons-disease` | Informational | P2 | Planned |
+| Cushing's disease | `/library/cushings-disease` | Informational | P2 | Planned |
+| Allergic otitis that keeps returning | `/library/chronic-ear-disease` | Informational | P2 | Planned |
+| Food allergy vs environmental allergy | `/library/food-allergy-vs-environmental` | Informational | P2 | Planned |
+| Pyoderma and skin infections | `/library/pyoderma` | Informational | P2 | Planned |
+| Grass awns and foxtails | `/library/foxtails` | Informational | P2 | Planned |
+| Chocolate, xylitol, and other poisons | `/library/common-poisons` | Informational | P1 | Planned |
+| Grape and raisin toxicity | `/library/grape-toxicity` | Informational | P2 | Planned |
+| Reverse sneezing | `/library/reverse-sneezing` | Informational | P3 | Planned |
+| Limping in a Golden puppy | `/library/puppy-limping` | Informational | P1 | Planned |
+| Growing pains (panosteitis) | `/library/panosteitis` | Informational | P2 | Planned |
+| Hip replacement and other surgeries, questions only | `/library/orthopedic-surgery-questions` | Informational | P2 | Planned |
+| Eye exams after age seven | `/library/senior-eye-exams` | Informational | P2 | Planned |
+| Cataracts vs nuclear sclerosis | `/library/cataracts-and-nuclear-sclerosis` | Informational | P2 | Planned |
+| Progressive retinal atrophy | `/library/progressive-retinal-atrophy` | Informational | P2 | Planned |
+| Ectopic ureter and juvenile incontinence | `/library/ectopic-ureter` | Informational | P3 | Planned |
+| von Willebrand disease and clotting questions | `/library/von-willebrand` | Informational | P3 | Planned |
+| Obesity as a disease | `/library/obesity` | Informational | P1 | Planned |
+| How to use a wellness visit | `/library/wellness-visit-checklist` | Informational | P2 | Planned |
+
+### Nutrition
+
+24 topics. 5 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Feeding a Golden by life stage | `/library/feeding-by-life-stage` | Informational | P1 | Published |
+| Feeding a Golden puppy for healthy growth | `/knowledge/healthy-growth-puppy-feeding` | Informational | P1 | Published |
+| Puppy guide: feeding a Golden puppy | `/puppy-guide/feeding-a-puppy` | Informational | P1 | Published |
+| Puppy guide: vet visits, nutrition, and growth | `/puppies/vet-visits-nutrition-and-growth` | Informational | P1 | Published |
+| Feeding calculator | `/tools/feeding-calculator` | Commercial | P1 | Published |
+| Large-breed puppy food, what the label means | `/library/large-breed-puppy-food` | Informational | P1 | Planned |
+| How much to feed an adult Golden | `/library/how-much-to-feed-an-adult` | Informational | P1 | Planned |
+| Feeding a senior Golden | `/library/feeding-a-senior` | Informational | P1 | Planned |
+| Body condition score, how to feel the ribs | `/library/body-condition-score` | Informational | P1 | Planned |
+| Treats and table scraps | `/library/treats-and-table-scraps` | Informational | P2 | Planned |
+| Raw diets, what is and is not known | `/library/raw-diets` | Informational | P1 | Planned |
+| Home-cooked diets and the board-certified nutritionist | `/library/home-cooked-diets` | Informational | P2 | Planned |
+| Taurine, pulses, and the DCM question in more detail | `/library/taurine-and-pulses` | Informational | P2 | Planned |
+| Fresh food and refrigerated diets | `/library/fresh-food-diets` | Commercial | P2 | Planned |
+| Switching foods without an upset stomach | `/library/switching-dog-food` | Informational | P2 | Planned |
+| Weight-loss feeding | `/library/weight-loss-feeding` | Informational | P1 | Planned |
+| Feeding after surgery | `/library/feeding-after-surgery` | Informational | P3 | Planned |
+| Bones, antlers, and broken teeth | `/library/bones-and-chews` | Informational | P2 | Planned |
+| Water intake and excessive drinking | `/library/excessive-drinking` | Informational | P2 | Planned |
+| Puppy growth rate and calories | `/library/puppy-growth-calories` | Informational | P2 | Planned |
+| Pregnant and nursing Golden nutrition | `/library/pregnancy-nutrition` | Informational | P3 | Planned |
+| Supplements: what not to add on your own | `/library/supplements` | Informational | P2 | Planned |
+| Fish oil, questions for a vet | `/library/fish-oil` | Informational | P3 | Planned |
+| Raised bowls and meal size | `/library/meal-size-and-bowls` | Informational | P2 | Planned |
+
+### Grooming and shedding
+
+18 topics. 3 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Grooming and shedding (Library) | `/library/grooming-and-shedding` | Informational | P1 | Published |
+| Grooming and shedding (life-stage guide) | `/knowledge/grooming-and-shedding` | Informational | P1 | Published |
+| Grooming a puppy | `/puppy-guide/grooming-a-puppy` | Informational | P2 | Published |
+| How often to brush a Golden | `/library/how-often-to-brush` | Informational | P1 | Planned |
+| Shedding season and blowing coat | `/library/shedding-season` | Informational | P1 | Planned |
+| Undercoat rakes and slicker brushes, how to choose | `/library/choosing-a-brush` | Commercial | P2 | Planned |
+| How often to bathe a Golden | `/library/how-often-to-bathe` | Informational | P1 | Planned |
+| Mats behind the ears and in the feathering | `/library/mats-and-feathering` | Informational | P2 | Planned |
+| Nail trims | `/library/nail-trims` | Informational | P2 | Planned |
+| Ear hair and whether to pluck | `/library/ear-hair` | Informational | P2 | Planned |
+| Professional grooming, what to ask for | `/library/professional-grooming` | Commercial | P2 | Planned |
+| Never shave a Golden, and the exceptions a vet might make | `/library/shaving-a-golden` | Informational | P1 | Planned |
+| Paw care and pad cracks | `/library/paw-care` | Informational | P2 | Planned |
+| Skunks, mud, and de-skunking without folklore doses | `/library/deskunking` | Informational | P3 | Planned |
+| Dental chews versus brushing | `/library/dental-chews-and-brushing` | Informational | P2 | Planned |
+| Tear stains | `/library/tear-stains` | Informational | P3 | Planned |
+| Coat texture: wavy, straight, and what the standard says | `/library/coat-texture` | Informational | P3 | Planned |
+| Puppy coat versus adult coat | `/library/puppy-coat` | Informational | P2 | Planned |
+
+### Training and behavior
+
+38 topics. 10 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Training basics | `/library/training-basics` | Informational | P1 | Published |
+| Crate and house training | `/knowledge/crate-and-house-training` | Informational | P1 | Published |
+| Crate and potty training (first year) | `/puppy-guide/crate-and-potty-training` | Informational | P1 | Published |
+| Puppy socialization | `/knowledge/puppy-socialization` | Informational | P1 | Published |
+| Socialization (first year) | `/puppy-guide/socialization` | Informational | P1 | Published |
+| Training and socialization (choosing guide) | `/puppies/training-and-socialization` | Informational | P1 | Published |
+| Teething and mouthing | `/knowledge/teething-and-mouthing` | Informational | P1 | Published |
+| Teething (first year) | `/puppy-guide/teething` | Informational | P2 | Published |
+| Training the teenage Golden | `/knowledge/training-the-teenage-golden` | Informational | P1 | Published |
+| Basic commands | `/puppy-guide/basic-commands` | Informational | P2 | Published |
+| Recall for a Golden who loves everyone | `/library/recall` | Informational | P1 | Planned |
+| Loose-leash walking | `/library/loose-leash-walking` | Informational | P1 | Planned |
+| Jumping on people | `/library/jumping` | Informational | P1 | Planned |
+| Pulling toward other dogs | `/library/leash-greetings` | Informational | P2 | Planned |
+| Separation anxiety | `/library/separation-anxiety` | Informational | P1 | Planned |
+| Alone-time training for puppies | `/library/alone-time` | Informational | P1 | Planned |
+| Resource guarding | `/library/resource-guarding` | Informational | P1 | Planned |
+| Mouthing and bite inhibition after teething | `/library/bite-inhibition` | Informational | P1 | Planned |
+| Counter surfing and stealing food | `/library/counter-surfing` | Informational | P2 | Planned |
+| Digging | `/library/digging` | Informational | P3 | Planned |
+| Barking at the door | `/library/barking` | Informational | P2 | Planned |
+| Fear of thunderstorms and fireworks | `/library/noise-fear` | Informational | P1 | Planned |
+| Reactivity on walks | `/library/leash-reactivity` | Informational | P2 | Planned |
+| Introduction to a new baby | `/library/dog-and-new-baby` | Informational | P1 | Planned |
+| Golden Retrievers and children | `/library/goldens-and-children` | Informational | P1 | Planned |
+| Living with a cat | `/library/goldens-and-cats` | Informational | P2 | Planned |
+| Multi-dog households | `/library/multi-dog-households` | Informational | P2 | Planned |
+| Marker training and clickers | `/library/marker-training` | Informational | P2 | Planned |
+| Force-free training, what the words mean | `/library/force-free-training` | Informational | P2 | Planned |
+| When to hire a trainer | `/library/when-to-hire-a-trainer` | Commercial | P2 | Planned |
+| Adolescent regression | `/library/adolescent-regression` | Informational | P1 | Planned |
+| Place, settle, and an off switch | `/library/settle-and-place` | Informational | P2 | Planned |
+| Retrieving as a trained behavior, not only a game | `/library/trained-retrieve` | Informational | P2 | Planned |
+| Drop it and leave it | `/library/drop-it-and-leave-it` | Informational | P1 | Planned |
+| House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Planned |
+| Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Planned |
+| Night waking in puppies | `/library/night-waking` | Informational | P2 | Planned |
+| Submissive urination | `/library/submissive-urination` | Informational | P3 | Planned |
+
+### Puppy stages
+
+31 topics. 13 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Is a Golden right for you? | `/puppies/is-a-golden-right-for-you` | Informational | P1 | Published |
+| Is a Golden right for me? (quiz) | `/tools/is-a-golden-right-for-me` | Informational | P1 | Published |
+| Preparing the home | `/puppy-guide/preparing-the-home` | Informational | P1 | Published |
+| Getting the home ready | `/puppies/getting-the-home-ready` | Informational | P1 | Published |
+| The first 48 hours | `/puppy-guide/the-first-48-hours` | Informational | P1 | Published |
+| The first week | `/puppies/the-first-week` | Informational | P1 | Published |
+| Vet visits and vaccines | `/puppy-guide/vet-visits-and-vaccines` | Informational | P1 | Published |
+| The first year, month by month | `/puppies/the-first-year-month-by-month` | Informational | P1 | Published |
+| First-year milestones | `/puppy-guide/the-first-year-milestones` | Informational | P2 | Published |
+| Gotcha Day: start a Chronicle | `/puppies/gotcha-day-start-a-chronicle` | Navigational | P2 | Published |
+| Questions to ask, and red flags | `/puppies/questions-and-red-flags` | Informational | P1 | Published |
+| Exercise while growing | `/knowledge/exercise-while-growing` | Informational | P1 | Published |
+| Golden name finder | `/tools/golden-name-finder` | Informational | P3 | Published |
+| Week 8 to 10 at home | `/library/puppy-weeks-8-to-10` | Informational | P1 | Planned |
+| Months 3 to 4 | `/library/puppy-months-3-to-4` | Informational | P1 | Planned |
+| Months 4 to 6 | `/library/puppy-months-4-to-6` | Informational | P1 | Planned |
+| The vaccination window and socialization | `/library/socialization-and-vaccines` | Informational | P1 | Planned |
+| Puppy classes | `/library/puppy-classes` | Commercial | P2 | Planned |
+| Puppy biting in the evening | `/library/puppy-witching-hour` | Informational | P2 | Planned |
+| Sleep, enforced naps, and overtired puppies | `/library/puppy-naps` | Informational | P2 | Planned |
+| Puppy-proofing a house | `/library/puppy-proofing` | Informational | P1 | Planned |
+| Choosing a veterinarian | `/library/choosing-a-veterinarian` | Informational | P1 | Planned |
+| First vaccines, what AAHA calls core | `/library/core-vaccines` | Informational | P1 | Planned |
+| Leptospirosis, Lyme, and other non-core vaccines | `/library/non-core-vaccines` | Informational | P2 | Planned |
+| Microchips | `/library/microchips` | Informational | P2 | Planned |
+| Puppy growth plates and stairs | `/library/stairs-and-growth-plates` | Informational | P2 | Planned |
+| When a Golden puppy can swim | `/library/when-puppies-can-swim` | Informational | P2 | Planned |
+| Littermate syndrome, what is known | `/library/two-puppies-at-once` | Informational | P2 | Planned |
+| Bringing a puppy home to resident dogs | `/library/puppy-and-resident-dog` | Informational | P2 | Planned |
+| Puppy diarrhea in the first week | `/library/puppy-diarrhea` | Informational | P1 | Planned |
+| Dewclaws | `/library/dewclaws` | Informational | P3 | Planned |
+
+### Senior care and end of life
+
+18 topics. 6 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Caring for a senior Golden | `/library/senior-golden-care` | Informational | P1 | Published |
+| Senior comfort and mobility | `/knowledge/senior-comfort-and-mobility` | Informational | P1 | Published |
+| Quality of life and saying goodbye | `/knowledge/quality-of-life-and-saying-goodbye` | Informational | P1 | Published |
+| End-of-life planning and memorials | `/library/end-of-life-and-memorials` | Informational | P1 | Published |
+| Golden Retriever lifespan | `/library/golden-retriever-lifespan` | Informational | P1 | Published |
+| Golden age calculator | `/tools/golden-age-calculator` | Informational | P2 | Published |
+| When a Golden becomes a senior | `/library/when-is-a-golden-a-senior` | Informational | P1 | Planned |
+| Canine cognitive dysfunction | `/library/cognitive-dysfunction` | Informational | P1 | Planned |
+| Helping a senior into the car | `/library/senior-car-and-stairs` | Informational | P2 | Planned |
+| Pain signs owners miss | `/library/pain-signs` | Informational | P1 | Planned |
+| Senior bloodwork, questions to ask | `/library/senior-bloodwork` | Informational | P2 | Planned |
+| Incontinence in older Goldens | `/library/senior-incontinence` | Informational | P2 | Planned |
+| Blindness and hearing loss | `/library/senior-senses` | Informational | P2 | Planned |
+| Hospice care at home | `/library/hospice-care` | Informational | P1 | Planned |
+| Quality-of-life scales, how to use one with your vet | `/library/quality-of-life-scales` | Informational | P2 | Planned |
+| After the euthanasia appointment | `/library/after-euthanasia` | Informational | P2 | Planned |
+| Children and the death of a dog | `/library/children-and-grief` | Informational | P2 | Planned |
+| Keeping a Chronicle for a dog who has died | `/library/memorial-chronicle` | Navigational | P3 | Planned |
+
+### Colors and types
+
+11 topics. 2 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| English Cream Golden Retrievers | `/library/english-cream-golden-retrievers` | Informational | P1 | Published |
+| Field-bred and show-bred Goldens | `/library/field-and-show-golden-retrievers` | Informational | P1 | Published |
+| AKC Golden color standard, in plain language | `/library/akc-color-standard` | Informational | P2 | Planned |
+| White markings and what the standard penalizes | `/library/white-markings` | Informational | P2 | Planned |
+| Dark Goldens and setter red | `/library/dark-goldens` | Informational | P2 | Planned |
+| Canadian Golden Retrievers | `/library/canadian-golden-retrievers` | Informational | P1 | Planned |
+| British versus American type | `/library/british-vs-american` | Informational | P1 | Planned |
+| Coat color does not predict temperament | `/library/color-and-temperament` | Informational | P2 | Planned |
+| Red Golden Retrievers | `/library/red-golden-retrievers` | Informational | P2 | Planned |
+| Gray muzzle and aging coat | `/library/gray-muzzle` | Informational | P3 | Planned |
+| Black spots and off-color hair | `/library/off-color-hair` | Informational | P3 | Planned |
+
+### Breeders and clearances
+
+17 topics. 5 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Choosing a breeder or rescue | `/library/choosing-a-breeder-or-rescue` | Commercial | P1 | Published |
+| Breeder or rescue? | `/puppies/breeder-or-rescue` | Commercial | P1 | Published |
+| Reading a health clearance | `/knowledge/reading-a-health-clearance` | Informational | P1 | Published |
+| Reading health clearances (puppy guide) | `/puppies/reading-health-clearances` | Informational | P1 | Published |
+| PennHIP and OFA hip screening | `/library/pennhip-and-ofa` | Informational | P1 | Published |
+| How to look up a dog on OFA | `/library/ofa-lookup` | Informational | P1 | Planned |
+| What a CHIC number does not mean | `/library/what-chic-means` | Informational | P1 | Planned |
+| Reading an eye clearance and pigmentary uveitis flags | `/library/reading-an-eye-clearance` | Informational | P1 | Planned |
+| Cardiac clearances: basic versus advanced | `/library/cardiac-clearances` | Informational | P1 | Planned |
+| DNA tests for Golden Retrievers | `/library/dna-tests` | Informational | P1 | Planned |
+| GRCA Code of Ethics, what buyers can check | `/library/grca-code-of-ethics` | Informational | P1 | Planned |
+| Questions for a breeder visit | `/library/breeder-visit-questions` | Informational | P1 | Planned |
+| Red flags in a puppy listing | `/library/puppy-listing-red-flags` | Informational | P1 | Planned |
+| Contracts, health guarantees, and what they cannot promise | `/library/breeder-contracts` | Informational | P2 | Planned |
+| Co-ownership and breeding rights | `/library/co-ownership` | Informational | P3 | Planned |
+| Importing a puppy | `/library/importing-a-puppy` | Informational | P2 | Planned |
+| AKC registration, limited versus full | `/library/akc-registration` | Informational | P2 | Planned |
+
+### Rescue and adoption
+
+11 topics. 1 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Adopting a Golden Retriever | `/library/adopting-a-golden-retriever` | Commercial | P1 | Published |
+| GRCA CARE, how affiliation works | `/library/grca-care` | Informational | P1 | Planned |
+| Adopting a senior Golden | `/library/adopting-a-senior` | Informational | P1 | Planned |
+| Adopting a Golden puppy from rescue | `/library/rescue-puppies` | Informational | P2 | Planned |
+| Owner surrenders versus stray transfers | `/library/why-goldens-enter-rescue` | Informational | P2 | Planned |
+| The first 30 days with a rescue Golden | `/library/first-30-days-rescue` | Informational | P1 | Planned |
+| Medical records to request at adoption | `/library/adoption-medical-records` | Informational | P1 | Planned |
+| Foster homes, what the role is | `/library/fostering-a-golden` | Informational | P2 | Planned |
+| Scam puppy ads | `/library/puppy-scams` | Informational | P1 | Planned |
+| Rehoming your own Golden | `/library/rehoming` | Informational | P2 | Planned |
+| Bonded pairs | `/library/bonded-pairs` | Informational | P3 | Planned |
+
+### Costs and insurance
+
+16 topics. 4 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Pet insurance basics | `/library/pet-insurance-basics` | Commercial | P1 | Published |
+| Pet insurance guide | `/tools/pet-insurance` | Commercial | P1 | Published |
+| What it costs to live with a Golden | `/library/cost-of-owning-a-golden-retriever` | Commercial | P1 | Published |
+| First-year cost planner | `/tools/first-year-cost-planner` | Commercial | P1 | Published |
+| First-year veterinary line items to price locally | `/library/first-year-vet-costs` | Commercial | P1 | Planned |
+| Emergency fund, how to think about it | `/library/emergency-fund` | Commercial | P1 | Planned |
+| The cost of allergy care over years | `/library/cost-of-allergies` | Commercial | P2 | Planned |
+| The cost of a cruciate surgery conversation | `/library/cost-of-cruciate-surgery` | Commercial | P2 | Planned |
+| The cost of cancer care, questions not prices | `/library/cost-of-cancer-care` | Commercial | P2 | Planned |
+| Dental cleaning costs, how to ask | `/library/dental-cleaning-costs` | Commercial | P2 | Planned |
+| Training class costs | `/library/training-costs` | Commercial | P3 | Planned |
+| Grooming costs | `/library/grooming-costs` | Commercial | P3 | Planned |
+| Pet insurance waiting periods | `/library/insurance-waiting-periods` | Commercial | P1 | Planned |
+| Pre-existing conditions | `/library/pre-existing-conditions` | Commercial | P1 | Planned |
+| Wellness plans versus insurance | `/library/wellness-plans-vs-insurance` | Commercial | P2 | Planned |
+| Saving for a senior dog | `/library/senior-care-budget` | Commercial | P2 | Planned |
+
+### Lifespan and life stages
+
+10 topics. 5 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Life-stage guides hub | `/knowledge` | Navigational | P1 | Published |
+| Library hub | `/library` | Navigational | P1 | Published |
+| Weight, exercise, and lean living | `/knowledge/weight-exercise-and-lean-living` | Informational | P1 | Published |
+| Exercise needs | `/library/exercise-needs` | Informational | P1 | Published |
+| Growth and weight tracker | `/tools/growth-tracker` | Informational | P2 | Published |
+| Puppy, adolescent, adult, senior: the age bands this site uses | `/library/life-stages` | Informational | P2 | Planned |
+| Daily exercise by age | `/library/exercise-by-age` | Informational | P1 | Planned |
+| Mental exercise | `/library/mental-exercise` | Informational | P2 | Planned |
+| Rest days and overdoing it | `/library/overexercise` | Informational | P2 | Planned |
+| Weight trends to show your vet | `/library/weight-records` | Informational | P2 | Planned |
+
+### Activities
+
+21 topics. 1 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Swimming safety | `/library/swimming-safety` | Informational | P1 | Published |
+| Dock diving | `/library/dock-diving` | Informational | P1 | Planned |
+| Hunt tests and field trials | `/library/hunt-tests` | Informational | P1 | Planned |
+| Upland hunting with a Golden | `/library/hunting` | Informational | P2 | Planned |
+| Obedience | `/library/obedience` | Informational | P2 | Planned |
+| Rally | `/library/rally` | Informational | P2 | Planned |
+| Agility, and joints | `/library/agility` | Informational | P2 | Planned |
+| Scent work | `/library/scent-work` | Informational | P2 | Planned |
+| Tracking | `/library/tracking` | Informational | P3 | Planned |
+| Therapy dog work | `/library/therapy-dogs` | Informational | P1 | Planned |
+| Emotional support animals versus service dogs, the legal difference | `/library/service-dogs-and-esas` | Informational | P2 | Planned |
+| Canine Good Citizen | `/library/canine-good-citizen` | Informational | P2 | Planned |
+| Trick titles | `/library/trick-titles` | Informational | P3 | Planned |
+| Conformation shows for pet owners | `/library/conformation-for-pet-owners` | Informational | P3 | Planned |
+| Search and rescue, what the commitment is | `/library/search-and-rescue` | Informational | P3 | Planned |
+| Hiking with a Golden | `/library/hiking` | Informational | P2 | Planned |
+| Running with a Golden, and when not to | `/library/running` | Informational | P1 | Planned |
+| Bike attachment risks | `/library/biking-with-a-dog` | Informational | P2 | Planned |
+| Fetch, shoulders, and repetition | `/library/repetitive-fetch` | Informational | P1 | Planned |
+| Swimming lessons | `/library/swimming-lessons` | Informational | P2 | Planned |
+| Life jackets | `/library/life-jackets` | Commercial | P2 | Planned |
+
+### Travel
+
+11 topics. 1 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Traveling with a Golden Retriever | `/library/traveling-with-a-golden-retriever` | Informational | P1 | Published |
+| Car safety and crash-tested harnesses | `/library/car-harnesses` | Informational | P1 | Planned |
+| Motion sickness | `/library/motion-sickness` | Informational | P2 | Planned |
+| Flying with a large dog | `/library/flying` | Informational | P1 | Planned |
+| Hotels that allow dogs, how to check | `/library/pet-friendly-hotels` | Informational | P2 | Planned |
+| Road-trip packing list | `/library/road-trip-packing` | Informational | P2 | Planned |
+| Crossing state lines with a dog | `/library/interstate-travel` | Informational | P2 | Planned |
+| International travel, where the official rules live | `/library/international-pet-travel` | Informational | P2 | Planned |
+| Boarding versus a pet sitter | `/library/boarding-vs-sitter` | Commercial | P1 | Planned |
+| Daycare | `/library/doggy-daycare` | Commercial | P2 | Planned |
+| What to leave with a pet sitter | `/library/pet-sitter-instructions` | Informational | P2 | Planned |
+
+### Seasonal care
+
+14 topics. 1 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Heat safety for Goldens in Florida | `/library/heat-safety-in-florida` | Informational | P1 | Published |
+| Summer heat, beyond Florida | `/library/summer-heat` | Informational | P1 | Planned |
+| Hot pavement | `/library/hot-pavement` | Informational | P1 | Planned |
+| Winter paw care and salt | `/library/winter-paws` | Informational | P1 | Planned |
+| Cold-weather exercise | `/library/winter-exercise` | Informational | P2 | Planned |
+| Holiday foods that are dangerous | `/library/holiday-foods` | Informational | P1 | Planned |
+| Fireworks and the Fourth of July | `/library/fireworks` | Informational | P1 | Planned |
+| Tick season | `/library/tick-season` | Informational | P1 | Planned |
+| Foxtail season | `/library/foxtail-season` | Informational | P2 | Planned |
+| Spring shedding | `/library/spring-shedding` | Informational | P2 | Planned |
+| Fall shedding | `/library/fall-shedding` | Informational | P2 | Planned |
+| Algae and lakes | `/library/harmful-algae` | Informational | P1 | Planned |
+| Ice melts and antifreeze | `/library/antifreeze-and-ice-melt` | Informational | P2 | Planned |
+| Hurricane and wildfire evacuation with a dog | `/library/disaster-evacuation` | Informational | P2 | Planned |
+
+### Comparisons
+
+15 topics. 2 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Golden Retriever vs Labrador | `/library/golden-retriever-vs-labrador` | Comparison | P1 | Published |
+| Golden Retriever vs Goldendoodle | `/library/golden-retriever-vs-goldendoodle` | Comparison | P1 | Published |
+| Golden Retriever vs Flat-Coated Retriever | `/library/golden-vs-flat-coated` | Comparison | P2 | Planned |
+| Golden Retriever vs Nova Scotia Duck Tolling Retriever | `/library/golden-vs-toller` | Comparison | P2 | Planned |
+| Golden Retriever vs Chesapeake Bay Retriever | `/library/golden-vs-chessie` | Comparison | P3 | Planned |
+| Golden Retriever vs Bernese Mountain Dog | `/library/golden-vs-bernese` | Comparison | P2 | Planned |
+| Golden Retriever vs Great Pyrenees | `/library/golden-vs-great-pyrenees` | Comparison | P3 | Planned |
+| Golden Retriever vs Australian Shepherd | `/library/golden-vs-australian-shepherd` | Comparison | P2 | Planned |
+| Golden Retriever vs Standard Poodle | `/library/golden-vs-standard-poodle` | Comparison | P1 | Planned |
+| Golden Retriever vs Labradoodle | `/library/golden-vs-labradoodle` | Comparison | P2 | Planned |
+| Male vs female Golden Retrievers | `/library/male-vs-female` | Comparison | P1 | Planned |
+| Puppy vs adult adoption | `/library/puppy-vs-adult` | Comparison | P1 | Planned |
+| One Golden or two | `/library/one-or-two-goldens` | Comparison | P2 | Planned |
+| Rescue vs breeder, a decision frame | `/library/rescue-vs-breeder` | Comparison | P1 | Planned |
+| English Cream vs field Golden, why the contrast is muddled | `/library/cream-vs-field` | Comparison | P2 | Planned |
+
+### Famous Goldens and history
+
+19 topics. 7 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| History hub | `/history` | Informational | P1 | Published |
+| Origins in the Scottish Highlands | `/history/origins-in-the-scottish-highlands` | Informational | P1 | Published |
+| Recognition in Britain | `/history/recognition-in-britain` | Informational | P1 | Published |
+| Arrival in North America | `/history/arrival-in-north-america` | Informational | P1 | Published |
+| The Golden Retriever Club of America | `/history/the-golden-retriever-club-of-america` | Informational | P1 | Published |
+| Notable Goldens and milestones | `/history/notable-goldens-and-milestones` | Informational | P1 | Published |
+| Guisachan gatherings | `/history/guisachan-gatherings` | Informational | P1 | Published |
+| Lord Tweedmouth and Guisachan | `/library/lord-tweedmouth` | Informational | P2 | Planned |
+| Nous and the early stud book | `/library/nous` | Informational | P3 | Planned |
+| The yellow retriever in Britain | `/library/yellow-retriever-in-britain` | Informational | P2 | Planned |
+| AKC recognition of the Golden Retriever | `/library/akc-recognition` | Informational | P2 | Planned |
+| Liberty, President Ford's Golden | `/library/liberty-the-white-house-golden` | Informational | P2 | Planned |
+| Guide dogs and the breed's working history | `/library/guide-dogs` | Informational | P2 | Planned |
+| Famous Goldens in sport | `/library/famous-sporting-goldens` | Informational | P3 | Planned |
+| Famous Goldens in popular culture | `/library/goldens-in-popular-culture` | Informational | P3 | Planned |
+| The Golden Retriever Foundation | `/library/golden-retriever-foundation` | Informational | P2 | Planned |
+| Morris Animal Foundation Lifetime Study, a reader's guide | `/library/lifetime-study-guide` | Informational | P1 | Planned |
+| Breed clubs and what a parent club does | `/library/what-a-parent-club-does` | Informational | P2 | Planned |
+| National specialty, what it is | `/library/national-specialty` | Informational | P3 | Planned |
+
+### FAQs
+
+20 topics. 0 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Do Golden Retrievers shed? | `/library/do-goldens-shed` | Informational | P1 | Planned |
+| Are Golden Retrievers hypoallergenic? | `/library/are-goldens-hypoallergenic` | Informational | P1 | Planned |
+| Are Golden Retrievers good with kids? | `/library/good-with-kids` | Informational | P1 | Planned |
+| Are Golden Retrievers aggressive? | `/library/are-goldens-aggressive` | Informational | P1 | Planned |
+| Do Golden Retrievers bark a lot? | `/library/do-goldens-bark` | Informational | P2 | Planned |
+| Are Golden Retrievers easy to train? | `/library/easy-to-train` | Informational | P1 | Planned |
+| How big do Golden Retrievers get? | `/library/how-big-do-goldens-get` | Informational | P1 | Planned |
+| When do Goldens calm down? | `/library/when-do-goldens-calm-down` | Informational | P1 | Planned |
+| When is a Golden full grown? | `/library/when-full-grown` | Informational | P1 | Planned |
+| Do Goldens like water? | `/library/do-goldens-like-water` | Informational | P2 | Planned |
+| Can Goldens be left alone? | `/library/can-goldens-be-left-alone` | Informational | P1 | Planned |
+| Are Goldens high energy? | `/library/energy-level` | Informational | P1 | Planned |
+| Do Goldens smell? | `/library/do-goldens-smell` | Informational | P3 | Planned |
+| What is the difference between a Golden and a yellow Lab? | `/library/golden-vs-yellow-lab` | Comparison | P1 | Planned |
+| Why do Goldens get cancer? | `/library/why-cancer` | Informational | P1 | Planned |
+| What health tests should parents have? | `/library/parent-health-tests` | Informational | P1 | Planned |
+| Are Goldens good apartment dogs? | `/library/apartment-dogs` | Informational | P2 | Planned |
+| Are Goldens good for first-time owners? | `/library/first-time-owners` | Informational | P1 | Planned |
+| How often do Goldens need a bath? | `/library/faq-bathing` | Informational | P2 | Planned |
+| What age is a Golden a puppy? | `/library/faq-puppy-age` | Informational | P3 | Planned |
+
+### State and region resources
+
+62 topics. 0 published.
+
+| Topic | URL | Intent | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Golden Retriever rescues and clubs in Alabama | `/directory/alabama` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Alaska | `/directory/alaska` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Arizona | `/directory/arizona` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Arkansas | `/directory/arkansas` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in California | `/directory/california` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Colorado | `/directory/colorado` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Connecticut | `/directory/connecticut` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Delaware | `/directory/delaware` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Florida | `/directory/florida` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Georgia | `/directory/georgia` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Hawaii | `/directory/hawaii` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Idaho | `/directory/idaho` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Illinois | `/directory/illinois` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Indiana | `/directory/indiana` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Iowa | `/directory/iowa` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Kansas | `/directory/kansas` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Kentucky | `/directory/kentucky` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Louisiana | `/directory/louisiana` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Maine | `/directory/maine` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Maryland | `/directory/maryland` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Massachusetts | `/directory/massachusetts` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Michigan | `/directory/michigan` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Minnesota | `/directory/minnesota` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Mississippi | `/directory/mississippi` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Missouri | `/directory/missouri` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Montana | `/directory/montana` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Nebraska | `/directory/nebraska` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Nevada | `/directory/nevada` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in New Hampshire | `/directory/new-hampshire` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in New Jersey | `/directory/new-jersey` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in New Mexico | `/directory/new-mexico` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in New York | `/directory/new-york` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in North Carolina | `/directory/north-carolina` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in North Dakota | `/directory/north-dakota` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Ohio | `/directory/ohio` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Oklahoma | `/directory/oklahoma` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Oregon | `/directory/oregon` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Pennsylvania | `/directory/pennsylvania` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Rhode Island | `/directory/rhode-island` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in South Carolina | `/directory/south-carolina` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in South Dakota | `/directory/south-dakota` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Tennessee | `/directory/tennessee` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Texas | `/directory/texas` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Utah | `/directory/utah` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Vermont | `/directory/vermont` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Virginia | `/directory/virginia` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Washington | `/directory/washington` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in West Virginia | `/directory/west-virginia` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Wisconsin | `/directory/wisconsin` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Wyoming | `/directory/wyoming` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in District of Columbia | `/directory/district-of-columbia` | Local | P2 | Planned |
+| Golden Retriever resources: New England | `/directory/region/new-england` | Local | P2 | Planned |
+| Golden Retriever resources: Mid-Atlantic | `/directory/region/mid-atlantic` | Local | P2 | Planned |
+| Golden Retriever resources: Southeast | `/directory/region/southeast` | Local | P2 | Planned |
+| Golden Retriever resources: Midwest | `/directory/region/midwest` | Local | P2 | Planned |
+| Golden Retriever resources: Great Plains | `/directory/region/great-plains` | Local | P2 | Planned |
+| Golden Retriever resources: Mountain West | `/directory/region/mountain-west` | Local | P2 | Planned |
+| Golden Retriever resources: Southwest | `/directory/region/southwest` | Local | P2 | Planned |
+| Golden Retriever resources: Pacific Northwest | `/directory/region/pacific-northwest` | Local | P2 | Planned |
+| Golden Retriever resources: California and Nevada | `/directory/region/california-nevada` | Local | P2 | Planned |
+| Canada, how GRCC and CARE differ from a U.S. search | `/library/finding-a-golden-in-canada` | Informational | P3 | Planned |
+| United Kingdom, Kennel Club and breed rescue | `/library/finding-a-golden-in-the-uk` | Informational | P3 | Planned |

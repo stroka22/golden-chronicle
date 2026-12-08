@@ -10,7 +10,14 @@ export const commonHealthIssues: LibraryArticle = {
   topic: "Health",
   published: "2026-12-06",
   updated: "2026-12-06",
-  related: ["choosing-a-breeder-or-rescue", "senior-golden-care", "grooming-and-shedding", "pet-insurance-basics"],
+  related: [
+    "hemangiosarcoma",
+    "hip-dysplasia",
+    "ear-infections",
+    "allergies-and-itchy-skin",
+    "senior-golden-care",
+    "pet-insurance-basics",
+  ],
   sources: [s.ofaHip, s.ofaElbow, s.ofa, s.grcaHealth, s.grcaParents, s.morrisStudy, s.morrisFaq, s.akcGrooming],
   sections: [
     {
@@ -27,6 +34,10 @@ export const commonHealthIssues: LibraryArticle = {
         "OFA also notes that severity can be affected by environment, including calories and exercise. That is one reason the feeding and exercise articles emphasize lean growth and avoiding repetitive hard impact in puppies. Screening breeding dogs is a separate task from treating a pet. OFA grades hips as excellent, good, or fair (normal), borderline, or mild, moderate, or severe dysplasia. The Golden Retriever Club of America tells puppy buyers that final hip and elbow certification waits until a dog is 24 months old. A puppy’s parents can be checked. The puppy cannot receive a final hip clearance at eight weeks.",
         "For a pet, the practical signs are stiffness on rising, a bunny-hop gait, less desire to jump, or a limp that comes and goes. Any of those is a reason to book a veterinary visit, not a reason to start a joint supplement you chose from an ad. Your vet may recommend weight management, pain control, controlled exercise, further imaging, or referral. Breeding decisions use clearances. Living with a dog uses comfort. Both matter, and they are not the same conversation.",
       ],
+      links: [
+        { href: "/library/hip-dysplasia", label: "Hip dysplasia in Golden Retrievers" },
+        { href: "/knowledge/hip-and-elbow-clearances-at-24-months", label: "Hip and elbow clearances at 24 months" },
+      ],
     },
     {
       heading: "Elbow dysplasia",
@@ -34,6 +45,7 @@ export const commonHealthIssues: LibraryArticle = {
         "Elbow dysplasia is a general term. OFA describes three problems that can occur alone or together: a fragmented medial coronoid process of the ulna, osteochondritis of the medial humeral condyle, and an ununited anconeal process. The inherited traits behind them are not a single switch. Clinical signs are lameness that may stay subtle for a long time. OFA notes that no one can predict the age at which lameness will show, because genetics and environment, including the rate of weight gain and the amount of exercise, both play a part.",
         "Owners sometimes see a young dog who is slightly off in the front, turns a foot inward, or is reluctant to land from a jump. Mention them at the next visit, and sooner if the dog is consistently lame. As with hips, OFA does not certify a normal elbow until the dog is two years old, though earlier films can still inform a breeder. A pet with elbow pain needs a veterinary plan. A breeding dog needs a recorded evaluation. Asking for both parents’ elbow results is the step GRCA points buyers toward.",
       ],
+      links: [{ href: "/library/elbow-dysplasia", label: "Elbow dysplasia in Golden Retrievers" }],
     },
     {
       heading: "Cancer risk",
@@ -42,6 +54,11 @@ export const commonHealthIssues: LibraryArticle = {
         "Hemangiosarcoma and lymphoma are among the cancers breed education discusses most often. This article will not assign either one a percentage. Published figures vary with the population studied and the year, and a number without its methods is how rumors start. What you can do as an owner is ordinary and valuable. Know your dog’s normal energy, appetite, and gum color. Have lumps checked rather than watched for months. Call promptly for unexplained weight loss, a swelling that appears quickly, unusual tiredness, a cough, or lameness that does not match an obvious injury. Sudden collapse, pale gums, a swollen abdomen, or labored breathing is an emergency, whatever the cause. Go to a veterinary hospital. Do not search for reassurance first.",
         "No parental health clearance rules cancer out. GRCA’s screening expectations for breeding dogs focus on conditions that can be evaluated in the parents, such as hips, elbows, eyes, and heart. Ask your veterinarian what, if anything, to watch for in your dog, and write the answer down.",
       ],
+      links: [
+        { href: "/library/hemangiosarcoma", label: "Hemangiosarcoma in Golden Retrievers" },
+        { href: "/library/lymphoma", label: "Lymphoma in Golden Retrievers" },
+        { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer awareness in Golden Retrievers" },
+      ],
     },
     {
       heading: "Ear infections",
@@ -49,6 +66,7 @@ export const commonHealthIssues: LibraryArticle = {
         "Golden ears are hanging and often heavily coated. That shape holds warmth and moisture. The AKC’s grooming guidance for the breed notes the practical result: these ears are susceptible to infection, and dogs who swim need checks more often because water sits deep in the canal. A weekly look is a fair habit. Lift the flap. The skin should not be red, thickened, or smelly. A little wax can be normal. A sweet or rotten odor, head shaking, scratching at the ear, or pain when you touch the flap is not a wait-and-see problem.",
         "Do not pour vinegar, alcohol, or a leftover human drop into an ear. If the eardrum is damaged, the wrong liquid does harm. Your veterinarian can show you how to clean an ear that is merely dirty and can diagnose whether an infection is yeast, bacteria, or a foreign body such as a grass awn. Recurring infections are often a clue to allergies, which are the next section, or to a swimming and drying routine that needs to change. Drying the ear after a swim, which the grooming article describes, is prevention. It is not treatment for an ear that already hurts.",
       ],
+      links: [{ href: "/library/ear-infections", label: "Ear infections in Golden Retrievers" }],
     },
     {
       heading: "Skin allergies",
@@ -56,6 +74,7 @@ export const commonHealthIssues: LibraryArticle = {
         "Itchy skin in Goldens is common enough that “they’re just a scratchy breed” becomes a family saying. Sometimes that itch is fleas, a contact irritation, a food reaction, or environmental allergy. Sometimes it is infection that moved in because the skin barrier was already inflamed. You cannot sort those causes by looking at a bald spot. Chronic ear infections, paw licking that stains the fur reddish, rashes in the armpits and groin, and scratching that wakes the dog at night are all reasons to make an appointment.",
         "Over-the-counter antihistamines, coconut oil, and a new grain-free bag are not a diagnostic plan. Some dogs do improve with a diet trial, and that trial only means something if it is the right food, for long enough, with no other treats, under veterinary direction. Flea control matters even when you have not seen a flea. Secondary infections need to be treated or the itch will not stop. Your vet may talk about allergy testing, immunotherapy, or medications that reduce itch while you work on the cause. Ask what success looks like and how soon you should call if the dog is not more comfortable. A Golden who is itchy all year is not “just shedding.”",
       ],
+      links: [{ href: "/library/allergies-and-itchy-skin", label: "Allergies and itchy skin in Golden Retrievers" }],
     },
     {
       heading: "How to use a wellness visit",

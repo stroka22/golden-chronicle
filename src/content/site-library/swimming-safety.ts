@@ -10,7 +10,7 @@ export const swimmingSafety: LibraryArticle = {
   topic: "Safety",
   published: "2026-12-06",
   updated: "2026-12-06",
-  related: ["heat-safety-in-florida", "grooming-and-shedding", "exercise-needs"],
+  related: ["ear-infections", "heat-safety-in-florida", "grooming-and-shedding", "exercise-needs"],
   sources: [s.akcSwimming, s.akcGrooming, s.akcBreed, s.avmaFirstAid],
   sections: [
     {

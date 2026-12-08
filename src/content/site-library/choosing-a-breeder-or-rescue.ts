@@ -10,7 +10,13 @@ export const choosingABreederOrRescue: LibraryArticle = {
   topic: "Getting a Golden",
   published: "2026-12-06",
   updated: "2026-12-06",
-  related: ["common-health-issues", "pet-insurance-basics", "training-basics"],
+  related: [
+    "adopting-a-golden-retriever",
+    "pennhip-and-ofa",
+    "english-cream-golden-retrievers",
+    "common-health-issues",
+    "pet-insurance-basics",
+  ],
   sources: [s.grcaFindAGolden, s.grcaCare, s.grcaParents, s.ofa, s.akcRightForYou],
   sections: [
     {

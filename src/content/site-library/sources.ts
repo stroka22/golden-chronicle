@@ -134,4 +134,189 @@ export const librarySources = {
     publisher: naic,
     url: "https://content.naic.org/article/consumer-insight-pet-insurance-it-could-save-your-pets-life-could-save-you-money",
   },
+  akcStandard: {
+    title: "Official Standard for the Golden Retriever",
+    publisher: akc,
+    url: "https://images.akc.org/pdf/breeds/standards/GoldenRetriever.pdf",
+  },
+  akcLabradorStandard: {
+    title: "Official Standard for the Labrador Retriever",
+    publisher: akc,
+    url: "https://images.akc.org/pdf/breeds/standards/LabradorRetriever.pdf",
+  },
+  akcLifespan: {
+    title: "How Long Do Dogs Live?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/how-long-do-dogs-live/",
+  },
+  akcEars: {
+    title: "Dog Ear Infections: Symptoms, Causes, Treatment, and Prevention",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/dog-ear-infections/",
+  },
+  akcHypothyroid: {
+    title: "Hypothyroidism in Dogs: Signs, Symptoms, Treatments",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/hypothyroidism-in-dogs/",
+  },
+  akcBloat: {
+    title: "Bloat (or GDV) in Dogs: What Is it and How Is it Treated?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/bloat-in-dogs/",
+  },
+  akcHypoallergenic: {
+    title: "Do Hypoallergenic Dogs Exist?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/dog-breeds/do-hypoallergenic-dog-exist/",
+  },
+  akcTravel: {
+    title: "Dog Travel Tips",
+    publisher: akc,
+    url: "https://www.akc.org/public-education/resources/general-tips-information/travel/",
+  },
+  akcRetrievers: {
+    title: "Retriever Field Trials",
+    publisher: akc,
+    url: "https://www.akc.org/sports/retrievers/field-trials/",
+  },
+  grcaCancer: {
+    title: "Understanding Cancer in Golden Retrievers",
+    publisher: grca,
+    url: "https://grca.org/about-the-breed/health-research/understanding-cancer-in-golden-retrievers/",
+  },
+  grcaHemangiosarcoma: {
+    title: "Ask The Health & Genetics Committee: Hemangiosarcoma FAQs",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2015/08/hemangio.pdf",
+  },
+  grcaHsaModiano: {
+    title: "Hemangiosarcoma, part 1 (Jaime F. Modiano, VMD, PhD, May 2019)",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2019/12/HSA-Part-I-Word-and-Figure-Combined-Modiano-May-2019.pdf",
+  },
+  grcaCancerPdf: {
+    title: "Understanding Cancer in Golden Retrievers (Rhonda Hovan)",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2015/08/cancergoldens.pdf",
+  },
+  grcaSas: {
+    title: "Subvalvular Aortic Stenosis",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2015/08/Heart-SAS.pdf",
+  },
+  grcaThyroid: {
+    title: "Hypothyroidism",
+    publisher: grca,
+    url: "https://grca.org/about-the-breed/health-research/hypothyroidism/",
+  },
+  grcaIchthyosis: {
+    title: "A New Form of Ichthyosis in Golden Retrievers (GRCA Health & Genetics, 2021)",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2021/06/HG-Ichty2-J-F21.pdf",
+  },
+  grcaDna: {
+    title: "DNA Health Testing Summary Guidance",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2022/08/HG-DNA-Testing-Summary.pdf",
+  },
+  grcaCoat: {
+    title: "Coat Color in Review",
+    publisher: grca,
+    url: "https://grca.org/wp-content/uploads/2018/07/IN-REVIEW-Coat-Color-PDF.pdf",
+  },
+  grcaStandard: {
+    title: "AKC Breed Standard",
+    publisher: grca,
+    url: "https://grca.org/events/conformation/akc-breed-standard/",
+  },
+  grcaEthics: {
+    title: "GRCA Code of Ethics",
+    publisher: grca,
+    url: "https://grca.org/find-a-golden/more-topics-before-you-buy/grca-code-of-ethics/",
+  },
+  ofaChic: {
+    title: "CHIC Program",
+    publisher: ofa,
+    url: "https://ofa.org/chic-programs/",
+  },
+  ofaCardiac: {
+    title: "Cardiac Disease",
+    publisher: ofa,
+    url: "https://ofa.org/diseases/cardiac-disease/",
+  },
+  ofaThyroid: {
+    title: "Thyroid",
+    publisher: ofa,
+    url: "https://ofa.org/diseases/thyroid/",
+  },
+  ofaFaqs: {
+    title: "FAQs",
+    publisher: ofa,
+    url: "https://ofa.org/about/faqs/",
+  },
+  pennhipWhat: {
+    title: "What is PennHIP?",
+    publisher: "Antech Diagnostics",
+    url: "https://www.antechdiagnostics.com/imaging-services/pennhip/what-is-pennhip/",
+  },
+  pennhipLaxity: {
+    title: "Measuring Hip Joint Laxity",
+    publisher: "Antech Diagnostics",
+    url: "https://www.antechdiagnostics.com/imaging-services/pennhip/measuring-hip-joint-laxity/",
+  },
+  fdaDcm: {
+    title: "FDA Investigation into Potential Link between Certain Diets and Canine Dilated Cardiomyopathy",
+    publisher: "U.S. Food and Drug Administration",
+    url: "https://www.fda.gov/animal-veterinary/outbreaks-and-advisories/fda-investigation-potential-link-between-certain-diets-and-canine-dilated-cardiomyopathy",
+  },
+  fdaDcmQa: {
+    title: "Questions & Answers: FDA’s Work on Potential Causes of Non-Hereditary DCM in Dogs",
+    publisher: "U.S. Food and Drug Administration",
+    url: "https://www.fda.gov/animal-veterinary/animal-health-literacy/questions-answers-fdas-work-potential-causes-non-hereditary-dcm-dogs",
+  },
+  tuftsDcm: {
+    title: "Update on Diet-Associated Dilated Cardiomyopathy: June 2026",
+    publisher: "Cummings School of Veterinary Medicine at Tufts University",
+    url: "https://sites.tufts.edu/petfoodology/2026/06/22/update-on-diet-associated-dilated-cardiomyopathy-june-2026/",
+  },
+  kcGolden: {
+    title: "Retriever (Golden) breed standard",
+    publisher: "The Kennel Club (United Kingdom)",
+    url: "https://www.thekennelclub.org.uk/breed-standards/gundog/retriever-golden/",
+  },
+  grccCream: {
+    title: "English Cream Golden Retrievers",
+    publisher: "Golden Retriever Club of Canada",
+    url: "https://grcc.net/english-cream-golden-retrievers/",
+  },
+  grccStandard: {
+    title: "Breed Standard",
+    publisher: "Golden Retriever Club of Canada",
+    url: "https://grcc.net/standard/",
+  },
+  grccDoodle: {
+    title: "Goldendoodles/Goldypoos",
+    publisher: "Golden Retriever Club of Canada",
+    url: "https://grcc.net/goldendoodles-goldypoos/",
+  },
+  cornellGdv: {
+    title: "Gastric dilatation volvulus (GDV) or bloat",
+    publisher: "Cornell University College of Veterinary Medicine",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+  },
+  cdcTravel: {
+    title: "Pet Travel Safety",
+    publisher: "Centers for Disease Control and Prevention",
+    url: "https://www.cdc.gov/healthy-pets/travel/index.html",
+  },
+  avmaTravel: {
+    title: "Traveling with Your Pet (client brochure, 2023)",
+    publisher: avma,
+    url: "https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-travel-with-pet-2023.pdf",
+  },
+  jaciAllergen: {
+    title: "Can f 1 levels in hair and homes of different dog breeds: Lack of evidence to describe any dog breed as hypoallergenic",
+    publisher: "Journal of Allergy and Clinical Immunology",
+    url: "https://www.jacionline.org/article/S0091-6749(12)00793-2/fulltext",
+  },
 } as const satisfies Record<string, Source>;

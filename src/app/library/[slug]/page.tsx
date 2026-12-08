@@ -5,10 +5,13 @@ import {
   Breadcrumbs,
   EntryBody,
   EntryCards,
+  FaqList,
   ReviewedLine,
   SourceList,
   VetNote,
 } from "@/components/article-parts";
+import { EbaySearches } from "@/components/ebay-searches";
+import { faqLd, JsonLd } from "@/components/json-ld";
 import {
   getLibraryArticle,
   libraryArticles,
@@ -18,6 +21,7 @@ import {
   relatedLibraryArticles,
 } from "@/content/site-library";
 import { stageLabels } from "@/content/site-library/types";
+import { libraryEbaySearches } from "@/content/ebay-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 type ArticlePageProps = {
@@ -46,6 +50,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound();
   const stage = stageLabels[article.stage];
   const related = relatedLibraryArticles(article);
+  const searches = libraryEbaySearches[article.slug];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
@@ -71,7 +76,16 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
         </header>
         <EntryBody sections={article.sections} />
         <VetNote subject="article" />
+        {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         <SourceList sources={article.sources} />
+        {searches ? (
+          <EbaySearches
+            headingId="library-gear-heading"
+            heading={searches.heading}
+            intro={searches.intro}
+            searches={searches.searches}
+          />
+        ) : null}
       </article>
 
       {related.length > 0 ? (
@@ -90,6 +104,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
         reviewed={article.updated}
         published={article.published}
       />
+      {article.faqs && article.faqs.length > 0 ? <JsonLd data={faqLd(article.faqs)} /> : null}
     </div>
   );
 }

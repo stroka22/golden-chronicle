@@ -8,7 +8,7 @@ import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
 
 const editorial = "2026-12-06";
-const copyTouch = "2026-12-07";
+const copyTouch = "2026-12-08";
 
 function absolute(path: string) {
   return new URL(path, siteConfig.url).toString();

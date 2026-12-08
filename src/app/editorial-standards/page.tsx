@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/editorial-standards",
 });
 
-const updated = "2026-12-07";
+const updated = "2026-12-08";
 
 const sections: Section[] = [
   {
@@ -54,7 +54,7 @@ const sections: Section[] = [
   {
     heading: "No paid placement",
     paragraphs: [
-      "No one can pay to appear in our articles, guides, or listings, or to shape what they say. Golden Gear, the history overview, and Memory Book Press include labelled eBay Partner Network search links, as the affiliate disclosure explains. Those links are searches, not paid placement of a product, and they do not decide what we write. A future list of products we actually use will be labelled the same way, and a commission will never decide what makes that list.",
+      "No one can pay to appear in our articles, guides, or listings, or to shape what they say. Golden Gear, the history overview, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links, as the affiliate disclosure explains. Those links are searches, not paid placement of a product, and they do not decide what we write. A future list of products we actually use will be labelled the same way, and a commission will never decide what makes that list.",
     ],
   },
   {

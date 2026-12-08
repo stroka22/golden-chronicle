@@ -46,5 +46,22 @@ export const hipAndElbowClearancesAt24Months: Article = {
     },
   ],
   sources: [sources.grcaParents, sources.ofa, sources.pennhip],
+  links: [
+    {
+      href: "/library/hip-dysplasia",
+      label: "Hip dysplasia in Golden Retrievers",
+      description: "OFA’s seven grades, what a limp means, and why a film is not a prediction of pain.",
+    },
+    {
+      href: "/library/elbow-dysplasia",
+      label: "Elbow dysplasia in Golden Retrievers",
+      description: "The three joint problems under one label, and when a front-leg limp should not wait.",
+    },
+    {
+      href: "/library/pennhip-and-ofa",
+      label: "PennHIP and OFA hip screening",
+      description: "How a distraction index differs from an OFA grade, and why a CHIC number is not a pass.",
+    },
+  ],
   related: ["reading-a-health-clearance"],
 };

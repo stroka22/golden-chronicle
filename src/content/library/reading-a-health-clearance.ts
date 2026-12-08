@@ -66,5 +66,17 @@ export const readingAHealthClearance: Article = {
     },
   ],
   sources: [sources.grcaParents, sources.grcaHealth, sources.ofa, sources.pennhip, sources.akcGolden],
+  links: [
+    {
+      href: "/library/pennhip-and-ofa",
+      label: "PennHIP and OFA hip screening",
+      description: "A closer look at the distraction index, the hip-extended grade, and what CHIC does not mean.",
+    },
+    {
+      href: "/library/subvalvular-aortic-stenosis",
+      label: "Subvalvular aortic stenosis in Golden Retrievers",
+      description: "Why the heart clearance waits until 12 months and what a cardiologist’s exam is for.",
+    },
+  ],
   related: ["hip-and-elbow-clearances-at-24-months", "eyes-and-pigmentary-uveitis"],
 };

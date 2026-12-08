@@ -63,5 +63,17 @@ export const cancerAwarenessInGoldens: Article = {
     },
   ],
   sources: [sources.grcaHealth, sources.grcaParents, sources.morrisFaq, sources.morrisUpdate2026, sources.grfResearch],
+  links: [
+    {
+      href: "/library/hemangiosarcoma",
+      label: "Hemangiosarcoma in Golden Retrievers",
+      description: "What the cancer is, what the 1998 GRCA survey reported, and which signs are an emergency.",
+    },
+    {
+      href: "/library/lymphoma",
+      label: "Lymphoma in Golden Retrievers",
+      description: "How lymphoma differs from hemangiosarcoma, and which swellings are worth a prompt visit.",
+    },
+  ],
   related: ["quality-of-life-and-saying-goodbye", "grooming-and-shedding"],
 };

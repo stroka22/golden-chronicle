@@ -84,6 +84,18 @@ export function articleLd({
   };
 }
 
+export function faqLd(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
 export function breadcrumbLd(items: { name: string; path?: string }[]) {
   return {
     "@context": "https://schema.org",

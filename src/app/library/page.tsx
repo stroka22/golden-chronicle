@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Golden Knowledge Library",
   description:
-    "Original guides for Golden Retriever owners, organized by topic and life stage: coat care, feeding, health, training, safety, and the senior years.",
+    "Original guides for Golden Retriever owners, organized by topic and life stage: health conditions, coat care, feeding, training, safety, and the senior years.",
   path: "/library",
 });
 
@@ -15,8 +15,9 @@ export default function LibraryPage() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
       <PageIntro kicker="The Library" title="Golden Knowledge Library">
         <p>
-          Practical guides for living with a Golden Retriever, from choosing a dog through the senior years. Each article
-          is general information, names its sources, and asks you to talk with your veterinarian about your own dog.
+          Practical guides for living with a Golden Retriever, from choosing a dog through the senior years, including
+          longer articles on the health conditions owners ask about most. Each article is general information, names its
+          sources, and asks you to talk with your veterinarian about your own dog.
         </p>
       </PageIntro>
 

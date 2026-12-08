@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/affiliate-disclosure",
 });
 
-const updated = "2026-12-07";
+const updated = "2026-12-08";
 
 const sections: Section[] = [
   {
@@ -26,7 +26,7 @@ const sections: Section[] = [
     paragraphs: [
       "Golden Gear links to eBay searches for used and hard-to-find gear: brushes, crates, beds, and life jackets. That page is not yet the short list of products we actually use. Those searches are a way to look, not a recommendation of a particular item.",
       "The history overview links to searches for breed books, prints, and collectibles. The six history chapters do not.",
-      "Memory Book Press links to searches for frames, albums, and keepsakes. Library articles, the puppy guide, and Chronicles do not carry these links.",
+      "Memory Book Press links to searches for frames, albums, and keepsakes. Two Library articles do as well: traveling with a Golden Retriever links to searches for a large crate and a collapsible bowl, and adopting a Golden Retriever links to searches for a large crate and a large bed. The other Library articles, the puppy guide, and Chronicles do not carry these links.",
     ],
   },
   {
