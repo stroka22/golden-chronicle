@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 316 are published. 98 are planned.
+This map holds **414** topics across 18 clusters. 334 are published. 80 are planned.
 
 ## Batch 2
 
@@ -46,13 +46,15 @@ The cost, season, and sport shelf is published as well: what to ask about allerg
 
 The sports, rescue, and comparison shelf is published as well: liver disease, fresh food, puppy calories, a trained retrieve, importing a puppy, why Goldens enter rescue, fostering, hunting, obedience, rally, scent work, biking, international travel, Flat-Coat, Toller, Bernese, and Australian Shepherd comparisons, and guide dogs.
 
+The history and everyday-question shelf is published as well: Tweedmouth, the yellow retriever in Britain, AKC recognition, Liberty, the Golden Retriever Foundation, reverse sneezing, ectopic ureter, von Willebrand disease, greeting puddles, digging, coat texture, skunks without a home recipe, a gray muzzle, off-color hair, smell, what age counts as a puppy, fish oil, and feeding a pregnant Golden.
+
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
 ### Health conditions
 
-56 topics. 53 published.
+56 topics. 56 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -101,21 +103,21 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Grass awns and foxtails | `/library/foxtails` | Informational | P2 | Published |
 | Chocolate, xylitol, and other poisons | `/library/common-poisons` | Informational | P1 | Published |
 | Grape and raisin toxicity | `/library/grape-toxicity` | Informational | P2 | Published |
-| Reverse sneezing | `/library/reverse-sneezing` | Informational | P3 | Planned |
+| Reverse sneezing | `/library/reverse-sneezing` | Informational | P3 | Published |
 | Limping in a Golden puppy | `/library/puppy-limping` | Informational | P1 | Published |
 | Growing pains (panosteitis) | `/library/panosteitis` | Informational | P2 | Published |
 | Hip replacement and other surgeries, questions only | `/library/orthopedic-surgery-questions` | Informational | P2 | Published |
 | Eye exams after age seven | `/library/senior-eye-exams` | Informational | P2 | Published |
 | Cataracts vs nuclear sclerosis | `/library/cataracts-and-nuclear-sclerosis` | Informational | P2 | Published |
 | Progressive retinal atrophy | `/library/progressive-retinal-atrophy` | Informational | P2 | Published |
-| Ectopic ureter and juvenile incontinence | `/library/ectopic-ureter` | Informational | P3 | Planned |
-| von Willebrand disease and clotting questions | `/library/von-willebrand` | Informational | P3 | Planned |
+| Ectopic ureter and juvenile incontinence | `/library/ectopic-ureter` | Informational | P3 | Published |
+| von Willebrand disease and clotting questions | `/library/von-willebrand` | Informational | P3 | Published |
 | Obesity as a disease | `/library/obesity` | Informational | P1 | Published |
 | How to use a wellness visit | `/library/wellness-visit-checklist` | Informational | P2 | Published |
 
 ### Nutrition
 
-24 topics. 21 published.
+24 topics. 23 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -139,14 +141,14 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Bones, antlers, and broken teeth | `/library/bones-and-chews` | Informational | P2 | Published |
 | Water intake and excessive drinking | `/library/excessive-drinking` | Informational | P2 | Published |
 | Puppy growth rate and calories | `/library/puppy-growth-calories` | Informational | P2 | Published |
-| Pregnant and nursing Golden nutrition | `/library/pregnancy-nutrition` | Informational | P3 | Planned |
+| Pregnant and nursing Golden nutrition | `/library/pregnancy-nutrition` | Informational | P3 | Published |
 | Supplements: what not to add on your own | `/library/supplements` | Informational | P2 | Published |
-| Fish oil, questions for a vet | `/library/fish-oil` | Informational | P3 | Planned |
+| Fish oil, questions for a vet | `/library/fish-oil` | Informational | P3 | Published |
 | Raised bowls and meal size | `/library/meal-size-and-bowls` | Informational | P2 | Published |
 
 ### Grooming and shedding
 
-18 topics. 15 published.
+18 topics. 17 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -163,17 +165,17 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Professional grooming, what to ask for | `/library/professional-grooming` | Commercial | P2 | Published |
 | Never shave a Golden, and the exceptions a vet might make | `/library/shaving-a-golden` | Informational | P1 | Published |
 | Paw care and pad cracks | `/library/paw-care` | Informational | P2 | Published |
-| Skunks, mud, and de-skunking without folklore doses | `/library/deskunking` | Informational | P3 | Planned |
+| Skunks, mud, and de-skunking without folklore doses | `/library/deskunking` | Informational | P3 | Published |
 | Dental chews versus brushing | `/library/dental-chews-and-brushing` | Informational | P2 | Published |
 | Tear stains | `/library/tear-stains` | Informational | P3 | Planned |
-| Coat texture: wavy, straight, and what the standard says | `/library/coat-texture` | Informational | P3 | Planned |
+| Coat texture: wavy, straight, and what the standard says | `/library/coat-texture` | Informational | P3 | Published |
 | Puppy coat versus adult coat | `/library/puppy-coat` | Informational | P2 | Published |
 
 ### Training and behavior
 
 Published guides are gathered on the Training hub at `/training`. That page does not add article text.
 
-40 topics. 38 published.
+40 topics. 40 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -197,7 +199,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Resource guarding | `/library/resource-guarding` | Informational | P1 | Published |
 | Mouthing and bite inhibition after teething | `/library/bite-inhibition` | Informational | P1 | Published |
 | Counter surfing and stealing food | `/library/counter-surfing` | Informational | P2 | Published |
-| Digging | `/library/digging` | Informational | P3 | Planned |
+| Digging | `/library/digging` | Informational | P3 | Published |
 | Barking at the door | `/library/barking` | Informational | P2 | Published |
 | Fear of thunderstorms and fireworks | `/library/noise-fear` | Informational | P1 | Published |
 | Reactivity on walks | `/library/leash-reactivity` | Informational | P2 | Published |
@@ -216,7 +218,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Training and behavior for a senior Golden | `/library/senior-training` | Informational | P2 | Published |
 | Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Published |
 | Night waking in puppies | `/library/night-waking` | Informational | P2 | Published |
-| Submissive urination | `/library/submissive-urination` | Informational | P3 | Planned |
+| Submissive urination | `/library/submissive-urination` | Informational | P3 | Published |
 
 ### Puppy stages
 
@@ -283,7 +285,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Colors and types
 
-11 topics. 9 published.
+11 topics. 11 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -296,8 +298,8 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | British versus American type | `/library/british-vs-american` | Informational | P1 | Published |
 | Coat color does not predict temperament | `/library/color-and-temperament` | Informational | P2 | Published |
 | Red Golden Retrievers | `/library/red-golden-retrievers` | Informational | P2 | Published |
-| Gray muzzle and aging coat | `/library/gray-muzzle` | Informational | P3 | Planned |
-| Black spots and off-color hair | `/library/off-color-hair` | Informational | P3 | Planned |
+| Gray muzzle and aging coat | `/library/gray-muzzle` | Informational | P3 | Published |
+| Black spots and off-color hair | `/library/off-color-hair` | Informational | P3 | Published |
 
 ### Breeders and clearances
 
@@ -472,7 +474,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Famous Goldens and history
 
-19 topics. 10 published.
+19 topics. 15 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -483,22 +485,22 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | The Golden Retriever Club of America | `/history/the-golden-retriever-club-of-america` | Informational | P1 | Published |
 | Notable Goldens and milestones | `/history/notable-goldens-and-milestones` | Informational | P1 | Published |
 | Guisachan gatherings | `/history/guisachan-gatherings` | Informational | P1 | Published |
-| Lord Tweedmouth and Guisachan | `/library/lord-tweedmouth` | Informational | P2 | Planned |
+| Lord Tweedmouth and Guisachan | `/library/lord-tweedmouth` | Informational | P2 | Published |
 | Nous and the early stud book | `/library/nous` | Informational | P3 | Planned |
-| The yellow retriever in Britain | `/library/yellow-retriever-in-britain` | Informational | P2 | Planned |
-| AKC recognition of the Golden Retriever | `/library/akc-recognition` | Informational | P2 | Planned |
-| Liberty, President Ford's Golden | `/library/liberty-the-white-house-golden` | Informational | P2 | Planned |
+| The yellow retriever in Britain | `/library/yellow-retriever-in-britain` | Informational | P2 | Published |
+| AKC recognition of the Golden Retriever | `/library/akc-recognition` | Informational | P2 | Published |
+| Liberty, President Ford's Golden | `/library/liberty-the-white-house-golden` | Informational | P2 | Published |
 | Guide dogs and the breed's working history | `/library/guide-dogs` | Informational | P2 | Published |
 | Famous Goldens in sport | `/library/famous-sporting-goldens` | Informational | P3 | Planned |
 | Famous Goldens in popular culture | `/library/goldens-in-popular-culture` | Informational | P3 | Planned |
-| The Golden Retriever Foundation | `/library/golden-retriever-foundation` | Informational | P2 | Planned |
+| The Golden Retriever Foundation | `/library/golden-retriever-foundation` | Informational | P2 | Published |
 | Morris Animal Foundation Lifetime Study, a reader's guide | `/library/lifetime-study-guide` | Informational | P1 | Published |
 | Breed clubs and what a parent club does | `/library/what-a-parent-club-does` | Informational | P2 | Published |
 | National specialty, what it is | `/library/national-specialty` | Informational | P3 | Planned |
 
 ### FAQs
 
-20 topics. 18 published.
+20 topics. 20 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -514,14 +516,14 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Do Goldens like water? | `/library/do-goldens-like-water` | Informational | P2 | Published |
 | Can Goldens be left alone? | `/library/can-goldens-be-left-alone` | Informational | P1 | Published |
 | Are Goldens high energy? | `/library/energy-level` | Informational | P1 | Published |
-| Do Goldens smell? | `/library/do-goldens-smell` | Informational | P3 | Planned |
+| Do Goldens smell? | `/library/do-goldens-smell` | Informational | P3 | Published |
 | What is the difference between a Golden and a yellow Lab? | `/library/golden-vs-yellow-lab` | Comparison | P1 | Published |
 | Why do Goldens get cancer? | `/library/why-cancer` | Informational | P1 | Published |
 | What health tests should parents have? | `/library/parent-health-tests` | Informational | P1 | Published |
 | Are Goldens good apartment dogs? | `/library/apartment-dogs` | Informational | P2 | Published |
 | Are Goldens good for first-time owners? | `/library/first-time-owners` | Informational | P1 | Published |
 | How often do Goldens need a bath? | `/library/faq-bathing` | Informational | P2 | Published |
-| What age is a Golden a puppy? | `/library/faq-puppy-age` | Informational | P3 | Planned |
+| What age is a Golden a puppy? | `/library/faq-puppy-age` | Informational | P3 | Published |
 
 ### State and region resources
 

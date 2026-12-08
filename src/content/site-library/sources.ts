@@ -839,6 +839,46 @@ export const librarySources = {
     publisher: akc,
     url: "https://www.akc.org/sports/akc-scent-work/",
   },
+  merckBleeding: {
+    title: "Bleeding Disorders of Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/blood-disorders-of-dogs/bleeding-disorders-of-dogs",
+  },
+  acvsEctopic: {
+    title: "Ectopic Ureter",
+    publisher: "American College of Veterinary Surgeons",
+    url: "https://www.acvs.org/small-animal/ectopic-ureter/",
+  },
+  vcaReverseSneeze: {
+    title: "Reverse Sneeze in Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/reverse-sneeze-in-dogs",
+  },
+  akcSubmissive: {
+    title: "Submissive Urination",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/submissive-urination/",
+  },
+  grcaOriginYellow: {
+    title: "Origin of the Yellow Retriever",
+    publisher: "Golden Retriever Club of America",
+    url: "https://grca.org/about-the-breed/breed-history/origin-of-the-yellow-retriever/",
+  },
+  grcaEarlyAncestors: {
+    title: "Early Ancestors of the Golden Retriever",
+    publisher: "Golden Retriever Club of America",
+    url: "https://grca.org/about-the-breed/breed-history/early-ancestors-of-the-golden-retriever/",
+  },
+  grcaAbout: {
+    title: "About GRCA",
+    publisher: "Golden Retriever Club of America",
+    url: "https://grca.org/about-grca/",
+  },
+  goldenRetrieverFoundation: {
+    title: "The Golden Retriever Foundation",
+    publisher: "Golden Retriever Foundation",
+    url: "https://www.goldenretrieverfoundation.org/",
+  },
   akcGolden: {
     title: "Golden Retriever Dog Breed Information",
     publisher: akc,

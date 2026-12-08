@@ -263,6 +263,24 @@ import { rally } from "@/content/site-library/rally";
 import { scentWork } from "@/content/site-library/scent-work";
 import { trainedRetrieve } from "@/content/site-library/trained-retrieve";
 import { whyGoldensEnterRescue } from "@/content/site-library/why-goldens-enter-rescue";
+import { akcRecognition } from "@/content/site-library/akc-recognition";
+import { coatTexture } from "@/content/site-library/coat-texture";
+import { deskunking } from "@/content/site-library/deskunking";
+import { digging } from "@/content/site-library/digging";
+import { doGoldensSmell } from "@/content/site-library/do-goldens-smell";
+import { ectopicUreter } from "@/content/site-library/ectopic-ureter";
+import { faqPuppyAge } from "@/content/site-library/faq-puppy-age";
+import { fishOil } from "@/content/site-library/fish-oil";
+import { goldenRetrieverFoundation } from "@/content/site-library/golden-retriever-foundation";
+import { grayMuzzle } from "@/content/site-library/gray-muzzle";
+import { libertyTheWhiteHouseGolden } from "@/content/site-library/liberty-the-white-house-golden";
+import { lordTweedmouth } from "@/content/site-library/lord-tweedmouth";
+import { offColorHair } from "@/content/site-library/off-color-hair";
+import { pregnancyNutrition } from "@/content/site-library/pregnancy-nutrition";
+import { reverseSneezing } from "@/content/site-library/reverse-sneezing";
+import { submissiveUrination } from "@/content/site-library/submissive-urination";
+import { vonWillebrand } from "@/content/site-library/von-willebrand";
+import { yellowRetrieverInBritain } from "@/content/site-library/yellow-retriever-in-britain";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -271,6 +289,11 @@ export const libraryArticles: LibraryArticle[] = [
   rescueVsBreeder,
   grcaCodeOfEthics,
   whatAParentClubDoes,
+  lordTweedmouth,
+  yellowRetrieverInBritain,
+  akcRecognition,
+  libertyTheWhiteHouseGolden,
+  goldenRetrieverFoundation,
   akcRegistration,
   breederVisitQuestions,
   breederContracts,
@@ -297,6 +320,8 @@ export const libraryArticles: LibraryArticle[] = [
   redGoldenRetrievers,
   akcColorStandard,
   whiteMarkings,
+  offColorHair,
+  grayMuzzle,
   colorAndTemperament,
   creamVsField,
   britishVsAmerican,
@@ -334,6 +359,9 @@ export const libraryArticles: LibraryArticle[] = [
   shavingAGolden,
   professionalGrooming,
   doGoldensShed,
+  doGoldensSmell,
+  coatTexture,
+  deskunking,
   areGoldensHypoallergenic,
   feedingByLifeStage,
   largeBreedPuppyFood,
@@ -350,12 +378,15 @@ export const libraryArticles: LibraryArticle[] = [
   rawDiets,
   homeCookedDiets,
   freshFoodDiets,
+  fishOil,
+  pregnancyNutrition,
   taurineAndPulses,
   grainFreeDietsAndDcm,
   exerciseNeeds,
   mentalExercise,
   overexercise,
   lifeStages,
+  faqPuppyAge,
   weightRecords,
   energyLevel,
   stairsAndGrowthPlates,
@@ -383,6 +414,9 @@ export const libraryArticles: LibraryArticle[] = [
   cushingsDisease,
   kidneyDisease,
   liverDisease,
+  reverseSneezing,
+  ectopicUreter,
+  vonWillebrand,
   osteosarcoma,
   mastCellTumors,
   lumpsAndBumps,
@@ -449,6 +483,7 @@ export const libraryArticles: LibraryArticle[] = [
   noiseFear,
   dogAndNewBaby,
   counterSurfing,
+  digging,
   separationAnxiety,
   aloneTime,
   apartmentDogs,
@@ -469,6 +504,7 @@ export const libraryArticles: LibraryArticle[] = [
   goodWithKids,
   goldensAndCats,
   houseTrainingAnAdult,
+  submissiveUrination,
   looseLeashWalking,
   leashGreetings,
   leashReactivity,
