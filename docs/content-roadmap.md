@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 153 are published. 261 are planned.
+This map holds **414** topics across 18 clusters. 171 are published. 243 are planned.
 
 ## Batch 2
 
@@ -28,13 +28,15 @@ The unpublished P1 shelf of health conditions is published: osteosarcoma, mast c
 
 Batch 2 as originally scoped is complete. The next shelf is published too: the nutrition P1s (large-breed puppy food, adult portions, senior feeding, body condition, raw diets, and weight-loss feeding), plus treats, food switches, and meal size; the remaining training P1s (noise fear, a new baby, adolescent regression, and drop it and leave it), plus counter surfing and settle; and daily exercise by age.
 
+The following shelf is also published: eye clearances and the eye diseases owners mix up (cataracts versus nuclear sclerosis, PRA, and senior eye exams), pyoderma, food versus environmental allergy, foxtails, the puppy coat, dental chews versus brushing, car restraints, flying, motion sickness, boarding versus a sitter, quality-of-life notes, the days after euthanasia, children and grief, and the British, American, and Canadian labels that are not separate breeds.
+
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
 ### Health conditions
 
-56 topics. 31 published.
+56 topics. 37 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -78,18 +80,18 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Addison's disease | `/library/addisons-disease` | Informational | P2 | Planned |
 | Cushing's disease | `/library/cushings-disease` | Informational | P2 | Planned |
 | Allergic otitis that keeps returning | `/library/chronic-ear-disease` | Informational | P2 | Planned |
-| Food allergy vs environmental allergy | `/library/food-allergy-vs-environmental` | Informational | P2 | Planned |
-| Pyoderma and skin infections | `/library/pyoderma` | Informational | P2 | Planned |
-| Grass awns and foxtails | `/library/foxtails` | Informational | P2 | Planned |
+| Food allergy vs environmental allergy | `/library/food-allergy-vs-environmental` | Informational | P2 | Published |
+| Pyoderma and skin infections | `/library/pyoderma` | Informational | P2 | Published |
+| Grass awns and foxtails | `/library/foxtails` | Informational | P2 | Published |
 | Chocolate, xylitol, and other poisons | `/library/common-poisons` | Informational | P1 | Published |
 | Grape and raisin toxicity | `/library/grape-toxicity` | Informational | P2 | Planned |
 | Reverse sneezing | `/library/reverse-sneezing` | Informational | P3 | Planned |
 | Limping in a Golden puppy | `/library/puppy-limping` | Informational | P1 | Published |
 | Growing pains (panosteitis) | `/library/panosteitis` | Informational | P2 | Planned |
 | Hip replacement and other surgeries, questions only | `/library/orthopedic-surgery-questions` | Informational | P2 | Planned |
-| Eye exams after age seven | `/library/senior-eye-exams` | Informational | P2 | Planned |
-| Cataracts vs nuclear sclerosis | `/library/cataracts-and-nuclear-sclerosis` | Informational | P2 | Planned |
-| Progressive retinal atrophy | `/library/progressive-retinal-atrophy` | Informational | P2 | Planned |
+| Eye exams after age seven | `/library/senior-eye-exams` | Informational | P2 | Published |
+| Cataracts vs nuclear sclerosis | `/library/cataracts-and-nuclear-sclerosis` | Informational | P2 | Published |
+| Progressive retinal atrophy | `/library/progressive-retinal-atrophy` | Informational | P2 | Published |
 | Ectopic ureter and juvenile incontinence | `/library/ectopic-ureter` | Informational | P3 | Planned |
 | von Willebrand disease and clotting questions | `/library/von-willebrand` | Informational | P3 | Planned |
 | Obesity as a disease | `/library/obesity` | Informational | P1 | Published |
@@ -128,7 +130,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 ### Grooming and shedding
 
-18 topics. 7 published.
+18 topics. 9 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -146,10 +148,10 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Never shave a Golden, and the exceptions a vet might make | `/library/shaving-a-golden` | Informational | P1 | Published |
 | Paw care and pad cracks | `/library/paw-care` | Informational | P2 | Planned |
 | Skunks, mud, and de-skunking without folklore doses | `/library/deskunking` | Informational | P3 | Planned |
-| Dental chews versus brushing | `/library/dental-chews-and-brushing` | Informational | P2 | Planned |
+| Dental chews versus brushing | `/library/dental-chews-and-brushing` | Informational | P2 | Published |
 | Tear stains | `/library/tear-stains` | Informational | P3 | Planned |
 | Coat texture: wavy, straight, and what the standard says | `/library/coat-texture` | Informational | P3 | Planned |
-| Puppy coat versus adult coat | `/library/puppy-coat` | Informational | P2 | Planned |
+| Puppy coat versus adult coat | `/library/puppy-coat` | Informational | P2 | Published |
 
 ### Training and behavior
 
@@ -240,7 +242,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Senior care and end of life
 
-18 topics. 10 published.
+18 topics. 13 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -258,14 +260,14 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Incontinence in older Goldens | `/library/senior-incontinence` | Informational | P2 | Planned |
 | Blindness and hearing loss | `/library/senior-senses` | Informational | P2 | Planned |
 | Hospice care at home | `/library/hospice-care` | Informational | P1 | Published |
-| Quality-of-life scales, how to use one with your vet | `/library/quality-of-life-scales` | Informational | P2 | Planned |
-| After the euthanasia appointment | `/library/after-euthanasia` | Informational | P2 | Planned |
-| Children and the death of a dog | `/library/children-and-grief` | Informational | P2 | Planned |
+| Quality-of-life scales, how to use one with your vet | `/library/quality-of-life-scales` | Informational | P2 | Published |
+| After the euthanasia appointment | `/library/after-euthanasia` | Informational | P2 | Published |
+| Children and the death of a dog | `/library/children-and-grief` | Informational | P2 | Published |
 | Keeping a Chronicle for a dog who has died | `/library/memorial-chronicle` | Navigational | P3 | Planned |
 
 ### Colors and types
 
-11 topics. 2 published.
+11 topics. 4 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -274,8 +276,8 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | AKC Golden color standard, in plain language | `/library/akc-color-standard` | Informational | P2 | Planned |
 | White markings and what the standard penalizes | `/library/white-markings` | Informational | P2 | Planned |
 | Dark Goldens and setter red | `/library/dark-goldens` | Informational | P2 | Planned |
-| Canadian Golden Retrievers | `/library/canadian-golden-retrievers` | Informational | P1 | Planned |
-| British versus American type | `/library/british-vs-american` | Informational | P1 | Planned |
+| Canadian Golden Retrievers | `/library/canadian-golden-retrievers` | Informational | P1 | Published |
+| British versus American type | `/library/british-vs-american` | Informational | P1 | Published |
 | Coat color does not predict temperament | `/library/color-and-temperament` | Informational | P2 | Planned |
 | Red Golden Retrievers | `/library/red-golden-retrievers` | Informational | P2 | Planned |
 | Gray muzzle and aging coat | `/library/gray-muzzle` | Informational | P3 | Planned |
@@ -283,7 +285,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Breeders and clearances
 
-17 topics. 5 published.
+17 topics. 6 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -294,7 +296,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | PennHIP and OFA hip screening | `/library/pennhip-and-ofa` | Informational | P1 | Published |
 | How to look up a dog on OFA | `/library/ofa-lookup` | Informational | P1 | Planned |
 | What a CHIC number does not mean | `/library/what-chic-means` | Informational | P1 | Planned |
-| Reading an eye clearance and pigmentary uveitis flags | `/library/reading-an-eye-clearance` | Informational | P1 | Planned |
+| Reading an eye clearance and pigmentary uveitis flags | `/library/reading-an-eye-clearance` | Informational | P1 | Published |
 | Cardiac clearances: basic versus advanced | `/library/cardiac-clearances` | Informational | P1 | Planned |
 | DNA tests for Golden Retrievers | `/library/dna-tests` | Informational | P1 | Planned |
 | GRCA Code of Ethics, what buyers can check | `/library/grca-code-of-ethics` | Informational | P1 | Planned |
@@ -393,19 +395,19 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Travel
 
-11 topics. 1 published.
+11 topics. 5 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Traveling with a Golden Retriever | `/library/traveling-with-a-golden-retriever` | Informational | P1 | Published |
-| Car safety and crash-tested harnesses | `/library/car-harnesses` | Informational | P1 | Planned |
-| Motion sickness | `/library/motion-sickness` | Informational | P2 | Planned |
-| Flying with a large dog | `/library/flying` | Informational | P1 | Planned |
+| Car safety and crash-tested harnesses | `/library/car-harnesses` | Informational | P1 | Published |
+| Motion sickness | `/library/motion-sickness` | Informational | P2 | Published |
+| Flying with a large dog | `/library/flying` | Informational | P1 | Published |
 | Hotels that allow dogs, how to check | `/library/pet-friendly-hotels` | Informational | P2 | Planned |
 | Road-trip packing list | `/library/road-trip-packing` | Informational | P2 | Planned |
 | Crossing state lines with a dog | `/library/interstate-travel` | Informational | P2 | Planned |
 | International travel, where the official rules live | `/library/international-pet-travel` | Informational | P2 | Planned |
-| Boarding versus a pet sitter | `/library/boarding-vs-sitter` | Commercial | P1 | Planned |
+| Boarding versus a pet sitter | `/library/boarding-vs-sitter` | Commercial | P1 | Published |
 | Daycare | `/library/doggy-daycare` | Commercial | P2 | Planned |
 | What to leave with a pet sitter | `/library/pet-sitter-instructions` | Informational | P2 | Planned |
 

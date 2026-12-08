@@ -56,4 +56,21 @@ export const eyesAndPigmentaryUveitis: Article = {
   ],
   sources: [sources.grcaParents, sources.grcaHealth, sources.grfResearch, sources.akcGolden, sources.ofa],
   related: ["reading-a-health-clearance"],
+  links: [
+    {
+      href: "/library/reading-an-eye-clearance",
+      label: "Reading an eye clearance",
+      description: "What an OFA eye number does not promise, and why multiple uveal cysts are a flag.",
+    },
+    {
+      href: "/library/senior-eye-exams",
+      label: "Eye exams, including after age seven",
+      description: "Why GRCA starts yearly ophthalmologist exams around two to three, not at seven.",
+    },
+    {
+      href: "/library/cataracts-and-nuclear-sclerosis",
+      label: "Cataracts and nuclear sclerosis",
+      description: "Why a cloudy lens in an older Golden is not a diagnosis from the couch.",
+    },
+  ],
 };

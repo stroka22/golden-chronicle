@@ -9,7 +9,7 @@ export const dentalCare: LibraryArticle = {
   stage: "all",
   topic: "Health",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["grooming-and-shedding", "senior-golden-care", "common-health-issues"],
   sources: [s.avmaDental, s.avmaPetOwners, s.akcGrooming],
   sections: [
@@ -26,6 +26,9 @@ export const dentalCare: LibraryArticle = {
         "The AVMA calls regular brushing the single most effective thing you can do between professional cleanings. Daily is best. Several times a week still helps. Use a toothbrush sized for a dog, or gauze wrapped around a finger when you are teaching the idea, and toothpaste made for dogs. Human toothpaste is not a substitute. Dogs swallow it, and it is formulated for people who spit. Ask your veterinarian which product they want you to use, especially if your dog already has sore gums.",
         "Teach the handling before you teach a perfect brush. For a few days, lift the lip, touch a canine tooth, and pay with a treat. Then introduce the brush with no ambition beyond one swipe. The outside surfaces of the teeth, especially the upper back teeth, collect the most tartar and are the realistic home target. You do not need to pry the mouth open and scrub the inside surfaces on day one. A puppy who learns this next to ear handling and nail touches will be an easier adult. An adopted adult can learn it too, in shorter sessions. Stop if the dog is frightened or painful. Pain is a veterinary problem, not a training problem to push through.",
         "Dental diets, chews, and water additives are heavily marketed. The AVMA’s advice is to talk with your veterinarian before you rely on them, because not every product with a dental claim does useful work. A chew that breaks teeth is a bad trade. Pieces that can be gulped are a choking and obstruction risk in a breed that swallows first and considers later. If you use a chew, stay in the room, pick a size the dog cannot inhale, and take it away when it is small enough to swallow whole.",
+      ],
+      links: [
+        { href: "/library/dental-chews-and-brushing", label: "Dental chews and brushing" },
       ],
     },
     {
