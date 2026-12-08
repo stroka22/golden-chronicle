@@ -1,37 +1,47 @@
 import { adoptingAGolden } from "@/content/site-library/adopting-a-golden";
 import { aloneTime } from "@/content/site-library/alone-time";
 import { allergiesAndItchySkin } from "@/content/site-library/allergies-and-itchy-skin";
+import { arthritis } from "@/content/site-library/arthritis";
 import { biteInhibition } from "@/content/site-library/bite-inhibition";
 import { bloatAndGdv } from "@/content/site-library/bloat-and-gdv";
 import { choosingABreederOrRescue } from "@/content/site-library/choosing-a-breeder-or-rescue";
 import { choosingAVeterinarian } from "@/content/site-library/choosing-a-veterinarian";
 import { cognitiveDysfunction } from "@/content/site-library/cognitive-dysfunction";
+import { collapseEmergencies } from "@/content/site-library/collapse-emergencies";
 import { commonHealthIssues } from "@/content/site-library/common-health-issues";
+import { commonPoisons } from "@/content/site-library/common-poisons";
 import { coreVaccines } from "@/content/site-library/core-vaccines";
 import { costOfOwning } from "@/content/site-library/cost-of-owning";
+import { cruciateLigament } from "@/content/site-library/cruciate-ligament";
 import { dentalCare } from "@/content/site-library/dental-care";
 import { dockDiving } from "@/content/site-library/dock-diving";
 import { earInfections } from "@/content/site-library/ear-infections";
 import { elbowDysplasia } from "@/content/site-library/elbow-dysplasia";
 import { endOfLifeAndMemorials } from "@/content/site-library/end-of-life-and-memorials";
 import { englishCream } from "@/content/site-library/english-cream";
+import { epilepsyAndSeizures } from "@/content/site-library/epilepsy-and-seizures";
 import { exerciseNeeds } from "@/content/site-library/exercise-needs";
 import { feedingByLifeStage } from "@/content/site-library/feeding-by-life-stage";
 import { fieldAndShow } from "@/content/site-library/field-and-show";
 import { fireworks } from "@/content/site-library/fireworks";
+import { fleaAndTickPrevention } from "@/content/site-library/flea-and-tick-prevention";
 import { goldenVsGoldendoodle } from "@/content/site-library/golden-vs-goldendoodle";
 import { goldenVsLabrador } from "@/content/site-library/golden-vs-labrador";
 import { goldensAndChildren } from "@/content/site-library/goldens-and-children";
 import { grainFreeDietsAndDcm } from "@/content/site-library/grain-free-diets-and-dcm";
 import { groomingAndShedding } from "@/content/site-library/grooming-and-shedding";
 import { harmfulAlgae } from "@/content/site-library/harmful-algae";
+import { heartworm } from "@/content/site-library/heartworm";
 import { heatSafetyInFlorida } from "@/content/site-library/heat-safety-in-florida";
 import { hemangiosarcoma } from "@/content/site-library/hemangiosarcoma";
 import { hipDysplasia } from "@/content/site-library/hip-dysplasia";
 import { holidayFoods } from "@/content/site-library/holiday-foods";
 import { hospiceCare } from "@/content/site-library/hospice-care";
 import { hotPavement } from "@/content/site-library/hot-pavement";
+import { hotSpots } from "@/content/site-library/hot-spots";
 import { houseTrainingAnAdult } from "@/content/site-library/house-training-an-adult";
+import { howOftenToBathe } from "@/content/site-library/how-often-to-bathe";
+import { howOftenToBrush } from "@/content/site-library/how-often-to-brush";
 import { huntTests } from "@/content/site-library/hunt-tests";
 import { hypothyroidism } from "@/content/site-library/hypothyroidism";
 import { ichthyosis } from "@/content/site-library/ichthyosis";
@@ -39,11 +49,16 @@ import { jumping } from "@/content/site-library/jumping";
 import { leashGreetings } from "@/content/site-library/leash-greetings";
 import { looseLeashWalking } from "@/content/site-library/loose-leash-walking";
 import { lifespan } from "@/content/site-library/lifespan";
+import { lumpsAndBumps } from "@/content/site-library/lumps-and-bumps";
 import { lymphoma } from "@/content/site-library/lymphoma";
+import { mastCellTumors } from "@/content/site-library/mast-cell-tumors";
+import { obesity } from "@/content/site-library/obesity";
+import { osteosarcoma } from "@/content/site-library/osteosarcoma";
 import { painSigns } from "@/content/site-library/pain-signs";
 import { pennhipAndOfa } from "@/content/site-library/pennhip-and-ofa";
 import { petInsuranceBasics } from "@/content/site-library/pet-insurance-basics";
 import { puppyDiarrhea } from "@/content/site-library/puppy-diarrhea";
+import { puppyLimping } from "@/content/site-library/puppy-limping";
 import { puppyMonths3To4 } from "@/content/site-library/puppy-months-3-to-4";
 import { puppyMonths4To6 } from "@/content/site-library/puppy-months-4-to-6";
 import { puppyProofing } from "@/content/site-library/puppy-proofing";
@@ -55,7 +70,10 @@ import { running } from "@/content/site-library/running";
 import { seniorGoldenCare } from "@/content/site-library/senior-golden-care";
 import { seniorTraining } from "@/content/site-library/senior-training";
 import { separationAnxiety } from "@/content/site-library/separation-anxiety";
+import { shavingAGolden } from "@/content/site-library/shaving-a-golden";
+import { sheddingSeason } from "@/content/site-library/shedding-season";
 import { socializationAndVaccines } from "@/content/site-library/socialization-and-vaccines";
+import { spayAndNeuterTiming } from "@/content/site-library/spay-and-neuter-timing";
 import { subvalvularAorticStenosis } from "@/content/site-library/subvalvular-aortic-stenosis";
 import { summerHeat } from "@/content/site-library/summer-heat";
 import { swimmingSafety } from "@/content/site-library/swimming-safety";
@@ -63,6 +81,7 @@ import { therapyDogs } from "@/content/site-library/therapy-dogs";
 import { tickSeason } from "@/content/site-library/tick-season";
 import { trainingBasics } from "@/content/site-library/training-basics";
 import { traveling } from "@/content/site-library/traveling";
+import { vomitingAndDiarrhea } from "@/content/site-library/vomiting-and-diarrhea";
 import { whenIsAGoldenASenior } from "@/content/site-library/when-is-a-golden-a-senior";
 import { winterPaws } from "@/content/site-library/winter-paws";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
@@ -77,6 +96,10 @@ export const libraryArticles: LibraryArticle[] = [
   goldenVsGoldendoodle,
   pennhipAndOfa,
   groomingAndShedding,
+  howOftenToBrush,
+  sheddingSeason,
+  howOftenToBathe,
+  shavingAGolden,
   feedingByLifeStage,
   grainFreeDietsAndDcm,
   exerciseNeeds,
@@ -88,22 +111,37 @@ export const libraryArticles: LibraryArticle[] = [
   commonHealthIssues,
   hemangiosarcoma,
   lymphoma,
+  osteosarcoma,
+  mastCellTumors,
+  lumpsAndBumps,
   hipDysplasia,
   elbowDysplasia,
+  cruciateLigament,
+  arthritis,
+  obesity,
   subvalvularAorticStenosis,
   hypothyroidism,
   ichthyosis,
   earInfections,
   allergiesAndItchySkin,
+  hotSpots,
+  epilepsyAndSeizures,
+  heartworm,
+  fleaAndTickPrevention,
   bloatAndGdv,
+  collapseEmergencies,
+  vomitingAndDiarrhea,
+  commonPoisons,
   puppyWeeks8To10,
   puppyMonths3To4,
   puppyMonths4To6,
   socializationAndVaccines,
   puppyProofing,
   choosingAVeterinarian,
+  spayAndNeuterTiming,
   coreVaccines,
   puppyDiarrhea,
+  puppyLimping,
   trainingBasics,
   separationAnxiety,
   aloneTime,

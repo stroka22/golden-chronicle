@@ -9,8 +9,14 @@ export const groomingAndShedding: LibraryArticle = {
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-06",
-  updated: "2026-12-06",
-  related: ["allergies-and-itchy-skin", "ear-infections", "ichthyosis", "dental-care", "swimming-safety"],
+  updated: "2026-12-08",
+  related: [
+    "how-often-to-brush",
+    "shedding-season",
+    "how-often-to-bathe",
+    "shaving-a-golden",
+    "allergies-and-itchy-skin",
+  ],
   sources: [s.akcGrooming, s.akcBreed, s.akcPuppyTimeline],
   sections: [
     {
@@ -33,12 +39,20 @@ export const groomingAndShedding: LibraryArticle = {
         "For ordinary weeks, a thorough brushing about once a week is the rhythm the AKC grooming article describes. During a heavy shed, daily brushing keeps the loose undercoat from circulating through the house. A pin brush reaches the Golden coat better than a bristle brush, which tends to skate over the top. Work in the direction the hair grows, then lift sections so you can see the skin. Mats hide where the hair is longer and the dog rubs: behind the ears, in the feathering on the chest and the backs of the thighs, under the collar, and in the tail.",
         "Keep sessions short while a puppy or a newly adopted dog is learning the routine. A few minutes of calm handling, a treat, and a release beats a long battle. If you only have five minutes, do the ears, the collar line, and the backs of the legs. Those are the places that mat first. Spray a light mist of water, or a conditioner your groomer recommends, when the coat is tangled. Dry yanking breaks hair and teaches the dog that the brush predicts pain. If a mat is tight against the skin, stop and ask a groomer or your vet to show you how to release it. Cutting a mat out with scissors is how dogs get accidental wounds.",
       ],
+      links: [
+        { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
+        { href: "/library/shedding-season", label: "Shedding season and blowing coat" },
+      ],
     },
     {
       heading: "Baths, and why shaving is a poor shortcut",
       paragraphs: [
         "Brush before the bath. Wet loose hair mats tighter, and a dirty coat does not rinse clean. Wet the dog through to the skin, use a shampoo made for dogs, and rinse until the water runs clear and then rinse once more. The double coat holds soap. Soap left behind itches, and an itchy dog scratches, and scratching makes more mess than the bath you were trying to finish. The AKC article notes that many companion Goldens do well with a bath about once a month, and more often if they swim, roll in something memorable, or visit people who need a clean dog. A dog who swims in a pool, a lake, or the ocean needs a freshwater rinse so chlorine, salt, and pond debris do not sit in the coat.",
         "Do not shave a Golden to reduce shedding or to “keep them cool.” The outer coat is the jacket. It protects skin from sun and burrs and helps regulate temperature. A shaved double coat often grows back patchy, and the undercoat can come in without the guard hair that sheds water. Light trimming of the feet, the sanitary area, and the wispy hair under the ears is a different task from clipping the body. If a veterinarian recommends a clip for a medical reason, such as a severe mat or a skin treatment, that is a medical decision. A summer shave for convenience is not.",
+      ],
+      links: [
+        { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
+        { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
       ],
     },
     {

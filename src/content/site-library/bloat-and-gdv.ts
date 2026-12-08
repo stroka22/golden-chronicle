@@ -116,6 +116,10 @@ export const bloatAndGdv: LibraryArticle = {
           href: "/library/common-health-issues",
           label: "Common health issues in Golden Retrievers",
         },
+        {
+          href: "/library/collapse-emergencies",
+          label: "Bloat, heatstroke, and collapse",
+        },
       ],
     },
   ],

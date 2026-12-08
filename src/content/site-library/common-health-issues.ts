@@ -9,14 +9,14 @@ export const commonHealthIssues: LibraryArticle = {
   stage: "all",
   topic: "Health",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: [
     "hemangiosarcoma",
+    "lumps-and-bumps",
+    "hot-spots",
     "hip-dysplasia",
-    "ear-infections",
-    "allergies-and-itchy-skin",
+    "obesity",
     "senior-golden-care",
-    "pet-insurance-basics",
   ],
   sources: [s.ofaHip, s.ofaElbow, s.ofa, s.grcaHealth, s.grcaParents, s.morrisStudy, s.morrisFaq, s.akcGrooming],
   sections: [
@@ -36,6 +36,7 @@ export const commonHealthIssues: LibraryArticle = {
       ],
       links: [
         { href: "/library/hip-dysplasia", label: "Hip dysplasia in Golden Retrievers" },
+        { href: "/library/obesity", label: "Obesity as a disease" },
         { href: "/knowledge/hip-and-elbow-clearances-at-24-months", label: "Hip and elbow clearances at 24 months" },
       ],
     },
@@ -51,12 +52,15 @@ export const commonHealthIssues: LibraryArticle = {
       heading: "Cancer risk",
       paragraphs: [
         "Cancer is part of an honest conversation about this breed. The Golden Retriever Club of America maintains health and research resources on the subject, and it is a reason the Morris Animal Foundation built the Golden Retriever Lifetime Study. The Foundation describes that study as a large, long-term project whose purpose is to identify nutritional, environmental, lifestyle, and genetic risk factors for cancer and other diseases in dogs. Its FAQ states that enrollment is closed: dogs were enrolled from 2012 to 2015, and the cohort reached 3,044 Goldens. The study follows those dogs. It is not a test you can sign your puppy up for, and it is not a verdict on any one dog.",
-        "Hemangiosarcoma and lymphoma are among the cancers breed education discusses most often. This article will not assign either one a percentage. Published figures vary with the population studied and the year, and a number without its methods is how rumors start. What you can do as an owner is ordinary and valuable. Know your dog’s normal energy, appetite, and gum color. Have lumps checked rather than watched for months. Call promptly for unexplained weight loss, a swelling that appears quickly, unusual tiredness, a cough, or lameness that does not match an obvious injury. Sudden collapse, pale gums, a swollen abdomen, or labored breathing is an emergency, whatever the cause. Go to a veterinary hospital. Do not search for reassurance first.",
+        "Hemangiosarcoma and lymphoma are among the cancers breed education discusses most often. A skin lump and a limp that does not match an injury have their own articles, because those are how mast cell tumors and bone tumors usually get found. This article will not assign any of them a percentage. Published figures vary with the population studied and the year, and a number without its methods is how rumors start. What you can do as an owner is ordinary and valuable. Know your dog’s normal energy, appetite, and gum color. Have lumps checked rather than watched for months. Call promptly for unexplained weight loss, a swelling that appears quickly, unusual tiredness, a cough, or lameness that does not match an obvious injury. Sudden collapse, pale gums, a swollen abdomen, or labored breathing is an emergency, whatever the cause. Go to a veterinary hospital. Do not search for reassurance first.",
         "No parental health clearance rules cancer out. GRCA’s screening expectations for breeding dogs focus on conditions that can be evaluated in the parents, such as hips, elbows, eyes, and heart. Ask your veterinarian what, if anything, to watch for in your dog, and write the answer down.",
       ],
       links: [
         { href: "/library/hemangiosarcoma", label: "Hemangiosarcoma in Golden Retrievers" },
         { href: "/library/lymphoma", label: "Lymphoma in Golden Retrievers" },
+        { href: "/library/mast-cell-tumors", label: "Mast cell tumors in dogs" },
+        { href: "/library/osteosarcoma", label: "Osteosarcoma in dogs" },
+        { href: "/library/lumps-and-bumps", label: "Lumps and bumps: when to see a vet" },
         { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer awareness in Golden Retrievers" },
       ],
     },
@@ -72,9 +76,12 @@ export const commonHealthIssues: LibraryArticle = {
       heading: "Skin allergies",
       paragraphs: [
         "Itchy skin in Goldens is common enough that “they’re just a scratchy breed” becomes a family saying. Sometimes that itch is fleas, a contact irritation, a food reaction, or environmental allergy. Sometimes it is infection that moved in because the skin barrier was already inflamed. You cannot sort those causes by looking at a bald spot. Chronic ear infections, paw licking that stains the fur reddish, rashes in the armpits and groin, and scratching that wakes the dog at night are all reasons to make an appointment.",
-        "Over-the-counter antihistamines, coconut oil, and a new grain-free bag are not a diagnostic plan. Some dogs do improve with a diet trial, and that trial only means something if it is the right food, for long enough, with no other treats, under veterinary direction. Flea control matters even when you have not seen a flea. Secondary infections need to be treated or the itch will not stop. Your vet may talk about allergy testing, immunotherapy, or medications that reduce itch while you work on the cause. Ask what success looks like and how soon you should call if the dog is not more comfortable. A Golden who is itchy all year is not “just shedding.”",
+        "Over-the-counter antihistamines, coconut oil, and a new grain-free bag are not a diagnostic plan. Some dogs do improve with a diet trial, and that trial only means something if it is the right food, for long enough, with no other treats, under veterinary direction. Flea control matters even when you have not seen a flea. Secondary infections need to be treated or the itch will not stop. Your vet may talk about allergy testing, immunotherapy, or medications that reduce itch while you work on the cause. Ask what success looks like and how soon you should call if the dog is not more comfortable. A Golden who is itchy all year is not “just shedding.” A hot, oozing patch that spreads in a day is a hot spot, and it gets its own call.",
       ],
-      links: [{ href: "/library/allergies-and-itchy-skin", label: "Allergies and itchy skin in Golden Retrievers" }],
+      links: [
+        { href: "/library/allergies-and-itchy-skin", label: "Allergies and itchy skin in Golden Retrievers" },
+        { href: "/library/hot-spots", label: "Hot spots" },
+      ],
     },
     {
       heading: "How to use a wellness visit",

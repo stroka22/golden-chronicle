@@ -103,6 +103,11 @@ export const hipDysplasia: LibraryArticle = {
         "Stiffness that is new, a bunny hop, or reluctance to jump: book a visit and mention how long it has been going on.",
         "A young dog from parents without published hip results: still treat the limp. The paperwork does not change the exam.",
       ],
+      links: [
+        { href: "/library/arthritis", label: "Arthritis in dogs" },
+        { href: "/library/cruciate-ligament", label: "Cruciate ligament tears" },
+        { href: "/library/puppy-limping", label: "Limping in a Golden puppy" },
+      ],
     },
     {
       heading: "PennHIP, pets, and the limit of a certificate",

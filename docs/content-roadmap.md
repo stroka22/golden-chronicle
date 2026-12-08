@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 118 are published. 296 are planned.
+This map holds **414** topics across 18 clusters. 137 are published. 277 are planned.
 
 ## Batch 2
 
@@ -22,17 +22,17 @@ The activities and seasonal-care sets of Batch 2 are published. Activities: dock
 
 The puppy-detail and senior-detail P1 articles are published. Puppy detail includes the first weeks at home, months 3 to 4, months 4 to 6, socialization during vaccines, puppy-proofing, choosing a veterinarian, core vaccines, and diarrhea in the first week. Senior detail includes when a Golden becomes a senior, cognitive dysfunction, pain signs, and hospice questions.
 
-The rest of Batch 2 is still the next P1 gap that is not yet an article:
+The grooming-mechanics P1 articles are published, including how often to brush: shedding season, bathing, and why shaving a double coat is not routine care.
 
-- Grooming mechanics: shedding season, how often to bathe, and why shaving a double coat is not routine care.
+The unpublished P1 shelf of health conditions is published: osteosarcoma, mast cell tumors, lumps, hot spots, cruciate tears, arthritis, epilepsy, heartworm, flea and tick prevention, urgent vomiting and diarrhea, collapse emergencies, spay and neuter timing, common poisons, puppy limping, and obesity.
 
-State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
+Batch 2 as originally scoped is complete. State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
 ### Health conditions
 
-56 topics. 16 published.
+56 topics. 31 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -52,18 +52,18 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Grain-free diets and dilated cardiomyopathy | `/library/grain-free-diets-and-dcm` | Informational | P1 | Published |
 | Dental care | `/library/dental-care` | Informational | P1 | Published |
 | Hip and elbow clearances at 24 months | `/knowledge/hip-and-elbow-clearances-at-24-months` | Informational | P1 | Published |
-| Osteosarcoma in Golden Retrievers | `/library/osteosarcoma` | Informational | P1 | Planned |
-| Mast cell tumors in Golden Retrievers | `/library/mast-cell-tumors` | Informational | P1 | Planned |
-| Lumps and bumps: when to see a vet | `/library/lumps-and-bumps` | Informational | P1 | Planned |
-| Hot spots (acute moist dermatitis) | `/library/hot-spots` | Informational | P1 | Planned |
-| Cruciate ligament tears | `/library/cruciate-ligament` | Informational | P1 | Planned |
-| Arthritis in Golden Retrievers | `/library/arthritis` | Informational | P1 | Planned |
-| Epilepsy and seizures | `/library/epilepsy-and-seizures` | Informational | P1 | Planned |
-| Heartworm disease | `/library/heartworm` | Informational | P1 | Planned |
-| Flea and tick prevention | `/library/flea-and-tick-prevention` | Informational | P1 | Planned |
-| Vomiting and diarrhea: when it is urgent | `/library/vomiting-and-diarrhea` | Informational | P1 | Planned |
-| Bloat vs heatstroke vs collapse | `/library/collapse-emergencies` | Informational | P1 | Planned |
-| Spay and neuter timing | `/library/spay-and-neuter-timing` | Informational | P1 | Planned |
+| Osteosarcoma in Golden Retrievers | `/library/osteosarcoma` | Informational | P1 | Published |
+| Mast cell tumors in Golden Retrievers | `/library/mast-cell-tumors` | Informational | P1 | Published |
+| Lumps and bumps: when to see a vet | `/library/lumps-and-bumps` | Informational | P1 | Published |
+| Hot spots (acute moist dermatitis) | `/library/hot-spots` | Informational | P1 | Published |
+| Cruciate ligament tears | `/library/cruciate-ligament` | Informational | P1 | Published |
+| Arthritis in Golden Retrievers | `/library/arthritis` | Informational | P1 | Published |
+| Epilepsy and seizures | `/library/epilepsy-and-seizures` | Informational | P1 | Published |
+| Heartworm disease | `/library/heartworm` | Informational | P1 | Published |
+| Flea and tick prevention | `/library/flea-and-tick-prevention` | Informational | P1 | Published |
+| Vomiting and diarrhea: when it is urgent | `/library/vomiting-and-diarrhea` | Informational | P1 | Published |
+| Bloat vs heatstroke vs collapse | `/library/collapse-emergencies` | Informational | P1 | Published |
+| Spay and neuter timing | `/library/spay-and-neuter-timing` | Informational | P1 | Published |
 | Hemangiosarcoma research updates | `/library/hemangiosarcoma-research` | Informational | P2 | Planned |
 | Lymphoma treatment questions to ask | `/library/lymphoma-questions-for-the-oncologist` | Informational | P2 | Planned |
 | Skin lumps vs lipomas | `/library/lipomas` | Informational | P2 | Planned |
@@ -79,10 +79,10 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Food allergy vs environmental allergy | `/library/food-allergy-vs-environmental` | Informational | P2 | Planned |
 | Pyoderma and skin infections | `/library/pyoderma` | Informational | P2 | Planned |
 | Grass awns and foxtails | `/library/foxtails` | Informational | P2 | Planned |
-| Chocolate, xylitol, and other poisons | `/library/common-poisons` | Informational | P1 | Planned |
+| Chocolate, xylitol, and other poisons | `/library/common-poisons` | Informational | P1 | Published |
 | Grape and raisin toxicity | `/library/grape-toxicity` | Informational | P2 | Planned |
 | Reverse sneezing | `/library/reverse-sneezing` | Informational | P3 | Planned |
-| Limping in a Golden puppy | `/library/puppy-limping` | Informational | P1 | Planned |
+| Limping in a Golden puppy | `/library/puppy-limping` | Informational | P1 | Published |
 | Growing pains (panosteitis) | `/library/panosteitis` | Informational | P2 | Planned |
 | Hip replacement and other surgeries, questions only | `/library/orthopedic-surgery-questions` | Informational | P2 | Planned |
 | Eye exams after age seven | `/library/senior-eye-exams` | Informational | P2 | Planned |
@@ -90,7 +90,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Progressive retinal atrophy | `/library/progressive-retinal-atrophy` | Informational | P2 | Planned |
 | Ectopic ureter and juvenile incontinence | `/library/ectopic-ureter` | Informational | P3 | Planned |
 | von Willebrand disease and clotting questions | `/library/von-willebrand` | Informational | P3 | Planned |
-| Obesity as a disease | `/library/obesity` | Informational | P1 | Planned |
+| Obesity as a disease | `/library/obesity` | Informational | P1 | Published |
 | How to use a wellness visit | `/library/wellness-visit-checklist` | Informational | P2 | Planned |
 
 ### Nutrition
@@ -126,22 +126,22 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 ### Grooming and shedding
 
-18 topics. 3 published.
+18 topics. 7 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Grooming and shedding (Library) | `/library/grooming-and-shedding` | Informational | P1 | Published |
 | Grooming and shedding (life-stage guide) | `/knowledge/grooming-and-shedding` | Informational | P1 | Published |
 | Grooming a puppy | `/puppy-guide/grooming-a-puppy` | Informational | P2 | Published |
-| How often to brush a Golden | `/library/how-often-to-brush` | Informational | P1 | Planned |
-| Shedding season and blowing coat | `/library/shedding-season` | Informational | P1 | Planned |
+| How often to brush a Golden | `/library/how-often-to-brush` | Informational | P1 | Published |
+| Shedding season and blowing coat | `/library/shedding-season` | Informational | P1 | Published |
 | Undercoat rakes and slicker brushes, how to choose | `/library/choosing-a-brush` | Commercial | P2 | Planned |
-| How often to bathe a Golden | `/library/how-often-to-bathe` | Informational | P1 | Planned |
+| How often to bathe a Golden | `/library/how-often-to-bathe` | Informational | P1 | Published |
 | Mats behind the ears and in the feathering | `/library/mats-and-feathering` | Informational | P2 | Planned |
 | Nail trims | `/library/nail-trims` | Informational | P2 | Planned |
 | Ear hair and whether to pluck | `/library/ear-hair` | Informational | P2 | Planned |
 | Professional grooming, what to ask for | `/library/professional-grooming` | Commercial | P2 | Planned |
-| Never shave a Golden, and the exceptions a vet might make | `/library/shaving-a-golden` | Informational | P1 | Planned |
+| Never shave a Golden, and the exceptions a vet might make | `/library/shaving-a-golden` | Informational | P1 | Published |
 | Paw care and pad cracks | `/library/paw-care` | Informational | P2 | Planned |
 | Skunks, mud, and de-skunking without folklore doses | `/library/deskunking` | Informational | P3 | Planned |
 | Dental chews versus brushing | `/library/dental-chews-and-brushing` | Informational | P2 | Planned |
