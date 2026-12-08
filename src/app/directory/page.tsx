@@ -33,7 +33,12 @@ export default function DirectoryPage() {
         <Link href="/puppies/breeder-or-rescue" className={linkClass}>
           Breeder or rescue?
         </Link>{" "}
-        explains both paths.
+        explains both paths. Public Facebook follower counts for the Golden Retriever Club of America and several Golden
+        rescues are listed with other large Golden accounts on{" "}
+        <Link href="/most-followed-golden-retrievers" className={linkClass}>
+          Most-followed Golden Retrievers
+        </Link>
+        .
       </p>
     </ComingSoon>
   );
