@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Breadcrumbs, EntryCards, PageIntro } from "@/components/article-parts";
+import { BackToTopLink } from "@/components/back-to-top";
 import { guides, guidesIn, primaryCount, type Guide } from "@/content/guides";
 import { SPLIT_AT, sectionById, startHereHrefs, subgroupById, type SectionId } from "@/content/taxonomy";
 
@@ -113,9 +114,13 @@ export function SectionHub({ sectionId, children }: { sectionId: SectionId; chil
 
       {children}
 
+      <div className="mt-10">
+        <BackToTopLink />
+      </div>
+
       <p className="mt-14 text-sm leading-7 text-[var(--gc-brown-soft)]">
         Every guide on the site, A to Z, is in the{" "}
-        <Link href="/library" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+        <Link href="/library" className="inline-flex min-h-11 items-center font-semibold text-[var(--gc-accent)] underline underline-offset-4">
           library index
         </Link>
         .
@@ -143,11 +148,11 @@ export function SubgroupIndex({ sectionId, groupId }: { sectionId: SectionId; gr
       </div>
       <EntryCards items={items.map(guideCard)} />
       <p className="mt-10 text-sm leading-7 text-[var(--gc-brown-soft)]">
-        <Link href={section.href} className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+        <Link href={section.href} className="inline-flex min-h-11 items-center font-semibold text-[var(--gc-accent)] underline underline-offset-4">
           Back to {section.label}
         </Link>
         <span aria-hidden="true"> · </span>
-        <Link href="/library" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+        <Link href="/library" className="inline-flex min-h-11 items-center font-semibold text-[var(--gc-accent)] underline underline-offset-4">
           All guides A–Z
         </Link>
       </p>

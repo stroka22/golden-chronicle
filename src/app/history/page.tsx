@@ -52,13 +52,13 @@ const overviewSources = [
 ];
 
 const keptElsewhere = [
-  { href: "/library/akc-registration", title: "AKC registration", note: "Limited versus full registration. It stays with the breeder guides." },
-  { href: "/library/grca-code-of-ethics", title: "The GRCA code of ethics", note: "What the parent club asks of members who breed. It stays with the breeder guides." },
-  { href: "/library/what-a-parent-club-does", title: "What a parent club does", note: "A club roster is not a health clearance. It stays with the breeder guides." },
-  { href: "/library/grca-care", title: "GRCA CARE", note: "The rescue network. It stays with rescue and adoption." },
-  { href: "/library/finding-a-golden-in-the-uk", title: "Finding a Golden in the United Kingdom", note: "Where to look now. Recognition in Britain is the history." },
-  { href: "/library/finding-a-golden-in-canada", title: "Finding a Golden in Canada", note: "Where to look now. Arrival in North America is the history." },
-  { href: "/library/golden-vs-flat-coated", title: "Golden vs Flat-Coated Retriever", note: "A choosing guide. The flat-coat is part of the origin story." },
+  { href: "/library/akc-registration", title: "AKC registration", note: "Part of Get a Golden: limited and full registration, and what a paper does not prove." },
+  { href: "/library/grca-code-of-ethics", title: "The GRCA code of ethics", note: "Part of Get a Golden: what breeders should show you." },
+  { href: "/library/what-a-parent-club-does", title: "What a parent club does", note: "Part of Get a Golden: what a club roster does, and does not, tell you about a puppy." },
+  { href: "/library/grca-care", title: "GRCA CARE", note: "Part of Get a Golden: the rescue network, if you are adopting." },
+  { href: "/library/finding-a-golden-in-the-uk", title: "Finding a Golden in the United Kingdom", note: "Part of Get a Golden: where to look for a puppy in the United Kingdom." },
+  { href: "/library/finding-a-golden-in-canada", title: "Finding a Golden in Canada", note: "Part of Get a Golden: where to look for a puppy in Canada." },
+  { href: "/library/golden-vs-flat-coated", title: "Golden vs Flat-Coated Retriever", note: "Part of Get a Golden: how the two retrievers compare when you are choosing." },
 ];
 
 export default function HistoryPage() {
@@ -69,7 +69,7 @@ export default function HistoryPage() {
           Connected from other sections
         </h2>
         <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
-          These guides belong with choosing, breeding, or rescue. Each one links back here.
+          Choosing, breeding, and rescue live in Get a Golden. These guides point back to the breed’s history.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {keptElsewhere.map((item) => (

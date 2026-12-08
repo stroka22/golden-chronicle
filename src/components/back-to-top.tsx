@@ -48,7 +48,7 @@ export function BackToTop() {
       aria-hidden={visible ? undefined : true}
       tabIndex={visible ? 0 : -1}
       onClick={scrollToTop}
-      className={`fixed z-20 inline-flex size-11 items-center justify-center rounded-full bg-[var(--gc-gold)] text-[var(--gc-accent)] shadow-[0_8px_24px_rgba(59,42,26,0.18)] transition-opacity duration-200 motion-reduce:transition-none print:hidden max-xl:right-2 max-xl:bottom-[max(0.5rem,env(safe-area-inset-bottom))] xl:right-4 ${
+      className={`fixed z-20 hidden size-11 items-center justify-center rounded-full bg-[var(--gc-gold)] text-[var(--gc-accent)] shadow-[0_8px_24px_rgba(59,42,26,0.18)] transition-opacity duration-200 motion-reduce:transition-none sm:inline-flex print:hidden max-xl:right-2 max-xl:bottom-[max(0.5rem,env(safe-area-inset-bottom))] xl:right-4 ${
         lifted ? "xl:bottom-28" : "xl:bottom-[max(1rem,env(safe-area-inset-bottom))]"
       } ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
@@ -63,5 +63,19 @@ export function BackToTop() {
         />
       </svg>
     </button>
+  );
+}
+
+/** Plain jump, used below 640px where the floating button is hidden. */
+export function BackToTopLink() {
+  return (
+    <p className="sm:hidden print:hidden">
+      <a
+        href="#main"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--gc-accent)] underline underline-offset-4"
+      >
+        Back to top
+      </a>
+    </p>
   );
 }

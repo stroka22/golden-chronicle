@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BackToTopLink } from "@/components/back-to-top";
 import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import { HistoryMore } from "@/components/history-links";
 import {
@@ -59,6 +60,7 @@ export default async function HistoryEntryPage({ params }: HistoryEntryProps) {
         <EntryBody sections={page.sections} />
         {page.links ? <SiteLinks links={page.links} /> : null}
         <SourceList sources={page.sources} />
+        <BackToTopLink />
       </article>
 
       <HistoryMore href={href} guide={guide} />

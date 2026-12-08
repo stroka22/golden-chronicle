@@ -65,6 +65,7 @@ export function LibraryIndex({ guides }: { guides: IndexGuide[] }) {
         </button>
         {siteSections.map((item) => {
           const count = guides.filter((guide) => guide.section === item.id).length;
+          if (count === 0) return null;
           const pressed = section === item.id;
           return (
             <button

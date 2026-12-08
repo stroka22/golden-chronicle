@@ -97,7 +97,7 @@ export function HistoryMore({ href, guide }: { href: string; guide: Guide | unde
         </ul>
       ) : null}
       <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">
-        <Link href="/history" className={textLinkClass}>
+        <Link href="/history" className={`inline-flex min-h-11 items-center ${textLinkClass}`}>
           All history
         </Link>
       </p>

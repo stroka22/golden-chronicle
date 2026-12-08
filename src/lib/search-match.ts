@@ -78,6 +78,7 @@ export function needsEarlierContext(sentence: string) {
   if (/\bthat (fact|pattern|point|line)\b/i.test(text)) return true;
   if (/\bthe [\p{L}\p{N}’'-]+ article\b/iu.test(text)) return true;
   if (/\bThe sentence is\b/.test(text)) return true;
+  if (/^(?:they|this|these|it|that)\b/i.test(text)) return true;
   return false;
 }
 
@@ -102,7 +103,18 @@ export function snippetFrom(title: string, content: string, query: string) {
     const contextual = sentences.findIndex((sentence) => matchesQuery(query, sentence));
     if (contextual >= 0) {
       const follow = sentences.slice(contextual + 1).findIndex((sentence) => !needsEarlierContext(sentence));
-      index = follow >= 0 ? contextual + 1 + follow : contextual;
+      if (follow >= 0) {
+        index = contextual + 1 + follow;
+      } else {
+        let earlier = -1;
+        for (let cursor = contextual - 1; cursor >= 0; cursor -= 1) {
+          if (!needsEarlierContext(sentences[cursor] ?? "")) {
+            earlier = cursor;
+            break;
+          }
+        }
+        index = earlier >= 0 ? earlier : contextual;
+      }
     }
   }
   const start = index >= 0 ? index : 0;

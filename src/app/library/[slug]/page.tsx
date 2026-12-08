@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BackToTopLink } from "@/components/back-to-top";
 import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import {
   ArticleJsonLd,
@@ -25,6 +26,7 @@ import {
   relatedLibraryArticles,
 } from "@/content/site-library";
 import { stageLabels } from "@/content/site-library/types";
+import { sectionById, subgroupById } from "@/content/taxonomy";
 import { libraryEbaySearches } from "@/content/ebay-searches";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -56,6 +58,8 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
   const related = relatedLibraryArticles(article);
   const searches = libraryEbaySearches[article.slug];
   const guide = guides.find((item) => item.href === libraryPath(article.slug));
+  const section = guide ? sectionById(guide.section) : undefined;
+  const subgroup = guide ? subgroupById(guide.section, guide.subgroup) : undefined;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
@@ -63,9 +67,9 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
       <article data-pagefind-body="" className="mt-6">
         <header>
           <p data-pagefind-ignore="" className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
-            {stage.label}
+            {section?.label ?? stage.label}
             <span aria-hidden="true"> · </span>
-            {article.topic}
+            {subgroup?.label ?? article.topic}
           </p>
           <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{article.title}</h1>
           <p className="mt-4 text-xl leading-8 text-[var(--gc-brown-soft)]">{article.description}</p>
@@ -73,7 +77,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
         <EntryBody sections={article.sections} />
-        <VetNote subject="article" />
+        {guide?.section === "history" ? null : <VetNote subject="article" />}
         {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         <SourceList sources={article.sources} />
         {isTrainingHubHref(libraryPath(article.slug)) ? <TrainingHubLink /> : null}
@@ -85,6 +89,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
             searches={searches.searches}
           />
         ) : null}
+        <BackToTopLink />
       </article>
 
       {related.length > 0 ? (
