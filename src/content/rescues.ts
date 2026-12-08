@@ -45,7 +45,7 @@ const grcaRescueDrafts: readonly RescueDraft[] = [
     websiteUrl: "http://wagsrescue.homestead.com/",
     homeState: "PA",
     alsoServes: [],
-    areaServed: "Southwestern Pennsylvania. GRCA lists the home state as Pennsylvania.",
+    areaServed: "Southwestern Pennsylvania.",
     base: null,
     verification: "verified_on_own_site",
     note: "The group’s site describes WAGS Golden Retriever Rescue in southwestern Pennsylvania.",
@@ -67,7 +67,7 @@ const grcaRescueDrafts: readonly RescueDraft[] = [
     websiteUrl: "https://www.ragom.org/",
     homeState: "MN",
     alsoServes: ["IA", "ND", "SD", "WI"],
-    areaServed: "Minnesota, Iowa, North Dakota, South Dakota, and Wisconsin. GRCA lists those states. The site names western Wisconsin.",
+    areaServed: "Minnesota, Iowa, North Dakota, South Dakota, and western Wisconsin.",
     base: "Minnetonka, Minnesota",
     verification: "verified_on_own_site",
     note: "The site publishes a Minnetonka street address. This directory records the city only.",
@@ -122,7 +122,7 @@ const grcaRescueDrafts: readonly RescueDraft[] = [
     websiteUrl: "https://homewardboundgoldens.org/",
     homeState: "CA",
     alsoServes: ["NV"],
-    areaServed: "California. GRCA also lists Reno, Nevada.",
+    areaServed: "California and Reno, Nevada.",
     base: null,
     verification: "verified_on_own_site",
     note: null,
@@ -166,7 +166,7 @@ const grcaRescueDrafts: readonly RescueDraft[] = [
     websiteUrl: "https://www.adoptagoldennashville.org/",
     homeState: "TN",
     alsoServes: ["KY", "AL"],
-    areaServed: "Nashville, Tennessee. GRCA also lists southern Kentucky and northern Alabama.",
+    areaServed: "Nashville, Tennessee, southern Kentucky, and northern Alabama.",
     base: "Nashville, Tennessee",
     verification: "verified_on_own_site",
     note: "GRCA’s table uses the legal name Middle TN Golden Retriever Rescue DBA Adopt A Golden Nashville. The site uses Adopt a Golden Nashville and describes Golden Retriever rescue.",
@@ -221,7 +221,7 @@ const grcaRescueDrafts: readonly RescueDraft[] = [
     websiteUrl: "https://goldenbondrescue.org/",
     homeState: "OR",
     alsoServes: ["WA"],
-    areaServed: "Oregon and Washington. The site says Oregon and the Pacific Northwest.",
+    areaServed: "Oregon and the Pacific Northwest.",
     base: null,
     verification: "verified_on_own_site",
     note: "GRCA lists www.goldenbondrescue.com. That host did not serve the rescue’s pages. goldenbondrescue.org did, and its description names Golden Bond Retriever Rescue for Golden Retrievers and retriever mixes.",
@@ -243,8 +243,7 @@ const grcaRescueDrafts: readonly RescueDraft[] = [
     websiteUrl: "https://sunshinegoldenrescue.com/index.html",
     homeState: "CT",
     alsoServes: ["ME", "MA", "NY", "NJ", "NH", "VT"],
-    areaServed:
-      "Connecticut, Maine, Massachusetts, eastern New York, New Jersey, New Hampshire, and Vermont. GRCA’s table says Connecticut and the Northeast US. The list above is from the group’s about page.",
+    areaServed: "Connecticut, Maine, Massachusetts, eastern New York, New Jersey, New Hampshire, and Vermont.",
     base: null,
     verification: "verified_on_own_site",
     note: "The site says it places Golden Retrievers, Golden mixes, and other retriever mixes.",
@@ -288,7 +287,7 @@ const grcaRescueDrafts: readonly RescueDraft[] = [
     websiteUrl: "https://grandstrandgrr.org/",
     homeState: "SC",
     alsoServes: ["NC"],
-    areaServed: "South Carolina, and also North Carolina. The site describes rescue and rehoming around Myrtle Beach.",
+    areaServed: "South Carolina and North Carolina, around Myrtle Beach.",
     base: "Myrtle Beach, South Carolina",
     verification: "verified_on_own_site",
     note: null,
@@ -540,10 +539,13 @@ export function rescuePlace(rescue: RescueListing) {
 }
 
 export function rescueServesLabel(rescue: RescueListing, viewedCode: RegionCode) {
-  const place = rescuePlace(rescue);
   const kind = regionKind(viewedCode);
   const noun = kind === "province" ? "province" : "state";
-  return `Serves this ${noun}, based in ${place}`;
+  return `Serves this ${noun}, based in ${regionName(rescue.homeState)}`;
+}
+
+function sourceTag(rescue: RescueListing) {
+  return rescue.source === "grca-care" ? "GRCA rescue network" : "Verified Dec 2026";
 }
 
 function toCard(rescue: RescueListing, viewedCode: RegionCode, placement: DirectoryCard["placement"], placementLabel: string | null): DirectoryCard {
@@ -551,12 +553,13 @@ function toCard(rescue: RescueListing, viewedCode: RegionCode, placement: Direct
     id: rescue.id,
     name: rescue.name,
     area: rescue.areaServed,
-    base: placement === "based-here" ? rescue.base : null,
+    base: rescuePlace(rescue),
     href: rescue.websiteUrl,
     linkLabel: "Visit site",
-    note: [rescueSourceLabel(rescue), rescue.note].filter(Boolean).join(" "),
+    note: null,
     placement,
     placementLabel,
+    sourceTag: sourceTag(rescue),
   };
 }
 
@@ -605,7 +608,7 @@ export function neighborFallback(code: StateCode): { heading: string; cards: Dir
       .filter((rescue) => rescue.homeState === neighbor)
       .sort((a, b) => a.name.localeCompare(b.name, "en"))
       .map((rescue) =>
-        toCard(rescue, code, "also-serves", `Based in a ${nearbyWord} state, ${rescuePlace(rescue)}`),
+        toCard(rescue, code, "also-serves", `Based in a ${nearbyWord} state`),
       ),
   );
   return {

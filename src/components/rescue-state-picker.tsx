@@ -56,7 +56,7 @@ export function RescueStatePicker({
       </div>
       <button
         type="submit"
-        className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-5 text-sm font-semibold text-[var(--gc-surface)]"
+        className="rescue-noscript-only inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-5 text-sm font-semibold text-[var(--gc-surface)]"
       >
         Show rescues
       </button>

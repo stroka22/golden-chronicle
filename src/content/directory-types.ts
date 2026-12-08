@@ -9,6 +9,8 @@ export type DirectoryCard = {
   placement: "based-here" | "also-serves";
   /** Shown when placement is also-serves. Example: “Serves this state, based in Ohio”. */
   placementLabel?: string | null;
+  /** Short public label, such as “GRCA rescue network” or “Verified Dec 2026”. */
+  sourceTag?: string | null;
 };
 
 export type DirectorySection = {

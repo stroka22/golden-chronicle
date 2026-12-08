@@ -69,6 +69,17 @@ const faqs = [
   },
 ];
 
+function rescueCountLine(name: string, cards: { placement: "based-here" | "also-serves" }[]) {
+  const based = cards.filter((card) => card.placement === "based-here").length;
+  const serves = cards.length - based;
+  const rescueWord = cards.length === 1 ? "rescue" : "rescues";
+  const parts: string[] = [];
+  if (based > 0) parts.push(`${based} based here`);
+  if (serves > 0) parts.push(`${serves} ${serves === 1 ? "serves" : "serve"} ${name}`);
+  if (parts.length === 0) return `No rescues listed for ${name}.`;
+  return `${cards.length} ${rescueWord} for ${name} (${parts.join(", ")})`;
+}
+
 const pickerGroups = [
   { label: "United States", options: usStates.map((state) => ({ code: state.code, name: state.name })) },
   { label: "Canada", options: canadianProvinces.map((province) => ({ code: province.code, name: province.name })) },
@@ -150,6 +161,9 @@ export default async function GoldenRetrieverRescuesPage({
           {region && cards.length > 0 ? (
             <>
               <h2 className="mt-8 text-3xl text-[var(--gc-brown-deep)]">{regionName(region)}</h2>
+              <p className="mt-2 text-base text-[var(--gc-brown-soft)]" role="status">
+                {rescueCountLine(regionName(region), cards)}
+              </p>
               <DirectoryCardList cards={cards} listId={`results-${region.toLowerCase()}`} />
             </>
           ) : null}
@@ -194,10 +208,10 @@ export default async function GoldenRetrieverRescuesPage({
               : "None were left up with a site that could not be opened."}
           </p>
           <p>
-            A card that says “GRCA CARE list” came from that table. A card that says “Independently verified” was checked
-            on the group’s own site and was not copied from the table. A group is included only when that page was open
-            and named the group, the place, and the area it serves. A multi-breed group is included only when its site
-            describes a Golden Retriever or retriever program, and the card says so.
+            A card tagged “GRCA rescue network” came from that table. A card tagged “Verified Dec 2026” was checked on
+            the group’s own site and was not copied from the table. A group is included only when that page was open and
+            named the group, the place, and the area it serves. A multi-breed group is included only when its site
+            describes a Golden Retriever or retriever program.
           </p>
           <p>
             A listing is information, not an endorsement and not a placement service. Golden Chronicle is not affiliated

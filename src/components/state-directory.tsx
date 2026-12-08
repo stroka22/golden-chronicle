@@ -11,8 +11,11 @@ const jumpLinkClass =
 const textLinkClass =
   "inline-flex min-h-11 items-center font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
 
+const visitButtonClass =
+  "mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-5 text-sm font-semibold text-[var(--gc-surface)] no-underline";
+
 function cardBlob(sectionLabel: string, card: DirectoryCard) {
-  return [sectionLabel, card.name, card.area, card.base, card.note, card.linkLabel, card.placementLabel]
+  return [sectionLabel, card.name, card.area, card.base, card.note, card.linkLabel, card.placementLabel, card.sourceTag]
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
@@ -39,13 +42,17 @@ export function DirectoryCardList({
             </p>
           ) : null}
           <p className="mt-2 text-base leading-7 text-[var(--gc-brown-soft)]">{card.area}</p>
-          {card.base && card.placement === "based-here" ? (
-            <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-deep)]">Based in {card.base}</p>
-          ) : null}
+          {card.base ? <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-deep)]">Based in {card.base}</p> : null}
+          {card.sourceTag ? <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[var(--gc-brown-soft)]">{card.sourceTag}</p> : null}
           {card.note ? <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">{card.note}</p> : null}
           {card.href ? (
-            <p className="mt-3">
-              <a href={card.href} target="_blank" rel="noopener" className={textLinkClass}>
+            <p className="mt-1">
+              <a
+                href={card.href}
+                target="_blank"
+                rel="noopener"
+                className={card.linkLabel === "Visit site" ? visitButtonClass : textLinkClass}
+              >
                 {card.linkLabel}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
