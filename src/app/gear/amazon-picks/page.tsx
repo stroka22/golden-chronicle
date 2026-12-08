@@ -5,8 +5,10 @@ import { JsonLd } from "@/components/json-ld";
 import { buttonClass } from "@/components/ui";
 import {
   amazonPickCategories,
+  amazonPicks,
   amazonPicksInCategory,
   amazonPicksLastChecked,
+  type AmazonPick,
 } from "@/data/amazon-picks";
 import { formatIsoDate } from "@/lib/dates";
 import {
@@ -21,12 +23,44 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: AMAZON_PICKS_TITLE,
   description:
-    "Checked Amazon products for a Golden Retriever household, grouped by job. No prices or star ratings. The list stays empty until each product is verified.",
+    "67 Amazon products checked for a Golden Retriever on December 8, 2026. Sizes, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
   path: AMAZON_PICKS_PATH,
 });
 
+function ProductCard({ pick }: { pick: AmazonPick }) {
+  return (
+    <li className="flex flex-col rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5">
+      <h3 className="text-xl leading-snug text-[var(--gc-brown-deep)]">{pick.name}</h3>
+      <p className="mt-3 text-base leading-7 text-[var(--gc-brown-deep)]">{pick.reason}</p>
+      <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
+        <span className="font-semibold text-[var(--gc-brown-deep)]">Size for a Golden. </span>
+        {pick.sizeForGolden}
+      </p>
+      {pick.safetyNote ? (
+        <p className="mt-3 rounded-xl border border-[var(--gc-line)] bg-[var(--gc-background)] px-3 py-2 text-sm leading-6 text-[var(--gc-brown-deep)]">
+          <span className="font-semibold">Note. </span>
+          {pick.safetyNote}
+        </p>
+      ) : null}
+      <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
+        {pick.rating} out of 5, {pick.reviewCount} reviews, as of{" "}
+        <time dateTime={amazonPicksLastChecked}>Dec 8, 2026</time>
+      </p>
+      <a
+        href={amazonProductUrl(pick.asin)}
+        rel={AMAZON_AFFILIATE_REL}
+        target="_blank"
+        className={`${buttonClass} mt-4 w-full no-underline sm:w-fit`}
+      >
+        View on Amazon
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </li>
+  );
+}
+
 export default function AmazonPicksPage() {
-  const picksInOrder = amazonPickCategories.flatMap((category) => amazonPicksInCategory(category.id));
+  const populated = amazonPickCategories.filter((category) => amazonPicksInCategory(category.id).length > 0);
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
@@ -40,19 +74,16 @@ export default function AmazonPicksPage() {
       <div className="mt-6">
         <PageIntro kicker="Golden Gear" title={AMAZON_PICKS_TITLE}>
           <p>
-            A checked list of products for a Golden’s household, grouped by what they are for. Each card names the item,
-            the size that fits a Golden, and why it is here. Prices and star ratings are not shown.
+            {amazonPicks.length} products checked on Amazon on{" "}
+            <time dateTime={amazonPicksLastChecked}>{formatIsoDate(amazonPicksLastChecked)}</time>, grouped by what a
+            Golden’s household uses them for. Each card has the size that fits a Golden, why it suits the breed, and a
+            note when the listing needs one.
           </p>
-          <p>Nothing is listed until that exact product has been checked. Categories with nothing checked yet are left off this page.</p>
-          <AmazonDisclosure />
           <p>
-            Last checked:{" "}
-            {amazonPicksLastChecked ? (
-              <time dateTime={amazonPicksLastChecked}>{formatIsoDate(amazonPicksLastChecked)}</time>
-            ) : (
-              "no products have been checked yet"
-            )}
+            Prices are not shown. A rating is the figure the product page showed on that date, not a live score. This is
+            not the short list of products we use at home. That list is still unwritten.
           </p>
+          <AmazonDisclosure />
           <p>
             <Link
               href="/gear"
@@ -64,40 +95,45 @@ export default function AmazonPicksPage() {
         </PageIntro>
       </div>
 
-      {amazonPickCategories.map((category) => {
+      <nav
+        aria-label="Product categories"
+        className="sticky top-0 z-20 -mx-4 mt-8 border-y border-[var(--gc-line)] bg-[var(--gc-background)]/95 px-4 py-3 backdrop-blur-sm sm:-mx-8 sm:px-8"
+      >
+        <ul className="flex gap-2 overflow-x-auto">
+          {populated.map((category) => (
+            <li key={category.id} className="shrink-0">
+              <a
+                href={`#amazon-${category.id}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-[var(--gc-line)] bg-white/80 px-4 text-sm font-semibold whitespace-nowrap text-[var(--gc-accent)] no-underline hover:border-[var(--gc-gold)]"
+              >
+                {category.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {populated.map((category) => {
         const picks = amazonPicksInCategory(category.id);
-        if (picks.length === 0) return null;
         const headingId = `amazon-${category.id}`;
         return (
-          <section key={category.id} aria-labelledby={headingId} className="mt-12">
+          <section key={category.id} aria-labelledby={headingId} className="mt-12 scroll-mt-24">
             <h2 id={headingId} className="text-2xl text-[var(--gc-brown-deep)] sm:text-3xl">
               {category.title}
             </h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">
+              {picks.length} {picks.length === 1 ? "product" : "products"}
+            </p>
+            <ul className="mt-4 grid gap-4 lg:grid-cols-2">
               {picks.map((pick) => (
-                <li key={pick.asin} className="flex flex-col rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5">
-                  <h3 className="text-xl text-[var(--gc-brown-deep)]">{pick.name}</h3>
-                  <p className="mt-2 text-sm font-semibold text-[var(--gc-brown-deep)]">
-                    Size for a Golden: {pick.sizeForGolden}
-                  </p>
-                  <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-soft)]">{pick.reason}</p>
-                  <a
-                    href={amazonProductUrl(pick.asin)}
-                    rel={AMAZON_AFFILIATE_REL}
-                    target="_blank"
-                    className={`${buttonClass} mt-4 w-fit no-underline`}
-                  >
-                    View on Amazon
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
+                <ProductCard key={`${pick.asin}-${pick.name}`} pick={pick} />
               ))}
             </ul>
           </section>
         );
       })}
 
-      <JsonLd data={amazonPicksItemList(picksInOrder)} />
+      <JsonLd data={amazonPicksItemList(amazonPicks)} />
     </article>
   );
 }

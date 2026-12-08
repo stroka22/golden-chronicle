@@ -18,7 +18,7 @@ const sections: Section[] = [
     paragraphs: [
       "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network.",
       "As an Amazon Associate I earn from qualifying purchases.",
-      "eBay links on this site open a search for a kind of item, such as a used crate, a breed book, or a photo frame. They are not links to one listing. A listing expires, and a search does not. Amazon links do the same kind of thing: they open a search for a kind of item, such as a front-clip harness or an enzyme cleaner, and the address carries our Associates tag. We may earn a commission if you buy something after using one of those links. The link is labelled where it appears. It does not name a price, a star rating, or a seller we prefer.",
+      "eBay links on this site open a search for a kind of item, such as a used crate, a breed book, or a photo frame. They are not links to one listing. A listing expires, and a search does not. Amazon links carry our Associates tag. Some open a search for a kind of item. Where the checked list has that item, the link opens that product. We may earn a commission if you buy something after using one of those links. The link is labelled where it appears. It does not name a price.",
       "The pet insurance guide links to insurers’ own public quote pages. Those buttons are labeled, and they are not affiliate links. If one is later replaced with an approved affiliate link, the guide will say so beside the button and this page will be updated. A commission will not decide what an article says, and it will not change a sourced figure.",
     ],
   },
@@ -33,14 +33,14 @@ const sections: Section[] = [
   {
     heading: "Where the Amazon links are",
     paragraphs: [
-      "Amazon search links appear only where a page already tells you to get that kind of item. Golden Gear searches for a slicker brush, an undercoat rake, a large crate, a large bed, and a life jacket. Memory Book Press searches for a frame, an album, and a memorial stone. Library articles, the life-stage guides, the training articles gathered in the Training hub, and the puppy guide add a search when the text names the thing: a crate, a baby gate, a brush, a nail grinder, a food puzzle, a chew, a long line, a front-clip harness, a life jacket, a ramp, a padded or supportive bed, an enzyme or pet-accident cleaner, and the other supplies those pages already list.",
-      "Best Amazon picks, at /gear/amazon-picks, is the page for a specific product. It stays empty until that product has been checked. It does not show a price or a star rating. The Training hub index does not add a product of its own. Chronicles do not carry Amazon links. The history chapters do not. The bloat article mentions a slow feeder only to say this site does not sell a bowl, and it has no shopping link.",
+      "Amazon links appear only where a page already tells you to get that kind of item. When Best Amazon picks has a checked product for that item, the link opens that product. Otherwise it opens a search. Memory Book Press still searches for a frame, an album, and a memorial stone, because those are not on the checked list. The same is true of a pin brush, nail clippers, a puppy harness, and the other items the list does not name.",
+      "Best Amazon picks, at /gear/amazon-picks, is the checked list. It was checked on Amazon on December 8, 2026. Each card has the size for a Golden, why it suits the breed, and a note when the listing needs one. It does not show a price. A rating on that page is the figure Amazon showed that day, printed with the date. The Training hub index does not add a product of its own. Chronicles do not carry Amazon links. The history chapters do not. The bloat article mentions a slow feeder only to say this site does not sell a bowl, and it has no shopping link.",
     ],
   },
   {
     heading: "In the future: labelled links",
     paragraphs: [
-      "Golden Chronicle may later name specific products we actually use. That gear list is not written yet, and it is not the same thing as an Amazon search. Any product link will be clearly labelled where it appears, and it will not show a price or a star rating.",
+      "Golden Chronicle may later name specific products we actually use at home. That gear list is not written yet, and it is not the same thing as this checked Amazon list. Any product link will be clearly labelled where it appears, and it will not show a price.",
     ],
   },
   {
@@ -75,7 +75,7 @@ const links: SiteLink[] = [
   {
     href: "/gear/amazon-picks",
     label: "Best Amazon picks",
-    description: "Specific products, after each one is checked. Empty until then. No prices or star ratings.",
+    description: "Products checked on Amazon on December 8, 2026. No prices. Ratings are the figures from that day.",
   },
   {
     href: "/history",

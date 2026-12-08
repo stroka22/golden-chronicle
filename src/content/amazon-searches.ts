@@ -3,15 +3,154 @@ import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import type { AmazonSectionPlacement } from "@/components/amazon-shop";
-import { amazonSearchUrl, type AmazonSearch } from "@/lib/amazon";
+import { amazonPicks } from "@/data/amazon-picks";
+import { amazonOfferUrl, amazonProductUrl, type AmazonSearch } from "@/lib/amazon";
 
 /**
- * Amazon search links for pages that already recommend a kind of item.
- * Keywords are the thing the page names. They are not a brand, a price, or an ASIN.
+ * Amazon links for pages that already recommend a kind of item.
+ * A row keeps a search unless `checkedProduct` names one product on the
+ * December 8, 2026 list that the search was for.
  */
 
+const checkedProduct: Record<string, { asin: string; note: string }> = {
+  "dog slicker brush": {
+    asin: "B000YIWVA0",
+    note: "Checked product: Coastal Pet Safari self-cleaning slicker brush, Large. We have not used it on a Golden.",
+  },
+  "dog undercoat rake": {
+    asin: "B07P2N8HQH",
+    note: "Checked product: Maxpower Planet undercoat rake, Large. Use it gently, on the body only.",
+  },
+  "large dog crate": {
+    asin: "B000QFT1RC",
+    note: "Checked product: MidWest 42-inch iCrate, for about 71–90 lb. Measure your dog. A borrowed crate of the right size is fine.",
+  },
+  "large dog crate with divider": {
+    asin: "B09G4MP29H",
+    note: "Checked product: Amazon Basics 42-inch crate with a divider. Measure your dog.",
+  },
+  "puppy dog crate": {
+    asin: "B09G4MP29H",
+    note: "Checked product: Amazon Basics 42-inch crate with a divider, so the space can start small. It is a bedroom, not a punishment.",
+  },
+  "large dog bed": {
+    asin: "B0BDLGZCTY",
+    note: "Checked product: EHEYCIGA XL bed, 44 by 32 inches. “Orthopedic” on the listing is a marketing word, not a medical one.",
+  },
+  "large padded dog bed": {
+    asin: "B0BDLGZCTY",
+    note: "Checked product: EHEYCIGA XL bed, 44 by 32 inches. “Orthopedic” on the listing is a marketing word, not a medical one.",
+  },
+  "large supportive dog bed": {
+    asin: "B0BDLGZCTY",
+    note: "Checked product: EHEYCIGA XL bed, 44 by 32 inches, low enough for many seniors to step onto. “Orthopedic” on the listing is a marketing word.",
+  },
+  "large dog bed low bolster": {
+    asin: "B0BDLGZCTY",
+    note: "Checked product: EHEYCIGA XL bed, 44 by 32 inches. The listing does not promise a low bolster.",
+  },
+  "dog life jacket large breed": {
+    asin: "B0081XIK4Q",
+    note: "Checked product: Outward Hound Granby life jacket, Large (chest 28–32 in). Use XL if the chest is 33–44 in, and watch the dog in the water.",
+  },
+  "front clip dog harness large breed": {
+    asin: "B00074L4W2",
+    note: "Checked product: PetSafe Easy Walk harness, Large, a front-clip harness. Measure the chest. It does not teach the walk.",
+  },
+  "large dog harness": {
+    asin: "B01M8JT6FT",
+    note: "Checked product: rabbitgoo no-pull harness, Large, with a front clip and a back clip. Measure the chest.",
+  },
+  "6 foot dog leash": {
+    asin: "B099WM7ZT7",
+    note: "Checked product: Taglory 6-foot rope leash. Not a retractable leash.",
+  },
+  "large dog leash": {
+    asin: "B099WM7ZT7",
+    note: "Checked product: Taglory 6-foot rope leash, for a grown dog rather than a puppy lead.",
+  },
+  "dog leash": {
+    asin: "B099WM7ZT7",
+    note: "Checked product: Taglory 6-foot rope leash.",
+  },
+  "dog chew toy large breed": {
+    asin: "B0002DHNZA",
+    note: "Checked product: KONG Extreme, X-Large. Supervise, and replace it when chunks break off.",
+  },
+  "dog chew toy": {
+    asin: "B0002DHNZA",
+    note: "Checked product: KONG Extreme, X-Large. Supervise, and replace it when chunks break off.",
+  },
+  "long lasting dog chew": {
+    asin: "B07NLD18RW",
+    note: "Checked product: Natural Farm 6-inch bully sticks. They are calorie-dense. Supervise, and take away the last small piece.",
+  },
+  "dog tug toy": {
+    asin: "B0017JDGZO",
+    note: "Checked product: Mammoth 25-inch rope tug. Tug only while you are watching, and throw it away when it frays.",
+  },
+  "dog food puzzle toy": {
+    asin: "B0711Y9XTF",
+    note: "Checked product: Outward Hound Nina Ottosson Dog Brick. Supervise, and remove pieces if your dog chews them.",
+  },
+  "dog nail grinder": {
+    asin: "B07W85ZPL1",
+    note: "Checked product: Casfuy 2-speed nail grinder. Introduce it slowly, with treats.",
+  },
+  "dog shampoo": {
+    asin: "B005CUTWDE",
+    note: "Checked product: Wahl Dry Skin & Itch Relief shampoo, 24 oz. It is not a medicine. Ask your vet about itchy skin.",
+  },
+  "enzyme cleaner for dog urine": {
+    asin: "B071W6CQ7S",
+    note: "Checked product: Nature’s Miracle enzymatic stain and odor remover, 32 oz. Test a hidden spot first.",
+  },
+  "pet accident cleaner": {
+    asin: "B071W6CQ7S",
+    note: "Checked product: Nature’s Miracle enzymatic stain and odor remover, 32 oz. Test a hidden spot first.",
+  },
+  "dog baby gate": {
+    asin: "B001OC5UNA",
+    note: "Checked product: Regalo 36-inch extra-tall gate. For stairs, use a gate that is bolted to the wall.",
+  },
+  "dog stair gate": {
+    asin: "B001OC5UNA",
+    note: "Checked product: Regalo 36-inch extra-tall gate. For stairs, use a gate that is bolted to the wall.",
+  },
+  "long line dog leash": {
+    asin: "B072MNCJ8K",
+    note: "Checked product: Hi Kiss 30-foot training leash. Use it with a harness, not a collar.",
+  },
+  "collapsible dog bowl": {
+    asin: "B07VLYKS43",
+    note: "Checked product: large collapsible dog bowl, two-pack.",
+  },
+  "large dog car ramp": {
+    asin: "B0016HPTFW",
+    note: "Checked product: PetSafe Happy Ride telescoping ramp, extra long.",
+  },
+  "dog ramp for seniors": {
+    asin: "B0016HPTFW",
+    note: "Checked product: PetSafe Happy Ride telescoping ramp, extra long.",
+  },
+  "non slip rug runner": {
+    asin: "B0D89V1RX1",
+    note: "Checked product: a 2-by-6-foot washable runner with a non-slip backing. It is not made as a dog product.",
+  },
+  "soft dog training treats": {
+    asin: "B000H0ZJIG",
+    note: "Checked product: Zuke’s Mini Naturals, peanut butter, 16 oz. Count them in the day’s food.",
+  },
+  "dog treat pouch": {
+    asin: "B0CQQF67P1",
+    note: "Checked product: heouvo 1.67-cup magnetic treat pouch.",
+  },
+};
+
 function search(id: string, keywords: string, label: string, note: string): AmazonSearch {
-  return { id, keywords, label, note };
+  const product = checkedProduct[keywords];
+  if (!product) return { id, keywords, label, note };
+  return { id, keywords, label, note: product.note, asin: product.asin };
 }
 
 function block(section: string, searches: AmazonSearch[]): AmazonSectionPlacement {
@@ -616,7 +755,7 @@ export function amazonLinkInventory() {
         section: section.section || null,
         label: item.label,
         keywords: item.keywords,
-        href: amazonSearchUrl(item.keywords),
+        href: amazonOfferUrl(item),
       })),
     ),
   }));
@@ -667,11 +806,18 @@ for (const page of amazonPages) {
       if (ids.has(item.id)) throw new Error(`Duplicate Amazon search id: ${item.id}`);
       ids.add(item.id);
       if (!item.label.trim() || !item.note.trim()) throw new Error(`Amazon search ${item.id} needs a label and a note.`);
-      const href = amazonSearchUrl(item.keywords);
+      const href = amazonOfferUrl(item);
       const url = new URL(href);
-      if (url.searchParams.get("tag") !== "goldenchronic-20" || url.hostname !== "www.amazon.com" || url.pathname !== "/s") {
+      const tagged = url.searchParams.get("tag") === "goldenchronic-20" && url.hostname === "www.amazon.com";
+      const searchOk = !item.asin && url.pathname === "/s";
+      const productOk = Boolean(item.asin) && url.pathname === `/dp/${item.asin}`;
+      if (!tagged || (!searchOk && !productOk)) {
         throw new Error(`Malformed Amazon URL for ${item.id}: ${href}`);
       }
+      if (item.asin && !amazonPicks.some((pick) => pick.asin === item.asin)) {
+        throw new Error(`Amazon link ${item.id} uses an ASIN that is not on the checked list: ${item.asin}`);
+      }
+      if (item.asin) amazonProductUrl(item.asin);
     }
   }
 }

@@ -107,7 +107,7 @@ const aboutLinks = [
   linkLine(
     "Affiliate disclosure",
     "/affiliate-disclosure",
-    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Amazon search links, tagged goldenchronic-20, appear where a page already recommends that kind of item. Best Amazon picks (/gear/amazon-picks) names a specific product only after it is checked and shows no price or star rating. As an Amazon Associate I earn from qualifying purchases. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
+    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Amazon links, tagged goldenchronic-20, appear where a page already recommends that kind of item. Best Amazon picks (/gear/amazon-picks) lists products checked on December 8, 2026, with no prices. A rating there is the figure from that date. As an Amazon Associate I earn from qualifying purchases. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
   ),
   linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
   linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),

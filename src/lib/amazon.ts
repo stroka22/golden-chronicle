@@ -25,10 +25,12 @@ const ASIN = /^[A-Z0-9]{10}$/;
 export type AmazonSearch = {
   /** Stable id, unique across the site. Not sent to Amazon. */
   id: string;
-  /** Search keywords. A results page, never an invented product. */
+  /** Search keywords. Used when this row has no checked ASIN. */
   keywords: string;
   label: string;
   note: string;
+  /** Set only when this row points at a product on the checked list. */
+  asin?: string;
 };
 
 export type AmazonPickFields = {
@@ -83,8 +85,13 @@ export function isWellFormedAmazonSearchUrl(href: string, keywords: string): boo
   );
 }
 
+/** A checked product when `asin` is set. Otherwise a search. */
+export function amazonOfferUrl(item: Pick<AmazonSearch, "keywords" | "asin">): string {
+  return item.asin ? amazonProductUrl(item.asin) : amazonSearchUrl(item.keywords);
+}
+
 /** ItemList of Product nodes. No offers, prices, or ratings. */
-export function amazonPicksItemList(picks: readonly AmazonPickFields[]) {
+export function amazonPicksItemList(picks: readonly (AmazonPickFields & { safetyNote?: string })[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -97,7 +104,9 @@ export function amazonPicksItemList(picks: readonly AmazonPickFields[]) {
       item: {
         "@type": "Product",
         name: pick.name,
-        description: `Size for a Golden: ${pick.sizeForGolden}. ${pick.reason}`,
+        description: [`Size for a Golden: ${pick.sizeForGolden}. ${pick.reason}`, pick.safetyNote]
+          .filter(Boolean)
+          .join(" "),
         url: amazonProductUrl(pick.asin),
       },
     })),

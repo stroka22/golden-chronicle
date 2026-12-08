@@ -4,7 +4,7 @@ import {
   AMAZON_ASSOCIATE_DISCLOSURE,
   AMAZON_AFFILIATE_REL,
   AMAZON_PICKS_PATH,
-  amazonSearchUrl,
+  amazonOfferUrl,
   type AmazonSearch,
 } from "@/lib/amazon";
 
@@ -59,12 +59,12 @@ export function AmazonShopBox({
               <span className="mt-0.5 block text-sm leading-6 text-[var(--gc-brown-soft)]">{search.note}</span>
             </span>
             <a
-              href={amazonSearchUrl(search.keywords)}
+              href={amazonOfferUrl(search)}
               rel={AMAZON_AFFILIATE_REL}
               target="_blank"
               className={`inline-flex min-h-11 shrink-0 items-center text-sm ${textLinkClass}`}
             >
-              Shop on Amazon
+              {search.asin ? "View on Amazon" : "Shop on Amazon"}
               <span className="sr-only">
                 {" "}
                 for {search.label} (opens in a new tab)
@@ -78,7 +78,7 @@ export function AmazonShopBox({
           <Link href={AMAZON_PICKS_PATH} className={textLinkClass}>
             Best Amazon picks for Golden Retrievers
           </Link>{" "}
-          names a specific product only after it has been checked.
+          is the checked list, with the size for a Golden and any safety note.
         </p>
       ) : null}
     </aside>
