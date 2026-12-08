@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 352 are published. 62 are planned.
+This map holds **414** topics across 18 clusters. 370 are published. 44 are planned.
 
 ## Batch 2
 
@@ -50,7 +50,9 @@ The history and everyday-question shelf is published as well: Tweedmouth, the ye
 
 The remaining owner-question shelf is published as well: feeding after surgery, tear stains, dewclaws, a memory Chronicle, co-ownership, bonded pairs, training and grooming costs without a price, tracking, trick titles, conformation for pet owners, search and rescue, Chessie and Great Pyrenees comparisons, Nous, the national specialty, and how a Canadian or UK search differs from a U.S. CARE list.
 
-State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
+The first state shelf is published as library pages, not as new directory routes: Alabama through Kansas, plus famous sporting Goldens and Goldens in popular culture. Each state page names only groups and clubs already stored in the December 2026 rescue directory and breeder guide. It does not add a rescue that is not there.
+
+State-by-state rescue hubs that are still planned should keep using that same directory. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
@@ -476,7 +478,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Famous Goldens and history
 
-19 topics. 17 published.
+19 topics. 19 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -493,8 +495,8 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | AKC recognition of the Golden Retriever | `/library/akc-recognition` | Informational | P2 | Published |
 | Liberty, President Ford's Golden | `/library/liberty-the-white-house-golden` | Informational | P2 | Published |
 | Guide dogs and the breed's working history | `/library/guide-dogs` | Informational | P2 | Published |
-| Famous Goldens in sport | `/library/famous-sporting-goldens` | Informational | P3 | Planned |
-| Famous Goldens in popular culture | `/library/goldens-in-popular-culture` | Informational | P3 | Planned |
+| Famous Goldens in sport | `/library/famous-sporting-goldens` | Informational | P3 | Published |
+| Famous Goldens in popular culture | `/library/goldens-in-popular-culture` | Informational | P3 | Published |
 | The Golden Retriever Foundation | `/library/golden-retriever-foundation` | Informational | P2 | Published |
 | Morris Animal Foundation Lifetime Study, a reader's guide | `/library/lifetime-study-guide` | Informational | P1 | Published |
 | Breed clubs and what a parent club does | `/library/what-a-parent-club-does` | Informational | P2 | Published |
@@ -529,26 +531,26 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### State and region resources
 
-62 topics. 2 published.
+62 topics. 18 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
-| Golden Retriever rescues and clubs in Alabama | `/directory/alabama` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Alaska | `/directory/alaska` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Arizona | `/directory/arizona` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Arkansas | `/directory/arkansas` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in California | `/directory/california` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Colorado | `/directory/colorado` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Connecticut | `/directory/connecticut` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Delaware | `/directory/delaware` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Florida | `/directory/florida` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Georgia | `/directory/georgia` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Hawaii | `/directory/hawaii` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Idaho | `/directory/idaho` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Illinois | `/directory/illinois` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Indiana | `/directory/indiana` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Iowa | `/directory/iowa` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Kansas | `/directory/kansas` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Alabama | `/library/alabama-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Alaska | `/library/alaska-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Arizona | `/library/arizona-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Arkansas | `/library/arkansas-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in California | `/library/california-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Colorado | `/library/colorado-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Connecticut | `/library/connecticut-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Delaware | `/library/delaware-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Florida | `/library/florida-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Georgia | `/library/georgia-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Hawaii | `/library/hawaii-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Idaho | `/library/idaho-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Illinois | `/library/illinois-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Indiana | `/library/indiana-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Iowa | `/library/iowa-rescues` | Local | P2 | Published |
+| Golden Retriever rescues and clubs in Kansas | `/library/kansas-rescues` | Local | P2 | Published |
 | Golden Retriever rescues and clubs in Kentucky | `/directory/kentucky` | Local | P2 | Planned |
 | Golden Retriever rescues and clubs in Louisiana | `/directory/louisiana` | Local | P2 | Planned |
 | Golden Retriever rescues and clubs in Maine | `/directory/maine` | Local | P2 | Planned |

@@ -299,6 +299,24 @@ import { tearStains } from "@/content/site-library/tear-stains";
 import { tracking } from "@/content/site-library/tracking";
 import { trainingCosts } from "@/content/site-library/training-costs";
 import { trickTitles } from "@/content/site-library/trick-titles";
+import { alabamaRescues } from "@/content/site-library/alabama-rescues";
+import { alaskaRescues } from "@/content/site-library/alaska-rescues";
+import { arizonaRescues } from "@/content/site-library/arizona-rescues";
+import { arkansasRescues } from "@/content/site-library/arkansas-rescues";
+import { californiaRescues } from "@/content/site-library/california-rescues";
+import { coloradoRescues } from "@/content/site-library/colorado-rescues";
+import { connecticutRescues } from "@/content/site-library/connecticut-rescues";
+import { delawareRescues } from "@/content/site-library/delaware-rescues";
+import { famousSportingGoldens } from "@/content/site-library/famous-sporting-goldens";
+import { floridaRescues } from "@/content/site-library/florida-rescues";
+import { georgiaRescues } from "@/content/site-library/georgia-rescues";
+import { goldensInPopularCulture } from "@/content/site-library/goldens-in-popular-culture";
+import { hawaiiRescues } from "@/content/site-library/hawaii-rescues";
+import { idahoRescues } from "@/content/site-library/idaho-rescues";
+import { illinoisRescues } from "@/content/site-library/illinois-rescues";
+import { indianaRescues } from "@/content/site-library/indiana-rescues";
+import { iowaRescues } from "@/content/site-library/iowa-rescues";
+import { kansasRescues } from "@/content/site-library/kansas-rescues";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -309,6 +327,8 @@ export const libraryArticles: LibraryArticle[] = [
   whatAParentClubDoes,
   lordTweedmouth,
   nous,
+  famousSportingGoldens,
+  goldensInPopularCulture,
   nationalSpecialty,
   yellowRetrieverInBritain,
   akcRecognition,
@@ -334,6 +354,22 @@ export const libraryArticles: LibraryArticle[] = [
   whyGoldensEnterRescue,
   fosteringAGolden,
   grcaCare,
+  alabamaRescues,
+  alaskaRescues,
+  arizonaRescues,
+  arkansasRescues,
+  californiaRescues,
+  coloradoRescues,
+  connecticutRescues,
+  delawareRescues,
+  floridaRescues,
+  georgiaRescues,
+  hawaiiRescues,
+  idahoRescues,
+  illinoisRescues,
+  indianaRescues,
+  iowaRescues,
+  kansasRescues,
   findingAGoldenInCanada,
   findingAGoldenInTheUk,
   adoptingASenior,
