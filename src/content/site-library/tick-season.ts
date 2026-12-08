@@ -61,6 +61,8 @@ export const tickSeason: LibraryArticle = {
       links: [
         { href: "/library/exercise-needs", label: "Exercise needs through a Golden’s life" },
         { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
+        { href: "/library/heartworm", label: "Heartworm disease" },
+        { href: "/library/flea-and-tick-prevention", label: "Flea and tick prevention" },
       ],
     },
     {

@@ -70,5 +70,10 @@ export const exerciseWhileGrowing: Article = {
       label: "Fetch, shoulders, and repetition",
       description: "Why a Golden will chase a ball longer than the joints can afford, and how to keep the throws short.",
     },
+    {
+      href: "/library/puppy-limping",
+      label: "Limping in a Golden puppy",
+      description: "Why a limp in a growing Golden is an exam, and why jogging is not the treatment.",
+    },
   ],
 };

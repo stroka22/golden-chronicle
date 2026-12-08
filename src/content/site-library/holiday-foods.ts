@@ -71,6 +71,7 @@ export const holidayFoods: LibraryArticle = {
       ],
       links: [
         { href: "/library/winter-paws", label: "Winter paws, salt, and ice melt" },
+        { href: "/library/common-poisons", label: "Chocolate, xylitol, and other poisons" },
       ],
     },
   ],

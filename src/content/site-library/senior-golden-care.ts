@@ -31,6 +31,10 @@ export const seniorGoldenCare: LibraryArticle = {
         "Arthritis is common in older dogs, and hip and elbow disease, described by the Orthopedic Foundation for Animals and discussed in the health article, can show up as stiffness long after puppyhood. Dogs rarely cry. They hesitate at the stairs, slip on the kitchen floor, lag on walks, lick a joint, or stop jumping into the car. They may seem “grumpy” when touched along the spine or the hips. Those are pain behaviors until a veterinarian says otherwise.",
         "Practical help, once your vet agrees it fits this dog, often includes a leaner body if extra weight is loading the joints, shorter and more frequent walks, rugs on slick floors, a ramp for the car or the porch, and a raised food bowl only if it actually helps this dog’s posture. Do not start pain medication, including human pain medication, on your own. Several human drugs are dangerous to dogs. Ask what signs mean the dose or the diagnosis needs another look: vomiting, a change in drinking, or a dog who is suddenly much quieter. Veterinary rehabilitation, acupuncture, or a joint supplement may be offered. Ask what evidence your clinic is using and how you will know if it is helping. “More pills” is not a plan. A comfortable walk to the mailbox might be.",
       ],
+      links: [
+        { href: "/library/arthritis", label: "Arthritis in dogs" },
+        { href: "/library/pain-signs", label: "Pain signs owners miss" },
+      ],
     },
     {
       heading: "The body under the coat",
@@ -44,6 +48,7 @@ export const seniorGoldenCare: LibraryArticle = {
           href: "/library/house-training-an-adult",
           label: "House training an adult rescue Golden",
         },
+        { href: "/library/lumps-and-bumps", label: "Lumps and bumps: when to see a vet" },
       ],
     },
     {

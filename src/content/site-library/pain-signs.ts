@@ -76,6 +76,7 @@ export const painSigns: LibraryArticle = {
       ],
       links: [
         { href: "/library/common-health-issues", label: "Common health issues in Golden Retrievers" },
+        { href: "/library/arthritis", label: "Arthritis in dogs" },
       ],
     },
   ],

@@ -434,6 +434,11 @@ export const librarySources = {
     publisher: "Companion Animal Parasite Council",
     url: "https://capcvet.org/guidelines/ticks",
   },
+  capcFleas: {
+    title: "Fleas",
+    publisher: "Companion Animal Parasite Council",
+    url: "https://capcvet.org/guidelines/fleas/",
+  },
   vcaNoise: {
     title: "Treating Fear of Storms and Fireworks in Dogs",
     publisher: "VCA Animal Hospitals",
@@ -628,5 +633,50 @@ export const librarySources = {
     title: "Why AAHA Accreditation Matters",
     publisher: aaha,
     url: "https://www.aaha.org/for-pet-parents/why-accreditation-matters/",
+  },
+  akcDoubleCoat: {
+    title: "Double-Coated Dog Breeds: Care, Grooming, and Shedding",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/grooming/double-coated-dog-breeds/",
+  },
+  akcShave: {
+    title: "Should You Shave Your Dog in the Summer?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/is-it-ok-to-shave-your-dog/",
+  },
+  acvsBone: {
+    title: "Bone Tumors in Cats and Dogs",
+    publisher: "American College of Veterinary Surgeons",
+    url: "https://www.acvs.org/small-animal/bone-tumors-in-cats-and-dogs/",
+  },
+  acvsMast: {
+    title: "Mast Cell Tumors",
+    publisher: "American College of Veterinary Surgeons",
+    url: "https://www.acvs.org/small-animal/mast-cell-tumors/",
+  },
+  acvsCcl: {
+    title: "Cranial Cruciate Ligament Disease",
+    publisher: "American College of Veterinary Surgeons",
+    url: "https://www.acvs.org/small-animal/cranial-cruciate-ligament-disease/",
+  },
+  ahsHeartworm: {
+    title: "Heartworm Prevention for Dogs",
+    publisher: "American Heartworm Society",
+    url: "https://www.heartwormsociety.org/pet-owner-resources/heartworm-prevention-for-dogs",
+  },
+  akcHotSpots: {
+    title: "Hot Spots on Dogs: Signs, Treatment, and Prevention",
+    publisher: akc,
+    url: "https://www.akc.org/content/health/articles/treating-and-preventing-hot-spots-on-dogs/",
+  },
+  akcEpilepsy: {
+    title: "Epilepsy in Dogs: Causes, Diagnosis and Treatment",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/epilepsy-in-dogs/",
+  },
+  wsavaBcs: {
+    title: "Body Condition Score chart for dogs",
+    publisher: "World Small Animal Veterinary Association",
+    url: "https://wsava.org/wp-content/uploads/2025/06/WSAVA_BCSCat_BCSDog_Nutrition_250612.pdf",
   },
 } as const satisfies Record<string, Source>;
