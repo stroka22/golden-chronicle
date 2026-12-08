@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { keepSearchHit, queryTokens, tidyExcerpt } from "@/lib/search-match";
+import { keepSearchHit, queryTokens, snippetFrom } from "@/lib/search-match";
 
 type PagefindResultData = {
   url: string;
@@ -35,8 +35,6 @@ function SearchIcon() {
   );
 }
 
-const searchPlaceholder = "Search 340+ guides";
-
 const popularHubs = [
   { href: "/get-a-golden", label: "Get a Golden" },
   { href: "/knowledge", label: "Life Stages" },
@@ -47,7 +45,7 @@ const popularHubs = [
 ];
 
 function Excerpt({ excerpt }: { excerpt: string }) {
-  const plain = tidyExcerpt(excerpt).replace(/<(?!\/?mark\b)[^>]*>/gi, "");
+  const plain = excerpt.replace(/<(?!\/?mark\b)[^>]*>/gi, "");
   const nodes: ReactNode[] = [];
   const pattern = /<mark>(.*?)<\/mark>/gi;
   let last = 0;
@@ -137,7 +135,11 @@ function useGuideSearch(query: string) {
           kept.slice(0, resultLimit).map((item) => ({
             url: item.data.url,
             title: item.data.meta?.title || item.data.url,
-            excerpt: tidyExcerpt(item.data.excerpt),
+            excerpt: snippetFrom(
+              item.data.meta?.title || "",
+              item.data.content || item.data.excerpt.replace(/<\/?mark>/gi, ""),
+              trimmed,
+            ),
           })),
         );
         setState("ready");
@@ -213,10 +215,12 @@ function ResultList({ hits, state, query, onNavigate }: { hits: Hit[]; state: st
 
 export function SiteSearch({
   variant,
+  guideCount,
   open = false,
   onClose,
 }: {
   variant: "dialog" | "inline";
+  guideCount: number;
   open?: boolean;
   onClose?: () => void;
 }) {
@@ -264,7 +268,7 @@ export function SiteSearch({
           onChange={(event) => setQuery(event.target.value)}
           type="search"
           enterKeyHint="search"
-          placeholder={searchPlaceholder}
+          placeholder={`Search ${guideCount} guides`}
           aria-controls={listId}
           className="search-field min-h-11 w-full bg-transparent text-base text-[var(--gc-brown-deep)]"
         />
@@ -273,7 +277,7 @@ export function SiteSearch({
   );
 
   const results = (
-    <div id={listId} aria-live="polite" className="mt-3 max-h-[50vh] overflow-y-auto pb-2">
+    <div id={listId} aria-live="polite" className="mt-3 min-h-0 flex-1 overflow-y-auto pb-2 xl:max-h-[50vh] xl:flex-none">
       <ResultList hits={hits} state={state} query={query} onNavigate={onClose} />
     </div>
   );
@@ -290,31 +294,29 @@ export function SiteSearch({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-x-hidden bg-[rgba(20,48,71,0.45)] px-4 py-6 xl:py-24">
-      <button type="button" aria-label="Close search" className="absolute inset-0 cursor-default" onClick={onClose} />
+    <div className="fixed inset-0 z-50 flex overflow-x-hidden bg-[var(--gc-surface)] xl:items-start xl:justify-center xl:bg-[rgba(20,48,71,0.45)] xl:px-4 xl:py-24">
+      <button type="button" aria-label="Close search" className="absolute inset-0 hidden cursor-default xl:block" onClick={onClose} />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 w-full max-w-xl overflow-x-hidden rounded-2xl border border-[var(--gc-line)] bg-[var(--gc-surface)] p-4 shadow-[0_18px_40px_rgba(59,42,26,0.18)]"
+        className="relative z-10 flex h-dvh w-full flex-col overflow-x-hidden bg-[var(--gc-surface)] px-4 py-3 xl:h-auto xl:max-h-[80vh] xl:max-w-xl xl:rounded-2xl xl:border xl:border-[var(--gc-line)] xl:p-4 xl:shadow-[0_18px_40px_rgba(59,42,26,0.18)]"
       >
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex h-16 shrink-0 items-center justify-between gap-3 xl:h-auto">
           <h2 id={titleId} className="font-serif text-2xl text-[var(--gc-brown-deep)]">
             Search
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-[var(--gc-accent)]"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold text-[var(--gc-accent)]"
           >
             Close
           </button>
         </div>
-        <div className="mt-3">
-          {field}
-          {results}
-        </div>
+        {field}
+        {results}
       </div>
     </div>
   );

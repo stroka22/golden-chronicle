@@ -77,7 +77,7 @@ export default function PuppiesPage() {
       <section
         id="checklist"
         aria-labelledby="checklist-heading"
-        className="mt-16 scroll-mt-6 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 sm:p-10 print:mt-0 print:rounded-none print:border-0 print:bg-transparent print:p-0"
+        className="mt-16 scroll-mt-24 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 sm:p-10 print:mt-0 print:rounded-none print:border-0 print:bg-transparent print:p-0"
       >
         <p className={kickerClass}>Golden Chronicle · The Puppy Guide</p>
         <h2 id="checklist-heading" className="mt-2 text-3xl">

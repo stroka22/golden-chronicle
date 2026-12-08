@@ -35,7 +35,9 @@ export function Breadcrumbs({ items, currentPath }: { items: Crumb[]; currentPat
             {item.href ? (
               <Link
                 href={item.href}
-                className="inline-flex min-h-11 items-center text-[var(--gc-accent)] underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center text-[var(--gc-accent)] underline-offset-4 hover:underline ${
+                  item.href === "/" ? "min-w-11 px-3" : ""
+                }`}
               >
                 {item.label}
               </Link>

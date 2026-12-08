@@ -146,7 +146,7 @@ export function TrainingHub({ embedded = false }: { embedded?: boolean }) {
         <p id="training-browse-label" className={kickerClass}>
           Browse
         </p>
-        <div className="sticky top-0 z-20 -mx-4 mt-3 border-y border-[var(--gc-line)] bg-[rgba(252,247,238,0.96)] px-4 py-3 sm:-mx-8 sm:px-8">
+        <div className="sticky top-16 z-20 -mx-4 mt-3 border-y border-[var(--gc-line)] bg-[rgba(252,247,238,0.96)] px-4 py-3 sm:-mx-8 sm:px-8">
           <fieldset>
             <legend className="sr-only">Browse by age or by problem</legend>
             <div className="grid grid-cols-2 gap-1 rounded-full border border-[var(--gc-line)] bg-white/80 p-1">

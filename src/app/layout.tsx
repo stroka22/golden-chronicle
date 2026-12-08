@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { AffiliateVerificationTags } from "@/lib/affiliate-verifications";
 import { siteConfig } from "@/lib/config";
+import { publishedGuideCount } from "@/content/guides";
 import { getSession } from "@/lib/data";
 import { gaMeasurementId, publicToken } from "@/lib/public-tokens";
 import "./globals.css";
@@ -91,7 +92,7 @@ export default async function RootLayout({
         >
           Skip to content
         </a>
-        <SiteHeader signedIn={signedIn} />
+        <SiteHeader signedIn={signedIn} guideCount={publishedGuideCount()} />
         <main id="main">{children}</main>
         <SiteFooter />
         <BackToTop />

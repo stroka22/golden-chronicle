@@ -89,7 +89,7 @@ export function SectionHub({ sectionId }: { sectionId: SectionId }) {
         const shown = split ? items.slice(0, 6) : items;
         const allHref = group.home ?? `${section.href}/${group.id}`;
         return (
-          <section key={group.id} id={group.id} aria-labelledby={`${section.id}-${group.id}-heading`} className="mt-14 scroll-mt-6">
+          <section key={group.id} id={group.id} aria-labelledby={`${section.id}-${group.id}-heading`} className="mt-14 scroll-mt-24">
             <h2 id={`${section.id}-${group.id}-heading`} className="text-3xl">
               {group.label}
             </h2>

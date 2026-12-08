@@ -26,38 +26,72 @@ export function keepSearchHit(query: string, title: string, body: string, score:
   return true;
 }
 
-function startsSentence(text: string) {
-  return /^[A-Z0-9“"‘]/.test(text.trim());
+function stripMarks(value: string) {
+  return value.replace(/<\/?mark>/gi, "");
+}
+
+function normalizeSpace(value: string) {
+  return value.replace(/\s+/g, " ").trim();
+}
+
+/** Drop a repeated title or H1 from the front so the snippet opens on the description. */
+export function stripLeadingTitle(text: string, title: string) {
+  let rest = normalizeSpace(stripMarks(text));
+  const target = normalizeSpace(stripMarks(title));
+  if (!target) return rest;
+  const lowerTitle = target.toLowerCase();
+  while (rest.toLowerCase().startsWith(lowerTitle)) {
+    rest = rest.slice(target.length).replace(/^[\s.:,;–—-]+/, "").trim();
+  }
+  return rest;
+}
+
+function splitSentences(text: string) {
+  const sentences: string[] = [];
+  let start = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char !== "." && char !== "!" && char !== "?") continue;
+    if (char === "." && /\d/.test(text[index - 1] ?? "") && /\d/.test(text[index + 1] ?? "")) continue;
+    let end = index + 1;
+    if (/["”']/.test(text[end] ?? "")) end += 1;
+    const gap = /^\s+/.exec(text.slice(end));
+    const next = text[end + (gap?.[0].length ?? 0)];
+    if (next && !/[A-Z0-9“"‘]/.test(next)) continue;
+    const sentence = text.slice(start, end).trim();
+    if (sentence) sentences.push(sentence);
+    start = end + (gap?.[0].length ?? 0);
+    index = Math.max(start - 1, index);
+  }
+  const tail = text.slice(start).trim();
+  if (tail) sentences.push(tail);
+  return sentences;
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function markTokens(sentence: string, query: string) {
+  const tokens = queryTokens(query);
+  if (tokens.length === 0) return sentence;
+  const pattern = new RegExp(`\\b(?:${tokens.map(escapeRegExp).join("|")})[a-z0-9]*`, "gi");
+  return sentence.replace(pattern, (word) => `<mark>${word}</mark>`);
 }
 
 /**
- * Start the snippet at a sentence boundary when one is already in the excerpt.
- * Otherwise start at the matched term and lead with an ellipsis.
+ * A snippet starts at a sentence boundary: the sentence that contains the
+ * match, plus the next sentence when the match is only a short subheading.
+ * A leading title or H1 is removed first. No leading ellipsis.
  */
-export function tidyExcerpt(excerpt: string) {
-  const clean = excerpt.replace(/<(?!\/?mark\b)[^>]*>/gi, "").replace(/\s+/g, " ").trim();
-  if (!clean) return "";
-  const markAt = clean.search(/<mark\b/i);
-  if (markAt < 0) {
-    return startsSentence(clean) ? clean : `… ${clean.replace(/^[^A-Za-z0-9“"‘]+/, "")}`;
-  }
-  const before = clean.slice(0, markAt);
-  const plainBefore = before.replace(/<\/?mark>/gi, "");
-  if (!plainBefore.trim()) {
-    const marked = clean.slice(markAt).replace(/^<mark[^>]*>/i, "");
-    const word = marked.replace(/<\/mark>.*/i, "");
-    return startsSentence(word) ? clean.slice(markAt).trim() : `… ${clean.slice(markAt).trim()}`;
-  }
-  if (/[.!?]["”']?\s*$/.test(plainBefore)) return clean.slice(markAt).trim();
-  const boundary = /[.!?]["”']?\s+(?=[A-Z0-9“"‘])/g;
-  let cut = -1;
-  let match: RegExpExecArray | null;
-  while ((match = boundary.exec(plainBefore))) cut = match.index + match[0].length;
-  if (cut >= 0) {
-    const start = plainBefore.slice(cut).trim();
-    const at = start ? clean.indexOf(start.slice(0, Math.min(24, start.length))) : -1;
-    if (at >= 0) return clean.slice(at).trim();
-  }
-  if (startsSentence(plainBefore.trim()) && plainBefore.trim().length > 0 && plainBefore.trim().length < 80) return clean;
-  return `… ${clean.slice(markAt).trim()}`;
+export function snippetFrom(title: string, content: string, query: string) {
+  const text = stripLeadingTitle(content, title);
+  const sentences = splitSentences(text);
+  if (sentences.length === 0) return "";
+  const index = sentences.findIndex((sentence) => matchesQuery(query, sentence));
+  const start = index >= 0 ? index : 0;
+  let chosen = sentences[start] ?? "";
+  const next = sentences[start + 1];
+  if (next && chosen.length < 80) chosen = `${chosen} ${next}`;
+  return markTokens(chosen, query);
 }

@@ -266,6 +266,11 @@ export function indexGuides(): Guide[] {
   return guides.filter((guide) => guide.inIndex).sort((a, b) => a.title.localeCompare(b.title, "en"));
 }
 
+/** The A–Z library and the search field use this same count. */
+export function publishedGuideCount() {
+  return indexGuides().length;
+}
+
 export function expectedGroupHref(sectionId: SectionId, subgroupId: string): string {
   const section = sectionById(sectionId);
   const group = subgroupById(sectionId, subgroupId);

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 const sizes = {
+  bar: "size-10 shrink-0",
   header: "size-12 shrink-0 sm:size-14",
   hero: "size-40 sm:size-44",
 } as const;

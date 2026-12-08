@@ -103,6 +103,7 @@ h4 {
   font-family: var(--font-serif);
   font-weight: 560;
   letter-spacing: -0.02em;
+  scroll-margin-top: 5rem;
 }
 
 :focus-visible {

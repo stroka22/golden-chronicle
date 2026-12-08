@@ -124,7 +124,7 @@ export function SocialRankings() {
   return (
     <div className="mt-10">
       <CreatorFilters>
-        <div className="sticky top-0 z-20 -mx-4 overflow-hidden border-b border-[var(--gc-line)] bg-[rgba(252,247,238,0.94)] backdrop-blur-sm sm:-mx-8">
+        <div className="sticky top-16 z-20 -mx-4 overflow-hidden border-b border-[var(--gc-line)] bg-[rgba(252,247,238,0.94)] backdrop-blur-sm sm:-mx-8">
           <div className="overflow-x-auto px-4 py-3 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
             <div role="group" aria-label="Filter by platform" className="flex w-max gap-2">
               {filters.map((filter) => (

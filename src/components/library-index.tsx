@@ -47,7 +47,7 @@ export function LibraryIndex({ guides }: { guides: IndexGuide[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             type="search"
-            placeholder="Search 340+ guides"
+            placeholder={`Search ${guides.length} guides`}
             className="search-field min-h-11 w-full rounded-full border border-[var(--gc-line)] bg-white/90 px-4 text-base text-[var(--gc-brown-deep)] focus:border-[var(--gc-accent)]"
           />
         </label>
@@ -86,7 +86,7 @@ export function LibraryIndex({ guides }: { guides: IndexGuide[] }) {
       </p>
 
       {groups.map((group) => (
-        <section key={group.id} id={group.id} aria-labelledby={`index-${group.id}`} className="mt-10 scroll-mt-6">
+        <section key={group.id} id={group.id} aria-labelledby={`index-${group.id}`} className="mt-10 scroll-mt-24">
           <h2 id={`index-${group.id}`} className="text-3xl">
             {group.label}
           </h2>

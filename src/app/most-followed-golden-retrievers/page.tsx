@@ -96,7 +96,7 @@ export default function MostFollowedGoldenRetrieversPage() {
 
       <SocialRankings />
 
-      <section id="how-counts-were-gathered" aria-labelledby="method-heading" className="mt-16 scroll-mt-6 max-w-2xl">
+      <section id="how-counts-were-gathered" aria-labelledby="method-heading" className="mt-16 scroll-mt-24 max-w-2xl">
         <h2 id="method-heading" className="text-3xl text-[var(--gc-brown-deep)]">
           How these counts were gathered
         </h2>

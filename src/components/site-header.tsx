@@ -119,7 +119,7 @@ function MegaMenu({ section, pathname, onNavigate }: { section: NavSection; path
   );
 }
 
-export function SiteHeader({ signedIn }: { signedIn: boolean }) {
+export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideCount: number }) {
   const pathname = usePathname();
   const sections = [...primaryNav, chronicleNav(signedIn)];
   const phoneSections = primaryNav;
@@ -254,15 +254,15 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const closeMobile = () => setMobilePath(null);
 
   return (
-    <header ref={headerRef} data-pagefind-ignore="" className="relative z-30 border-b border-[var(--gc-line)] bg-[rgba(252,247,238,0.94)] print:hidden">
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="flex flex-nowrap items-center gap-2 py-2 xl:gap-3" inert={mobileOpen ? true : undefined}>
+    <header ref={headerRef} data-pagefind-ignore="" className="sticky top-0 z-40 h-16 border-b border-[var(--gc-line)] bg-[rgba(252,247,238,0.98)] print:hidden">
+      <div className="relative mx-auto h-full max-w-6xl px-4 sm:px-8">
+        <div className="flex h-full flex-nowrap items-center gap-2 xl:gap-3" inert={mobileOpen ? true : undefined}>
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className="flex shrink-0 items-center gap-3 text-[var(--gc-brown-deep)] no-underline"
+            className="flex shrink-0 items-center gap-2 text-[var(--gc-brown-deep)] no-underline"
           >
-            <BrandSeal />
+            <BrandSeal size="bar" />
             <span className="font-serif text-lg leading-none whitespace-nowrap">Golden Chronicle</span>
           </Link>
 
@@ -357,7 +357,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
             </div>
 
             <div className="mt-2">
-              <SiteSearch variant="inline" onClose={closeMobile} />
+              <SiteSearch variant="inline" guideCount={guideCount} onClose={closeMobile} />
             </div>
 
             <div className="mt-2">
@@ -458,7 +458,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
       ) : null}
 
       <div id={searchDialogId}>
-        <SiteSearch variant="dialog" open={searchOpen} onClose={() => setSearchPath(null)} />
+        <SiteSearch variant="dialog" guideCount={guideCount} open={searchOpen} onClose={() => setSearchPath(null)} />
       </div>
     </header>
   );

@@ -7,9 +7,24 @@ import { libraryArticles, libraryPath } from "@/content/site-library";
 import { sectionById } from "@/content/taxonomy";
 import type { Section } from "@/content/types";
 
+function withTerminalPeriod(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed || /[.!?…]$/.test(trimmed)) return trimmed;
+  return `${trimmed}.`;
+}
+
+/** Headings get their own block, with a period so they do not run into the next paragraph. */
 function plainSections(sections: Section[]) {
   return sections
-    .map((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? [])].join("\n"))
+    .map((section) => {
+      const blocks = [withTerminalPeriod(section.heading)];
+      for (const paragraph of section.paragraphs) {
+        const text = paragraph.trim();
+        if (text) blocks.push(text);
+      }
+      if (section.bullets?.length) blocks.push(section.bullets.join(" "));
+      return blocks.filter(Boolean).join("\n\n");
+    })
     .join("\n\n");
 }
 
@@ -54,7 +69,10 @@ export function searchDocumentHtml(record: ReturnType<typeof searchRecords>[numb
     .split(/\n{2,}/)
     .map((part) => part.trim())
     .filter(Boolean)
-    .map((part) => `<p>${escapeHtml(part)}</p>`)
+    .map((part) => {
+      const heading = part.length < 90 && /[.!?…]$/.test(part) && !part.slice(0, -1).includes(".");
+      return heading ? `<h2>${escapeHtml(part)}</h2>` : `<p>${escapeHtml(part)}</p>`;
+    })
     .join("");
   return `<!DOCTYPE html><html lang="en"><body>
 <p data-pagefind-ignore>${escapeHtml(record.ignoredLabel)}</p>
