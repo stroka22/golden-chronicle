@@ -129,6 +129,8 @@ const newBaby = fromLibrary("dog-and-new-baby");
 const counterSurfing = fromLibrary("counter-surfing");
 const barkingGuide = fromLibrary("barking");
 const canineGoodCitizen = fromLibrary("canine-good-citizen");
+const leashReactivity = fromLibrary("leash-reactivity");
+const puppyClasses = fromLibrary("puppy-classes");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -151,6 +153,8 @@ export const trainingStages: TrainingStage[] = [
       commandsChapter,
       looseLeash,
       otherDogs,
+      leashReactivity,
+      puppyClasses,
       alone,
       dropIt,
       settle,
@@ -240,7 +244,7 @@ export const trainingProblems: TrainingProblem[] = [
     id: "other-dogs",
     title: "Other dogs on walks",
     description: "Passing other dogs without a greeting, and what to do when the leash turns a hello into barking or lunging.",
-    guides: [otherDogs],
+    guides: [otherDogs, leashReactivity],
   },
   {
     id: "recall",

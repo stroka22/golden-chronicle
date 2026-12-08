@@ -54,6 +54,7 @@ export const adolescentRegression: LibraryArticle = {
       ],
       links: [
         { href: "/library/recall", label: "Recall for a Golden who loves everyone" },
+        { href: "/library/when-do-goldens-calm-down", label: "When do Goldens calm down?" },
         { href: "/library/drop-it-and-leave-it", label: "Drop it and leave it" },
         { href: "/library/loose-leash-walking", label: "Loose-leash walking" },
       ],

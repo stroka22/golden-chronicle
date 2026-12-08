@@ -43,6 +43,7 @@ export const howOftenToBathe: LibraryArticle = {
       ],
       links: [
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
+        { href: "/library/faq-bathing", label: "How often do Goldens need a bath?" },
         { href: "/library/allergies-and-itchy-skin", label: "Allergies and itchy skin" },
       ],
     },

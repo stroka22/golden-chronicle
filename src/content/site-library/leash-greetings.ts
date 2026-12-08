@@ -43,6 +43,10 @@ export const leashGreetings: LibraryArticle = {
       ],
       links: [
         {
+          href: "/library/leash-reactivity",
+          label: "Reactivity on walks",
+        },
+        {
           href: "/library/loose-leash-walking",
           label: "Loose-leash walking for a Golden Retriever",
         },

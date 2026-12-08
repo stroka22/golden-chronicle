@@ -819,6 +819,11 @@ export const librarySources = {
     publisher: akc,
     url: "https://www.akc.org/products-services/training-programs/canine-good-citizen/canine-good-citizen-test-items/",
   },
+  merckCkd: {
+    title: "Chronic Kidney Disease in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/chronic-kidney-disease-in-dogs",
+  },
   merckAdrenal: {
     title: "Disorders of the Adrenal Glands in Dogs",
     publisher: "Merck Veterinary Manual",

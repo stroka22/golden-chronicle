@@ -43,6 +43,7 @@ export const breederVisitQuestions: LibraryArticle = {
       ],
       links: [
         { href: "/library/ofa-lookup", label: "How to look up a dog on OFA" },
+        { href: "/library/parent-health-tests", label: "What health tests should parents have?" },
         { href: "/library/grca-code-of-ethics", label: "The GRCA Code of Ethics" },
       ],
     },
