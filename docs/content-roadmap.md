@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 298 are published. 116 are planned.
+This map holds **414** topics across 18 clusters. 316 are published. 98 are planned.
 
 ## Batch 2
 
@@ -44,13 +44,15 @@ The color, care, and paperwork shelf is published as well: panosteitis, home-coo
 
 The cost, season, and sport shelf is published as well: what to ask about allergy, cruciate, cancer, and dental bills, wellness plans versus insurance, saving for a senior dog, dark and red coats, winter exercise, foxtail season, spring and fall shedding, hotels, swimming lessons, agility and joints, marker training, Labradoodles, and how to read hemangiosarcoma research.
 
+The sports, rescue, and comparison shelf is published as well: liver disease, fresh food, puppy calories, a trained retrieve, importing a puppy, why Goldens enter rescue, fostering, hunting, obedience, rally, scent work, biking, international travel, Flat-Coat, Toller, Bernese, and Australian Shepherd comparisons, and guide dogs.
+
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
 ### Health conditions
 
-56 topics. 52 published.
+56 topics. 53 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -89,7 +91,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Anal gland problems | `/library/anal-glands` | Informational | P2 | Published |
 | Urinary tract infections | `/library/urinary-tract-infections` | Informational | P2 | Published |
 | Kidney disease in older Goldens | `/library/kidney-disease` | Informational | P2 | Published |
-| Liver problems owners ask about | `/library/liver-disease` | Informational | P2 | Planned |
+| Liver problems owners ask about | `/library/liver-disease` | Informational | P2 | Published |
 | Pancreatitis | `/library/pancreatitis` | Informational | P2 | Published |
 | Addison's disease | `/library/addisons-disease` | Informational | P2 | Published |
 | Cushing's disease | `/library/cushings-disease` | Informational | P2 | Published |
@@ -113,7 +115,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 ### Nutrition
 
-24 topics. 19 published.
+24 topics. 21 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -130,13 +132,13 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Raw diets, what is and is not known | `/library/raw-diets` | Informational | P1 | Published |
 | Home-cooked diets and the board-certified nutritionist | `/library/home-cooked-diets` | Informational | P2 | Published |
 | Taurine, pulses, and the DCM question in more detail | `/library/taurine-and-pulses` | Informational | P2 | Published |
-| Fresh food and refrigerated diets | `/library/fresh-food-diets` | Commercial | P2 | Planned |
+| Fresh food and refrigerated diets | `/library/fresh-food-diets` | Commercial | P2 | Published |
 | Switching foods without an upset stomach | `/library/switching-dog-food` | Informational | P2 | Published |
 | Weight-loss feeding | `/library/weight-loss-feeding` | Informational | P1 | Published |
 | Feeding after surgery | `/library/feeding-after-surgery` | Informational | P3 | Planned |
 | Bones, antlers, and broken teeth | `/library/bones-and-chews` | Informational | P2 | Published |
 | Water intake and excessive drinking | `/library/excessive-drinking` | Informational | P2 | Published |
-| Puppy growth rate and calories | `/library/puppy-growth-calories` | Informational | P2 | Planned |
+| Puppy growth rate and calories | `/library/puppy-growth-calories` | Informational | P2 | Published |
 | Pregnant and nursing Golden nutrition | `/library/pregnancy-nutrition` | Informational | P3 | Planned |
 | Supplements: what not to add on your own | `/library/supplements` | Informational | P2 | Published |
 | Fish oil, questions for a vet | `/library/fish-oil` | Informational | P3 | Planned |
@@ -171,7 +173,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 Published guides are gathered on the Training hub at `/training`. That page does not add article text.
 
-40 topics. 37 published.
+40 topics. 38 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -208,7 +210,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | When to hire a trainer | `/library/when-to-hire-a-trainer` | Commercial | P2 | Published |
 | Adolescent regression | `/library/adolescent-regression` | Informational | P1 | Published |
 | Place, settle, and an off switch | `/library/settle-and-place` | Informational | P2 | Published |
-| Retrieving as a trained behavior, not only a game | `/library/trained-retrieve` | Informational | P2 | Planned |
+| Retrieving as a trained behavior, not only a game | `/library/trained-retrieve` | Informational | P2 | Published |
 | Drop it and leave it | `/library/drop-it-and-leave-it` | Informational | P1 | Published |
 | House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Published |
 | Training and behavior for a senior Golden | `/library/senior-training` | Informational | P2 | Published |
@@ -299,7 +301,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Breeders and clearances
 
-17 topics. 15 published.
+17 topics. 16 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -318,12 +320,12 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Red flags in a puppy listing | `/library/puppy-listing-red-flags` | Informational | P1 | Published |
 | Contracts, health guarantees, and what they cannot promise | `/library/breeder-contracts` | Informational | P2 | Published |
 | Co-ownership and breeding rights | `/library/co-ownership` | Informational | P3 | Planned |
-| Importing a puppy | `/library/importing-a-puppy` | Informational | P2 | Planned |
+| Importing a puppy | `/library/importing-a-puppy` | Informational | P2 | Published |
 | AKC registration, limited versus full | `/library/akc-registration` | Informational | P2 | Published |
 
 ### Rescue and adoption
 
-11 topics. 8 published.
+11 topics. 10 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -331,10 +333,10 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | GRCA CARE, how affiliation works | `/library/grca-care` | Informational | P1 | Published |
 | Adopting a senior Golden | `/library/adopting-a-senior` | Informational | P1 | Published |
 | Adopting a Golden puppy from rescue | `/library/rescue-puppies` | Informational | P2 | Published |
-| Owner surrenders versus stray transfers | `/library/why-goldens-enter-rescue` | Informational | P2 | Planned |
+| Owner surrenders versus stray transfers | `/library/why-goldens-enter-rescue` | Informational | P2 | Published |
 | The first 30 days with a rescue Golden | `/library/first-30-days-rescue` | Informational | P1 | Published |
 | Medical records to request at adoption | `/library/adoption-medical-records` | Informational | P1 | Published |
-| Foster homes, what the role is | `/library/fostering-a-golden` | Informational | P2 | Planned |
+| Foster homes, what the role is | `/library/fostering-a-golden` | Informational | P2 | Published |
 | Scam puppy ads | `/library/puppy-scams` | Informational | P1 | Published |
 | Rehoming your own Golden | `/library/rehoming` | Informational | P2 | Published |
 | Bonded pairs | `/library/bonded-pairs` | Informational | P3 | Planned |
@@ -381,18 +383,18 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Activities
 
-21 topics. 12 published.
+21 topics. 17 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Swimming safety | `/library/swimming-safety` | Informational | P1 | Published |
 | Dock diving | `/library/dock-diving` | Informational | P1 | Published |
 | Hunt tests and field trials | `/library/hunt-tests` | Informational | P1 | Published |
-| Upland hunting with a Golden | `/library/hunting` | Informational | P2 | Planned |
-| Obedience | `/library/obedience` | Informational | P2 | Planned |
-| Rally | `/library/rally` | Informational | P2 | Planned |
+| Upland hunting with a Golden | `/library/hunting` | Informational | P2 | Published |
+| Obedience | `/library/obedience` | Informational | P2 | Published |
+| Rally | `/library/rally` | Informational | P2 | Published |
 | Agility, and joints | `/library/agility` | Informational | P2 | Published |
-| Scent work | `/library/scent-work` | Informational | P2 | Planned |
+| Scent work | `/library/scent-work` | Informational | P2 | Published |
 | Tracking | `/library/tracking` | Informational | P3 | Planned |
 | Therapy dog work | `/library/therapy-dogs` | Informational | P1 | Published |
 | Emotional support animals versus service dogs, the legal difference | `/library/service-dogs-and-esas` | Informational | P2 | Published |
@@ -402,14 +404,14 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Search and rescue, what the commitment is | `/library/search-and-rescue` | Informational | P3 | Planned |
 | Hiking with a Golden | `/library/hiking` | Informational | P2 | Published |
 | Running with a Golden, and when not to | `/library/running` | Informational | P1 | Published |
-| Bike attachment risks | `/library/biking-with-a-dog` | Informational | P2 | Planned |
+| Bike attachment risks | `/library/biking-with-a-dog` | Informational | P2 | Published |
 | Fetch, shoulders, and repetition | `/library/repetitive-fetch` | Informational | P1 | Published |
 | Swimming lessons | `/library/swimming-lessons` | Informational | P2 | Published |
 | Life jackets | `/library/life-jackets` | Commercial | P2 | Published |
 
 ### Travel
 
-11 topics. 10 published.
+11 topics. 11 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -420,7 +422,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Hotels that allow dogs, how to check | `/library/pet-friendly-hotels` | Informational | P2 | Published |
 | Road-trip packing list | `/library/road-trip-packing` | Informational | P2 | Published |
 | Crossing state lines with a dog | `/library/interstate-travel` | Informational | P2 | Published |
-| International travel, where the official rules live | `/library/international-pet-travel` | Informational | P2 | Planned |
+| International travel, where the official rules live | `/library/international-pet-travel` | Informational | P2 | Published |
 | Boarding versus a pet sitter | `/library/boarding-vs-sitter` | Commercial | P1 | Published |
 | Daycare | `/library/doggy-daycare` | Commercial | P2 | Published |
 | What to leave with a pet sitter | `/library/pet-sitter-instructions` | Informational | P2 | Published |
@@ -448,18 +450,18 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Comparisons
 
-15 topics. 9 published.
+15 topics. 13 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Golden Retriever vs Labrador | `/library/golden-retriever-vs-labrador` | Comparison | P1 | Published |
 | Golden Retriever vs Goldendoodle | `/library/golden-retriever-vs-goldendoodle` | Comparison | P1 | Published |
-| Golden Retriever vs Flat-Coated Retriever | `/library/golden-vs-flat-coated` | Comparison | P2 | Planned |
-| Golden Retriever vs Nova Scotia Duck Tolling Retriever | `/library/golden-vs-toller` | Comparison | P2 | Planned |
+| Golden Retriever vs Flat-Coated Retriever | `/library/golden-vs-flat-coated` | Comparison | P2 | Published |
+| Golden Retriever vs Nova Scotia Duck Tolling Retriever | `/library/golden-vs-toller` | Comparison | P2 | Published |
 | Golden Retriever vs Chesapeake Bay Retriever | `/library/golden-vs-chessie` | Comparison | P3 | Planned |
-| Golden Retriever vs Bernese Mountain Dog | `/library/golden-vs-bernese` | Comparison | P2 | Planned |
+| Golden Retriever vs Bernese Mountain Dog | `/library/golden-vs-bernese` | Comparison | P2 | Published |
 | Golden Retriever vs Great Pyrenees | `/library/golden-vs-great-pyrenees` | Comparison | P3 | Planned |
-| Golden Retriever vs Australian Shepherd | `/library/golden-vs-australian-shepherd` | Comparison | P2 | Planned |
+| Golden Retriever vs Australian Shepherd | `/library/golden-vs-australian-shepherd` | Comparison | P2 | Published |
 | Golden Retriever vs Standard Poodle | `/library/golden-vs-standard-poodle` | Comparison | P1 | Published |
 | Golden Retriever vs Labradoodle | `/library/golden-vs-labradoodle` | Comparison | P2 | Published |
 | Male vs female Golden Retrievers | `/library/male-vs-female` | Comparison | P1 | Published |
@@ -470,7 +472,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Famous Goldens and history
 
-19 topics. 9 published.
+19 topics. 10 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -486,7 +488,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | The yellow retriever in Britain | `/library/yellow-retriever-in-britain` | Informational | P2 | Planned |
 | AKC recognition of the Golden Retriever | `/library/akc-recognition` | Informational | P2 | Planned |
 | Liberty, President Ford's Golden | `/library/liberty-the-white-house-golden` | Informational | P2 | Planned |
-| Guide dogs and the breed's working history | `/library/guide-dogs` | Informational | P2 | Planned |
+| Guide dogs and the breed's working history | `/library/guide-dogs` | Informational | P2 | Published |
 | Famous Goldens in sport | `/library/famous-sporting-goldens` | Informational | P3 | Planned |
 | Famous Goldens in popular culture | `/library/goldens-in-popular-culture` | Informational | P3 | Planned |
 | The Golden Retriever Foundation | `/library/golden-retriever-foundation` | Informational | P2 | Planned |

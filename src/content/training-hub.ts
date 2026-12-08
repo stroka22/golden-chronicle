@@ -134,6 +134,7 @@ const puppyClasses = fromLibrary("puppy-classes");
 const forceFree = fromLibrary("force-free-training");
 const whenToHire = fromLibrary("when-to-hire-a-trainer");
 const markerTraining = fromLibrary("marker-training");
+const trainedRetrieve = fromLibrary("trained-retrieve");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -328,6 +329,12 @@ export const trainingProblems: TrainingProblem[] = [
     title: "Marker training",
     description: "A click or a word that marks the moment, then a reward. Not a gadget.",
     guides: [markerTraining],
+  },
+  {
+    id: "retrieve",
+    title: "A trained retrieve",
+    description: "Hold, carry, and give the object back. Not only a game of fetch.",
+    guides: [trainedRetrieve],
   },
 ];
 

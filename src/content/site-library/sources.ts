@@ -824,6 +824,61 @@ export const librarySources = {
     publisher: "Merck Veterinary Manual",
     url: "https://www.merckvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/chronic-kidney-disease-in-dogs",
   },
+  akcObedience: {
+    title: "AKC Obedience",
+    publisher: akc,
+    url: "https://www.akc.org/sports/obedience/",
+  },
+  akcRally: {
+    title: "AKC Rally",
+    publisher: akc,
+    url: "https://www.akc.org/sports/rally/",
+  },
+  akcScentWork: {
+    title: "AKC Scent Work",
+    publisher: akc,
+    url: "https://www.akc.org/sports/akc-scent-work/",
+  },
+  akcGolden: {
+    title: "Golden Retriever Dog Breed Information",
+    publisher: akc,
+    url: "https://www.akc.org/dog-breeds/golden-retriever/",
+  },
+  fordLibraryPets: {
+    title: "Pets — Liberty",
+    publisher: "Gerald R. Ford Presidential Library and Museum",
+    url: "https://www.fordlibrarymuseum.gov/the-fords/pets",
+  },
+  merckLiver: {
+    title: "Disorders of the Liver and Gallbladder in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-liver-and-gallbladder-in-dogs",
+  },
+  cdcDogImport: {
+    title: "Bringing a Dog into the United States",
+    publisher: "Centers for Disease Control and Prevention",
+    url: "https://www.cdc.gov/importation/dogs/index.html",
+  },
+  akcFlatCoat: {
+    title: "Flat-Coated Retriever",
+    publisher: akc,
+    url: "https://www.akc.org/dog-breeds/flat-coated-retriever/",
+  },
+  akcToller: {
+    title: "Nova Scotia Duck Tolling Retriever",
+    publisher: akc,
+    url: "https://www.akc.org/dog-breeds/nova-scotia-duck-tolling-retriever/",
+  },
+  akcBernese: {
+    title: "Bernese Mountain Dog",
+    publisher: akc,
+    url: "https://www.akc.org/dog-breeds/bernese-mountain-dog/",
+  },
+  akcAussie: {
+    title: "Australian Shepherd",
+    publisher: akc,
+    url: "https://www.akc.org/dog-breeds/australian-shepherd/",
+  },
   merckPanosteitis: {
     title: "Developmental Osteopathies in Dogs and Cats",
     publisher: "Merck Veterinary Manual",
