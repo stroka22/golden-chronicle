@@ -7,7 +7,7 @@ export const trainingAndSocialization: GuideChapter = {
   title: "Training and socialization",
   summary:
     "Kind, consistent training from the first day, gentle socialization in the early weeks, and puppy classes that help you both.",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 2,
   healthNote: false,
   sections: [
@@ -52,4 +52,21 @@ export const trainingAndSocialization: GuideChapter = {
   ],
   sources: [sources.akcGolden],
   library: ["puppy-socialization", "teething-and-mouthing", "training-the-teenage-golden"],
+  links: [
+    {
+      href: "/library/recall",
+      label: "Recall for a Golden who loves everyone",
+      description: "How to teach come when people and other dogs are more interesting than you.",
+    },
+    {
+      href: "/library/separation-anxiety",
+      label: "Separation anxiety in Golden Retrievers",
+      description: "Why short, happy time alone is different from panic, and when to ask for help.",
+    },
+    {
+      href: "/library/bite-inhibition",
+      label: "Mouthing and bite inhibition after teething",
+      description: "What changes once the adult teeth are in and the mouth is still on skin.",
+    },
+  ],
 };

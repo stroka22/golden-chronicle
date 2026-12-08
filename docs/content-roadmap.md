@@ -10,15 +10,16 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **412** topics across 18 clusters. 82 are published. 330 are planned.
+This map holds **412** topics across 18 clusters. 89 are published. 323 are planned.
 
 ## Batch 2
 
 Batch 1 covered the health conditions people search by name, diet and DCM, lifespan, color and type, the Labrador and Goldendoodle comparisons, hip-screening methods, adoption, cost categories, and car travel.
 
-Batch 2 should take the next P1 gaps that are not yet articles:
+The training and behavior set of Batch 2 is published: separation anxiety, recall, jumping, bite inhibition, resource guarding, Goldens and children, and house training an adult rescue.
 
-- Training and behavior: separation anxiety, recall, jumping, bite inhibition, resource guarding, Goldens and children, and when an adult rescue is learning the house.
+The rest of Batch 2 is still the next P1 gaps that are not yet articles:
+
 - Activities: dock diving, hunt tests, therapy work, and repetitive fetch.
 - Seasonal care: summer heat outside Florida, hot pavement, winter paws, holiday foods, fireworks, and lake algae.
 - Puppy detail that the existing chapters do not isolate: the vaccine-and-socialization window, months 3 to 6, and puppy diarrhea in the first week.
@@ -150,7 +151,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 ### Training and behavior
 
-38 topics. 10 published.
+38 topics. 17 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -164,21 +165,21 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Teething (first year) | `/puppy-guide/teething` | Informational | P2 | Published |
 | Training the teenage Golden | `/knowledge/training-the-teenage-golden` | Informational | P1 | Published |
 | Basic commands | `/puppy-guide/basic-commands` | Informational | P2 | Published |
-| Recall for a Golden who loves everyone | `/library/recall` | Informational | P1 | Planned |
+| Recall for a Golden who loves everyone | `/library/recall` | Informational | P1 | Published |
 | Loose-leash walking | `/library/loose-leash-walking` | Informational | P1 | Planned |
-| Jumping on people | `/library/jumping` | Informational | P1 | Planned |
+| Jumping on people | `/library/jumping` | Informational | P1 | Published |
 | Pulling toward other dogs | `/library/leash-greetings` | Informational | P2 | Planned |
-| Separation anxiety | `/library/separation-anxiety` | Informational | P1 | Planned |
+| Separation anxiety | `/library/separation-anxiety` | Informational | P1 | Published |
 | Alone-time training for puppies | `/library/alone-time` | Informational | P1 | Planned |
-| Resource guarding | `/library/resource-guarding` | Informational | P1 | Planned |
-| Mouthing and bite inhibition after teething | `/library/bite-inhibition` | Informational | P1 | Planned |
+| Resource guarding | `/library/resource-guarding` | Informational | P1 | Published |
+| Mouthing and bite inhibition after teething | `/library/bite-inhibition` | Informational | P1 | Published |
 | Counter surfing and stealing food | `/library/counter-surfing` | Informational | P2 | Planned |
 | Digging | `/library/digging` | Informational | P3 | Planned |
 | Barking at the door | `/library/barking` | Informational | P2 | Planned |
 | Fear of thunderstorms and fireworks | `/library/noise-fear` | Informational | P1 | Planned |
 | Reactivity on walks | `/library/leash-reactivity` | Informational | P2 | Planned |
 | Introduction to a new baby | `/library/dog-and-new-baby` | Informational | P1 | Planned |
-| Golden Retrievers and children | `/library/goldens-and-children` | Informational | P1 | Planned |
+| Golden Retrievers and children | `/library/goldens-and-children` | Informational | P1 | Published |
 | Living with a cat | `/library/goldens-and-cats` | Informational | P2 | Planned |
 | Multi-dog households | `/library/multi-dog-households` | Informational | P2 | Planned |
 | Marker training and clickers | `/library/marker-training` | Informational | P2 | Planned |
@@ -188,7 +189,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Place, settle, and an off switch | `/library/settle-and-place` | Informational | P2 | Planned |
 | Retrieving as a trained behavior, not only a game | `/library/trained-retrieve` | Informational | P2 | Planned |
 | Drop it and leave it | `/library/drop-it-and-leave-it` | Informational | P1 | Planned |
-| House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Planned |
+| House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Published |
 | Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Planned |
 | Night waking in puppies | `/library/night-waking` | Informational | P2 | Planned |
 | Submissive urination | `/library/submissive-urination` | Informational | P3 | Planned |

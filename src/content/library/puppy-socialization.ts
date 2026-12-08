@@ -7,7 +7,7 @@ export const puppySocialization: Article = {
   summary:
     "Gentle, positive experiences with people, places, and sounds in the first months help a Golden grow into a steady adult. Here is how to do it safely while vaccines are still under way.",
   stage: "puppy",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 2,
   sections: [
     {
@@ -51,4 +51,16 @@ export const puppySocialization: Article = {
     },
   ],
   sources: [sources.akcGolden, sources.avmaPetOwners],
+  links: [
+    {
+      href: "/library/separation-anxiety",
+      label: "Separation anxiety in Golden Retrievers",
+      description: "How short, calm time alone differs from panic when you leave, and when to call a veterinarian or a behavior specialist.",
+    },
+    {
+      href: "/library/goldens-and-children",
+      label: "Golden Retrievers and children",
+      description: "Friendliness is the breed’s aim. Supervision, and a dog who can walk away, are what keep children safe.",
+    },
+  ],
 };

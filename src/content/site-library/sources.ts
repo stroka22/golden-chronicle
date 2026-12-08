@@ -319,4 +319,84 @@ export const librarySources = {
     publisher: "Journal of Allergy and Clinical Immunology",
     url: "https://www.jacionline.org/article/S0091-6749(12)00793-2/fulltext",
   },
+  akcSeparationAnxiety: {
+    title: "Separation Anxiety in Dogs",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/behavior/separation-anxiety-dogs/",
+  },
+  akcSeparationHealth: {
+    title: "Separation Anxiety in Dogs: Signs, Causes, and Prevention",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/dog-separation-anxiety/",
+  },
+  grcaBreedStandard: {
+    title: "AKC Breed Standard",
+    publisher: grca,
+    url: "https://grca.org/about-the-breed/akc-breed-standard/",
+  },
+  dacvbFind: {
+    title: "Find a Diplomate",
+    publisher: "American College of Veterinary Behaviorists",
+    url: "https://www.dacvb.org/search/custom.asp?id=5985",
+  },
+  akcCome: {
+    title: "How to Teach Your Dog to Come When Called",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/virtual-home-manners-teaching-dog-come-called/",
+  },
+  akcJumping: {
+    title: "How to Stop a Dog From Jumping on People During Greetings",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/stop-dog-jumping/",
+  },
+  akcPuppyBiting: {
+    title: "How to Stop Puppy Biting and Train Bite Inhibition",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/stop-puppy-biting/",
+  },
+  avsabHumaneTraining: {
+    title: "Position Statement on Humane Dog Training (2021)",
+    publisher: "American Veterinary Society of Animal Behavior",
+    url: "https://www.avsab.org/wp-content/uploads/2021/08/AVSAB-Humane-Dog-Training-Position-Statement-2021.pdf",
+  },
+  avsabFoodGuarding: {
+    title: "Preventing Food Guarding",
+    publisher: "American Veterinary Society of Animal Behavior",
+    url: "https://avsab.org/preventing-food-guarding/",
+  },
+  merckBehavior: {
+    title: "Behavior Problems of Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/behavior/behavior-of-dogs/behavior-problems-of-dogs",
+  },
+  aspcaFoodGuarding: {
+    title: "Food Guarding",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/food-guarding",
+  },
+  aspcaOlderBehavior: {
+    title: "Behavior Problems in Older Dogs",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/behavior-problems-older-dogs",
+  },
+  avmaDogBiteBrochure: {
+    title: "Dog Bite Prevention (client brochure)",
+    publisher: avma,
+    url: "https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-21-dog-bite-prevention.pdf",
+  },
+  avmaDogBite2026: {
+    title: "National Dog Bite Prevention Week: protecting children through education and supervision (April 9, 2026)",
+    publisher: avma,
+    url: "https://www.avma.org/news/press-releases/national-dog-bite-prevention-week-april-12-18-avma-emphasizes-protecting",
+  },
+  dacvbWhat: {
+    title: "What is a veterinary behaviorist?",
+    publisher: "American College of Veterinary Behaviorists",
+    url: "https://www.dacvb.org/page/AnimalOwners/",
+  },
+  aahaBehavior: {
+    title: "2015 AAHA Canine and Feline Behavior Management Guidelines",
+    publisher: aaha,
+    url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/behavior-management/2015_aaha_canine_and_feline_behavior_management_guidelines_final.pdf",
+  },
 } as const satisfies Record<string, Source>;

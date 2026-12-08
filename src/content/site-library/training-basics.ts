@@ -9,8 +9,8 @@ export const trainingBasics: LibraryArticle = {
   stage: "puppy",
   topic: "Training",
   published: "2026-12-06",
-  updated: "2026-12-06",
-  related: ["exercise-needs", "choosing-a-breeder-or-rescue", "grooming-and-shedding"],
+  updated: "2026-12-08",
+  related: ["recall", "jumping", "exercise-needs", "choosing-a-breeder-or-rescue"],
   sources: [s.akcPuppyTimeline, s.akcCrate, s.akcRightForYou, s.akcBreed],
   sections: [
     {
@@ -34,6 +34,12 @@ export const trainingBasics: LibraryArticle = {
         "Recall is the safety skill. Practice it as a game you almost never lose. Say “come” once, in a happy voice, when you are sure the dog will arrive, and pay with something better than whatever they left. A long line in an open field lets you practice without betting the dog’s life on an unfinished cue. Do not call the dog to you for a bath, a nail trim, or the end of the park and then wonder why come gets slower. Go and get them instead, or call them, pay them, and then start the less popular task. Leave it and drop it keep a retrieving breed out of trouble. Trade for the shoe. Do not chase. Chasing is fetch, and Goldens already understand fetch.",
         "A mat or a bed, sometimes taught as “place,” gives the dog a spot to settle. Reward the dog for standing on the mat, then for sitting, then for lying down, then for staying while you take one step away. Build duration slowly. A dog who can lie on a mat for ten quiet minutes is a dog who can be in a kitchen while people cook. Loose-leash walking is the same idea outdoors: pay the dog for being near you, stop when the leash goes tight, and continue when it softens. A front-clip harness can make the physics kinder while you teach. It does not replace the lesson.",
       ],
+      links: [
+        {
+          href: "/library/recall",
+          label: "Recall for a Golden who loves everyone",
+        },
+      ],
     },
     {
       heading: "Puppies, adolescents, and adopted adults",
@@ -42,6 +48,16 @@ export const trainingBasics: LibraryArticle = {
         "Adolescence, often from roughly six months into the second year, is when a previously polite Golden seems to forget sit. The dog has not forgotten. The world got more interesting, and the rewards you are offering may have stayed the same size. Raise the pay for the important cues, shorten the walks that are pure frustration, and keep practicing recall on a line. This is a poor time to decide the dog is “done” with class. It is the time class pays off.",
         "An adopted adult may arrive with skills, with gaps, or with a history that makes a collar, a hand, or a crate frightening. Ask the foster what the dog already knows, and believe the dog if they disagree with the biography. Spend the first days on routine, toileting, and attention in the house. Do not march a new rescue into a crowded pet store to “socialize” them on day two. Training is a conversation. A dog who cannot eat treats in a place is over threshold, and the lesson should move somewhere quieter.",
       ],
+      links: [
+        {
+          href: "/library/house-training-an-adult",
+          label: "House training an adult rescue Golden",
+        },
+        {
+          href: "/library/separation-anxiety",
+          label: "Separation anxiety in Golden Retrievers",
+        },
+      ],
     },
     {
       heading: "Manners that prevent the classic Golden problems",
@@ -49,12 +65,32 @@ export const trainingBasics: LibraryArticle = {
         "Jumping is a greeting strategy. Teach a sit for greeting and pay that, and ask guests to wait until the sit happens. If guests pay the jump with their hands and their voices, the sit will lose. Mouthing and grabbing clothes are common in youngsters. Stop the game the moment teeth touch skin, redirect to a toy, and make sure the dog is not exhausted or under-exercised. A Golden who has had no outlet will use your arm as the outlet. The exercise article is the other half of this advice.",
         "Counter-surfing and trash-digging are paid by the environment. A dog who finds a sandwich on the counter has been trained, efficiently, by the sandwich. Manage the kitchen while you teach a solid leave it. Management is not cheating. It is how you stop the wrong behavior from getting rehearsal. Barking at the window gets the same treatment: block the view, teach a quiet mat away from the glass, and do not yell the dog’s name from the other room, which can sound like you joined the alarm.",
       ],
+      links: [
+        {
+          href: "/library/jumping",
+          label: "Jumping on people",
+        },
+        {
+          href: "/library/bite-inhibition",
+          label: "Mouthing and bite inhibition after teething",
+        },
+      ],
     },
     {
       heading: "When to get a teacher",
       paragraphs: [
         "A good group class is worth taking even if you have trained a dog before, because a Golden needs to work around distractions and you need someone watching your timing. Look for a trainer who explains what they are doing, allows you to watch a class, and does not rely on pain or intimidation. The AKC puppy timeline is a map of topics. A local instructor is the person who can see your particular dog’s leash, your timing, and the way your dog greets other dogs.",
         "Get help sooner, not later, if the dog growls, freezes, or snaps; if you are afraid of walks; or if a child is being knocked down. Those are not DIY weeks. A veterinarian should rule out pain, and a qualified trainer or veterinary behaviorist should design the plan. Avoid anyone who guarantees a temperament change or who wants to “dominate” the dog. Bring questions to your vet about puberty, fear, and any sudden change. Training advice is general. The dog on your floor is specific, and the people who can see that dog should have the last word.",
+      ],
+      links: [
+        {
+          href: "/library/resource-guarding",
+          label: "Resource guarding in Golden Retrievers",
+        },
+        {
+          href: "/library/goldens-and-children",
+          label: "Golden Retrievers and children",
+        },
       ],
     },
   ],
