@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 94 are published. 320 are planned.
+This map holds **414** topics across 18 clusters. 106 are published. 308 are planned.
 
 ## Batch 2
 
@@ -18,10 +18,10 @@ Batch 1 covered the health conditions people search by name, diet and DCM, lifes
 
 The training and behavior set of Batch 2 is published: separation anxiety, recall, jumping, bite inhibition, resource guarding, Goldens and children, and house training an adult rescue.
 
+The activities and seasonal-care sets of Batch 2 are published. Activities: dock diving, hunt tests, therapy work, running, and repetitive fetch. Seasonal care: summer heat beyond Florida, hot pavement, winter paws, holiday foods, fireworks, tick season, and lake algae.
+
 The rest of Batch 2 is still the next P1 gaps that are not yet articles:
 
-- Activities: dock diving, hunt tests, therapy work, and repetitive fetch.
-- Seasonal care: summer heat outside Florida, hot pavement, winter paws, holiday foods, fireworks, and lake algae.
 - Puppy detail that the existing chapters do not isolate: the vaccine-and-socialization window, months 3 to 6, and puppy diarrhea in the first week.
 - Senior detail: cognitive dysfunction, missed pain signs, and hospice questions to ask a vet.
 - Grooming mechanics: shedding season, how often to bathe, and why shaving a double coat is not routine care.
@@ -363,29 +363,29 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Activities
 
-21 topics. 1 published.
+21 topics. 6 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Swimming safety | `/library/swimming-safety` | Informational | P1 | Published |
-| Dock diving | `/library/dock-diving` | Informational | P1 | Planned |
-| Hunt tests and field trials | `/library/hunt-tests` | Informational | P1 | Planned |
+| Dock diving | `/library/dock-diving` | Informational | P1 | Published |
+| Hunt tests and field trials | `/library/hunt-tests` | Informational | P1 | Published |
 | Upland hunting with a Golden | `/library/hunting` | Informational | P2 | Planned |
 | Obedience | `/library/obedience` | Informational | P2 | Planned |
 | Rally | `/library/rally` | Informational | P2 | Planned |
 | Agility, and joints | `/library/agility` | Informational | P2 | Planned |
 | Scent work | `/library/scent-work` | Informational | P2 | Planned |
 | Tracking | `/library/tracking` | Informational | P3 | Planned |
-| Therapy dog work | `/library/therapy-dogs` | Informational | P1 | Planned |
+| Therapy dog work | `/library/therapy-dogs` | Informational | P1 | Published |
 | Emotional support animals versus service dogs, the legal difference | `/library/service-dogs-and-esas` | Informational | P2 | Planned |
 | Canine Good Citizen | `/library/canine-good-citizen` | Informational | P2 | Planned |
 | Trick titles | `/library/trick-titles` | Informational | P3 | Planned |
 | Conformation shows for pet owners | `/library/conformation-for-pet-owners` | Informational | P3 | Planned |
 | Search and rescue, what the commitment is | `/library/search-and-rescue` | Informational | P3 | Planned |
 | Hiking with a Golden | `/library/hiking` | Informational | P2 | Planned |
-| Running with a Golden, and when not to | `/library/running` | Informational | P1 | Planned |
+| Running with a Golden, and when not to | `/library/running` | Informational | P1 | Published |
 | Bike attachment risks | `/library/biking-with-a-dog` | Informational | P2 | Planned |
-| Fetch, shoulders, and repetition | `/library/repetitive-fetch` | Informational | P1 | Planned |
+| Fetch, shoulders, and repetition | `/library/repetitive-fetch` | Informational | P1 | Published |
 | Swimming lessons | `/library/swimming-lessons` | Informational | P2 | Planned |
 | Life jackets | `/library/life-jackets` | Commercial | P2 | Planned |
 
@@ -409,22 +409,22 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Seasonal care
 
-14 topics. 1 published.
+14 topics. 8 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Heat safety for Goldens in Florida | `/library/heat-safety-in-florida` | Informational | P1 | Published |
-| Summer heat, beyond Florida | `/library/summer-heat` | Informational | P1 | Planned |
-| Hot pavement | `/library/hot-pavement` | Informational | P1 | Planned |
-| Winter paw care and salt | `/library/winter-paws` | Informational | P1 | Planned |
+| Summer heat, beyond Florida | `/library/summer-heat` | Informational | P1 | Published |
+| Hot pavement | `/library/hot-pavement` | Informational | P1 | Published |
+| Winter paw care and salt | `/library/winter-paws` | Informational | P1 | Published |
 | Cold-weather exercise | `/library/winter-exercise` | Informational | P2 | Planned |
-| Holiday foods that are dangerous | `/library/holiday-foods` | Informational | P1 | Planned |
-| Fireworks and the Fourth of July | `/library/fireworks` | Informational | P1 | Planned |
-| Tick season | `/library/tick-season` | Informational | P1 | Planned |
+| Holiday foods that are dangerous | `/library/holiday-foods` | Informational | P1 | Published |
+| Fireworks and the Fourth of July | `/library/fireworks` | Informational | P1 | Published |
+| Tick season | `/library/tick-season` | Informational | P1 | Published |
 | Foxtail season | `/library/foxtail-season` | Informational | P2 | Planned |
 | Spring shedding | `/library/spring-shedding` | Informational | P2 | Planned |
 | Fall shedding | `/library/fall-shedding` | Informational | P2 | Planned |
-| Algae and lakes | `/library/harmful-algae` | Informational | P1 | Planned |
+| Algae and lakes | `/library/harmful-algae` | Informational | P1 | Published |
 | Ice melts and antifreeze | `/library/antifreeze-and-ice-melt` | Informational | P2 | Planned |
 | Hurricane and wildfire evacuation with a dog | `/library/disaster-evacuation` | Informational | P2 | Planned |
 

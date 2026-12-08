@@ -7,7 +7,7 @@ export const exerciseWhileGrowing: Article = {
   summary:
     "Young Goldens need daily exercise, but growing joints do best with moderate, self-paced activity. What that looks like, what to postpone, and what to ask your vet.",
   stage: "adolescent",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 2,
   sections: [
     {
@@ -59,4 +59,16 @@ export const exerciseWhileGrowing: Article = {
   ],
   sources: [sources.akcGolden, sources.grcaParents, sources.avmaPetOwners],
   related: ["healthy-growth-puppy-feeding"],
+  links: [
+    {
+      href: "/library/running",
+      label: "Running with a Golden Retriever",
+      description: "When the AKC says a dog is old enough to run, and how to build distance without cooking a double coat.",
+    },
+    {
+      href: "/library/repetitive-fetch",
+      label: "Fetch, shoulders, and repetition",
+      description: "Why a Golden will chase a ball longer than the joints can afford, and how to keep the throws short.",
+    },
+  ],
 };

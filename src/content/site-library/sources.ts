@@ -319,6 +319,136 @@ export const librarySources = {
     publisher: "Journal of Allergy and Clinical Immunology",
     url: "https://www.jacionline.org/article/S0091-6749(12)00793-2/fulltext",
   },
+  akcDock: {
+    title: "Diving Dogs",
+    publisher: akc,
+    url: "https://www.akc.org/sports/title-recognition-program/dock-diving/",
+  },
+  akcDock101: {
+    title: "Diving Dogs 101: How to Compete in Dock Diving Step-By-Step",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/sports/diving-dogs-101/",
+  },
+  naddRules: {
+    title: "2025 NADD Sanctioned Event Official Rules and Regulations (competitor edition, rev. 9 September 2024)",
+    publisher: "North America Diving Dogs",
+    url: "https://northamericadivingdogs.com/wp-content/uploads/2024/12/2025Rules.pdf",
+  },
+  akcHuntJoin: {
+    title: "Retriever Hunting Tests: Join In The Fun",
+    publisher: akc,
+    url: "https://www.akc.org/sports/retrievers/hunting-tests/join/",
+  },
+  akcHuntRegs: {
+    title: "Regulations and Guidelines for AKC Hunting Tests for Retrievers",
+    publisher: akc,
+    url: "https://images.akc.org/pdf/rulebooks/AKC1295_RHTRET_0518_WEB.pdf",
+  },
+  akcTherapyOrgs: {
+    title: "AKC Recognized Therapy Dog Organizations",
+    publisher: akc,
+    url: "https://www.akc.org/sports/title-recognition-program/therapy-dog-program/therapy-dog-organizations/",
+  },
+  akcTherapyQualify: {
+    title: "AKC Therapy Dog Title: How To Earn The Title",
+    publisher: akc,
+    url: "https://www.akc.org/sports/title-recognition-program/therapy-dog-program/earn-title-qualifications/",
+  },
+  petPartners: {
+    title: "Therapy animal program requirements",
+    publisher: "Pet Partners",
+    url: "https://petpartners.org/volunteer/requirements/",
+  },
+  adaService: {
+    title: "Frequently Asked Questions about Service Animals and the ADA",
+    publisher: "U.S. Department of Justice, ADA.gov",
+    url: "https://www.ada.gov/resources/service-animals-faqs/",
+  },
+  akcRunning: {
+    title: "How to Train Your Dog to Run With You",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/running-safely-with-your-dog/",
+  },
+  akcPuppyExercise: {
+    title: "How Much Exercise Does a Puppy Need?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/puppies-mental-physical-exercise/",
+  },
+  akcPavement: {
+    title: "How to Protect Dog Paws From Hot Pavement",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/dog-paws-hot-pavement/",
+  },
+  cornellBall: {
+    title: "Playing ball safely",
+    publisher: "Cornell University College of Veterinary Medicine",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/playing-ball-safely",
+  },
+  vetEvidenceShoulder: {
+    title: "Supraspinatus Tendinopathy in 327 Dogs: A Retrospective Study",
+    publisher: "Veterinary Evidence",
+    url: "https://veterinaryevidence.org/index.php/ve/article/view/32",
+  },
+  aspcaHeat: {
+    title: "Hot Weather Safety Tips",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/pet-care/general-pet-care/hot-weather-safety-tips",
+  },
+  aspcaCold: {
+    title: "Cold Weather Safety Tips",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/pet-care/general-pet-care/cold-weather-safety-tips",
+  },
+  aspcaDeicer: {
+    title: "Is It Safe to Use De-Icers Around Your Dog?",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/news/it-safe-use-de-icers-around-your-dog",
+  },
+  aspcaFoods: {
+    title: "People Foods to Avoid Feeding Your Pets",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+  },
+  avmaHousehold: {
+    title: "Household Hazards (client brochure, 2022)",
+    publisher: avma,
+    url: "https://ebusiness.avma.org/files/productdownloads/mcm-client-brochures-household-hazards-2022.pdf",
+  },
+  cdcHab: {
+    title: "Harmful Algal Bloom-Associated Illnesses: Information for Veterinarians",
+    publisher: "Centers for Disease Control and Prevention",
+    url: "https://www.cdc.gov/harmful-algal-blooms/hcp/veterinarians/index.html",
+  },
+  cornellSummer: {
+    title: "Summer safety tips",
+    publisher: "Cornell University College of Veterinary Medicine",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/summer-safety-tips",
+  },
+  cdcTicks: {
+    title: "Preventing Ticks on Pets",
+    publisher: "Centers for Disease Control and Prevention",
+    url: "https://www.cdc.gov/ticks/prevention/preventing-ticks-on-pets.html",
+  },
+  capcTicks: {
+    title: "Ticks",
+    publisher: "Companion Animal Parasite Council",
+    url: "https://capcvet.org/guidelines/ticks",
+  },
+  vcaNoise: {
+    title: "Treating Fear of Storms and Fireworks in Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/treating-fear-of-storms-and-fireworks-in-dogs",
+  },
+  ucdavisSummer: {
+    title: "Summer Pet Hazards",
+    publisher: "UC Davis School of Veterinary Medicine",
+    url: "https://healthtopics.vetmed.ucdavis.edu/health-topics/summer-pet-hazards",
+  },
+  akcHumanFoods: {
+    title: "Which Human Foods Can Dogs Eat and Which Are Dangerous?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/nutrition/food-treats/human-foods-dogs-can-and-cant-eat/",
+  },
   akcSeparationAnxiety: {
     title: "Separation Anxiety in Dogs",
     publisher: akc,

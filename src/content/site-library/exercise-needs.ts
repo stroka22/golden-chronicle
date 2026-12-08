@@ -9,7 +9,7 @@ export const exerciseNeeds: LibraryArticle = {
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["heat-safety-in-florida", "swimming-safety", "training-basics", "senior-golden-care"],
   sources: [s.akcRightForYou, s.akcLargeBreed, s.akcBreed, s.avmaFirstAid],
   sections: [
@@ -33,12 +33,22 @@ export const exerciseNeeds: LibraryArticle = {
         "Most healthy adult Goldens do well with a mix. One or two walks that are long enough to matter, a chance to run or swim if the dog enjoys it and the conditions are safe, and short training or nosework so the brain gets a turn. Fetch is a Golden classic and it is easy to overdo. Hard stops, twists, and repetitive jumping after a ball are a common way enthusiastic dogs hurt themselves. Throw on grass, keep the sessions finite, and use a ball or bumper the dog can carry easily. If your dog sprints until they cannot stand, you have the intensity wrong even if the clock says twenty minutes.",
         "Increase distance gradually when you start jogging together or when the season changes. A dog who spent August on the air-conditioning vent is not ready for a March trail that you have been walking all winter. Watch the dog, not your fitness app. Happy trotting, a loose mouth, and interest in the environment are good signs. A dog who lags, sits down, or starts to look frantic needs the outing shortened. Soreness the next morning, a head bob, or a reluctance to jump into the car is a reason to rest and call your veterinarian, not a reason to “walk it off” for a week.",
       ],
+      links: [
+        { href: "/library/repetitive-fetch", label: "Fetch, shoulders, and repetition" },
+        { href: "/library/running", label: "Running with a Golden Retriever" },
+      ],
     },
     {
       heading: "Heat, cold, and the surfaces underfoot",
       paragraphs: [
         "Exercise and weather are the same subject in much of the country, and especially in Florida. The heat-safety article covers that climate in detail. The short version belongs here because a perfect exercise plan at noon in July is a bad plan. Walk early or late. Prefer grass to pavement. Carry water. Stop if panting does not ease when the dog rests in the shade. The American Veterinary Medical Association treats heatstroke as an emergency: cool the dog with the steps in its first aid guidance and get to a veterinary hospital. Do not finish the loop.",
         "Cold has a threshold too. A Golden’s coat handles ordinary cool weather better than a short-haired dog’s, but ice-melt chemicals, frozen lakes, and long immobile waits in a truck are still problems. Wipe feet after salted sidewalks. If your dog is shivering, lifting paws, or refusing to move, the walk is over. Swimming is excellent exercise for many adults and it is also a skill and a safety problem. Read the swimming article before you assume the breed slogan means your particular dog can handle a boat, a current, or a pool with no steps.",
+      ],
+      links: [
+        { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
+        { href: "/library/hot-pavement", label: "Hot pavement" },
+        { href: "/library/winter-paws", label: "Winter paws, salt, and ice melt" },
+        { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
       ],
     },
     {

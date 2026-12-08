@@ -9,7 +9,7 @@ export const swimmingSafety: LibraryArticle = {
   stage: "all",
   topic: "Safety",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["ear-infections", "heat-safety-in-florida", "grooming-and-shedding", "exercise-needs"],
   sources: [s.akcSwimming, s.akcGrooming, s.akcBreed, s.avmaFirstAid],
   sections: [
@@ -41,6 +41,10 @@ export const swimmingSafety: LibraryArticle = {
         "Natural water adds cold, current, drop-offs, and things that are not water. The AKC article warns that a dog who shivers or stops using the tail after cold water should see a veterinarian. Limber tail, sometimes called swimmer’s tail, is part of that discussion. It also notes water intoxication: a dog who swallows a great deal of water while retrieving can become seriously ill, and vomiting after a swim is a sign to take seriously. The article’s practical advice is to keep sessions short and to avoid large toys that encourage the dog to gulp. A flat toy is easier to carry. If your dog vomits, seems drunk, bloated, or lethargic after swimming, call a veterinarian. Do not wait out the afternoon.",
         "The same AKC article points out wildlife and, specifically, that alligators occur in saltwater and inland coastal waters in the South. In Florida that is an ordinary caution, not a rare headline. Do not let a Golden swim, wade, or drink at the edge of freshwater lakes, ponds, canals, or golf-course water where alligators live. Dawn, dusk, and warm months are when people are most often surprised. Ocean surf adds riptides, jellyfish, and a salt load if the dog drinks the waves. A vest and a long line give you a way to end the swim. Rinse salt and sand out of the coat and the paws afterward so the dog does not drink the salt off their fur.",
         "Water quality is local. Algae blooms, bacteria after heavy rain, and unknown runoff are reasons to skip a pretty lake. If local health authorities have posted a beach or a river, believe the posting. Your veterinarian is a better source than a neighbor’s “the dogs swim here all the time.”",
+      ],
+      links: [
+        { href: "/library/harmful-algae", label: "Algae and lakes" },
+        { href: "/library/dock-diving", label: "Dock diving with a Golden Retriever" },
       ],
     },
     {
