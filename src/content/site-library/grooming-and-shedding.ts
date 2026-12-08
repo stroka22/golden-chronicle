@@ -42,6 +42,7 @@ export const groomingAndShedding: LibraryArticle = {
       links: [
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/shedding-season", label: "Shedding season and blowing coat" },
+        { href: "/library/do-goldens-shed", label: "Do Golden Retrievers shed?" },
       ],
     },
     {

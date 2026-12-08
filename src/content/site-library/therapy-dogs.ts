@@ -50,6 +50,7 @@ export const therapyDogs: LibraryArticle = {
       ],
       links: [
         { href: "/library/training-basics", label: "Training basics for a Golden Retriever" },
+        { href: "/library/service-dogs-and-esas", label: "Service dogs and emotional support animals" },
       ],
     },
     {

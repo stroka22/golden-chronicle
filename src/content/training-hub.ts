@@ -127,6 +127,8 @@ const adolescent = fromLibrary("adolescent-regression");
 const noiseFear = fromLibrary("noise-fear");
 const newBaby = fromLibrary("dog-and-new-baby");
 const counterSurfing = fromLibrary("counter-surfing");
+const barkingGuide = fromLibrary("barking");
+const canineGoodCitizen = fromLibrary("canine-good-citizen");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -182,6 +184,8 @@ export const trainingStages: TrainingStage[] = [
       settle,
       noiseFear,
       counterSurfing,
+      barkingGuide,
+      canineGoodCitizen,
     ],
   },
   {
@@ -287,6 +291,18 @@ export const trainingProblems: TrainingProblem[] = [
     id: "counters",
     title: "Stealing food",
     guides: [counterSurfing],
+  },
+  {
+    id: "barking",
+    title: "Barking",
+    description: "The door bark, and the difference between a greeting and a dog who cannot stop.",
+    guides: [barkingGuide],
+  },
+  {
+    id: "cgc",
+    title: "Canine Good Citizen",
+    description: "The AKC’s ten-skill manners test, and what the title does not make the dog.",
+    guides: [canineGoodCitizen],
   },
 ];
 

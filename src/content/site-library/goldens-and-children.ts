@@ -93,6 +93,7 @@ export const goldensAndChildren: LibraryArticle = {
           label: "Resource guarding in Golden Retrievers",
         },
         { href: "/library/dog-and-new-baby", label: "A Golden and a new baby" },
+        { href: "/library/good-with-kids", label: "Are Golden Retrievers good with kids?" },
         { href: "/library/drop-it-and-leave-it", label: "Drop it and leave it" },
         {
           href: "/library/training-basics",

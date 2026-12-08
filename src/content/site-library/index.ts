@@ -154,6 +154,25 @@ import { whatChicMeans } from "@/content/site-library/what-chic-means";
 import { whenIsAGoldenASenior } from "@/content/site-library/when-is-a-golden-a-senior";
 import { whenPuppiesCanSwim } from "@/content/site-library/when-puppies-can-swim";
 import { winterPaws } from "@/content/site-library/winter-paws";
+import { addisonsDisease } from "@/content/site-library/addisons-disease";
+import { areGoldensHypoallergenic } from "@/content/site-library/are-goldens-hypoallergenic";
+import { barking } from "@/content/site-library/barking";
+import { bonesAndChews } from "@/content/site-library/bones-and-chews";
+import { canGoldensBeLeftAlone } from "@/content/site-library/can-goldens-be-left-alone";
+import { canineGoodCitizen } from "@/content/site-library/canine-good-citizen";
+import { doGoldensShed } from "@/content/site-library/do-goldens-shed";
+import { firstTimeOwners } from "@/content/site-library/first-time-owners";
+import { goldenVsStandardPoodle } from "@/content/site-library/golden-vs-standard-poodle";
+import { goldensAndCats } from "@/content/site-library/goldens-and-cats";
+import { goodWithKids } from "@/content/site-library/good-with-kids";
+import { grapeToxicity } from "@/content/site-library/grape-toxicity";
+import { hiking } from "@/content/site-library/hiking";
+import { howBigDoGoldensGet } from "@/content/site-library/how-big-do-goldens-get";
+import { lifetimeStudyGuide } from "@/content/site-library/lifetime-study-guide";
+import { maleVsFemale } from "@/content/site-library/male-vs-female";
+import { puppyVsAdult } from "@/content/site-library/puppy-vs-adult";
+import { serviceDogsAndEsas } from "@/content/site-library/service-dogs-and-esas";
+import { whyCancer } from "@/content/site-library/why-cancer";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -179,6 +198,11 @@ export const libraryArticles: LibraryArticle[] = [
   fieldAndShow,
   goldenVsLabrador,
   goldenVsGoldendoodle,
+  goldenVsStandardPoodle,
+  maleVsFemale,
+  puppyVsAdult,
+  howBigDoGoldensGet,
+  firstTimeOwners,
   pennhipAndOfa,
   readingAnEyeClearance,
   groomingAndShedding,
@@ -189,12 +213,15 @@ export const libraryArticles: LibraryArticle[] = [
   sheddingSeason,
   howOftenToBathe,
   shavingAGolden,
+  doGoldensShed,
+  areGoldensHypoallergenic,
   feedingByLifeStage,
   largeBreedPuppyFood,
   howMuchToFeedAnAdult,
   feedingASenior,
   bodyConditionScore,
   treatsAndTableScraps,
+  bonesAndChews,
   switchingDogFood,
   weightLossFeeding,
   mealSizeAndBowls,
@@ -203,12 +230,18 @@ export const libraryArticles: LibraryArticle[] = [
   exerciseNeeds,
   exerciseByAge,
   running,
+  hiking,
   repetitiveFetch,
   huntTests,
   therapyDogs,
+  serviceDogsAndEsas,
+  canineGoodCitizen,
   dentalCare,
   dentalChewsAndBrushing,
   commonHealthIssues,
+  whyCancer,
+  lifetimeStudyGuide,
+  addisonsDisease,
   hemangiosarcoma,
   lymphoma,
   osteosarcoma,
@@ -243,6 +276,7 @@ export const libraryArticles: LibraryArticle[] = [
   collapseEmergencies,
   vomitingAndDiarrhea,
   commonPoisons,
+  grapeToxicity,
   puppyWeeks8To10,
   puppyMonths3To4,
   puppyMonths4To6,
@@ -267,11 +301,15 @@ export const libraryArticles: LibraryArticle[] = [
   counterSurfing,
   separationAnxiety,
   aloneTime,
+  canGoldensBeLeftAlone,
   recall,
   jumping,
+  barking,
   biteInhibition,
   resourceGuarding,
   goldensAndChildren,
+  goodWithKids,
+  goldensAndCats,
   houseTrainingAnAdult,
   looseLeashWalking,
   leashGreetings,
