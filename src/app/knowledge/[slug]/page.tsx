@@ -21,6 +21,8 @@ import {
   stageFor,
   stagePath,
 } from "@/content/library";
+import { TrainingHubLink } from "@/components/training-hub";
+import { isTrainingHubHref } from "@/content/training-hub";
 import { pageMetadata } from "@/lib/metadata";
 
 type ArticlePageProps = {
@@ -72,6 +74,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <VetNote subject="article" />
         {article.links ? <SiteLinks links={article.links} /> : null}
         <SourceList sources={article.sources} />
+        {isTrainingHubHref(articlePath(article.slug)) ? <TrainingHubLink /> : null}
       </article>
 
       {related.length > 0 ? (

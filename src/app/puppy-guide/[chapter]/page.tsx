@@ -20,6 +20,8 @@ import {
   puppyReadingMinutes,
 } from "@/content/puppy-chapters";
 import type { PuppyChapter } from "@/content/puppy-chapters/types";
+import { TrainingHubLink } from "@/components/training-hub";
+import { isTrainingHubHref } from "@/content/training-hub";
 import { pageMetadata } from "@/lib/metadata";
 
 type ChapterPageProps = {
@@ -94,6 +96,7 @@ export default async function PuppyChapterPage({ params }: ChapterPageProps) {
           </section>
         ) : null}
         <SourceList sources={chapter.sources} />
+        {isTrainingHubHref(puppyChapterPath(chapter.slug)) ? <TrainingHubLink /> : null}
       </article>
 
       <nav aria-label="Puppy Guide chapters" className="mt-14 grid gap-4 sm:grid-cols-2">

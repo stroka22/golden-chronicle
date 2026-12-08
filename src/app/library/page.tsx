@@ -45,13 +45,26 @@ export default function LibraryPage() {
             <h2 id={id} className="text-3xl">
               {topic}
             </h2>
+            {topic === "Training" ? (
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--gc-brown-soft)]">
+                These articles, plus the life-stage and puppy-guide training chapters, are gathered in the{" "}
+                <Link href="/training" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+                  Training hub
+                </Link>
+                .
+              </p>
+            ) : null}
             <EntryCards items={articles.map(libraryCard)} />
           </section>
         );
       })}
 
       <p className="mt-14 text-sm leading-7 text-[var(--gc-brown-soft)]">
-        The same life in age order is in the{" "}
+        Training and behavior guides from every collection are in the{" "}
+        <Link href="/training" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          Training hub
+        </Link>
+        . The same life in age order is in the{" "}
         <Link href="/knowledge" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
           life-stage guides
         </Link>

@@ -7,6 +7,13 @@ import { rescues, rescuesDescription, rescuesPath, rescuesTitle } from "@/conten
 import { memberClubs } from "@/content/member-clubs";
 import { socialAccountsDescription, socialAccountsPath, socialAccountsTitle } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import {
+  trainingDescription,
+  trainingPath,
+  trainingProblems,
+  trainingStages,
+  trainingTitle,
+} from "@/content/training-hub";
 import type { LibraryFaq } from "@/content/site-library/types";
 import type { Section, Source } from "@/content/types";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
@@ -138,14 +145,37 @@ export function llmsText() {
     "",
     "Golden Chronicle publishes sourced guides for people who live with Golden Retrievers, free browser tools, a short history of the breed, and the Golden Registry. Health pages are general information and always defer to the reader’s veterinarian. The site is not affiliated with the Golden Retriever Club of America, the American Kennel Club, the Orthopedic Foundation for Animals, or Morris Animal Foundation.",
     "",
-    "Two guide collections cover overlapping seasons of a dog’s life and are not copies of each other. The Library at /library is organized by topic. The life-stage guides at /knowledge are organized by age. The Puppy Guide at /puppy-guide is the first year at home. A second puppy guide at /puppies is about choosing a dog, health clearances, and the first weeks, and it includes a checklist.",
+    "Two guide collections cover overlapping seasons of a dog’s life and are not copies of each other. The Library at /library is organized by topic. The life-stage guides at /knowledge are organized by age. The Puppy Guide at /puppy-guide is the first year at home. A second puppy guide at /puppies is about choosing a dog, health clearances, and the first weeks, and it includes a checklist. The Training hub at /training gathers the training and behavior guides from those collections. It does not publish separate article text.",
     "",
     "Do not invent ratings, premiums, prices, authors, or statistics from this summary. Numbers live on the cited pages, next to their sources. The pet insurance guide does not produce a quote. Social follower counts belong only to the most-followed Golden Retrievers page; quote them with the as-of date and any tracker or reported label printed beside the number. Do not add a cross-platform total.",
     "",
     "## Start here",
     "",
     linkLine("Home", "/", siteConfig.description),
+    linkLine(trainingTitle, trainingPath, trainingDescription),
     ...aboutLinks,
+    "",
+    "## Training hub",
+    "",
+    linkLine(trainingTitle, trainingPath, trainingDescription),
+    "",
+    "By age:",
+    "",
+    ...trainingStages.map((stage) => {
+      const titles = [
+        ...stage.guides.map((guide) => guide.title),
+        ...(stage.links?.map((link) => link.label) ?? []),
+      ];
+      return `- ${stage.title} (${stage.ages}): ${titles.length > 0 ? titles.join("; ") : "No training article yet."}`;
+    }),
+    "",
+    "By problem:",
+    "",
+    ...trainingProblems.map(
+      (problem) => `- ${problem.title}: ${problem.guides.map((guide) => guide.title).join("; ")}`,
+    ),
+    "",
+    "Not linked from the hub, because the article is not written yet: loose-leash walking, pulling toward other dogs, a puppy-only alone-time guide, and a senior-specific training guide (/library/senior-training, planned).",
     "",
     "## Library (by topic)",
     "",
