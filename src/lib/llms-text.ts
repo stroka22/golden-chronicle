@@ -2,6 +2,8 @@ import { historyPages, historyPath } from "@/content/history";
 import { articlePath, articles, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
+import { breedersDescription, breedersPath, breedersTitle } from "@/content/grca-clubs";
+import { rescuesDescription, rescuesPath, rescuesTitle } from "@/content/rescues";
 import { socialAccountsDescription, socialAccountsPath, socialAccountsTitle } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import type { LibraryFaq } from "@/content/site-library/types";
@@ -110,7 +112,6 @@ const aboutLinks = [
 ];
 
 const comingSoonLinks = [
-  linkLine("Breeders & Rescues", "/directory", "Coming soon. Not a directory yet."),
   linkLine(
     "Golden Gear",
     "/gear",
@@ -190,6 +191,24 @@ export function llmsText() {
     ),
     ...historyPages.map((page) => linkLine(page.title, historyPath(page.slug), page.summary)),
     "",
+    "## Rescues and breeders",
+    "",
+    linkLine(
+      rescuesTitle,
+      rescuesPath,
+      `${rescuesDescription} The United States names come from the GRCA CARE list. A row marked “Listed by GRCA, site unreachable” was still on that list when the site did not load. Do not treat a listing as an endorsement or invent a phone number.`,
+    ),
+    linkLine(
+      breedersTitle,
+      breedersPath,
+      `${breedersDescription} Do not turn the club list into a list of individual breeders, and do not invent a purchase price. This site does not publish one.`,
+    ),
+    linkLine(
+      "Breeders and rescues hub",
+      "/directory",
+      "Short hub linking the rescue directory and the breeder guide. The directories themselves are the two pages above.",
+    ),
+    "",
     "## Social accounts",
     "",
     linkLine(
@@ -204,7 +223,7 @@ export function llmsText() {
     "",
     "## Optional",
     "",
-    "These pages describe work that is not published yet. Do not cite them as if the directory, the curated gear list, the event calendar, or the memory-book export exists. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
+    "These pages describe work that is not published yet. Do not cite them as if the curated gear list, the event calendar, or the memory-book export exists. The rescue directory and the breeder guide are published; use those pages, not this coming-soon list. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
     "",
     ...comingSoonLinks,
     "",

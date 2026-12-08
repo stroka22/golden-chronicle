@@ -26,11 +26,6 @@ const chronicleKinds = [
 
 const comingSoon = [
   {
-    href: "/directory",
-    title: "Breeders & Rescues",
-    text: "A curated, link-out directory of rescues and guidance on finding a responsible breeder, drawn from official sources.",
-  },
-  {
     href: "/events",
     title: "Events",
     text: "GRCA National and Regional Specialties and local club events, each linking to its organizer.",
@@ -63,10 +58,22 @@ const explore = [
     text: "The list of products we actually use is still being written. The page has labelled eBay searches for used gear.",
   },
   {
+    href: "/golden-retriever-rescues",
+    title: "Golden rescues",
+    eyebrow: "State by state",
+    text: "Rescue groups from the GRCA CARE list, checked against each group’s own website.",
+  },
+  {
+    href: "/golden-retriever-breeders",
+    title: "Finding a breeder",
+    eyebrow: "Clubs, not kennels",
+    text: "GRCA’s Code of Ethics, the health clearances to ask for, and member clubs with their referral pages.",
+  },
+  {
     href: socialAccountsPath,
     title: "Most-followed Goldens",
     eyebrow: "Social accounts",
-    text: `Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X, plus breed clubs and rescues. Counts were checked on ${socialAccountsCheckedLabel}.`,
+    text: `Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X. Counts were checked on ${socialAccountsCheckedLabel}.`,
   },
 ];
 

@@ -1,45 +1,61 @@
 import Link from "next/link";
-import { ComingSoon } from "@/components/coming-soon";
-import { sources } from "@/content/sources";
+import { PageIntro } from "@/components/article-parts";
+import { breedersPath } from "@/content/grca-clubs";
+import { rescuesPath } from "@/content/rescues";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Breeders & Rescues",
+  title: "Breeders and rescues",
   description:
-    "Coming soon: a curated, link-out directory of Golden Retriever rescues and guidance on finding a responsible breeder, drawn from official sources.",
+    "Two link-out guides: Golden Retriever rescues from the GRCA CARE list, and how to look for a responsible breeder through GRCA member clubs. Not endorsements.",
   path: "/directory",
 });
 
-const linkClass = "font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
+const linkClass =
+  "font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
+
+const cards = [
+  {
+    href: rescuesPath,
+    title: "Golden Retriever rescues",
+    text: "A state-by-state list of rescue groups from GRCA’s CARE committee, each checked against the group’s own website.",
+  },
+  {
+    href: breedersPath,
+    title: "Finding a responsible breeder",
+    text: "GRCA’s Code of Ethics, the health clearances to ask for, and member clubs with their breeder-referral pages. No individual breeders.",
+  },
+];
 
 export default function DirectoryPage() {
   return (
-    <ComingSoon
-      kicker="Coming soon"
-      title="Breeders & Rescues"
-      lede="We are preparing a curated directory of Golden Retriever rescues, with plain guidance on how to find a responsible breeder. Every entry will come from official pages, such as those of the Golden Retriever Club of America, and will link out to the organization itself. There will be no paid placements, and no listing we cannot source."
-      secondaryLink={{ href: "/library", label: "Browse the Library" }}
-    >
-      <p>
-        Until then, the Golden Retriever Club of America’s{" "}
-        <a href={sources.grcaFindAGolden.url} rel="noopener" className={linkClass}>
-          Find a Golden
-        </a>{" "}
-        page points to local club puppy referrals, and its{" "}
-        <a href={sources.grcaCare.url} rel="noopener" className={linkClass}>
-          CARE committee
-        </a>{" "}
-        lists affiliated rescues. Our Puppy Guide chapter{" "}
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
+      <PageIntro kicker="Directories" title="Breeders and rescues">
+        <p>
+          These two pages send you to the organizations themselves. They are drawn from public Golden Retriever Club of
+          America lists and from the groups’ own sites. They are not paid placements, and they are not endorsements.
+        </p>
+      </PageIntro>
+      <ul className="mt-10 grid gap-4">
+        {cards.map((card) => (
+          <li key={card.href}>
+            <Link
+              href={card.href}
+              className="block rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 text-inherit no-underline hover:border-[var(--gc-gold)]"
+            >
+              <span className="font-serif text-2xl text-[var(--gc-brown-deep)]">{card.title}</span>
+              <span className="mt-2 block leading-7 text-[var(--gc-brown-soft)]">{card.text}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 leading-7 text-[var(--gc-brown-soft)]">
+        The puppy-guide chapter{" "}
         <Link href="/puppies/breeder-or-rescue" className={linkClass}>
           Breeder or rescue?
         </Link>{" "}
-        explains both paths. Public Facebook follower counts for the Golden Retriever Club of America and several Golden
-        rescues are listed with other large Golden accounts on{" "}
-        <Link href="/most-followed-golden-retrievers" className={linkClass}>
-          Most-followed Golden Retrievers
-        </Link>
-        .
+        is the short version of the choice. GRCA’s own Find a Golden and CARE pages are linked from the directories.
       </p>
-    </ComingSoon>
+    </div>
   );
 }

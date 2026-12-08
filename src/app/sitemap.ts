@@ -3,6 +3,8 @@ import { historyPath, historyPages } from "@/content/history";
 import { articlePath, articles, articlesByStage, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
+import { clubsChecked, breedersPath } from "@/content/grca-clubs";
+import { rescuesChecked, rescuesPath } from "@/content/rescues";
 import { socialAccountsLastChecked, socialAccountsPath } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
@@ -48,6 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...chapters.map((chapter) => entry(chapterPath(chapter.slug), chapter.reviewed)),
     entry("/leo", editorial),
     entry(socialAccountsPath, socialAccountsLastChecked),
+    entry(rescuesPath, rescuesChecked),
+    entry(breedersPath, clubsChecked),
     entry("/tools", copyTouch),
     entry("/tools/growth-tracker", editorial),
     entry("/tools/feeding-calculator", editorial),

@@ -8,9 +8,7 @@ import {
   feedspotGoldenList,
   formatCountDate,
   listingHeading,
-  organizationSection,
   rankedAccounts,
-  rankedOrganizations,
   socialAccounts,
   socialAccountsCheckedLabel,
   socialAccountsDescription,
@@ -81,10 +79,7 @@ function socialJsonLd() {
     dateModified: socialAccountsLastChecked,
     inLanguage: "en",
     isPartOf: { "@id": websiteId },
-    mainEntity: [
-      ...creatorPlatforms.map((platform) => itemList(platform.title, rankedAccounts(platform.id))),
-      itemList(organizationSection.title, rankedOrganizations()),
-    ],
+    mainEntity: creatorPlatforms.map((platform) => itemList(platform.title, rankedAccounts(platform.id))),
   };
 }
 
@@ -100,7 +95,7 @@ export default function MostFollowedGoldenRetrieversPage() {
         <PageIntro kicker="Social accounts" title={socialAccountsTitle}>
           <p>
             Some Golden Retrievers have large public followings. This page ranks accounts that are mainly about the breed,
-            on YouTube, TikTok, Instagram, Facebook, and X. Breed clubs and rescues are listed on their own.
+            on YouTube, TikTok, Instagram, Facebook, and X.
           </p>
           <p>
             Each count is the figure the source showed on {socialAccountsCheckedLabel}, including numbers a platform had

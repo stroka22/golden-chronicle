@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { AccountAvatar } from "@/components/account-avatar";
 import {
   creatorPlatforms,
   dogLabel,
   listingHeading,
-  organizationSection,
   rankedAccounts,
-  rankedOrganizations,
   socialAccountsAsOfLabel,
   socialAccountsLastChecked,
   tuckerMemorial,
@@ -14,6 +13,7 @@ import {
   withRanks,
   type SocialAccount,
 } from "@/content/social-accounts";
+import { rescuesPath } from "@/content/rescues";
 
 const textLinkClass =
   "font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
@@ -173,14 +173,6 @@ export function SocialRankings() {
           ))}
           <li>
             <a
-              href={`#${organizationSection.id}`}
-              className={jumpLinkClass}
-            >
-              {organizationSection.title}
-            </a>
-          </li>
-          <li>
-            <a
               href="#how-counts-were-gathered"
               className={jumpLinkClass}
             >
@@ -209,22 +201,11 @@ export function SocialRankings() {
         );
       })}
 
-      <section
-        id={organizationSection.id}
-        aria-labelledby="organizations-heading"
-        className="mt-14 scroll-mt-6"
-      >
-        <h2 id="organizations-heading" className="text-3xl text-[var(--gc-brown-deep)]">
-          {organizationSection.title}
-        </h2>
-        <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">{organizationSection.summary}</p>
-        <AsOfLine />
-        <RankedTable
-          caption={`${organizationSection.title}, ranked by Facebook followers, as of ${socialAccountsAsOfLabel}`}
-          countHeading="Followers"
-          rows={withRanks(rankedOrganizations())}
-        />
-      </section>
+      <p className="mt-14 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
+        <Link href={rescuesPath} className={textLinkClass}>
+          Golden Retriever rescues, listed state by state
+        </Link>
+      </p>
     </div>
   );
 }

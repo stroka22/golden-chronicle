@@ -23,6 +23,8 @@ export function formatCountDate(iso: string) {
  * Facebook uses the page's graph picture address, which stays put while the CDN link behind it expires.
  * TikTok and Instagram had only expiring CDN links, so those avatarUrl fields are null.
  *
+ * Breed clubs and rescues are not in this ranking. Rescues are at /golden-retriever-rescues.
+ *
  * Left out on purpose (not rendered):
  * - The Moriarty Family (@imbluethesiberian): husky-led, not mainly Golden Retrievers.
  * - Drake the Pupstar, TikTok and Instagram (@drakethepupstar): the bio does not name the breed, and neither the name nor the recorded description shows Golden Retrievers.
@@ -43,7 +45,7 @@ export const socialAccountsCheckedLabel = formatIsoDate(socialAccountsLastChecke
 
 export const socialAccountsAsOfLabel = formatCountDate(socialAccountsLastChecked);
 
-export const socialAccountsDescription = `Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X, plus breed clubs and rescues. Counts checked ${socialAccountsCheckedLabel}.`;
+export const socialAccountsDescription = `Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X. Counts checked ${socialAccountsCheckedLabel}.`;
 
 export const feedspotGoldenList = {
   label: "Feedspot’s Golden Retriever Instagram list",
@@ -114,7 +116,7 @@ export const creatorPlatforms: readonly {
     id: "facebook",
     title: "Facebook",
     summary:
-      "Follower counts for individual dogs and creators, read from Facebook’s public Page Plugin. Clubs and rescues are listed separately below.",
+      "Follower counts for individual dogs and creators, read from Facebook’s public Page Plugin.",
   },
   {
     id: "x",
@@ -122,13 +124,6 @@ export const creatorPlatforms: readonly {
     summary: "Follower counts read from the X API.",
   },
 ];
-
-export const organizationSection = {
-  id: "organizations",
-  title: "Breed organizations and rescues",
-  summary:
-    "Facebook follower counts for the Golden Retriever Club of America and for Golden Retriever rescues. These pages are separate from the creator accounts above.",
-} as const;
 
 export const socialAccounts: readonly SocialAccount[] = [
   {
@@ -1761,153 +1756,6 @@ export const socialAccounts: readonly SocialAccount[] = [
     "caveat": null,
     "memorial": null
   },
-  {
-    "id": "facebook:grrswf",
-    "platform": "facebook",
-    "accountName": "Golden Retriever Rescue of Southwest Florida",
-    "dogNames": [],
-    "owner": null,
-    "handle": "GRRSWF",
-    "profileUrl": "https://www.facebook.com/GRRSWF",
-    "avatarUrl": "https://graph.facebook.com/GRRSWF/picture?type=large",
-    "count": 53259,
-    "countDisplay": "53,259",
-    "countType": "followers",
-    "sourceUrl": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FGRRSWF",
-    "sourceType": "facebook_page_plugin",
-    "verification": "verified_direct",
-    "asOf": "2026-12-07",
-    "description": "Regional Golden rescue.",
-    "isOrganization": true,
-    "caveat": null,
-    "memorial": null
-  },
-  {
-    "id": "facebook:goldenretrieverrescueofwisconsin",
-    "platform": "facebook",
-    "accountName": "Golden Retriever Rescue of Wisconsin (GRRoW)",
-    "dogNames": [],
-    "owner": null,
-    "handle": "goldenretrieverrescueofwisconsin",
-    "profileUrl": "https://www.facebook.com/goldenretrieverrescueofwisconsin",
-    "avatarUrl": "https://graph.facebook.com/goldenretrieverrescueofwisconsin/picture?type=large",
-    "count": 40227,
-    "countDisplay": "40,227",
-    "countType": "followers",
-    "sourceUrl": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fgoldenretrieverrescueofwisconsin",
-    "sourceType": "facebook_page_plugin",
-    "verification": "verified_direct",
-    "asOf": "2026-12-07",
-    "description": "Regional Golden rescue.",
-    "isOrganization": true,
-    "caveat": null,
-    "memorial": null
-  },
-  {
-    "id": "facebook:tpghrescue",
-    "platform": "facebook",
-    "accountName": "Tattered Paws And Golden Hearts Rescue",
-    "dogNames": [],
-    "owner": null,
-    "handle": "tpghrescue",
-    "profileUrl": "https://www.facebook.com/tpghrescue",
-    "avatarUrl": "https://graph.facebook.com/tpghrescue/picture?type=large",
-    "count": 36000,
-    "countDisplay": "36K",
-    "countType": "followers",
-    "sourceUrl": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Ftpghrescue",
-    "sourceType": "facebook_page_plugin",
-    "verification": "verified_direct",
-    "asOf": "2026-12-07",
-    "description": "Golden rescue.",
-    "isOrganization": true,
-    "caveat": null,
-    "memorial": null
-  },
-  {
-    "id": "facebook:adoptagoldennashville",
-    "platform": "facebook",
-    "accountName": "Adopt a Golden Nashville",
-    "dogNames": [],
-    "owner": null,
-    "handle": "adoptagoldennashville",
-    "profileUrl": "https://www.facebook.com/adoptagoldennashville",
-    "avatarUrl": "https://graph.facebook.com/adoptagoldennashville/picture?type=large",
-    "count": 32000,
-    "countDisplay": "32K",
-    "countType": "followers",
-    "sourceUrl": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fadoptagoldennashville",
-    "sourceType": "facebook_page_plugin",
-    "verification": "verified_direct",
-    "asOf": "2026-12-07",
-    "description": "Golden rescue, Nashville.",
-    "isOrganization": true,
-    "caveat": null,
-    "memorial": null
-  },
-  {
-    "id": "facebook:adoptagoldenatlanta",
-    "platform": "facebook",
-    "accountName": "Adopt a Golden Atlanta",
-    "dogNames": [],
-    "owner": null,
-    "handle": "adoptagoldenatlanta",
-    "profileUrl": "https://www.facebook.com/adoptagoldenatlanta",
-    "avatarUrl": "https://graph.facebook.com/adoptagoldenatlanta/picture?type=large",
-    "count": 30000,
-    "countDisplay": "30K",
-    "countType": "followers",
-    "sourceUrl": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fadoptagoldenatlanta",
-    "sourceType": "facebook_page_plugin",
-    "verification": "verified_direct",
-    "asOf": "2026-12-07",
-    "description": "Golden rescue, Atlanta.",
-    "isOrganization": true,
-    "caveat": null,
-    "memorial": null
-  },
-  {
-    "id": "facebook:asgoodasgold.ilgoldenrescue",
-    "platform": "facebook",
-    "accountName": "As Good as Gold - Golden Retriever Rescue of Illinois",
-    "dogNames": [],
-    "owner": null,
-    "handle": "asgoodasgold.ilgoldenrescue",
-    "profileUrl": "https://www.facebook.com/asgoodasgold.ilgoldenrescue",
-    "avatarUrl": "https://graph.facebook.com/asgoodasgold.ilgoldenrescue/picture?type=large",
-    "count": 25000,
-    "countDisplay": "25K",
-    "countType": "followers",
-    "sourceUrl": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fasgoodasgold.ilgoldenrescue",
-    "sourceType": "facebook_page_plugin",
-    "verification": "verified_direct",
-    "asOf": "2026-12-07",
-    "description": "Golden rescue, Illinois.",
-    "isOrganization": true,
-    "caveat": null,
-    "memorial": null
-  },
-  {
-    "id": "facebook:grcoa",
-    "platform": "facebook",
-    "accountName": "Golden Retriever Club of America",
-    "dogNames": [],
-    "owner": null,
-    "handle": "GRCoA",
-    "profileUrl": "https://www.facebook.com/GRCoA",
-    "avatarUrl": "https://graph.facebook.com/GRCoA/picture?type=large",
-    "count": 25000,
-    "countDisplay": "25K",
-    "countType": "followers",
-    "sourceUrl": "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FGRCoA",
-    "sourceType": "facebook_page_plugin",
-    "verification": "verified_direct",
-    "asOf": "2026-12-07",
-    "description": "AKC parent breed club.",
-    "isOrganization": true,
-    "caveat": null,
-    "memorial": null
-  }
 ];
 
 export function dogLabel(account: SocialAccount): string | null {
@@ -1938,10 +1786,6 @@ export function byFollowers(a: SocialAccount, b: SocialAccount) {
 
 export function rankedAccounts(platform: SocialPlatformId) {
   return socialAccounts.filter((account) => account.platform === platform && !account.isOrganization).sort(byFollowers);
-}
-
-export function rankedOrganizations() {
-  return socialAccounts.filter((account) => account.isOrganization).sort(byFollowers);
 }
 
 export function withRanks(accounts: readonly SocialAccount[]) {

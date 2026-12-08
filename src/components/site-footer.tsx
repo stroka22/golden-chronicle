@@ -20,6 +20,8 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
         { href: "/leo", label: "Leo’s Corner" },
         { href: "/history", label: "History" },
         { href: "/most-followed-golden-retrievers", label: "Most-followed Goldens" },
+        { href: "/golden-retriever-rescues", label: "Golden rescues" },
+        { href: "/golden-retriever-breeders", label: "Finding a breeder" },
       ],
     },
     {
@@ -36,7 +38,6 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       links: [
         { href: "/tools", label: "Tools" },
         { href: "/games", label: "Games" },
-        { href: "/directory", label: "Breeders & Rescues" },
         { href: "/gear", label: "Golden Gear" },
         { href: "/events", label: "Events" },
         { href: "/editorial-standards", label: "Editorial standards" },

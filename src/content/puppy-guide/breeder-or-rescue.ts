@@ -7,7 +7,7 @@ export const breederOrRescue: GuideChapter = {
   title: "Breeder or rescue?",
   summary:
     "Two good paths to a Golden. How to find a responsible breeder through GRCA’s local clubs, how to find a Golden Retriever rescue through GRCA’s CARE committee, and what each path asks of you.",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 3,
   healthNote: false,
   sections: [
@@ -39,18 +39,23 @@ export const breederOrRescue: GuideChapter = {
       ],
     },
     {
-      heading: "Our directory is coming",
+      heading: "Where to start on this site",
       paragraphs: [
-        "Golden Chronicle is preparing a curated directory of breeders and rescues, drawn from official sources and linking out to each organization. Until it is ready, GRCA’s Find a Golden and CARE pages are the best places to start.",
+        "The rescue directory lists the groups on GRCA’s CARE list and links each one to its own website. The breeder guide explains the Code of Ethics and the health clearances, then links GRCA member clubs and their referral pages. Neither page lists individual breeders, and neither is an endorsement.",
       ],
     },
   ],
   sources: [sources.grcaFindAGolden, sources.grcaCare],
   links: [
     {
-      href: "/directory",
-      label: "Breeders & Rescues (coming soon)",
-      description: "Our curated, link-out directory, sourced from official pages, is in preparation.",
+      href: "/golden-retriever-rescues",
+      label: "Golden Retriever rescues",
+      description: "State-by-state rescue groups from the GRCA CARE list, each linked to its own site.",
+    },
+    {
+      href: "/golden-retriever-breeders",
+      label: "Finding a responsible breeder",
+      description: "Health clearances, red flags, and GRCA member clubs with their referral pages.",
     },
     {
       href: "/library/adopting-a-golden-retriever",
