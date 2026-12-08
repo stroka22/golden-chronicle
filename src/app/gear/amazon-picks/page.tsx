@@ -64,7 +64,7 @@ export default function AmazonPicksPage() {
   const populated = amazonPickCategories.filter((category) => amazonPicksInCategory(category.id).length > 0);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 pt-6 pb-28 sm:px-8 sm:py-12">
+    <article className="mx-auto max-w-5xl px-4 pt-6 sm:px-8 sm:py-12">
       <Breadcrumbs
         currentPath={AMAZON_PICKS_PATH}
         items={[

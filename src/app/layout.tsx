@@ -92,7 +92,12 @@ export default async function RootLayout({
           Skip to content
         </a>
         <SiteHeader signedIn={signedIn} />
-        <main id="main">{children}</main>
+        <main
+          id="main"
+          className="max-sm:[padding-bottom:calc(2.5rem+max(1rem,env(safe-area-inset-bottom,0px)))]"
+        >
+          {children}
+        </main>
         <SiteFooter signedIn={signedIn} />
         <BackToTop />
         <Analytics />
