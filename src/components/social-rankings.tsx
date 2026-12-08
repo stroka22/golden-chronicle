@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AccountAvatar } from "@/components/account-avatar";
 import {
   creatorPlatforms,
   dogLabel,
@@ -43,7 +44,9 @@ function AccountDetails({ account }: { account: SocialAccount }) {
   const dogs = dogLabel(account);
 
   return (
-    <div>
+    <div className="flex items-start gap-3">
+      <AccountAvatar name={heading} src={account.avatarUrl} href={account.profileUrl} />
+      <div className="min-w-0">
       <p className="font-serif text-xl text-[var(--gc-brown-deep)]">{heading}</p>
       {account.accountName !== heading ? (
         <p className="mt-1 text-sm text-[var(--gc-brown-soft)]">{account.accountName}</p>
@@ -58,6 +61,7 @@ function AccountDetails({ account }: { account: SocialAccount }) {
       ) : null}
       {account.caveat ? <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--gc-brown-soft)]">{account.caveat}</p> : null}
       {account.memorial === "tucker" ? <TuckerNote /> : null}
+      </div>
     </div>
   );
 }

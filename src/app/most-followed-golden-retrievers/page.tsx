@@ -65,6 +65,7 @@ function itemList(name: string, accounts: readonly SocialAccount[]) {
       position: rank,
       name: listingHeading(account),
       url: account.profileUrl,
+      ...(account.avatarUrl ? { image: account.avatarUrl } : {}),
       description: itemDescription(account),
     })),
   };
