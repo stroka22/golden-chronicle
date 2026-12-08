@@ -10,7 +10,7 @@ export const seniorGoldenCare: LibraryArticle = {
   topic: "Senior years",
   published: "2026-12-06",
   updated: "2026-12-06",
-  related: ["end-of-life-and-memorials", "common-health-issues", "exercise-needs", "feeding-by-life-stage"],
+  related: ["golden-retriever-lifespan", "hemangiosarcoma", "end-of-life-and-memorials", "common-health-issues", "exercise-needs"],
   sources: [s.avmaPetOwners, s.akcLargeBreed, s.ofaHip, s.grcaHealth, s.avmaDental],
   sections: [
     {

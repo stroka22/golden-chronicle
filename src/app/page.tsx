@@ -173,7 +173,7 @@ export default function Home() {
             </span>
             <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">The Library</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-              Coat, feeding, health, training, safety, senior care, and how pet insurance generally works.
+              Coat, feeding, health conditions, training, safety, senior care, and how pet insurance generally works.
             </span>
           </Link>
           <Link href="/puppy-guide" className={cardClass}>

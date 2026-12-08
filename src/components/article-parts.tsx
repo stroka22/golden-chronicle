@@ -148,6 +148,26 @@ export function SiteLinks({ links }: { links: SiteLink[] }) {
   );
 }
 
+export function FaqList({ faqs }: { faqs: { question: string; answer: string }[] }) {
+  if (faqs.length === 0) return null;
+
+  return (
+    <section aria-labelledby="faq-heading" className="mt-12">
+      <h2 id="faq-heading" className="text-2xl">
+        Frequently asked questions
+      </h2>
+      <dl className="mt-4 space-y-6">
+        {faqs.map((faq) => (
+          <div key={faq.question}>
+            <dt className="font-serif text-xl text-[var(--gc-brown-deep)]">{faq.question}</dt>
+            <dd className="mt-2 text-lg leading-8 text-[var(--gc-brown-deep)]">{faq.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export function SourceList({ sources }: { sources: Source[] }) {
   if (sources.length === 0) return null;
 

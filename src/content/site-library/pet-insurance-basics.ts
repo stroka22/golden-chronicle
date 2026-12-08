@@ -10,7 +10,7 @@ export const petInsuranceBasics: LibraryArticle = {
   topic: "Planning",
   published: "2026-12-06",
   updated: "2026-12-07",
-  related: ["common-health-issues", "choosing-a-breeder-or-rescue", "end-of-life-and-memorials"],
+  related: ["cost-of-owning-a-golden-retriever", "common-health-issues", "choosing-a-breeder-or-rescue", "end-of-life-and-memorials"],
   sources: [s.naicPetInsurance, s.naicConsumer, s.avmaPetOwners],
   sections: [
     {

@@ -52,5 +52,10 @@ export const breederOrRescue: GuideChapter = {
       label: "Breeders & Rescues (coming soon)",
       description: "Our curated, link-out directory, sourced from official pages, is in preparation.",
     },
+    {
+      href: "/library/adopting-a-golden-retriever",
+      label: "Adopting a Golden Retriever",
+      description: "How GRCA CARE listings work, what to ask a rescue, and what an adult dog’s record can tell you.",
+    },
   ],
 };

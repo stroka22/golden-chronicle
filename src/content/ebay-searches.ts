@@ -73,3 +73,51 @@ export const memoryEbaySearches: readonly EbaySearch[] = [
     note: "A search for garden stones and small memorials. Nothing here is required.",
   },
 ];
+
+export type LibraryEbayPlacement = {
+  heading: string;
+  intro: string;
+  searches: readonly EbaySearch[];
+};
+
+/** Labelled eBay searches on Library articles. Keys are article slugs. */
+export const libraryEbaySearches: Record<string, LibraryEbayPlacement> = {
+  "traveling-with-a-golden-retriever": {
+    heading: "Looking for travel gear",
+    intro:
+      "A crate or a bowl is something many people shop for before a trip. These open an eBay search. They are not a product we have used, and they do not name a seller or a price.",
+    searches: [
+      {
+        customId: "travel-large-crate",
+        keywords: "large dog crate",
+        label: "Large dog crates",
+        note: "A search for crates a large dog can stand and turn in. Measure your own dog and your car before you buy.",
+      },
+      {
+        customId: "travel-dog-bowl",
+        keywords: "collapsible dog bowl",
+        label: "Collapsible travel bowls",
+        note: "A search for bowls that pack flat. This is not a bowl we have tested.",
+      },
+    ],
+  },
+  "adopting-a-golden-retriever": {
+    heading: "Setting up for a dog who is already grown",
+    intro:
+      "An adult Golden often comes home the day the adoption is approved. A crate and a bed are the usual first purchases. These are searches, not recommendations of a brand.",
+    searches: [
+      {
+        customId: "adopt-large-crate",
+        keywords: "large dog crate",
+        label: "Large dog crates",
+        note: "A search for crates sized for a large dog. Listings change. We do not name a brand.",
+      },
+      {
+        customId: "adopt-large-bed",
+        keywords: "large dog bed",
+        label: "Large dog beds",
+        note: "A search for beds. We do not name a price, a size chart, or a seller.",
+      },
+    ],
+  },
+};

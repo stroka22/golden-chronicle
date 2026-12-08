@@ -10,7 +10,7 @@ export const feedingByLifeStage: LibraryArticle = {
   topic: "Everyday care",
   published: "2026-12-06",
   updated: "2026-12-06",
-  related: ["exercise-needs", "senior-golden-care", "common-health-issues"],
+  related: ["grain-free-diets-and-dcm", "exercise-needs", "senior-golden-care", "common-health-issues"],
   sources: [s.akcLargeBreedFood, s.akcLargeBreed, s.akcBreed, s.avmaFirstAid],
   sections: [
     {

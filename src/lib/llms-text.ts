@@ -3,6 +3,7 @@ import { articlePath, articles, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import type { LibraryFaq } from "@/content/site-library/types";
 import type { Section, Source } from "@/content/types";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
@@ -26,6 +27,11 @@ function renderSections(sections: Section[]) {
       return parts.join("\n");
     })
     .join("\n\n");
+}
+
+function renderFaqs(faqs: LibraryFaq[] | undefined) {
+  if (!faqs?.length) return "";
+  return ["### Frequently asked questions", "", ...faqs.flatMap((faq) => [`**${faq.question}**`, "", faq.answer, ""])].join("\n");
 }
 
 function renderSources(sources: Source[]) {
@@ -90,7 +96,7 @@ const aboutLinks = [
   linkLine(
     "Affiliate disclosure",
     "/affiliate-disclosure",
-    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, and Memory Book Press. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
+    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
   ),
   linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
   linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),
@@ -143,7 +149,7 @@ export function llmsText() {
     linkLine(
       "Golden Knowledge Library",
       "/library",
-      "Topic guides: choosing a dog, coat, feeding, exercise, dental care, health, training, heat, swimming, senior care, goodbye, and pet insurance basics.",
+      "Topic guides: choosing a dog, coat, feeding, exercise, dental care, health conditions, training, heat, swimming, senior care, goodbye, and pet insurance basics.",
     ),
     ...libraryArticles.map((article) => linkLine(article.title, libraryPath(article.slug), article.description)),
     "",
@@ -189,7 +195,7 @@ export function llmsText() {
     "",
     "## Optional",
     "",
-    "These pages describe work that is not published yet. Do not cite them as if the directory, the curated gear list, the event calendar, or the memory-book export exists. Golden Gear and Memory Book Press do include labelled eBay Partner Network search links.",
+    "These pages describe work that is not published yet. Do not cite them as if the directory, the curated gear list, the event calendar, or the memory-book export exists. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
     "",
     ...comingSoonLinks,
     "",
@@ -214,6 +220,7 @@ export function llmsFullText() {
       "",
       renderSections(article.sections),
       "",
+      renderFaqs(article.faqs),
       renderSources(article.sources),
     ].join("\n"),
   );

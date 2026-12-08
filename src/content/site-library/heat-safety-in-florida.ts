@@ -10,7 +10,7 @@ export const heatSafetyInFlorida: LibraryArticle = {
   topic: "Safety",
   published: "2026-12-06",
   updated: "2026-12-06",
-  related: ["exercise-needs", "swimming-safety", "senior-golden-care"],
+  related: ["traveling-with-a-golden-retriever", "exercise-needs", "swimming-safety", "senior-golden-care"],
   sources: [s.avmaFirstAid, s.avmaPetOwners, s.akcLargeBreed, s.akcRightForYou],
   sections: [
     {

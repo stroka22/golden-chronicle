@@ -1,5 +1,10 @@
 import type { IsoDate, Section, Source } from "@/content/types";
 
+export type LibraryFaq = {
+  question: string;
+  answer: string;
+};
+
 export type LibraryStage = "puppy" | "adult" | "senior" | "all";
 
 export type LibraryTopic =
@@ -20,6 +25,7 @@ export type LibraryArticle = {
   published: IsoDate;
   updated: IsoDate;
   sections: Section[];
+  faqs?: LibraryFaq[];
   sources: Source[];
   related: string[];
 };

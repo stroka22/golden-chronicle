@@ -10,6 +10,10 @@ export function bodyWordCount(description: string, sections: Section[]) {
 }
 
 /** About 200 words a minute, rounded, with a floor of one minute. */
+export function readingMinutesFromWords(words: number) {
+  return Math.max(1, Math.round(words / 200));
+}
+
 export function readingMinutes(description: string, sections: Section[]) {
-  return Math.max(1, Math.round(bodyWordCount(description, sections) / 200));
+  return readingMinutesFromWords(bodyWordCount(description, sections));
 }
