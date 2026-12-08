@@ -4,7 +4,11 @@
  */
 export const registryConfig = {
   bucket: "chronicle-media",
+  photoBucket: "chronicle-photos",
   photosPerChronicle: 100,
+  photoLibraryPerChronicle: 100,
+  maxLibraryPhotoBytes: 8 * 1024 * 1024,
+  photoLongEdge: 2400,
   videosPerChronicle: 10,
   maxPhotoBytes: 50 * 1024 * 1024,
   maxVideoBytes: 50 * 1024 * 1024,

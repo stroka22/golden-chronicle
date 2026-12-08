@@ -5,11 +5,12 @@ import { notFound, redirect } from "next/navigation";
 import { ChronicleFields } from "@/components/chronicle-fields";
 import { CopyLink } from "@/components/copy-link";
 import { MediaUploader } from "@/components/media-uploader";
+import { PhotoDesk } from "@/components/photos/photo-desk";
 import { QuotaMeter } from "@/components/quota-meter";
 import { Notice, buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { registryConfig } from "@/lib/config";
 import { formatIsoDate } from "@/lib/dates";
-import { getSession, loadOwnedChronicle, toViewModel } from "@/lib/data";
+import { getSession, loadKeepsakeBooks, loadOwnedChronicle, toViewModel } from "@/lib/data";
 import { requestOrigin } from "@/lib/http";
 import {
   addEvent,
@@ -47,6 +48,7 @@ export default async function EditChroniclePage({
   if (!owned.shareToken) notFound();
 
   const view = await toViewModel(session.supabase, owned.chronicle, owned.sections, owned.events, owned.media);
+  const keepsakes = await loadKeepsakeBooks(session.supabase, owned.chronicle.id);
   const photos = owned.media.filter((item) => item.kind === "photo").length;
   const videos = owned.media.filter((item) => item.kind === "video").length;
   const origin = await requestOrigin();
@@ -58,9 +60,14 @@ export default async function EditChroniclePage({
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Editing</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-4xl">{owned.chronicle.name}</h1>
-        <Link href={`/registry/${owned.chronicle.slug}`} className={`${quietButtonClass} no-underline`}>
-          Open the page
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/registry/${owned.chronicle.slug}`} className={`${quietButtonClass} no-underline`}>
+            Open the page
+          </Link>
+          <Link href={`/dashboard/chronicles/${owned.chronicle.id}/book`} className={`${buttonClass} no-underline`}>
+            Keepsake book
+          </Link>
+        </div>
       </div>
       <div className="mt-6">
         <Notice notice={query.notice} />
@@ -232,6 +239,32 @@ export default async function EditChroniclePage({
             Add milestone
           </button>
         </form>
+      </section>
+
+      <section id="photographs" className="mt-14">
+        <h2 className="text-3xl">Photographs</h2>
+        <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+          These make the timeline and the keepsake book. Captions, dates, and milestone tags stay with the photograph. Plates below remain with the written life.
+        </p>
+        {owned.photoProblem ? (
+          <p className="mt-4 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6">
+            {owned.photoProblem === "missing"
+              ? "The photograph library is waiting on the keepsake migration. Apply it in Supabase, then reload this page."
+              : "The photographs could not be loaded."}
+          </p>
+        ) : (
+          <div className="mt-6">
+            <PhotoDesk
+              chronicleId={owned.chronicle.id}
+              ownerId={session.userId}
+              privacy={owned.chronicle.privacy}
+              shareToken={owned.shareToken}
+              photos={owned.photos}
+              photosLeft={registryConfig.photoLibraryPerChronicle - owned.photos.length}
+              books={keepsakes.books.map((book) => ({ id: book.id, title: book.title }))}
+            />
+          </div>
+        )}
       </section>
 
       <section id="plates" className="mt-14">

@@ -1,4 +1,5 @@
 import type { ChronicleStatus, DateKind, MediaKind } from "@/lib/config";
+import type { ChroniclePhoto } from "@/lib/keepsake/types";
 
 export type ViewMedia = {
   id: string;
@@ -27,6 +28,7 @@ export type ChronicleViewModel = {
     media: ViewMedia[];
   }[];
   gallery: ViewMedia[];
+  photos: ChroniclePhoto[];
   specimen?: boolean;
 };
 

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Memory Book Press",
   description:
-    "Coming soon: highlights from a Chronicle gathered into an elegant digital or print-ready book. The page also links to eBay searches for frames, albums, and keepsakes.",
+    "Compose a free digital keepsake from a Chronicle. A hardcover edition is still ahead. The page also links to eBay searches for frames, albums, and keepsakes.",
   path: "/memory-book",
 });
 
@@ -14,7 +14,9 @@ export default function MemoryBookPage() {
   return (
     <ComingSoon
       title="Memory Book Press"
-      lede="Highlights from a Chronicle will one day be gathered into an elegant digital or print-ready book."
+      lede="A free digital keepsake can be composed from a Chronicle you keep. The pages are sized for a hardcover later."
+      note="The hardcover edition is still being set. Nothing is charged for the digital book."
+      secondaryLink={{ href: "/dashboard", label: "Compose a digital keepsake" }}
       below={
         <EbaySearches
           headingId="keepsakes-heading"
