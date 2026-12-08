@@ -135,6 +135,8 @@ const forceFree = fromLibrary("force-free-training");
 const whenToHire = fromLibrary("when-to-hire-a-trainer");
 const markerTraining = fromLibrary("marker-training");
 const trainedRetrieve = fromLibrary("trained-retrieve");
+const digging = fromLibrary("digging");
+const submissiveUrination = fromLibrary("submissive-urination");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -335,6 +337,18 @@ export const trainingProblems: TrainingProblem[] = [
     title: "A trained retrieve",
     description: "Hold, carry, and give the object back. Not only a game of fetch.",
     guides: [trainedRetrieve],
+  },
+  {
+    id: "digging",
+    title: "Digging",
+    description: "A hole is management, not a punishment you deliver an hour later.",
+    guides: [digging],
+  },
+  {
+    id: "submissive-urination",
+    title: "Submissive urination",
+    description: "A greeting puddle is not a forgotten housetraining lesson, and scolding makes it worse.",
+    guides: [submissiveUrination],
   },
 ];
 
