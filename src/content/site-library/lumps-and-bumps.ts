@@ -43,6 +43,7 @@ export const lumpsAndBumps: LibraryArticle = {
       ],
       links: [
         { href: "/library/mast-cell-tumors", label: "Mast cell tumors in dogs" },
+        { href: "/library/lipomas", label: "Lipomas" },
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
       ],
     },

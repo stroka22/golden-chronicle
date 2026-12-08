@@ -72,6 +72,7 @@ export const coreVaccines: LibraryArticle = {
       ],
       links: [
         { href: "/library/tick-season", label: "Tick season and Golden Retrievers" },
+        { href: "/library/non-core-vaccines", label: "Non-core vaccines" },
         { href: "/library/puppy-months-4-to-6", label: "A Golden puppy at 4 to 6 months" },
       ],
     },
