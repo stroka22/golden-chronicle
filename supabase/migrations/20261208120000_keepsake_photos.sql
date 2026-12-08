@@ -75,7 +75,6 @@ create table if not exists public.keepsake_books (
   notify_email text,
   created_at timestamptz not null default pg_catalog.now(),
   updated_at timestamptz not null default pg_catalog.now(),
-  constraint keepsake_books_chronicle_key unique (chronicle_id),
   constraint keepsake_books_title_len check (char_length(btrim(title)) between 1 and 80),
   constraint keepsake_books_years_len check (
     years_label is null or char_length(btrim(years_label)) between 1 and 40
@@ -130,6 +129,10 @@ create unique index if not exists chronicle_photos_one_cover_idx
 
 create index if not exists keepsake_books_owner_id_idx
   on public.keepsake_books (owner_id);
+create index if not exists keepsake_books_chronicle_id_idx
+  on public.keepsake_books (chronicle_id, updated_at desc);
+
+alter table public.keepsake_books drop constraint if exists keepsake_books_chronicle_key;
 create index if not exists keepsake_pages_book_id_idx
   on public.keepsake_pages (book_id, position);
 create index if not exists keepsake_page_slots_photo_id_idx
@@ -385,8 +388,11 @@ as $$
   end;
 $$;
 
+drop function if exists public.save_keepsake_book(uuid, text, text, text, text, text, jsonb);
+
 create or replace function public.save_keepsake_book(
   p_chronicle_id uuid,
+  p_book_id uuid,
   p_title text,
   p_years_label text,
   p_dedication text,
@@ -413,6 +419,7 @@ declare
   v_photo uuid;
   v_slot integer;
   v_index integer := 0;
+  v_book_count integer;
 begin
   if p_chronicle_id is null then
     raise exception 'not owner' using errcode = 'check_violation';
@@ -463,18 +470,34 @@ begin
     raise exception 'page cap reached' using errcode = 'check_violation';
   end if;
 
-  insert into public.keepsake_books (
-    chronicle_id, owner_id, title, years_label, dedication, trim_size, notify_email
-  )
-  values (p_chronicle_id, v_owner, v_title, v_years, v_dedication, p_trim, v_email)
-  on conflict (chronicle_id) do update
-  set
-    title = excluded.title,
-    years_label = excluded.years_label,
-    dedication = excluded.dedication,
-    trim_size = excluded.trim_size,
-    notify_email = excluded.notify_email
-  returning id into v_book;
+  if p_book_id is null then
+    select count(*) into v_book_count
+    from public.keepsake_books
+    where chronicle_id = p_chronicle_id;
+    if v_book_count >= 12 then
+      raise exception 'book cap reached' using errcode = 'check_violation';
+    end if;
+    insert into public.keepsake_books (
+      chronicle_id, owner_id, title, years_label, dedication, trim_size, notify_email
+    )
+    values (p_chronicle_id, v_owner, v_title, v_years, v_dedication, p_trim, v_email)
+    returning id into v_book;
+  else
+    update public.keepsake_books
+    set
+      title = v_title,
+      years_label = v_years,
+      dedication = v_dedication,
+      trim_size = p_trim,
+      notify_email = v_email
+    where id = p_book_id
+      and chronicle_id = p_chronicle_id
+      and owner_id = v_owner
+    returning id into v_book;
+    if v_book is null then
+      raise exception 'not owner' using errcode = 'check_violation';
+    end if;
+  end if;
 
   delete from public.keepsake_pages where book_id = v_book;
 
@@ -532,10 +555,10 @@ revoke all on function private.enforce_photo_rules() from public;
 revoke all on function private.enforce_book_owner() from public;
 revoke all on function private.enforce_slot_photo() from public;
 revoke all on function private.within_photo_cap(text) from public;
-revoke all on function public.save_keepsake_book(uuid, text, text, text, text, text, jsonb) from public;
+revoke all on function public.save_keepsake_book(uuid, uuid, text, text, text, text, text, jsonb) from public;
 
 grant execute on function private.within_photo_cap(text) to authenticated;
-grant execute on function public.save_keepsake_book(uuid, text, text, text, text, text, jsonb) to authenticated;
+grant execute on function public.save_keepsake_book(uuid, uuid, text, text, text, text, text, jsonb) to authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Triggers
@@ -773,13 +796,13 @@ comment on table public.chronicle_photos is
   'Owner library for the Chronicle timeline and keepsake book. Public rows are readable when the Chronicle is public. Not a social feed.';
 
 comment on table public.keepsake_books is
-  'One free digital keepsake per Chronicle. notify_email is stored only. No message is sent.';
+  'Free digital keepsakes for a Chronicle. An owner may keep more than one. notify_email is stored only. No message is sent.';
 
 comment on table public.keepsake_pages is
   'Ordered pages for a keepsake book. Layout is full_bleed, two_up, or photo_caption.';
 
-comment on function public.save_keepsake_book(uuid, text, text, text, text, text, jsonb) is
-  'Owner-only replace of one Chronicle book and its pages. Security invoker, so row policies still apply.';
+comment on function public.save_keepsake_book(uuid, uuid, text, text, text, text, text, jsonb) is
+  'Owner-only create or replace of one keepsake and its pages. Pass a null book id to start another book. Security invoker, so row policies still apply.';
 
 comment on function public.get_shared_chronicle(text, text) is
   'Returns one link-only Chronicle bundle when the slug and share token match. Includes library photographs. Omits health records and the token.';

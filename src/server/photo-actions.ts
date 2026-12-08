@@ -21,6 +21,7 @@ function libraryMessage(error: { code?: string; message?: string } | null, fallb
   if (message.includes("photo library cap")) return "This Chronicle already holds 100 photographs.";
   if (message.includes("not owner") || message.includes("owner mismatch")) return "That Chronicle could not be opened.";
   if (message.includes("page cap")) return "This book already holds 100 pages.";
+  if (message.includes("book cap")) return "This Chronicle already holds 12 books.";
   if (message.includes("layout mismatch") || message.includes("trim mismatch")) {
     return "A page in this book does not match its photographs.";
   }
@@ -217,8 +218,8 @@ export async function deleteChroniclePhoto(formData: FormData) {
       await context.supabase.from("chronicle_photos").update({ is_cover: true }).eq("id", nextId).eq("chronicle_id", chronicleId);
     }
   }
-  const { data: book } = await context.supabase.from("keepsake_books").select("id").eq("chronicle_id", chronicleId).maybeSingle();
-  if (book?.id) {
+  const { data: books } = await context.supabase.from("keepsake_books").select("id").eq("chronicle_id", chronicleId);
+  for (const book of books ?? []) {
     const { data: pages } = await context.supabase
       .from("keepsake_pages")
       .select("id, keepsake_page_slots(slot)")
@@ -290,8 +291,99 @@ export async function moveChroniclePhoto(formData: FormData) {
   redirect(noticePath(back, "Order saved."));
 }
 
+export async function updateChroniclePhotoDetails(input: {
+  chronicleId: string;
+  photoId: string;
+  caption: string;
+  takenOn: string;
+  milestone: string;
+}) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message };
+  const caption = parseCaption(input.caption);
+  if (!caption.ok) return caption;
+  const taken = parseTakenOn(input.takenOn);
+  if (!taken.ok) return taken;
+  const milestone = parseMilestone(input.milestone);
+  if (!milestone.ok) return milestone;
+  const { error } = await context.supabase
+    .from("chronicle_photos")
+    .update({ caption: caption.value, taken_on: taken.value, milestone: milestone.value })
+    .eq("id", input.photoId)
+    .eq("chronicle_id", input.chronicleId);
+  if (error) return { ok: false as const, message: libraryMessage(error, "The photograph could not be saved.") };
+  refresh(input.chronicleId, context.chronicle.slug);
+  return { ok: true as const };
+}
+
+export async function setChronicleCoverPhoto(input: { chronicleId: string; photoId: string }) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message };
+  const { error } = await context.supabase
+    .from("chronicle_photos")
+    .update({ is_cover: true })
+    .eq("id", input.photoId)
+    .eq("chronicle_id", input.chronicleId);
+  if (error) return { ok: false as const, message: libraryMessage(error, "The cover could not be set.") };
+  refresh(input.chronicleId, context.chronicle.slug);
+  return { ok: true as const };
+}
+
+export async function reorderChroniclePhotos(input: { chronicleId: string; orderedIds: string[] }) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message };
+  if (!input.orderedIds.every((id) => uuidPattern.test(id))) {
+    return { ok: false as const, message: "The photographs could not be reordered." };
+  }
+  for (let position = 0; position < input.orderedIds.length; position += 1) {
+    const id = input.orderedIds[position];
+    if (!id) continue;
+    const updated = await context.supabase
+      .from("chronicle_photos")
+      .update({ position })
+      .eq("id", id)
+      .eq("chronicle_id", input.chronicleId);
+    if (updated.error) return { ok: false as const, message: "The photographs could not be reordered." };
+  }
+  refresh(input.chronicleId, context.chronicle.slug);
+  return { ok: true as const };
+}
+
+export async function deleteChroniclePhotos(input: { chronicleId: string; photoIds: string[] }) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message };
+  const ids = input.photoIds.filter((id) => uuidPattern.test(id));
+  if (ids.length === 0) return { ok: false as const, message: "Choose a photograph to remove." };
+  const { data } = await context.supabase
+    .from("chronicle_photos")
+    .select("id, storage_path, is_cover")
+    .eq("chronicle_id", input.chronicleId)
+    .in("id", ids);
+  const rows = data ?? [];
+  if (rows.length === 0) return { ok: false as const, message: "Those photographs are already gone." };
+  const removed = await context.supabase.storage.from(registryConfig.photoBucket).remove(rows.map((row) => row.storage_path as string));
+  if (removed.error) return { ok: false as const, message: "The photographs could not be removed. Try again." };
+  const { error } = await context.supabase.from("chronicle_photos").delete().eq("chronicle_id", input.chronicleId).in("id", ids);
+  if (error) return { ok: false as const, message: "The photographs could not be removed." };
+  if (rows.some((row) => row.is_cover)) {
+    const { data: next } = await context.supabase
+      .from("chronicle_photos")
+      .select("id")
+      .eq("chronicle_id", input.chronicleId)
+      .order("position", { ascending: true })
+      .limit(1);
+    const nextId = next?.[0]?.id as string | undefined;
+    if (nextId) {
+      await context.supabase.from("chronicle_photos").update({ is_cover: true }).eq("id", nextId).eq("chronicle_id", input.chronicleId);
+    }
+  }
+  refresh(input.chronicleId, context.chronicle.slug);
+  return { ok: true as const };
+}
+
 export async function saveKeepsakeBook(input: {
   chronicleId: string;
+  bookId: string | null;
   title: string;
   yearsLabel: string;
   dedication: string;
@@ -319,8 +411,9 @@ export async function saveKeepsakeBook(input: {
   if (pages.some((page) => page == null)) {
     return { ok: false as const, message: "A page in this book does not match its photographs." };
   }
-  const { error } = await context.supabase.rpc("save_keepsake_book", {
+  const { data, error } = await context.supabase.rpc("save_keepsake_book", {
     p_chronicle_id: input.chronicleId,
+    p_book_id: input.bookId,
     p_title: text.title,
     p_years_label: text.yearsLabel,
     p_dedication: text.dedication,
@@ -328,7 +421,9 @@ export async function saveKeepsakeBook(input: {
     p_notify_email: email.value,
     p_pages: pages,
   });
-  if (error) return { ok: false as const, message: libraryMessage(error, "The book could not be saved.") };
+  if (error || typeof data !== "string") {
+    return { ok: false as const, message: libraryMessage(error, "The book could not be saved.") };
+  }
   refresh(input.chronicleId, context.chronicle.slug);
-  return { ok: true as const };
+  return { ok: true as const, bookId: data };
 }

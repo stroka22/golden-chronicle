@@ -38,6 +38,6 @@ export const layoutLabels: Record<KeepsakeLayout, string> = {
 };
 
 export const trimLabels: Record<TrimSize, string> = {
-  square_8: "8 × 8 in",
-  letter: "8.5 × 11 in",
+  square_8: "Square",
+  letter: "Portrait",
 };

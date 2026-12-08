@@ -5,13 +5,12 @@ import { notFound, redirect } from "next/navigation";
 import { ChronicleFields } from "@/components/chronicle-fields";
 import { CopyLink } from "@/components/copy-link";
 import { MediaUploader } from "@/components/media-uploader";
-import { PhotoGrid } from "@/components/photos/photo-grid";
-import { PhotoUploader } from "@/components/photos/photo-uploader";
+import { PhotoDesk } from "@/components/photos/photo-desk";
 import { QuotaMeter } from "@/components/quota-meter";
 import { Notice, buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { registryConfig } from "@/lib/config";
 import { formatIsoDate } from "@/lib/dates";
-import { getSession, loadOwnedChronicle, toViewModel } from "@/lib/data";
+import { getSession, loadKeepsakeBooks, loadOwnedChronicle, toViewModel } from "@/lib/data";
 import { requestOrigin } from "@/lib/http";
 import {
   addEvent,
@@ -49,6 +48,7 @@ export default async function EditChroniclePage({
   if (!owned.shareToken) notFound();
 
   const view = await toViewModel(session.supabase, owned.chronicle, owned.sections, owned.events, owned.media);
+  const keepsakes = await loadKeepsakeBooks(session.supabase, owned.chronicle.id);
   const photos = owned.media.filter((item) => item.kind === "photo").length;
   const videos = owned.media.filter((item) => item.kind === "video").length;
   const origin = await requestOrigin();
@@ -253,15 +253,16 @@ export default async function EditChroniclePage({
               : "The photographs could not be loaded."}
           </p>
         ) : (
-          <div className="mt-6 grid gap-8">
-            <PhotoUploader
+          <div className="mt-6">
+            <PhotoDesk
               chronicleId={owned.chronicle.id}
               ownerId={session.userId}
               privacy={owned.chronicle.privacy}
               shareToken={owned.shareToken}
+              photos={owned.photos}
               photosLeft={registryConfig.photoLibraryPerChronicle - owned.photos.length}
+              books={keepsakes.books.map((book) => ({ id: book.id, title: book.title }))}
             />
-            <PhotoGrid photos={owned.photos} chronicleId={owned.chronicle.id} />
           </div>
         )}
       </section>

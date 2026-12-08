@@ -334,6 +334,7 @@ export async function loadChroniclePhotos(supabase: SupabaseServer, chronicleId:
 }
 
 export type KeepsakeRecord = {
+  id: string;
   title: string;
   yearsLabel: string;
   dedication: string;
@@ -342,22 +343,20 @@ export type KeepsakeRecord = {
   pages: KeepsakePageDraft[];
 };
 
-export async function loadKeepsake(supabase: SupabaseServer, chronicleId: string) {
-  const { data, error } = await supabase
-    .from("keepsake_books")
-    .select("title, years_label, dedication, trim_size, notify_email, keepsake_pages(id, position, layout, keepsake_page_slots(photo_id, slot))")
-    .eq("chronicle_id", chronicleId)
-    .maybeSingle();
-  if (error) {
-    if (!missingSchema(error)) console.error(error.message);
-    return { book: null as KeepsakeRecord | null, problem: missingSchema(error) ? ("missing" as const) : ("error" as const) };
-  }
-  if (!data) return { book: null as KeepsakeRecord | null, problem: null };
-  const rawPages = (data.keepsake_pages ?? []) as {
+function mapKeepsake(data: {
+  id?: string;
+  title?: string;
+  years_label?: string | null;
+  dedication?: string | null;
+  trim_size?: string;
+  notify_email?: string | null;
+  keepsake_pages?: {
     position: number;
     layout: string;
     keepsake_page_slots: { photo_id: string; slot: number }[] | null;
-  }[];
+  }[] | null;
+}): KeepsakeRecord {
+  const rawPages = data.keepsake_pages ?? [];
   const pages = rawPages
     .slice()
     .sort((a, b) => a.position - b.position)
@@ -373,14 +372,28 @@ export async function loadKeepsake(supabase: SupabaseServer, chronicleId: string
       return [{ layout: page.layout, photoIds }];
     });
   return {
-    book: {
-      title: String(data.title ?? ""),
-      yearsLabel: typeof data.years_label === "string" ? data.years_label : "",
-      dedication: typeof data.dedication === "string" ? data.dedication : "",
-      trimSize: isTrimSize(String(data.trim_size)) ? (String(data.trim_size) as TrimSize) : "square_8",
-      notifyEmail: typeof data.notify_email === "string" ? data.notify_email : "",
-      pages,
-    } as KeepsakeRecord,
+    id: String(data.id ?? ""),
+    title: String(data.title ?? ""),
+    yearsLabel: typeof data.years_label === "string" ? data.years_label : "",
+    dedication: typeof data.dedication === "string" ? data.dedication : "",
+    trimSize: isTrimSize(String(data.trim_size)) ? (String(data.trim_size) as TrimSize) : "square_8",
+    notifyEmail: typeof data.notify_email === "string" ? data.notify_email : "",
+    pages,
+  };
+}
+
+export async function loadKeepsakeBooks(supabase: SupabaseServer, chronicleId: string) {
+  const { data, error } = await supabase
+    .from("keepsake_books")
+    .select("id, title, years_label, dedication, trim_size, notify_email, updated_at, keepsake_pages(id, position, layout, keepsake_page_slots(photo_id, slot))")
+    .eq("chronicle_id", chronicleId)
+    .order("updated_at", { ascending: false });
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return { books: [] as KeepsakeRecord[], problem: missingSchema(error) ? ("missing" as const) : ("error" as const) };
+  }
+  return {
+    books: ((data ?? []) as Parameters<typeof mapKeepsake>[0][]).map((row) => mapKeepsake(row)),
     problem: null,
   };
 }

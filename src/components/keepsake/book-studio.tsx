@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { BookPageView, type PreviewSheet } from "@/components/keepsake/book-page-view";
 import { buttonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { formatIsoDate } from "@/lib/dates";
@@ -33,39 +34,52 @@ function stampOf(value: {
 
 export function BookStudio({
   chronicleId,
+  bookId = null,
   chronicleName,
   photos,
   initial,
   defaults,
+  addPhotoIds = [],
   libraryHref,
   sample = false,
 }: {
   chronicleId?: string;
+  bookId?: string | null;
   chronicleName: string;
   photos: ChroniclePhoto[];
   initial: BookInitial | null;
   defaults?: { title?: string; yearsLabel?: string; dedication?: string };
+  addPhotoIds?: string[];
   libraryHref: string;
   sample?: boolean;
 }) {
+  const router = useRouter();
   const ordered = useMemo(() => orderForBook(photos), [photos]);
-  const startingPages = initial?.pages?.length ? initial.pages : arrangeKeepsakePages(ordered);
+  const startingIds = (() => {
+    const fromBook = (initial?.pages ?? []).flatMap((page) => page.photoIds);
+    const known = fromBook.filter((id) => ordered.some((photo) => photo.id === id));
+    const base = known.length > 0 ? known : ordered.map((photo) => photo.id);
+    const extras = addPhotoIds.filter((id) => ordered.some((photo) => photo.id === id) && !base.includes(id));
+    return [...base, ...extras];
+  })();
+  const startingPages =
+    addPhotoIds.length > 0 || !initial?.pages.length
+      ? arrangeKeepsakePages(ordered.filter((photo) => startingIds.includes(photo.id)))
+      : initial.pages;
   const [title, setTitle] = useState(initial?.title || defaults?.title || chronicleName);
   const [yearsLabel, setYearsLabel] = useState(initial?.yearsLabel || defaults?.yearsLabel || "");
   const [dedication, setDedication] = useState(initial?.dedication || defaults?.dedication || "");
   const [trimSize, setTrimSize] = useState<TrimSize>(initial?.trimSize ?? "square_8");
   const [notifyEmail, setNotifyEmail] = useState(initial?.notifyEmail ?? "");
-  const [included, setIncluded] = useState<string[]>(() => {
-    const fromBook = (initial?.pages ?? []).flatMap((page) => page.photoIds);
-    const known = fromBook.filter((id) => ordered.some((photo) => photo.id === id));
-    return known.length > 0 ? known : ordered.map((photo) => photo.id);
-  });
+  const [included, setIncluded] = useState<string[]>(startingIds);
   const [pages, setPages] = useState<KeepsakePageDraft[]>(startingPages);
   const [cursor, setCursor] = useState(0);
   const [notice, setNotice] = useState(sample ? "Sample book. Nothing is stored." : "");
   const [pending, setPending] = useState(false);
+  const [swapSlot, setSwapSlot] = useState<number | null>(null);
+  const [showHardcover, setShowHardcover] = useState(false);
   const [savedStamp, setSavedStamp] = useState(() =>
-    initial
+    initial && addPhotoIds.length === 0
       ? stampOf({
           title: initial.title || chronicleName,
           yearsLabel: initial.yearsLabel,
@@ -124,15 +138,17 @@ export function BookStudio({
 
   async function save(emailOverride?: string) {
     const email = emailOverride ?? notifyEmail;
+    const stamp = stampOf({ title, yearsLabel, dedication, trimSize, notifyEmail: email, pages });
     if (sample || !chronicleId) {
       setNotifyEmail(email);
-      setSavedStamp(stampOf({ title, yearsLabel, dedication, trimSize, notifyEmail: email, pages }));
-      setNotice(email && email !== notifyEmail ? "Sample only. That address was not stored." : "Sample book. Nothing was stored.");
-      return;
+      setSavedStamp(stamp);
+      setNotice(email && email !== notifyEmail ? "Sample only. That address was not stored." : "Saved on this sample.");
+      return true;
     }
     setPending(true);
     const result = await saveKeepsakeBook({
       chronicleId,
+      bookId,
       title,
       yearsLabel,
       dedication,
@@ -143,44 +159,55 @@ export function BookStudio({
     setPending(false);
     if (!result.ok) {
       setNotice(result.message);
-      return;
+      return false;
     }
     setNotifyEmail(email);
-    setSavedStamp(stampOf({ title, yearsLabel, dedication, trimSize, notifyEmail: email, pages }));
-    setNotice(email ? "Book saved. The hardcover note is kept here and is not sent." : "Book saved.");
+    setSavedStamp(stamp);
+    setNotice("Book saved.");
+    if (result.bookId && result.bookId !== bookId) {
+      router.replace(`/dashboard/chronicles/${chronicleId}/book?book=${result.bookId}`);
+    }
+    return true;
   }
 
-  const downloadHref = sample ? "/keepsake/preview/pdf" : chronicleId ? `/api/keepsake/${chronicleId}/pdf` : "";
+  async function download() {
+    const ok = dirty ? await save() : true;
+    if (!ok) return;
+    const href = sample ? "/keepsake/preview/pdf" : chronicleId ? `/api/keepsake/${chronicleId}/pdf${bookId ? `?book=${bookId}` : ""}` : "";
+    if (href) window.location.href = href;
+  }
+
+  function replacePhoto(slot: number, photoId: string) {
+    if (photoIndex == null) return;
+    setPages((current) =>
+      current.map((page, index) => {
+        if (index !== photoIndex) return page;
+        if (page.photoIds.includes(photoId)) return page;
+        const photoIds = page.photoIds.slice();
+        photoIds[slot] = photoId;
+        return { ...page, photoIds };
+      }),
+    );
+    setSwapSlot(null);
+  }
 
   return (
-    <div className="grid w-full min-w-0 gap-8 [&>*]:min-w-0 [&>*]:max-w-full">
-      <div className="flex w-full min-w-0 flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0 max-w-full">
-          <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Keepsake book</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl">{chronicleName}</h1>
-          <p className="mt-2 max-w-full text-sm leading-6 text-[var(--gc-brown-soft)] sm:max-w-xl">
-            The digital edition is free. Pages are composed at a photo-book trim with a 0.125 inch bleed, so the same file can go to a hardcover press later.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={`${buttonClass} disabled:opacity-50`} disabled={pending} onClick={() => void save()}>
-            {pending ? "Saving…" : "Save book"}
+    <div className="grid w-full min-w-0 gap-8 pb-28 [&>*]:min-w-0 [&>*]:max-w-full">
+      <div className="min-w-0 max-w-full">
+        <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Keepsake book</p>
+        <h1 className="mt-3 text-4xl sm:text-5xl">{chronicleName}</h1>
+        <p className="mt-2 max-w-full text-sm leading-6 text-[var(--gc-brown-soft)] sm:max-w-xl">
+          A free digital book. Make it here, then keep the PDF.
+        </p>
+        <div className="mt-4 hidden md:block">
+          <button type="button" className={buttonClass} disabled={pending} onClick={() => void download()}>
+            {pending ? "Saving…" : "Download free PDF"}
           </button>
-          {downloadHref && !dirty ? (
-            <a className={`${quietButtonClass} no-underline`} href={downloadHref}>
-              Download free PDF
-            </a>
-          ) : (
-            <button type="button" className={`${quietButtonClass} opacity-50`} disabled>
-              Download free PDF
-            </button>
-          )}
         </div>
       </div>
       {notice ? (
         <p role="status" className="rounded-2xl border border-[var(--gc-line)] bg-white/80 px-4 py-3 text-sm leading-6">
           {notice}
-          {dirty && downloadHref ? " Save the book before downloading." : ""}
         </p>
       ) : null}
 
@@ -202,7 +229,7 @@ export function BookStudio({
               <span className="hidden md:inline">Spread {Math.floor(spreadStart / 2) + 1} of {Math.ceil(preview.length / 2)}</span>
             </p>
           </div>
-          <p className="mt-2 text-sm text-[var(--gc-brown-soft)] md:hidden">Swipe the page.</p>
+          <p className="mt-2 text-sm text-[var(--gc-brown-soft)] md:hidden">Swipe the page, or tap a thumbnail.</p>
 
           <div
             ref={scroller}
@@ -242,6 +269,23 @@ export function BookStudio({
             </div>
           </div>
 
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+            {preview.map((sheet, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={index === 0 ? "Title page" : `Page ${index + 1}`}
+                aria-current={index === safeCursor ? "true" : undefined}
+                className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-sm bg-[#f8f2e7] ${index === safeCursor ? "ring-2 ring-[var(--gc-gold)]" : "opacity-80"}`}
+                onClick={() => go(index)}
+              >
+                <span className="pointer-events-none absolute top-0 left-0 w-64 origin-top-left scale-[0.25]">
+                  <BookPageView sheet={sheet} trim={trimSize} />
+                </span>
+              </button>
+            ))}
+          </div>
+
           <div className="mt-4 flex justify-between gap-3 md:hidden">
             <button type="button" className={quietButtonClass} onClick={() => go(safeCursor - 1)} disabled={safeCursor <= 0}>
               Previous
@@ -262,7 +306,8 @@ export function BookStudio({
           <div className="mt-5">
             <p className="text-sm font-semibold">{safeCursor === 0 ? "Layout for the first photograph" : "Layout for this page"}</p>
             {activePage ? (
-              <div className="mt-2 flex max-w-full flex-wrap gap-2">
+              <div className="mt-3 grid gap-3 pr-14">
+                <div className="flex max-w-full flex-wrap gap-2">
                 {(Object.keys(layoutLabels) as KeepsakeLayout[]).map((layout) => {
                   const before = photoIndex == null ? 0 : pages.slice(0, photoIndex).reduce((sum, page) => sum + page.photoIds.length, 0);
                   const total = pages.reduce((sum, page) => sum + page.photoIds.length, 0);
@@ -283,9 +328,17 @@ export function BookStudio({
                     </button>
                   );
                 })}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {activePage.photoIds.map((id, slot) => (
+                    <button key={`${id}-${slot}`} type="button" className={quietButtonClass} onClick={() => setSwapSlot(slot)}>
+                      {activePage.photoIds.length > 1 ? `Change photo ${slot + 1}` : "Change photo"}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : (
-              <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">The title page carries the name, the years, and one dedication line.</p>
+              <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">The title page is the name, the years, and a line for them.</p>
             )}
           </div>
         </section>
@@ -309,7 +362,7 @@ export function BookStudio({
             <textarea className={`${inputClass} min-h-24`} maxLength={280} value={dedication} onChange={(event) => setDedication(event.target.value)} />
           </label>
           <fieldset className="grid gap-2">
-            <legend className="text-sm font-semibold">Trim</legend>
+            <legend className="text-sm font-semibold">Page shape</legend>
             <div className="flex flex-wrap gap-2">
               {(Object.keys(trimLabels) as TrimSize[]).map((size) => (
                 <label key={size} className={`${trimSize === size ? buttonClass : quietButtonClass} cursor-pointer`}>
@@ -325,7 +378,7 @@ export function BookStudio({
                 </label>
               ))}
             </div>
-            <p className="text-sm text-[var(--gc-brown-soft)]">Both sizes include a 0.125 inch bleed on every edge.</p>
+            <p className="text-sm text-[var(--gc-brown-soft)]">Square is a classic album. Portrait is a taller page.</p>
           </fieldset>
         </div>
       </section>
@@ -368,14 +421,19 @@ export function BookStudio({
         </section>
       ) : null}
 
-      <section className="rounded-3xl border border-[var(--gc-gold)] bg-white/75 p-5" aria-labelledby="hardcover-heading">
-        <p className="text-xs font-semibold tracking-[0.22em] text-[var(--gc-accent)] uppercase">Hardcover edition</p>
-        <h2 id="hardcover-heading" className="mt-2 text-3xl">
-          Coming soon
-        </h2>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--gc-brown-soft)]">
-          A printed hardcover is not open yet. Leave an email if you want a note when it is. Nothing is sent today, and nothing is charged.
-        </p>
+      <section className="rounded-3xl border border-[var(--gc-line)] bg-white/75 p-5" aria-labelledby="hardcover-heading">
+        <button type="button" className="text-left" onClick={() => setShowHardcover((open) => !open)}>
+          <p className="text-xs font-semibold tracking-[0.22em] text-[var(--gc-accent)] uppercase">Hardcover: coming soon</p>
+          <h2 id="hardcover-heading" className="mt-2 text-2xl">
+            A printed copy, later
+          </h2>
+        </button>
+        {showHardcover ? (
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--gc-brown-soft)]">
+            Leave an email if you want a note when printed books open. Nothing is sent today.
+          </p>
+        ) : null}
+        {showHardcover ? (
         <form
           className="mt-4 flex flex-col gap-3 sm:flex-row"
           onSubmit={(event) => {
@@ -403,7 +461,33 @@ export function BookStudio({
             Note my interest
           </button>
         </form>
+        ) : null}
       </section>
+
+      {swapSlot != null && activePage ? (
+        <div className="fixed inset-0 z-50 flex items-end bg-[#143047]/40" onClick={() => setSwapSlot(null)}>
+          <div className="max-h-[70dvh] w-full overflow-y-auto rounded-t-3xl bg-[#fcf7ee] p-4" role="dialog" aria-label="Choose a photo" onClick={(event) => event.stopPropagation()}>
+            <p className="font-serif text-2xl">Choose a photo</p>
+            <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
+              {ordered.map((photo) => (
+                <li key={photo.id}>
+                  <button type="button" className="relative block aspect-square w-full overflow-hidden rounded-xl" onClick={() => replacePhoto(swapSlot, photo.id)}>
+                    <Image src={photo.url} alt={photo.caption || "Photograph"} fill unoptimized className="object-cover" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+
+      <div data-sticky-actions className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--gc-line)] bg-[#fcf7ee]/95 px-14 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+        <div className="mx-auto flex max-w-3xl justify-center">
+          <button type="button" className={`${buttonClass} w-full max-w-md`} disabled={pending} onClick={() => void download()}>
+            {pending ? "Saving…" : "Download free PDF"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

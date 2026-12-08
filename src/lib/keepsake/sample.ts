@@ -132,18 +132,28 @@ export function sampleDeskPhotos(): ChroniclePhoto[] {
   }));
 }
 
-export function sampleUploadDrafts() {
-  return queueFiles.map((item) => ({
+export function sampleUploadProgress() {
+  const phases = ["preparing", "uploading", "done"] as const;
+  const progress = [28, 74, 100];
+  return queueFiles.map((item, index) => ({
     id: item.id,
     previewUrl: samplePhotoUrl(item.file),
-    name: item.name,
-    caption: "",
-    takenOn: "",
-    milestone: "",
-    width: 1400,
-    height: 1050,
-    bytes: 180000,
+    phase: phases[index] ?? "uploading",
+    progress: progress[index] ?? 50,
   }));
+}
+
+export function sampleBooks() {
+  const main = sampleBook();
+  return [
+    { id: "barley", ...main },
+    {
+      id: "puppy",
+      ...main,
+      title: "Puppy days",
+      pages: main.pages.slice(0, 2),
+    },
+  ];
 }
 
 export function sampleBook(): {
