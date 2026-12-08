@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { BackToTop } from "@/components/back-to-top";
 import { SiteJsonLd } from "@/components/json-ld";
 import { GoogleAnalytics, OutboundClickTracker } from "@/components/measurement";
 import { SiteFooter } from "@/components/site-footer";
@@ -93,6 +94,7 @@ export default async function RootLayout({
         <SiteHeader signedIn={signedIn} />
         <main id="main">{children}</main>
         <SiteFooter signedIn={signedIn} />
+        <BackToTop />
         <Analytics />
         <SpeedInsights />
         <OutboundClickTracker />

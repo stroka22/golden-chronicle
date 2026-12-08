@@ -73,6 +73,8 @@ export type SocialAccount = {
   dogNames: readonly string[];
   owner: string | null;
   handle: string;
+  /** Same id links this account to other platforms for one creator. Null for clubs and rescues. */
+  creatorId: string | null;
   profileUrl: string;
   /** Hotlinked avatar from that account's own platform. Null when no stable image was found. */
   avatarUrl: string | null;
@@ -114,7 +116,7 @@ export const creatorPlatforms: readonly {
     id: "facebook",
     title: "Facebook",
     summary:
-      "Follower counts for individual dogs and creators, read from Facebook’s public Page Plugin. Clubs and rescues are listed separately below.",
+      "Follower counts for individual dogs and creators, read from Facebook’s public Page Plugin.",
   },
   {
     id: "x",
@@ -127,12 +129,13 @@ export const organizationSection = {
   id: "organizations",
   title: "Breed organizations and rescues",
   summary:
-    "Facebook follower counts for the Golden Retriever Club of America and for Golden Retriever rescues. These pages are separate from the creator accounts above.",
+    "Facebook follower counts for the Golden Retriever Club of America and for Golden Retriever rescues. These pages are separate from the creator accounts.",
 } as const;
 
 export const socialAccounts: readonly SocialAccount[] = [
   {
     "id": "youtube:tuckerbudzyn",
+    "creatorId": "tuckerbudzyn",
     "platform": "youtube",
     "accountName": "Tucker Budzyn",
     "dogNames": [
@@ -157,6 +160,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:aguyandagolden",
+    "creatorId": "aguyandagolden",
     "platform": "youtube",
     "accountName": "AGuyAndAGolden",
     "dogNames": [
@@ -182,6 +186,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:daisyandpoppyyt",
+    "creatorId": "youtube:daisyandpoppyyt",
     "platform": "youtube",
     "accountName": "Daisy and Poppy",
     "dogNames": [
@@ -206,6 +211,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:elliegoldenlife",
+    "creatorId": "elliegoldenlife",
     "platform": "youtube",
     "accountName": "Ellie Golden Life",
     "dogNames": [
@@ -230,6 +236,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:peanutgoldenretriever",
+    "creatorId": "youtube:peanutgoldenretriever",
     "platform": "youtube",
     "accountName": "PeaNut Golden Retriever",
     "dogNames": [
@@ -253,6 +260,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:adventuringwithnala",
+    "creatorId": "adventuringwithnala",
     "platform": "youtube",
     "accountName": "Adventuring With Nala",
     "dogNames": [
@@ -276,6 +284,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:marleynyc",
+    "creatorId": "marleynyc",
     "platform": "youtube",
     "accountName": "MARLEY NYC",
     "dogNames": [
@@ -299,6 +308,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:thegoldenkobefamily",
+    "creatorId": "youtube:thegoldenkobefamily",
     "platform": "youtube",
     "accountName": "The Golden Kobe Family",
     "dogNames": [
@@ -323,6 +333,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:funnydogbailey",
+    "creatorId": "youtube:funnydogbailey",
     "platform": "youtube",
     "accountName": "Funny Dog Bailey",
     "dogNames": [
@@ -347,6 +358,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:bubblesthegoldenretriever",
+    "creatorId": "youtube:bubblesthegoldenretriever",
     "platform": "youtube",
     "accountName": "Bubbles The Golden Retriever",
     "dogNames": [
@@ -370,6 +382,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:goldenretrieverbuddy",
+    "creatorId": "youtube:goldenretrieverbuddy",
     "platform": "youtube",
     "accountName": "Golden Retriever Buddy",
     "dogNames": [
@@ -393,6 +406,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:daisythegoldiee",
+    "creatorId": "daisy-maple",
     "platform": "youtube",
     "accountName": "Daisy & Maple",
     "dogNames": [
@@ -417,6 +431,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:thisisbailey",
+    "creatorId": "youtube:thisisbailey",
     "platform": "youtube",
     "accountName": "This is Bailey",
     "dogNames": [
@@ -440,6 +455,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:supercooper",
+    "creatorId": "youtube:supercooper",
     "platform": "youtube",
     "accountName": "SuperCooper",
     "dogNames": [
@@ -463,6 +479,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:rileythegoldenretriever",
+    "creatorId": "youtube:rileythegoldenretriever",
     "platform": "youtube",
     "accountName": "Riley the Golden Retriever",
     "dogNames": [
@@ -488,6 +505,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:leofucarev",
+    "creatorId": "youtube:leofucarev",
     "platform": "youtube",
     "accountName": "Leo Fucarev",
     "dogNames": [
@@ -513,6 +531,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:lifeofsterlingnewton",
+    "creatorId": "sterling-newton",
     "platform": "youtube",
     "accountName": "Life of Sterling Newton",
     "dogNames": [
@@ -537,6 +556,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:charliethegolden18",
+    "creatorId": "charlie-the-golden-18",
     "platform": "youtube",
     "accountName": "Charlie The Golden 18",
     "dogNames": [
@@ -561,6 +581,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:dixiedaisywoody",
+    "creatorId": "youtube:dixiedaisywoody",
     "platform": "youtube",
     "accountName": "Dixie, Daisy & Woody",
     "dogNames": [
@@ -586,6 +607,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "youtube:mauithegoldenpup",
+    "creatorId": "youtube:mauithegoldenpup",
     "platform": "youtube",
     "accountName": "Mauithegoldenpup",
     "dogNames": [
@@ -609,6 +631,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:tuckerbudzyn",
+    "creatorId": "tuckerbudzyn",
     "platform": "tiktok",
     "accountName": "Tucker Budzyn",
     "dogNames": [
@@ -633,6 +656,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:aguyandagolden",
+    "creatorId": "aguyandagolden",
     "platform": "tiktok",
     "accountName": "AGuyandAGolden",
     "dogNames": [
@@ -656,6 +680,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:elliegoldenlife",
+    "creatorId": "elliegoldenlife",
     "platform": "tiktok",
     "accountName": "Golden Retriever Life",
     "dogNames": [
@@ -680,6 +705,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:adventuringwithnala",
+    "creatorId": "adventuringwithnala",
     "platform": "tiktok",
     "accountName": "adventuringwithnala",
     "dogNames": [
@@ -703,6 +729,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:ladyandtheblues",
+    "creatorId": "ladyandtheblues",
     "platform": "tiktok",
     "accountName": "Ladyandtheblues",
     "dogNames": [
@@ -726,6 +753,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:saltlake.goldens",
+    "creatorId": "tiktok:saltlake.goldens",
     "platform": "tiktok",
     "accountName": "Salt Lake Goldens",
     "dogNames": [],
@@ -747,6 +775,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:marleynyc",
+    "creatorId": "marleynyc",
     "platform": "tiktok",
     "accountName": "MARLEY NYC",
     "dogNames": [
@@ -770,6 +799,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:gamjamypotato",
+    "creatorId": "gamja-chip",
     "platform": "tiktok",
     "accountName": "Gamja🥔 and Chip",
     "dogNames": [
@@ -794,6 +824,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:agoldennamedkevin",
+    "creatorId": "agoldennamedkevin",
     "platform": "tiktok",
     "accountName": "A Golden Named Kevin",
     "dogNames": [
@@ -817,6 +848,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:chasin_chester",
+    "creatorId": "chase-chester",
     "platform": "tiktok",
     "accountName": "Chase n Chester",
     "dogNames": [
@@ -841,6 +873,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:daisythegoldiee",
+    "creatorId": "daisy-maple",
     "platform": "tiktok",
     "accountName": "Daisy & Maple the Goldens",
     "dogNames": [
@@ -865,6 +898,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:goldengirl_xena",
+    "creatorId": "xena-finn",
     "platform": "tiktok",
     "accountName": "goldengirl_xena",
     "dogNames": [
@@ -889,6 +923,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:goldenretriever_luna",
+    "creatorId": "tiktok:goldenretriever_luna",
     "platform": "tiktok",
     "accountName": "lunas_golden_life",
     "dogNames": [
@@ -913,6 +948,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:eltonthegoldenretriever",
+    "creatorId": "tiktok:eltonthegoldenretriever",
     "platform": "tiktok",
     "accountName": "Elton The Golden Retriever",
     "dogNames": [
@@ -936,6 +972,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:goldengirlpacha",
+    "creatorId": "pacha",
     "platform": "tiktok",
     "accountName": "Pacha and Bucket the Goldens",
     "dogNames": [
@@ -960,6 +997,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:hugoandursula",
+    "creatorId": "hugo-ursula",
     "platform": "tiktok",
     "accountName": "Ursula",
     "dogNames": [
@@ -985,6 +1023,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:goldenchilidog",
+    "creatorId": "chili",
     "platform": "tiktok",
     "accountName": "Chili Dog",
     "dogNames": [
@@ -1009,6 +1048,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "tiktok:wreckitcooper",
+    "creatorId": "tiktok:wreckitcooper",
     "platform": "tiktok",
     "accountName": "Cooper The Goldie",
     "dogNames": [
@@ -1032,6 +1072,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:aguyandagoldenn",
+    "creatorId": "aguyandagolden",
     "platform": "instagram",
     "accountName": "AGuyandAGolden",
     "dogNames": [
@@ -1057,6 +1098,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:adventuringwithnala",
+    "creatorId": "adventuringwithnala",
     "platform": "instagram",
     "accountName": "Chris & Nala",
     "dogNames": [
@@ -1080,6 +1122,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:tuckerbudzyn",
+    "creatorId": "tuckerbudzyn",
     "platform": "instagram",
     "accountName": "TUCKER | The Golden Retriever",
     "dogNames": [
@@ -1104,6 +1147,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:elliegoldenlife",
+    "creatorId": "elliegoldenlife",
     "platform": "instagram",
     "accountName": "Golden Retriever Life",
     "dogNames": [
@@ -1128,6 +1172,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:ladyandtheblues",
+    "creatorId": "ladyandtheblues",
     "platform": "instagram",
     "accountName": "Lady",
     "dogNames": [
@@ -1151,6 +1196,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:wat.ki",
+    "creatorId": "instagram:wat.ki",
     "platform": "instagram",
     "accountName": "Watson & Kiko (now Watson & Poet)",
     "dogNames": [
@@ -1175,6 +1221,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:maui_thegoldenpup",
+    "creatorId": "instagram:maui_thegoldenpup",
     "platform": "instagram",
     "accountName": "Maui The Golden Pup",
     "dogNames": [
@@ -1199,6 +1246,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:sammythegolden247",
+    "creatorId": "instagram:sammythegolden247",
     "platform": "instagram",
     "accountName": "Sammy & Charlie",
     "dogNames": [
@@ -1223,6 +1271,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:chasin_chester",
+    "creatorId": "chase-chester",
     "platform": "instagram",
     "accountName": "Chase & Chester",
     "dogNames": [
@@ -1247,6 +1296,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:lizzie.bear",
+    "creatorId": "instagram:lizzie.bear",
     "platform": "instagram",
     "accountName": "Lizzie & Ally",
     "dogNames": [
@@ -1271,6 +1321,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:agoldennamedkevin",
+    "creatorId": "agoldennamedkevin",
     "platform": "instagram",
     "accountName": "Kevin",
     "dogNames": [
@@ -1294,6 +1345,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:goldenchilidog",
+    "creatorId": "chili",
     "platform": "instagram",
     "accountName": "Chili",
     "dogNames": [
@@ -1318,6 +1370,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:hugoandursula",
+    "creatorId": "hugo-ursula",
     "platform": "instagram",
     "accountName": "Ursula (Hugo, Huxley & Henrietta)",
     "dogNames": [
@@ -1343,6 +1396,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:gamjamypotato",
+    "creatorId": "gamja-chip",
     "platform": "instagram",
     "accountName": "Gamja & Chip",
     "dogNames": [
@@ -1367,6 +1421,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:goldengirlpacha",
+    "creatorId": "pacha",
     "platform": "instagram",
     "accountName": "Golden Girl Pacha",
     "dogNames": [
@@ -1390,6 +1445,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:goldengirl_xena",
+    "creatorId": "xena-finn",
     "platform": "instagram",
     "accountName": "Xena & Finn",
     "dogNames": [
@@ -1414,6 +1470,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:oscarwonderpup",
+    "creatorId": "instagram:oscarwonderpup",
     "platform": "instagram",
     "accountName": "Oscar Wonderpup",
     "dogNames": [
@@ -1437,6 +1494,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:charlieandbodie",
+    "creatorId": "instagram:charlieandbodie",
     "platform": "instagram",
     "accountName": "Charlie Bodie & Riggs",
     "dogNames": [
@@ -1462,6 +1520,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:thatgoldendog",
+    "creatorId": "instagram:thatgoldendog",
     "platform": "instagram",
     "accountName": "That Golden Dog",
     "dogNames": [],
@@ -1483,6 +1542,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "instagram:cooper.thegoldenboy",
+    "creatorId": "instagram:cooper.thegoldenboy",
     "platform": "instagram",
     "accountName": "Cooper",
     "dogNames": [
@@ -1506,6 +1566,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:tuckerbudzyn",
+    "creatorId": "tuckerbudzyn",
     "platform": "facebook",
     "accountName": "Tucker Budzyn",
     "dogNames": [
@@ -1530,6 +1591,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:aguyandagolden",
+    "creatorId": "aguyandagolden",
     "platform": "facebook",
     "accountName": "Aguyandagolden",
     "dogNames": [
@@ -1553,6 +1615,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:elliegoldenlife",
+    "creatorId": "elliegoldenlife",
     "platform": "facebook",
     "accountName": "Ellie Golden Life",
     "dogNames": [
@@ -1577,6 +1640,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:adventuringwithnala",
+    "creatorId": "adventuringwithnala",
     "platform": "facebook",
     "accountName": "adventuringwithnala",
     "dogNames": [
@@ -1600,6 +1664,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:charliethegolden18",
+    "creatorId": "charlie-the-golden-18",
     "platform": "facebook",
     "accountName": "Charlie The Golden",
     "dogNames": [
@@ -1623,6 +1688,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:lifeofsterlingnewton",
+    "creatorId": "sterling-newton",
     "platform": "facebook",
     "accountName": "Sterling Newton",
     "dogNames": [
@@ -1646,6 +1712,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:goldenchilidog",
+    "creatorId": "chili",
     "platform": "facebook",
     "accountName": "Goldenchilidog",
     "dogNames": [
@@ -1669,6 +1736,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:agoldennamedkevin",
+    "creatorId": "agoldennamedkevin",
     "platform": "facebook",
     "accountName": "agoldennamedkevin",
     "dogNames": [
@@ -1692,6 +1760,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:chasinchester",
+    "creatorId": "chase-chester",
     "platform": "facebook",
     "accountName": "Chase n Chester",
     "dogNames": [
@@ -1716,6 +1785,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "x:tuckerbudzyn",
+    "creatorId": "tuckerbudzyn",
     "platform": "x",
     "accountName": "Tucker Budzyn",
     "dogNames": [
@@ -1740,6 +1810,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "x:aguyandagolden",
+    "creatorId": "aguyandagolden",
     "platform": "x",
     "accountName": "AGuyandAGolden",
     "dogNames": [
@@ -1763,6 +1834,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:grrswf",
+    "creatorId": null,
     "platform": "facebook",
     "accountName": "Golden Retriever Rescue of Southwest Florida",
     "dogNames": [],
@@ -1784,6 +1856,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:goldenretrieverrescueofwisconsin",
+    "creatorId": null,
     "platform": "facebook",
     "accountName": "Golden Retriever Rescue of Wisconsin (GRRoW)",
     "dogNames": [],
@@ -1805,6 +1878,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:tpghrescue",
+    "creatorId": null,
     "platform": "facebook",
     "accountName": "Tattered Paws And Golden Hearts Rescue",
     "dogNames": [],
@@ -1826,6 +1900,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:adoptagoldennashville",
+    "creatorId": null,
     "platform": "facebook",
     "accountName": "Adopt a Golden Nashville",
     "dogNames": [],
@@ -1847,6 +1922,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:adoptagoldenatlanta",
+    "creatorId": null,
     "platform": "facebook",
     "accountName": "Adopt a Golden Atlanta",
     "dogNames": [],
@@ -1868,6 +1944,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:asgoodasgold.ilgoldenrescue",
+    "creatorId": null,
     "platform": "facebook",
     "accountName": "As Good as Gold - Golden Retriever Rescue of Illinois",
     "dogNames": [],
@@ -1889,6 +1966,7 @@ export const socialAccounts: readonly SocialAccount[] = [
   },
   {
     "id": "facebook:grcoa",
+    "creatorId": null,
     "platform": "facebook",
     "accountName": "Golden Retriever Club of America",
     "dogNames": [],
@@ -1952,5 +2030,114 @@ export function withRanks(accounts: readonly SocialAccount[]) {
     previousCount = account.count;
     previousRank = rank;
     return { account, rank };
+  });
+}
+
+export const platformOrder: readonly SocialPlatformId[] = ["youtube", "tiktok", "instagram", "facebook", "x"];
+
+const avatarPreference: readonly SocialPlatformId[] = ["youtube", "facebook", "x", "tiktok", "instagram"];
+
+export type CreatorFilter = "all" | SocialPlatformId;
+
+export type CreatorCard = {
+  id: string;
+  name: string;
+  dogsLabel: string | null;
+  description: string;
+  owner: string | null;
+  caveat: string | null;
+  memorial: "tucker" | null;
+  avatarUrl: string | null;
+  accounts: SocialAccount[];
+  total: number;
+  hasIndirectCount: boolean;
+};
+
+function joinNames(names: readonly string[]) {
+  if (names.length === 0) return null;
+  if (names.length === 1) return names[0] ?? null;
+  const last = names[names.length - 1];
+  return `${names.slice(0, -1).join(", ")} & ${last}`;
+}
+
+function preferredAccount(accounts: readonly SocialAccount[], order: readonly SocialPlatformId[]) {
+  for (const platform of order) {
+    const match = accounts.find((account) => account.platform === platform);
+    if (match) return match;
+  }
+  return accounts[0];
+}
+
+export function formatCountSum(total: number) {
+  return new Intl.NumberFormat("en-US").format(total);
+}
+
+export function creatorCards(): CreatorCard[] {
+  const grouped = new Map<string, SocialAccount[]>();
+  for (const account of socialAccounts) {
+    if (account.isOrganization || !account.creatorId) continue;
+    const list = grouped.get(account.creatorId) ?? [];
+    list.push(account);
+    grouped.set(account.creatorId, list);
+  }
+
+  return [...grouped.entries()].map(([id, accounts]) => {
+    const ordered = [...accounts].sort(
+      (a, b) => platformOrder.indexOf(a.platform) - platformOrder.indexOf(b.platform),
+    );
+    const named = preferredAccount(ordered, platformOrder);
+    const avatarSource = ordered.find((account) => avatarPreference.includes(account.platform) && account.avatarUrl) ??
+      ordered.find((account) => account.avatarUrl);
+    const avatar =
+      [...avatarPreference]
+        .map((platform) => ordered.find((account) => account.platform === platform && account.avatarUrl))
+        .find(Boolean) ?? avatarSource;
+    const dogs: string[] = [];
+    for (const account of ordered) {
+      for (const dog of account.dogNames) {
+        if (!dogs.includes(dog)) dogs.push(dog);
+      }
+    }
+    const description =
+      ordered.find((account) => account.description && !account.description.startsWith("Facebook Page for"))?.description ??
+      ordered[0]?.description ??
+      "";
+    const owners = [...new Set(ordered.map((account) => account.owner).filter((owner): owner is string => Boolean(owner)))];
+    return {
+      id,
+      name: ordered.some((account) => account.memorial === "tucker") ? tuckerMemorial.heading : (named?.accountName ?? id),
+      dogsLabel: joinNames(dogs),
+      description,
+      owner: owners.length === 1 ? owners[0] : null,
+      caveat: ordered.find((account) => account.caveat)?.caveat ?? null,
+      memorial: ordered.some((account) => account.memorial === "tucker") ? "tucker" : null,
+      avatarUrl: avatar?.avatarUrl ?? null,
+      accounts: ordered,
+      total: ordered.reduce((sum, account) => sum + account.count, 0),
+      hasIndirectCount: ordered.some((account) => account.verification !== "verified_direct"),
+    };
+  });
+}
+
+export function creatorSortCount(card: CreatorCard, filter: CreatorFilter) {
+  if (filter === "all") return card.total;
+  return card.accounts.find((account) => account.platform === filter)?.count ?? 0;
+}
+
+export function rankedCreators(filter: CreatorFilter = "all") {
+  const cards = creatorCards().filter((card) => filter === "all" || card.accounts.some((account) => account.platform === filter));
+  const sorted = [...cards].sort((a, b) => {
+    const difference = creatorSortCount(b, filter) - creatorSortCount(a, filter);
+    if (difference !== 0) return difference;
+    return a.name.localeCompare(b.name, "en");
+  });
+  let previous: number | null = null;
+  let previousRank = 0;
+  return sorted.map((card, index) => {
+    const count = creatorSortCount(card, filter);
+    const rank = count === previous ? previousRank : index + 1;
+    previous = count;
+    previousRank = rank;
+    return { card, rank };
   });
 }

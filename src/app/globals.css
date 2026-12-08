@@ -36,6 +36,21 @@ html:has([data-page="social-rankings"]) {
   scroll-behavior: auto;
 }
 
+html:has(#filter-youtube:target) [data-creator-card]:not([data-platforms~="youtube"]),
+html:has(#filter-tiktok:target) [data-creator-card]:not([data-platforms~="tiktok"]),
+html:has(#filter-instagram:target) [data-creator-card]:not([data-platforms~="instagram"]),
+html:has(#filter-facebook:target) [data-creator-card]:not([data-platforms~="facebook"]),
+html:has(#filter-x:target) [data-creator-card]:not([data-platforms~="x"]) {
+  display: none;
+}
+
+a[data-creator-filter]:target,
+html:not(:has(a[data-creator-filter]:target)) #filter-all {
+  border-color: var(--gc-gold);
+  background: var(--gc-gold);
+  color: var(--gc-brown-deep);
+}
+
 body {
   margin: 0;
   background:
