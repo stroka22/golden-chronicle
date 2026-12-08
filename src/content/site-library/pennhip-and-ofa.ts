@@ -80,6 +80,9 @@ export const pennhipAndOfa: LibraryArticle = {
         "OFA’s CHIC program is the wallet card people wave. A CHIC number means the dog completed the parent club’s required screenings and the owner released every result to the public. OFA says the number does not imply normal results. It implies the tests were done and you are allowed to read them. Requirements can change later; old numbers are not revoked, because they meant “complete at that time.” Permanent identification, a microchip or a tattoo, is required. If you are handed a CHIC number, open the record. Read the hip method, the grade or the index, the age, and whether anything is abnormal. The puppy-guide chapter on clearances is the same lesson in the order a buyer meets it.",
       ],
       links: [
+        { href: "/library/what-chic-means", label: "What a CHIC number does not mean" },
+        { href: "/library/ofa-lookup", label: "How to look up a dog on OFA" },
+        { href: "/library/cardiac-clearances", label: "Cardiac clearances" },
         {
           href: "/puppies/reading-health-clearances",
           label: "Reading health clearances",

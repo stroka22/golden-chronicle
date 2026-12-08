@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 171 are published. 243 are planned.
+This map holds **414** topics across 18 clusters. 189 are published. 225 are planned.
 
 ## Batch 2
 
@@ -29,6 +29,8 @@ The unpublished P1 shelf of health conditions is published: osteosarcoma, mast c
 Batch 2 as originally scoped is complete. The next shelf is published too: the nutrition P1s (large-breed puppy food, adult portions, senior feeding, body condition, raw diets, and weight-loss feeding), plus treats, food switches, and meal size; the remaining training P1s (noise fear, a new baby, adolescent regression, and drop it and leave it), plus counter surfing and settle; and daily exercise by age.
 
 The following shelf is also published: eye clearances and the eye diseases owners mix up (cataracts versus nuclear sclerosis, PRA, and senior eye exams), pyoderma, food versus environmental allergy, foxtails, the puppy coat, dental chews versus brushing, car restraints, flying, motion sickness, boarding versus a sitter, quality-of-life notes, the days after euthanasia, children and grief, and the British, American, and Canadian labels that are not separate breeds.
+
+The buyer, rescue, and money shelf is published as well: OFA lookup, what a CHIC number is not, cardiac clearances, DNA tests, the GRCA code, breeder-visit questions, listing red flags, scam ads, CARE, adopting a senior, the first 30 days, adoption records, rescue versus breeder, first-year veterinary costs, an emergency fund, waiting periods, pre-existing conditions, and antifreeze versus ice melt.
 
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
@@ -285,7 +287,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Breeders and clearances
 
-17 topics. 6 published.
+17 topics. 13 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -294,14 +296,14 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Reading a health clearance | `/knowledge/reading-a-health-clearance` | Informational | P1 | Published |
 | Reading health clearances (puppy guide) | `/puppies/reading-health-clearances` | Informational | P1 | Published |
 | PennHIP and OFA hip screening | `/library/pennhip-and-ofa` | Informational | P1 | Published |
-| How to look up a dog on OFA | `/library/ofa-lookup` | Informational | P1 | Planned |
-| What a CHIC number does not mean | `/library/what-chic-means` | Informational | P1 | Planned |
+| How to look up a dog on OFA | `/library/ofa-lookup` | Informational | P1 | Published |
+| What a CHIC number does not mean | `/library/what-chic-means` | Informational | P1 | Published |
 | Reading an eye clearance and pigmentary uveitis flags | `/library/reading-an-eye-clearance` | Informational | P1 | Published |
-| Cardiac clearances: basic versus advanced | `/library/cardiac-clearances` | Informational | P1 | Planned |
-| DNA tests for Golden Retrievers | `/library/dna-tests` | Informational | P1 | Planned |
-| GRCA Code of Ethics, what buyers can check | `/library/grca-code-of-ethics` | Informational | P1 | Planned |
-| Questions for a breeder visit | `/library/breeder-visit-questions` | Informational | P1 | Planned |
-| Red flags in a puppy listing | `/library/puppy-listing-red-flags` | Informational | P1 | Planned |
+| Cardiac clearances: basic versus advanced | `/library/cardiac-clearances` | Informational | P1 | Published |
+| DNA tests for Golden Retrievers | `/library/dna-tests` | Informational | P1 | Published |
+| GRCA Code of Ethics, what buyers can check | `/library/grca-code-of-ethics` | Informational | P1 | Published |
+| Questions for a breeder visit | `/library/breeder-visit-questions` | Informational | P1 | Published |
+| Red flags in a puppy listing | `/library/puppy-listing-red-flags` | Informational | P1 | Published |
 | Contracts, health guarantees, and what they cannot promise | `/library/breeder-contracts` | Informational | P2 | Planned |
 | Co-ownership and breeding rights | `/library/co-ownership` | Informational | P3 | Planned |
 | Importing a puppy | `/library/importing-a-puppy` | Informational | P2 | Planned |
@@ -309,25 +311,25 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Rescue and adoption
 
-11 topics. 1 published.
+11 topics. 6 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
 | Adopting a Golden Retriever | `/library/adopting-a-golden-retriever` | Commercial | P1 | Published |
-| GRCA CARE, how affiliation works | `/library/grca-care` | Informational | P1 | Planned |
-| Adopting a senior Golden | `/library/adopting-a-senior` | Informational | P1 | Planned |
+| GRCA CARE, how affiliation works | `/library/grca-care` | Informational | P1 | Published |
+| Adopting a senior Golden | `/library/adopting-a-senior` | Informational | P1 | Published |
 | Adopting a Golden puppy from rescue | `/library/rescue-puppies` | Informational | P2 | Planned |
 | Owner surrenders versus stray transfers | `/library/why-goldens-enter-rescue` | Informational | P2 | Planned |
-| The first 30 days with a rescue Golden | `/library/first-30-days-rescue` | Informational | P1 | Planned |
-| Medical records to request at adoption | `/library/adoption-medical-records` | Informational | P1 | Planned |
+| The first 30 days with a rescue Golden | `/library/first-30-days-rescue` | Informational | P1 | Published |
+| Medical records to request at adoption | `/library/adoption-medical-records` | Informational | P1 | Published |
 | Foster homes, what the role is | `/library/fostering-a-golden` | Informational | P2 | Planned |
-| Scam puppy ads | `/library/puppy-scams` | Informational | P1 | Planned |
+| Scam puppy ads | `/library/puppy-scams` | Informational | P1 | Published |
 | Rehoming your own Golden | `/library/rehoming` | Informational | P2 | Planned |
 | Bonded pairs | `/library/bonded-pairs` | Informational | P3 | Planned |
 
 ### Costs and insurance
 
-16 topics. 4 published.
+16 topics. 8 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -335,16 +337,16 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Pet insurance guide | `/tools/pet-insurance` | Commercial | P1 | Published |
 | What it costs to live with a Golden | `/library/cost-of-owning-a-golden-retriever` | Commercial | P1 | Published |
 | First-year cost planner | `/tools/first-year-cost-planner` | Commercial | P1 | Published |
-| First-year veterinary line items to price locally | `/library/first-year-vet-costs` | Commercial | P1 | Planned |
-| Emergency fund, how to think about it | `/library/emergency-fund` | Commercial | P1 | Planned |
+| First-year veterinary line items to price locally | `/library/first-year-vet-costs` | Commercial | P1 | Published |
+| Emergency fund, how to think about it | `/library/emergency-fund` | Commercial | P1 | Published |
 | The cost of allergy care over years | `/library/cost-of-allergies` | Commercial | P2 | Planned |
 | The cost of a cruciate surgery conversation | `/library/cost-of-cruciate-surgery` | Commercial | P2 | Planned |
 | The cost of cancer care, questions not prices | `/library/cost-of-cancer-care` | Commercial | P2 | Planned |
 | Dental cleaning costs, how to ask | `/library/dental-cleaning-costs` | Commercial | P2 | Planned |
 | Training class costs | `/library/training-costs` | Commercial | P3 | Planned |
 | Grooming costs | `/library/grooming-costs` | Commercial | P3 | Planned |
-| Pet insurance waiting periods | `/library/insurance-waiting-periods` | Commercial | P1 | Planned |
-| Pre-existing conditions | `/library/pre-existing-conditions` | Commercial | P1 | Planned |
+| Pet insurance waiting periods | `/library/insurance-waiting-periods` | Commercial | P1 | Published |
+| Pre-existing conditions | `/library/pre-existing-conditions` | Commercial | P1 | Published |
 | Wellness plans versus insurance | `/library/wellness-plans-vs-insurance` | Commercial | P2 | Planned |
 | Saving for a senior dog | `/library/senior-care-budget` | Commercial | P2 | Planned |
 
@@ -413,7 +415,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Seasonal care
 
-14 topics. 8 published.
+14 topics. 9 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -429,12 +431,12 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Spring shedding | `/library/spring-shedding` | Informational | P2 | Planned |
 | Fall shedding | `/library/fall-shedding` | Informational | P2 | Planned |
 | Algae and lakes | `/library/harmful-algae` | Informational | P1 | Published |
-| Ice melts and antifreeze | `/library/antifreeze-and-ice-melt` | Informational | P2 | Planned |
+| Ice melts and antifreeze | `/library/antifreeze-and-ice-melt` | Informational | P2 | Published |
 | Hurricane and wildfire evacuation with a dog | `/library/disaster-evacuation` | Informational | P2 | Planned |
 
 ### Comparisons
 
-15 topics. 2 published.
+15 topics. 3 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -451,7 +453,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Male vs female Golden Retrievers | `/library/male-vs-female` | Comparison | P1 | Planned |
 | Puppy vs adult adoption | `/library/puppy-vs-adult` | Comparison | P1 | Planned |
 | One Golden or two | `/library/one-or-two-goldens` | Comparison | P2 | Planned |
-| Rescue vs breeder, a decision frame | `/library/rescue-vs-breeder` | Comparison | P1 | Planned |
+| Rescue vs breeder, a decision frame | `/library/rescue-vs-breeder` | Comparison | P1 | Published |
 | English Cream vs field Golden, why the contrast is muddled | `/library/cream-vs-field` | Comparison | P2 | Planned |
 
 ### Famous Goldens and history
