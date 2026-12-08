@@ -2,7 +2,7 @@
 
 A map of Golden Retriever topics owners search for, and the URL each one should live at. Batch 1 is the first set of new Library articles on this branch. Later batches should follow the same rules: named sources, no invented statistics, a review date, and health pages that defer to a veterinarian.
 
-Status is **Published** when the URL exists in the site today, including the life-stage guides, both puppy guides, history, tools, and the Library articles added in batch 1. **Planned** means the slug is reserved and the page is not written yet.
+Status is **Published** when the URL exists in the site today, including the life-stage guides, both puppy guides, history, tools, and the Library articles added in batch 1. **Planned** means the slug is reserved and the page is not written yet. **Deferred** means the topic is covered by a page that already exists, and a separate URL should wait for research this site does not have yet.
 
 Priority is a search and usefulness rank, not a promise of order. **P1** is what owners ask first and what an authoritative site is incomplete without. **P2** is the next shelf of useful detail. **P3** is long-tail, local, or nice to have.
 
@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 370 are published. 44 are planned.
+This map holds **414** topics across 18 clusters. 354 are published. 0 are planned. 60 are deferred.
 
 ## Batch 2
 
@@ -50,9 +50,9 @@ The history and everyday-question shelf is published as well: Tweedmouth, the ye
 
 The remaining owner-question shelf is published as well: feeding after surgery, tear stains, dewclaws, a memory Chronicle, co-ownership, bonded pairs, training and grooming costs without a price, tracking, trick titles, conformation for pet owners, search and rescue, Chessie and Great Pyrenees comparisons, Nous, the national specialty, and how a Canadian or UK search differs from a U.S. CARE list.
 
-The first state shelf is published as library pages, not as new directory routes: Alabama through Kansas, plus famous sporting Goldens and Goldens in popular culture. Each state page names only groups and clubs already stored in the December 2026 rescue directory and breeder guide. It does not add a rescue that is not there.
+Famous sporting Goldens and Goldens in popular culture are published. State and region rescue hubs are deferred: the rescue directory at /golden-retriever-rescues already lists the checked groups, and a separate page per state needs research and a directory design this batch does not add.
 
-State-by-state rescue hubs that are still planned should keep using that same directory. Do not publish a state page that invents a rescue list.
+Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
@@ -531,69 +531,69 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### State and region resources
 
-62 topics. 18 published.
+62 topics. 2 published. 60 deferred.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
-| Golden Retriever rescues and clubs in Alabama | `/library/alabama-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Alaska | `/library/alaska-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Arizona | `/library/arizona-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Arkansas | `/library/arkansas-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in California | `/library/california-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Colorado | `/library/colorado-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Connecticut | `/library/connecticut-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Delaware | `/library/delaware-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Florida | `/library/florida-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Georgia | `/library/georgia-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Hawaii | `/library/hawaii-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Idaho | `/library/idaho-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Illinois | `/library/illinois-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Indiana | `/library/indiana-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Iowa | `/library/iowa-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Kansas | `/library/kansas-rescues` | Local | P2 | Published |
-| Golden Retriever rescues and clubs in Kentucky | `/directory/kentucky` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Louisiana | `/directory/louisiana` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Maine | `/directory/maine` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Maryland | `/directory/maryland` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Massachusetts | `/directory/massachusetts` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Michigan | `/directory/michigan` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Minnesota | `/directory/minnesota` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Mississippi | `/directory/mississippi` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Missouri | `/directory/missouri` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Montana | `/directory/montana` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Nebraska | `/directory/nebraska` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Nevada | `/directory/nevada` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in New Hampshire | `/directory/new-hampshire` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in New Jersey | `/directory/new-jersey` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in New Mexico | `/directory/new-mexico` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in New York | `/directory/new-york` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in North Carolina | `/directory/north-carolina` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in North Dakota | `/directory/north-dakota` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Ohio | `/directory/ohio` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Oklahoma | `/directory/oklahoma` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Oregon | `/directory/oregon` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Pennsylvania | `/directory/pennsylvania` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Rhode Island | `/directory/rhode-island` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in South Carolina | `/directory/south-carolina` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in South Dakota | `/directory/south-dakota` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Tennessee | `/directory/tennessee` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Texas | `/directory/texas` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Utah | `/directory/utah` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Vermont | `/directory/vermont` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Virginia | `/directory/virginia` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Washington | `/directory/washington` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in West Virginia | `/directory/west-virginia` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Wisconsin | `/directory/wisconsin` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in Wyoming | `/directory/wyoming` | Local | P2 | Planned |
-| Golden Retriever rescues and clubs in District of Columbia | `/directory/district-of-columbia` | Local | P2 | Planned |
-| Golden Retriever resources: New England | `/directory/region/new-england` | Local | P2 | Planned |
-| Golden Retriever resources: Mid-Atlantic | `/directory/region/mid-atlantic` | Local | P2 | Planned |
-| Golden Retriever resources: Southeast | `/directory/region/southeast` | Local | P2 | Planned |
-| Golden Retriever resources: Midwest | `/directory/region/midwest` | Local | P2 | Planned |
-| Golden Retriever resources: Great Plains | `/directory/region/great-plains` | Local | P2 | Planned |
-| Golden Retriever resources: Mountain West | `/directory/region/mountain-west` | Local | P2 | Planned |
-| Golden Retriever resources: Southwest | `/directory/region/southwest` | Local | P2 | Planned |
-| Golden Retriever resources: Pacific Northwest | `/directory/region/pacific-northwest` | Local | P2 | Planned |
-| Golden Retriever resources: California and Nevada | `/directory/region/california-nevada` | Local | P2 | Planned |
+| Golden Retriever rescues and clubs in Alabama | `/directory/alabama` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Alaska | `/directory/alaska` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Arizona | `/directory/arizona` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Arkansas | `/directory/arkansas` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in California | `/directory/california` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Colorado | `/directory/colorado` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Connecticut | `/directory/connecticut` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Delaware | `/directory/delaware` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Florida | `/directory/florida` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Georgia | `/directory/georgia` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Hawaii | `/directory/hawaii` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Idaho | `/directory/idaho` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Illinois | `/directory/illinois` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Indiana | `/directory/indiana` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Iowa | `/directory/iowa` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Kansas | `/directory/kansas` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Kentucky | `/directory/kentucky` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Louisiana | `/directory/louisiana` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Maine | `/directory/maine` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Maryland | `/directory/maryland` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Massachusetts | `/directory/massachusetts` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Michigan | `/directory/michigan` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Minnesota | `/directory/minnesota` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Mississippi | `/directory/mississippi` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Missouri | `/directory/missouri` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Montana | `/directory/montana` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Nebraska | `/directory/nebraska` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Nevada | `/directory/nevada` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in New Hampshire | `/directory/new-hampshire` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in New Jersey | `/directory/new-jersey` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in New Mexico | `/directory/new-mexico` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in New York | `/directory/new-york` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in North Carolina | `/directory/north-carolina` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in North Dakota | `/directory/north-dakota` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Ohio | `/directory/ohio` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Oklahoma | `/directory/oklahoma` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Oregon | `/directory/oregon` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Pennsylvania | `/directory/pennsylvania` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Rhode Island | `/directory/rhode-island` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in South Carolina | `/directory/south-carolina` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in South Dakota | `/directory/south-dakota` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Tennessee | `/directory/tennessee` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Texas | `/directory/texas` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Utah | `/directory/utah` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Vermont | `/directory/vermont` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Virginia | `/directory/virginia` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Washington | `/directory/washington` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in West Virginia | `/directory/west-virginia` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Wisconsin | `/directory/wisconsin` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in Wyoming | `/directory/wyoming` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever rescues and clubs in District of Columbia | `/directory/district-of-columbia` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: New England | `/directory/region/new-england` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: Mid-Atlantic | `/directory/region/mid-atlantic` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: Southeast | `/directory/region/southeast` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: Midwest | `/directory/region/midwest` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: Great Plains | `/directory/region/great-plains` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: Mountain West | `/directory/region/mountain-west` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: Southwest | `/directory/region/southwest` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: Pacific Northwest | `/directory/region/pacific-northwest` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
+| Golden Retriever resources: California and Nevada | `/directory/region/california-nevada` | Local | P2 | Covered by the rescue directory (/golden-retriever-rescues); per-state pages need real per-state research and a directory design change, so they are deferred |
 | Canada, how GRCC and CARE differ from a U.S. search | `/library/finding-a-golden-in-canada` | Informational | P3 | Published |
 | United Kingdom, Kennel Club and breed rescue | `/library/finding-a-golden-in-the-uk` | Informational | P3 | Published |

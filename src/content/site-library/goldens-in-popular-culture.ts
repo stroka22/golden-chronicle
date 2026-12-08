@@ -5,7 +5,7 @@ export const goldensInPopularCulture: LibraryArticle = {
   slug: "goldens-in-popular-culture",
   title: "Goldens in popular culture",
   description:
-    "Why a Golden in a film is not a temperament test, and why this page will not publish an unverified cast list.",
+    "Why a Golden on a screen is not evidence about temperament, health, or service-dog status.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
@@ -14,38 +14,39 @@ export const goldensInPopularCulture: LibraryArticle = {
   sources: [s.akcStandard, s.adaService],
   faqs: [
     {
-      question: "Which movies star Golden Retrievers?",
+      question: "Which films feature Golden Retrievers?",
       answer:
-        "This page will not list them. A filmography copied from memory goes wrong, and a character is not a breed fact. If you want a documented public Golden, the Liberty article is the Ford Library account, not a screenplay.",
+        "This page does not list them. A cast list needs a source for each title, and a character is not a fact about the breed. The documented public Golden on this site is Liberty, from the Ford Presidential Library, in the Liberty article.",
     },
     {
-      question: "Will my puppy act like the dog on television?",
+      question: "Will a puppy behave like a Golden on television?",
       answer:
-        "No. The AKC standard asks for a kindly, eager, confident hunting dog. An individual Golden can be fearful, loud, or uninterested in children. The kids article and the aggression article are the real questions. A performance is edited.",
+        "No. The AKC standard asks for a kindly, eager, self-confident hunting dog. A particular Golden can be fearful, noisy, or uninterested in children. The kids article and the aggression article are those questions. A filmed performance is edited.",
     },
     {
-      question: "Is a movie dog a service dog?",
+      question: "Does a role make the dog a service dog?",
       answer:
-        "Not because it was filmed. ADA.gov defines a service animal as a dog individually trained to do work for a person with a disability. A role, a vest in a scene, and a friendly reputation are not that training.",
+        "No. ADA.gov defines a service animal as a dog individually trained to do work or perform tasks for a person with a disability. A part in a film, a vest in a scene, and a friendly reputation are not that training.",
     },
   ],
   sections: [
     {
-      heading: "A character is not a clearance",
+      heading: "The standard is the description that counts",
       paragraphs: [
-        "Goldens are easy to put on a poster because the coat reads as kind. That is marketing, including the marketing inside a film. It does not tell you whether the parents had hip, elbow, heart, and eye results, and it does not tell you how this puppy will be with a toddler.",
-        "The standard is the written dog: primarily a hunting dog, shown in working condition, with a kindly expression. Popular culture keeps the kindly part and drops the hunting dog. The field-and-show article puts the sentence back together.",
+        "The AKC standard calls the Golden primarily a hunting dog, shown in hard working condition, with a kindly expression, eager, alert, and self-confident. Films and ads keep the kindly coat and drop the hunting job. The field-and-show article is that full sentence.",
+        "A poster does not say whether the parents have hip, elbow, heart, and eye results, or how this puppy is with a child. The kids article is the supervision question. The parent-test article is the clearances.",
       ],
       links: [
         { href: "/library/field-and-show-golden-retrievers", label: "Field and show" },
         { href: "/library/good-with-kids", label: "Good with kids" },
+        { href: "/library/parent-health-tests", label: "Parent health tests" },
       ],
     },
     {
-      heading: "The public dog this site will name",
+      heading: "The public dog with a library record",
       paragraphs: [
-        "Liberty, President Ford’s Golden, is documented by the Ford Presidential Library. That is a real dog in public life. It is not a film, and it is not evidence that every Golden wants to live in a busy house. The Liberty article stops where the library page stops.",
-        "Obedience history has one checkable sporting fact on the AKC breed page. That article is separate. Do not fold a title into a movie list.",
+        "Liberty, President Ford’s Golden, is documented by the Gerald R. Ford Presidential Library. She is a real dog in public life, not a film character, and not proof that every Golden wants a crowded house. The Liberty article stays inside what that library page supports.",
+        "The sporting article is the separate AKC record of the first three Obedience Champions. A title and a screen role are different kinds of fame.",
       ],
       links: [
         { href: "/library/liberty-the-white-house-golden", label: "Liberty" },
@@ -53,10 +54,10 @@ export const goldensInPopularCulture: LibraryArticle = {
       ],
     },
     {
-      heading: "How to use the pictures",
+      heading: "What a buyer should use instead",
       paragraphs: [
-        "Enjoy the films. Do not choose a breeder because the puppy looks like a character, and do not skip the rescue application because the dog in the ad is smiling. The choosing article is the visit. The service-dog article is why a costume is not a job.",
-        "If a page online lists twenty famous Goldens with no source under each name, ignore the list. This site will not replace it with another one.",
+        "Choose a breeder or a rescue from the parents’ clearances or from the rescue’s own records, not from a resemblance to a character. The choosing article is that visit. Do not skip a rescue’s application because the photograph looks like a film still.",
+        "ADA.gov’s service-animal definition is training for one person’s disability. The service-dog article is why a costume, on screen or on a walk, does not create that status.",
       ],
       links: [
         { href: "/library/choosing-a-breeder-or-rescue", label: "Choosing a breeder or rescue" },
