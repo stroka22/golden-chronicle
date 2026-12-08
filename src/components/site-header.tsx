@@ -320,7 +320,7 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
         </div>
 
         {desktopOpen ? (
-          <div id={`desktop-menu-${desktopOpen}`} className="absolute top-full right-0 left-0 z-40 hidden pt-2 pb-4 xl:block">
+          <div id={`desktop-menu-${desktopOpen}`} className="absolute top-[calc(100%+1px)] right-0 left-0 z-40 hidden pb-4 xl:block">
             {sections
               .filter((section) => section.id === desktopOpen)
               .map((section) => (

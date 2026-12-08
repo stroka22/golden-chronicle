@@ -72,6 +72,15 @@ function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** A sentence that only makes sense if you already read the previous one, or another article. */
+export function needsEarlierContext(sentence: string) {
+  const text = sentence.replace(/\s+/g, " ").trim();
+  if (/\bthat (fact|pattern|point|line)\b/i.test(text)) return true;
+  if (/\bthe [\p{L}\p{N}’'-]+ article\b/iu.test(text)) return true;
+  if (/\bThe sentence is\b/.test(text)) return true;
+  return false;
+}
+
 function markTokens(sentence: string, query: string) {
   const tokens = queryTokens(query);
   if (tokens.length === 0) return sentence;
@@ -88,10 +97,17 @@ export function snippetFrom(title: string, content: string, query: string) {
   const text = stripLeadingTitle(content, title);
   const sentences = splitSentences(text);
   if (sentences.length === 0) return "";
-  const index = sentences.findIndex((sentence) => matchesQuery(query, sentence));
+  let index = sentences.findIndex((sentence) => matchesQuery(query, sentence) && !needsEarlierContext(sentence));
+  if (index < 0) {
+    const contextual = sentences.findIndex((sentence) => matchesQuery(query, sentence));
+    if (contextual >= 0) {
+      const follow = sentences.slice(contextual + 1).findIndex((sentence) => !needsEarlierContext(sentence));
+      index = follow >= 0 ? contextual + 1 + follow : contextual;
+    }
+  }
   const start = index >= 0 ? index : 0;
   let chosen = sentences[start] ?? "";
   const next = sentences[start + 1];
-  if (next && chosen.length < 80) chosen = `${chosen} ${next}`;
+  if (next && chosen.length < 80 && !needsEarlierContext(next)) chosen = `${chosen} ${next}`;
   return markTokens(chosen, query);
 }
