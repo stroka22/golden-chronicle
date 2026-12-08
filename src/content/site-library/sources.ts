@@ -824,6 +824,21 @@ export const librarySources = {
     publisher: "Merck Veterinary Manual",
     url: "https://www.merckvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/chronic-kidney-disease-in-dogs",
   },
+  merckPanosteitis: {
+    title: "Developmental Osteopathies in Dogs and Cats",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/musculoskeletal-system/osteopathies-in-small-animals/developmental-osteopathies-in-dogs-and-cats",
+  },
+  akcLimited: {
+    title: "Limited Registration",
+    publisher: akc,
+    url: "https://www.akc.org/register/information/limited-registration/",
+  },
+  readyPets: {
+    title: "Pets and Animals",
+    publisher: "Ready.gov",
+    url: "https://www.ready.gov/pets",
+  },
   merckAdrenal: {
     title: "Disorders of the Adrenal Glands in Dogs",
     publisher: "Merck Veterinary Manual",
