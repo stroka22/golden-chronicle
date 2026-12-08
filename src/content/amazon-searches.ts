@@ -54,7 +54,7 @@ const checkedProduct: Record<string, { asin: string; note: string }> = {
     note: "Checked product: Outward Hound Granby life jacket, Large (chest 28–32 in). Use XL if the chest is 33–44 in, and watch the dog in the water.",
   },
   "front clip dog harness large breed": {
-    asin: "B00074L4W2",
+    asin: "B000BHT5OE",
     note: "Checked product: PetSafe Easy Walk harness, Large, a front-clip harness. Measure the chest. It does not teach the walk.",
   },
   "large dog harness": {

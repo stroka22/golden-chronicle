@@ -30,7 +30,9 @@ export const metadata = pageMetadata({
 function ProductCard({ pick }: { pick: AmazonPick }) {
   return (
     <li className="flex flex-col rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5">
-      <h3 className="text-xl leading-snug text-[var(--gc-brown-deep)]">{pick.name}</h3>
+      <h3 title={pick.name} className="text-xl leading-snug text-[var(--gc-brown-deep)]">
+        {pick.displayName}
+      </h3>
       <p className="mt-3 text-base leading-7 text-[var(--gc-brown-deep)]">{pick.reason}</p>
       <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
         <span className="font-semibold text-[var(--gc-brown-deep)]">Size for a Golden. </span>
