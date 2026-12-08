@@ -41,14 +41,14 @@ export function LibraryIndex({ guides }: { guides: IndexGuide[] }) {
   return (
     <div>
       <div className="mt-8">
-        <label className="block max-w-md">
-          <span className="text-sm font-semibold text-[var(--gc-brown-deep)]">Filter by title</span>
+        <label className="block max-w-xl">
+          <span className="sr-only">Search guides</span>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             type="search"
-            placeholder="Coat, hips, recall…"
-            className="mt-1 min-h-11 w-full rounded-full border border-[var(--gc-line)] bg-white/90 px-4 text-base text-[var(--gc-brown-deep)]"
+            placeholder="Search 340+ guides"
+            className="search-field min-h-11 w-full rounded-full border border-[var(--gc-line)] bg-white/90 px-4 text-base text-[var(--gc-brown-deep)] focus:border-[var(--gc-accent)]"
           />
         </label>
       </div>

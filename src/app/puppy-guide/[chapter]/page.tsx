@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import {
   ArticleJsonLd,
-  Breadcrumbs,
   EntryBody,
   EntryCards,
   ReviewedLine,
@@ -71,13 +71,10 @@ export default async function PuppyChapterPage({ params }: ChapterPageProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs
-        currentPath={puppyChapterPath(chapter.slug)}
-        items={[{ label: "Puppy Guide, Part 2", href: "/puppy-guide" }, { label: chapter.title }]}
-      />
-      <article className="mt-6">
+      <GuideBreadcrumbs href={puppyChapterPath(chapter.slug)} title={chapter.title} />
+      <article data-pagefind-body="" className="mt-6">
         <header>
-          <p className={kickerClass}>
+          <p data-pagefind-ignore="" className={kickerClass}>
             Chapter {chapter.chapter} of {puppyChapters.length}
           </p>
           <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{chapter.title}</h1>

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import {
   ArticleJsonLd,
-  Breadcrumbs,
   ChronicleCta,
   EntryBody,
   HistoryFigure,
@@ -42,13 +42,10 @@ export default async function HistoryEntryPage({ params }: HistoryEntryProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs
-        currentPath={historyPath(page.slug)}
-        items={[{ label: "History", href: "/history" }, { label: page.title }]}
-      />
-      <article className="mt-6">
+      <GuideBreadcrumbs href={historyPath(page.slug)} title={page.title} />
+      <article data-pagefind-body="" className="mt-6">
         <header>
-          <p className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+          <p data-pagefind-ignore="" className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
             {page.era}
           </p>
           <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{page.title}</h1>

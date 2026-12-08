@@ -1,6 +1,6 @@
 import { mkdir, rm } from "node:fs/promises";
 import { close, createIndex } from "pagefind";
-import { searchRecords } from "../src/content/search-documents";
+import { searchDocumentHtml, searchRecords } from "../src/content/search-documents";
 
 async function main() {
   const outputPath = "public/pagefind";
@@ -16,7 +16,10 @@ async function main() {
   }
 
   for (const record of records) {
-    const added = await created.index.addCustomRecord(record);
+    const added = await created.index.addHTMLFile({
+      url: record.url,
+      content: searchDocumentHtml(record),
+    });
     if (added.errors.length > 0) {
       console.error(record.url, added.errors.join("\n"));
       process.exit(1);

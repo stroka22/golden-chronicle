@@ -2,17 +2,24 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { keepSearchHit, queryTokens, tidyExcerpt } from "@/lib/search-match";
 
 type PagefindResultData = {
   url: string;
   excerpt: string;
+  content?: string;
   meta?: { title?: string };
+};
+
+type PagefindHit = {
+  score?: number;
+  data: () => Promise<PagefindResultData>;
 };
 
 type PagefindModule = {
   options?: (options: { bundlePath: string }) => Promise<void>;
   init?: () => Promise<void>;
-  search: (query: string) => Promise<{ results: { data: () => Promise<PagefindResultData> }[] }>;
+  search: (query: string) => Promise<{ results: PagefindHit[] }>;
 };
 
 type Hit = { url: string; title: string; excerpt: string };
@@ -28,8 +35,19 @@ function SearchIcon() {
   );
 }
 
+const searchPlaceholder = "Search 340+ guides";
+
+const popularHubs = [
+  { href: "/get-a-golden", label: "Get a Golden" },
+  { href: "/knowledge", label: "Life Stages" },
+  { href: "/health", label: "Health & Care" },
+  { href: "/training", label: "Training & Activities" },
+  { href: "/explore", label: "Golden World" },
+  { href: "/library", label: "All guides" },
+];
+
 function Excerpt({ excerpt }: { excerpt: string }) {
-  const plain = excerpt.replace(/<(?!\/?mark\b)[^>]*>/gi, "");
+  const plain = tidyExcerpt(excerpt).replace(/<(?!\/?mark\b)[^>]*>/gi, "");
   const nodes: ReactNode[] = [];
   const pattern = /<mark>(.*?)<\/mark>/gi;
   let last = 0;
@@ -85,14 +103,41 @@ function useGuideSearch(query: string) {
           setState("missing");
           return;
         }
+        const tokens = queryTokens(trimmed);
+        if (tokens.length === 0) {
+          setHits([]);
+          setState("ready");
+          return;
+        }
         const search = await pagefind.search(trimmed);
-        const data = await Promise.all(search.results.slice(0, resultLimit).map((result) => result.data()));
+        const loaded = await Promise.all(
+          search.results.slice(0, 24).map(async (result) => ({ result, data: await result.data() })),
+        );
         if (cancelled) return;
+        const lexical = loaded.filter((item) =>
+          keepSearchHit(
+            trimmed,
+            item.data.meta?.title || "",
+            `${item.data.content ?? ""} ${item.data.excerpt ?? ""}`,
+            item.result.score ?? 0,
+            0,
+          ),
+        );
+        const best = lexical.reduce((max, item) => Math.max(max, item.result.score ?? 0), 0);
+        const kept = lexical.filter((item) =>
+          keepSearchHit(
+            trimmed,
+            item.data.meta?.title || "",
+            `${item.data.content ?? ""} ${item.data.excerpt ?? ""}`,
+            item.result.score ?? 0,
+            best,
+          ),
+        );
         setHits(
-          data.map((item) => ({
-            url: item.url,
-            title: item.meta?.title || item.url,
-            excerpt: item.excerpt,
+          kept.slice(0, resultLimit).map((item) => ({
+            url: item.data.url,
+            title: item.data.meta?.title || item.data.url,
+            excerpt: tidyExcerpt(item.data.excerpt),
           })),
         );
         setState("ready");
@@ -106,14 +151,31 @@ function useGuideSearch(query: string) {
   }, [query]);
 
   const trimmed = query.trim();
-  if (trimmed.length < 2) return { hits: [] as Hit[], state: "idle" as const };
+  if (!trimmed || queryTokens(trimmed).length === 0) return { hits: [] as Hit[], state: "ready" as const };
   return { hits, state };
 }
 
+function NoMatch({ query, onNavigate }: { query: string; onNavigate?: () => void }) {
+  return (
+    <div className="px-3 py-2">
+      <p className="text-sm leading-6 text-[var(--gc-brown-soft)]">No guides match &quot;{query.trim()}&quot;</p>
+      <ul className="mt-2">
+        {popularHubs.map((hub) => (
+          <li key={hub.href}>
+            <Link href={hub.href} onClick={onNavigate} className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--gc-accent)] underline-offset-4 hover:underline">
+              {hub.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ResultList({ hits, state, query, onNavigate }: { hits: Hit[]; state: string; query: string; onNavigate?: () => void }) {
-  if (query.trim().length < 2) {
-    return <p className="px-3 py-2 text-sm leading-6 text-[var(--gc-brown-soft)]">Type at least two letters. Results show the guide title and a short snippet.</p>;
-  }
+  const trimmed = query.trim();
+  if (!trimmed) return null;
+  if (queryTokens(trimmed).length === 0) return <NoMatch query={trimmed} onNavigate={onNavigate} />;
   if (state === "loading" || state === "idle") {
     return <p className="px-3 py-2 text-sm text-[var(--gc-brown-soft)]">Searching guides…</p>;
   }
@@ -128,17 +190,7 @@ function ResultList({ hits, state, query, onNavigate }: { hits: Hit[]; state: st
       </p>
     );
   }
-  if (hits.length === 0) {
-    return (
-      <p className="px-3 py-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-        No matches. Try the{" "}
-        <Link href="/library" onClick={onNavigate} className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
-          A–Z index
-        </Link>
-        .
-      </p>
-    );
-  }
+  if (hits.length === 0) return <NoMatch query={trimmed} onNavigate={onNavigate} />;
   return (
     <ul aria-label="Search results">
       {hits.map((hit) => (
@@ -212,7 +264,7 @@ export function SiteSearch({
           onChange={(event) => setQuery(event.target.value)}
           type="search"
           enterKeyHint="search"
-          placeholder="Search guides"
+          placeholder={searchPlaceholder}
           aria-controls={listId}
           className="search-field min-h-11 w-full bg-transparent text-base text-[var(--gc-brown-deep)]"
         />

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BrandSeal } from "@/components/brand-seal";
 import { SearchButton, SiteSearch } from "@/components/site-search";
-import { chronicleNav, mobilePolicyLinks, primaryNav, type NavGroup, type NavSection } from "@/content/nav-data";
+import { allOf, chronicleNav, mobilePolicyLinks, primaryNav, type NavGroup, type NavSection } from "@/content/nav-data";
 
 const searchDialogId = "site-search-dialog";
 const mobileMenuId = "site-mobile-menu";
@@ -86,7 +86,7 @@ function GroupColumn({ group, pathname, onNavigate }: { group: NavGroup; pathnam
         {group.allLabel === null ? null : (
           <li>
             <Link href={group.href} onClick={onNavigate} className={`${menuLinkClass} font-semibold`}>
-              {group.allLabel ?? `All ${group.label}`}
+              {group.allLabel ?? allOf(group.label)}
             </Link>
           </li>
         )}
@@ -140,19 +140,36 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const startHref = signedIn ? "/dashboard/chronicles/new" : "/signup";
   const accountCurrent = pathname.startsWith("/dashboard") || pathname === "/login" || pathname === "/signup";
 
+  const scrollLock = useRef<number | null>(null);
   useEffect(() => {
     const locked = mobileOpen || searchOpen;
-    if (!locked) return;
-    const html = document.documentElement;
     const body = document.body;
-    const previousHtml = html.style.overflow;
-    const previousBody = body.style.overflow;
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    return () => {
-      html.style.overflow = previousHtml;
-      body.style.overflow = previousBody;
-    };
+    const html = document.documentElement;
+    if (locked) {
+      if (scrollLock.current !== null) return;
+      const scrollY = window.scrollY;
+      scrollLock.current = scrollY;
+      body.style.position = "fixed";
+      body.style.top = `-${scrollY}px`;
+      body.style.left = "0";
+      body.style.right = "0";
+      body.style.width = "100%";
+      html.style.overflow = "hidden";
+      return;
+    }
+    if (scrollLock.current === null) return;
+    const scrollY = scrollLock.current;
+    scrollLock.current = null;
+    body.style.position = "";
+    body.style.top = "";
+    body.style.left = "";
+    body.style.right = "";
+    body.style.width = "";
+    html.style.overflow = "";
+    const previousScrollBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, scrollY);
+    html.style.scrollBehavior = previousScrollBehavior;
   }, [mobileOpen, searchOpen]);
 
   useEffect(() => {
@@ -237,7 +254,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const closeMobile = () => setMobilePath(null);
 
   return (
-    <header ref={headerRef} className="relative z-30 border-b border-[var(--gc-line)] bg-[rgba(252,247,238,0.94)] print:hidden">
+    <header ref={headerRef} data-pagefind-ignore="" className="relative z-30 border-b border-[var(--gc-line)] bg-[rgba(252,247,238,0.94)] print:hidden">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
         <div className="flex flex-nowrap items-center gap-2 py-2 xl:gap-3" inert={mobileOpen ? true : undefined}>
           <Link
@@ -377,7 +394,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
                               {group.allLabel === null ? null : (
                                 <li>
                                   <Link href={group.href} onClick={closeMobile} className={`${menuLinkClass} font-semibold`}>
-                                    {group.allLabel ?? `All ${group.label}`}
+                                    {group.allLabel ?? allOf(group.label)}
                                   </Link>
                                 </li>
                               )}
@@ -430,7 +447,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
             <ul className="mt-1 flex flex-wrap gap-x-4">
               {mobilePolicyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} onClick={closeMobile} className="inline-flex min-h-11 items-center text-sm text-[var(--gc-brown-soft)] no-underline hover:underline">
+                  <Link href={link.href} onClick={closeMobile} className="inline-flex min-h-11 min-w-11 items-center px-3 text-sm text-[var(--gc-brown-soft)] no-underline hover:underline">
                     {link.label}
                   </Link>
                 </li>

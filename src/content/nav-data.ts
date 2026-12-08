@@ -20,6 +20,12 @@ export type NavSection = {
 
 const link = (href: string, label: string): NavLink => ({ href, label });
 
+/** "Conditions & symptoms" → "All conditions & symptoms". Names such as Leo’s stay capped. */
+export function allOf(label: string) {
+  const rest = /^Leo[’']s\b/.test(label) ? label : `${label.charAt(0).toLowerCase()}${label.slice(1)}`;
+  return `All ${rest}`;
+}
+
 /**
  * Desktop mega menu and phone accordion. Group `href` is the "all" link.
  * `assertNavigation` fails the build when any href here is not a real route,
@@ -200,7 +206,7 @@ export const primaryNav: NavSection[] = [
         href: "/health#seasonal",
         links: [
           link("/library/heat-safety-in-florida", "Heat safety"),
-          link("/library/summer-heat", "Summer heat"),
+          link("/library/tick-season", "Tick season"),
           link("/library/hot-pavement", "Hot pavement"),
           link("/library/foxtails", "Foxtails"),
           link("/library/winter-paws", "Winter paws"),

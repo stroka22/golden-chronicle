@@ -7,7 +7,7 @@ export async function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 border-t border-[var(--gc-line)] print:hidden">
+    <footer data-pagefind-ignore="" className="mt-16 border-t border-[var(--gc-line)] print:hidden">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
         <nav aria-label="Footer" className="grid gap-6">
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
@@ -15,7 +15,7 @@ export async function SiteFooter() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--gc-accent)] underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 min-w-11 items-center px-3 text-sm font-semibold text-[var(--gc-accent)] underline-offset-4 hover:underline"
                 >
                   {link.label}
                 </Link>
@@ -27,7 +27,7 @@ export async function SiteFooter() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center text-sm text-[var(--gc-brown-soft)] underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 min-w-11 items-center px-3 text-sm text-[var(--gc-brown-soft)] underline-offset-4 hover:underline"
                 >
                   {link.label}
                 </Link>
@@ -42,11 +42,11 @@ export async function SiteFooter() {
           </p>
           <p className="mt-4 text-sm text-[var(--gc-brown-soft)]">© {year} Golden Chronicle. For extraordinary companions.</p>
           <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">
-            <Link href="/llms.txt" className="underline-offset-4 hover:underline">
+            <Link href="/llms.txt" className="inline-flex min-h-11 min-w-11 items-center px-3 underline-offset-4 hover:underline">
               Site summary for AI assistants
             </Link>
             <span aria-hidden="true"> · </span>
-            <Link href="/llms-full.txt" className="underline-offset-4 hover:underline">
+            <Link href="/llms-full.txt" className="inline-flex min-h-11 min-w-11 items-center px-3 underline-offset-4 hover:underline">
               Full guide text
             </Link>
           </p>

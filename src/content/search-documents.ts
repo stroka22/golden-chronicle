@@ -29,13 +29,40 @@ export function searchRecords() {
     .filter((guide) => guide.inSearch)
     .map((guide) => {
       const section = sectionById(guide.section)?.label ?? guide.section;
-      const body = bodies.get(guide.href) ?? "";
       return {
         url: guide.href,
-        content: `${guide.summary}\n${section}\n${body}`,
-        language: "en",
-        meta: { title: guide.title },
-        filters: { section: [section] },
+        title: guide.title,
+        summary: guide.summary,
+        body: bodies.get(guide.href) ?? "",
+        ignoredLabel: section,
       };
     });
+}
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"]/g, (character) => {
+    if (character === "&") return "&amp;";
+    if (character === "<") return "&lt;";
+    if (character === ">") return "&gt;";
+    return "&quot;";
+  });
+}
+
+/** HTML Pagefind actually indexes: only the article is in data-pagefind-body. */
+export function searchDocumentHtml(record: ReturnType<typeof searchRecords>[number]) {
+  const paragraphs = record.body
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => `<p>${escapeHtml(part)}</p>`)
+    .join("");
+  return `<!DOCTYPE html><html lang="en"><body>
+<p data-pagefind-ignore>${escapeHtml(record.ignoredLabel)}</p>
+<nav data-pagefind-ignore>Home</nav>
+<article data-pagefind-body>
+<h1>${escapeHtml(record.title)}</h1>
+<p>${escapeHtml(record.summary)}</p>
+${paragraphs}
+</article>
+</body></html>`;
 }

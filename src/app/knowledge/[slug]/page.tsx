@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import {
   ArticleJsonLd,
-  Breadcrumbs,
   ChronicleCta,
   EntryBody,
   EntryCards,
@@ -19,7 +19,6 @@ import {
   getArticle,
   relatedArticles,
   stageFor,
-  stagePath,
 } from "@/content/library";
 import { TrainingHubLink } from "@/components/training-hub";
 import { isTrainingHubHref } from "@/content/training-hub";
@@ -54,15 +53,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs
-        currentPath={articlePath(article.slug)}
-        items={[
-          { label: "Life Stages", href: "/knowledge" },
-          { label: stage.label, href: stagePath(stage.id) },
-          { label: article.title },
-        ]}
-      />
-      <article className="mt-6">
+      <GuideBreadcrumbs href={articlePath(article.slug)} title={article.title} />
+      <article data-pagefind-body="" className="mt-6">
         <header>
           <StageBadge stage={stage} />
           <h1 className="mt-5 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{article.title}</h1>

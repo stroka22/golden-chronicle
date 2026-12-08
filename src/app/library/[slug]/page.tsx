@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import {
   ArticleJsonLd,
-  Breadcrumbs,
   EntryBody,
   EntryCards,
   FaqList,
@@ -56,17 +56,10 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs
-        currentPath={libraryPath(article.slug)}
-        items={[
-          { label: "Library", href: "/library" },
-          { label: article.topic },
-          { label: article.title },
-        ]}
-      />
-      <article className="mt-6">
+      <GuideBreadcrumbs href={libraryPath(article.slug)} title={article.title} />
+      <article data-pagefind-body="" className="mt-6">
         <header>
-          <p className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+          <p data-pagefind-ignore="" className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
             {stage.label}
             <span aria-hidden="true"> · </span>
             {article.topic}
