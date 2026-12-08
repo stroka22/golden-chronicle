@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, EntryCards, PageIntro } from "@/components/article-parts";
 import { kickerClass } from "@/components/ui";
@@ -63,13 +64,33 @@ export function TrainingHub() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
       <Breadcrumbs currentPath="/training" items={[{ label: "Home", href: "/" }, { label: "Training" }]} />
       <div className="mt-6">
-        <PageIntro kicker="Training" title="Training a Golden Retriever">
-          <p>
-            The training and behavior guides already published on Golden Chronicle, gathered in one place. Browse by
-            age, or by the problem in front of you. Each article names its sources. This page does not add a plan of its
-            own.
-          </p>
-        </PageIntro>
+        <PageIntro kicker="Training" title="Training a Golden Retriever" />
+        <figure className="mt-2">
+          <div className="relative h-48 overflow-hidden rounded-2xl border border-[var(--gc-line)] bg-white/70 sm:h-64 lg:h-72">
+            <Image
+              src="/sample/keepsake/19.jpg"
+              alt="A Golden Retriever looking up toward the camera, outdoors."
+              fill
+              priority
+              sizes="(min-width: 1024px) 960px, 100vw"
+              className="object-cover object-[center_42%]"
+            />
+          </div>
+          <figcaption className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
+            <span className="block text-[var(--gc-brown-deep)]">Photograph by Svetozar Milashevich</span>
+            <span className="block">
+              Source:{" "}
+              <a href="https://www.pexels.com/photo/1490908/" rel="noopener" className={textLinkClass}>
+                Pexels
+              </a>
+              . Pexels License.
+            </span>
+          </figcaption>
+        </figure>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
+          Goldens are eager, food-motivated, and famously friendly, and they are a joy to train. Start with the basics,
+          then browse by age or by the problem in front of you.
+        </p>
       </div>
 
       <section
