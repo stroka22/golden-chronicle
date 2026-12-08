@@ -21,6 +21,16 @@ type BookInitial = {
   pages: KeepsakePageDraft[];
 };
 
+function samePages(left: KeepsakePageDraft[], right: KeepsakePageDraft[]) {
+  return (
+    left.length === right.length &&
+    left.every(
+      (page, index) =>
+        page.layout === right[index]?.layout && page.photoIds.join("\n") === right[index]?.photoIds.join("\n"),
+    )
+  );
+}
+
 function stampOf(value: {
   title: string;
   yearsLabel: string;
@@ -42,6 +52,7 @@ export function BookStudio({
   addPhotoIds = [],
   libraryHref,
   sample = false,
+  story = null,
 }: {
   chronicleId?: string;
   bookId?: string | null;
@@ -52,6 +63,7 @@ export function BookStudio({
   addPhotoIds?: string[];
   libraryHref: string;
   sample?: boolean;
+  story?: PreviewSheet[] | null;
 }) {
   const router = useRouter();
   const ordered = useMemo(() => orderForBook(photos), [photos]);
@@ -94,27 +106,44 @@ export function BookStudio({
   const dirty =
     stampOf({ title, yearsLabel, dedication, trimSize, notifyEmail, pages }) !== savedStamp;
 
-  const preview: PreviewSheet[] = [
-    { kind: "title", title: title || chronicleName, years: yearsLabel, dedication },
-    ...pages.map((page) => ({
-      kind: "photos" as const,
-      layout: page.layout,
-      photos: page.photoIds.map((id) => {
-        const photo = ordered.find((item) => item.id === id);
-        return {
-          id,
-          url: photo?.url ?? "",
-          caption: photo?.caption ?? null,
-          milestone: photo?.milestone ?? null,
-        };
-      }),
-    })),
-  ];
+  const usingStory = Boolean(story) && samePages(pages, startingPages);
+  const preview: PreviewSheet[] =
+    usingStory && story
+      ? story.map((sheet) =>
+          sheet.kind === "title"
+            ? { ...sheet, title: title || chronicleName, years: yearsLabel, dedication }
+            : sheet,
+        )
+      : [
+          { kind: "title", title: title || chronicleName, years: yearsLabel, dedication },
+          ...pages.map((page) => ({
+            kind: "photos" as const,
+            layout: page.layout,
+            photos: page.photoIds.map((id) => {
+              const photo = ordered.find((item) => item.id === id);
+              return {
+                id,
+                url: photo?.url ?? "",
+                caption: photo?.caption ?? null,
+                milestone: photo?.milestone ?? null,
+              };
+            }),
+          })),
+        ];
   const safeCursor = Math.min(cursor, Math.max(0, preview.length - 1));
   const spreadStart = safeCursor % 2 === 0 ? safeCursor : safeCursor - 1;
-  const photoIndex = safeCursor > 0 ? safeCursor - 1 : pages.length > 0 ? 0 : null;
+  const activeSheet = preview[safeCursor];
+  const photoIndex = usingStory
+    ? activeSheet?.kind === "photos"
+      ? preview.slice(0, safeCursor + 1).filter((sheet) => sheet.kind === "photos").length - 1
+      : null
+    : safeCursor > 0
+      ? safeCursor - 1
+      : pages.length > 0
+        ? 0
+        : null;
   const activePage = photoIndex == null ? null : pages[photoIndex] ?? null;
-  const editingSheet = photoIndex == null ? -1 : photoIndex + 1;
+  const editingSheet = usingStory ? safeCursor : photoIndex == null ? -1 : photoIndex + 1;
 
   function go(next: number) {
     const clamped = Math.max(0, Math.min(preview.length - 1, next));
@@ -304,8 +333,18 @@ export function BookStudio({
           </div>
 
           <div className="mt-5">
-            <p className="text-sm font-semibold">{safeCursor === 0 ? "Layout for the first photograph" : "Layout for this page"}</p>
-            {activePage ? (
+            <p className="text-sm font-semibold">
+              {activeSheet?.kind === "chapter"
+                ? "Chapter page"
+                : activeSheet?.kind === "closing"
+                  ? "Closing page"
+                  : usingStory && activeSheet?.kind === "title"
+                    ? "Title page"
+                    : safeCursor === 0
+                      ? "Layout for the first photograph"
+                      : "Layout for this page"}
+            </p>
+            {activePage && activeSheet?.kind !== "chapter" && activeSheet?.kind !== "closing" ? (
               <div className="mt-3 grid gap-3 pr-14">
                 <div className="flex max-w-full flex-wrap gap-2">
                 {(Object.keys(layoutLabels) as KeepsakeLayout[]).map((layout) => {

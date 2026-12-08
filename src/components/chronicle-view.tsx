@@ -35,7 +35,7 @@ export function ChronicleView({
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8 sm:py-16">
       {model.specimen ? (
         <p className="mb-8 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          Specimen page for the press. Barley is not a registered dog.
+          Specimen page for the press. Barley is not a registered dog. Sample photos: Pexels.
         </p>
       ) : null}
       {preview ? (

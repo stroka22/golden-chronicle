@@ -23,6 +23,8 @@ export type PdfPhoto = {
 
 export type PdfSheet =
   | { kind: "title"; title: string; years: string | null; dedication: string | null }
+  | { kind: "chapter"; kicker: string; title: string; line: string }
+  | { kind: "closing"; title: string; line: string; note: string }
   | { kind: "photos"; layout: KeepsakeLayout; photos: PdfPhoto[] };
 
 function fixedPage(box: { width: number; height: number }) {
@@ -214,6 +216,31 @@ export function KeepsakeDocument({ trim, sheets }: { trim: TrimSize; sheets: Pdf
                 {sheet.dedication ? <Text style={styles.dedication}>{sheet.dedication}</Text> : null}
               </View>
               <Text style={styles.colophon}>A free digital keepsake</Text>
+            </Page>
+          );
+        }
+        if (sheet.kind === "chapter") {
+          return (
+            <Page key={`chapter-${number}`} size={[box.width, box.height]} style={fixedPage(box)} wrap={false}>
+              <View style={styles.titleWrap}>
+                <Text style={styles.kicker}>{sheet.kicker}</Text>
+                <View style={styles.rule} />
+                <Text style={styles.title}>{sheet.title}</Text>
+                <Text style={styles.dedication}>{sheet.line}</Text>
+              </View>
+              <Text style={styles.pageNumber}>{String(number)}</Text>
+            </Page>
+          );
+        }
+        if (sheet.kind === "closing") {
+          return (
+            <Page key={`closing-${number}`} size={[box.width, box.height]} style={fixedPage(box)} wrap={false}>
+              <View style={styles.titleWrap}>
+                <View style={styles.rule} />
+                <Text style={styles.title}>{sheet.title}</Text>
+                <Text style={styles.dedication}>{sheet.line}</Text>
+                <Text style={styles.years}>{sheet.note}</Text>
+              </View>
             </Page>
           );
         }

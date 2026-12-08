@@ -11,6 +11,8 @@ export type PreviewPhoto = {
 
 export type PreviewSheet =
   | { kind: "title"; title: string; years: string; dedication: string }
+  | { kind: "chapter"; kicker: string; title: string; line: string }
+  | { kind: "closing"; title: string; line: string; note: string }
   | { kind: "photos"; layout: KeepsakeLayout; photos: PreviewPhoto[] }
   | { kind: "blank" };
 
@@ -45,6 +47,22 @@ export function BookPageView({
       {sheet.kind === "blank" ? (
         <div className="grid h-full place-items-center px-8 text-center">
           <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-gold)] uppercase">Endpaper</p>
+        </div>
+      ) : null}
+      {sheet.kind === "chapter" ? (
+        <div className="flex h-full flex-col items-center justify-center px-8 text-center">
+          <p className="text-[0.65rem] font-semibold tracking-[0.28em] text-[var(--gc-gold)] uppercase">{sheet.kicker}</p>
+          <div className="my-4 h-px w-12 bg-[var(--gc-gold)]" />
+          <h3 className="text-3xl leading-tight text-[var(--gc-accent)]">{sheet.title}</h3>
+          <p className="mt-4 max-w-full font-serif text-sm leading-6 italic">{sheet.line}</p>
+        </div>
+      ) : null}
+      {sheet.kind === "closing" ? (
+        <div className="flex h-full flex-col items-center justify-center px-8 text-center">
+          <div className="mb-4 h-px w-12 bg-[var(--gc-gold)]" />
+          <h3 className="text-3xl leading-tight text-[var(--gc-accent)]">{sheet.title}</h3>
+          <p className="mt-4 max-w-full font-serif text-sm leading-6 italic">{sheet.line}</p>
+          <p className="absolute right-4 bottom-4 left-4 text-[0.65rem] leading-5 tracking-wide text-[var(--gc-brown-soft)]">{sheet.note}</p>
         </div>
       ) : null}
       {sheet.kind === "title" ? (

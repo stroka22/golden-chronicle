@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookStudio } from "@/components/keepsake/book-studio";
 import { quietButtonClass } from "@/components/ui";
-import { sampleBooks, sampleDeskPhotos, sampleNote } from "@/lib/keepsake/sample";
+import { sampleBooks, sampleDeskPhotos, sampleNote, sampleStory } from "@/lib/keepsake/sample";
 
 export const metadata: Metadata = {
   title: "Sample keepsake book",
@@ -48,6 +48,7 @@ export default async function SampleBookPage({
           initial={current}
           addPhotoIds={addPhotoIds}
           libraryHref="/keepsake/preview#library"
+          story={current.story ? sampleStory() : null}
         />
       </div>
     </article>
