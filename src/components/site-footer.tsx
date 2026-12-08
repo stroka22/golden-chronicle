@@ -19,6 +19,7 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
         { href: "/puppy-guide", label: "Puppy Guide" },
         { href: "/leo", label: "Leo’s Corner" },
         { href: "/history", label: "History" },
+        { href: "/most-followed-golden-retrievers", label: "Most-followed Goldens" },
       ],
     },
     {

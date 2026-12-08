@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandSeal } from "@/components/brand-seal";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import { stagePath, stages } from "@/content/library";
+import { socialAccountsCheckedLabel, socialAccountsPath } from "@/content/social-accounts";
 import { leo } from "@/content/leo";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -60,6 +61,12 @@ const explore = [
     title: "Golden Gear",
     eyebrow: "Coming soon",
     text: "The list of products we actually use is still being written. The page has labelled eBay searches for used gear.",
+  },
+  {
+    href: socialAccountsPath,
+    title: "Most-followed Goldens",
+    eyebrow: "Social accounts",
+    text: `Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X, plus breed clubs and rescues. Counts were checked on ${socialAccountsCheckedLabel}.`,
   },
 ];
 
@@ -223,7 +230,8 @@ export default function Home() {
           Tools, games, videos, and gear
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-          Calculators and planners for everyday care, a small games room, Leo’s videos, and a gear list still being set.
+          Calculators and planners for everyday care, a small games room, Leo’s videos, a gear list still being set, and a
+          ranking of large Golden accounts.
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {explore.map((item) => (

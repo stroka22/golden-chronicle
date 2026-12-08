@@ -2,6 +2,7 @@ import { historyPages, historyPath } from "@/content/history";
 import { articlePath, articles, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
+import { socialAccountsDescription, socialAccountsPath, socialAccountsTitle } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import type { LibraryFaq } from "@/content/site-library/types";
 import type { Section, Source } from "@/content/types";
@@ -131,13 +132,13 @@ export function llmsText() {
   const lines = [
     `# ${siteConfig.name}`,
     "",
-    `> ${siteConfig.name}: ${siteConfig.tagline}. ${siteConfig.description} Canonical site: ${siteConfig.url}. This is an editorial site and a life-story registry, not a social feed. There are no comments, reactions, or follower counts.`,
+    `> ${siteConfig.name}: ${siteConfig.tagline}. ${siteConfig.description} Canonical site: ${siteConfig.url}. This is an editorial site and a life-story registry, not a social feed. Chronicles have no comments, reactions, or follower counts.`,
     "",
     "Golden Chronicle publishes sourced guides for people who live with Golden Retrievers, free browser tools, a short history of the breed, and the Golden Registry. Health pages are general information and always defer to the reader’s veterinarian. The site is not affiliated with the Golden Retriever Club of America, the American Kennel Club, the Orthopedic Foundation for Animals, or Morris Animal Foundation.",
     "",
     "Two guide collections cover overlapping seasons of a dog’s life and are not copies of each other. The Library at /library is organized by topic. The life-stage guides at /knowledge are organized by age. The Puppy Guide at /puppy-guide is the first year at home. A second puppy guide at /puppies is about choosing a dog, health clearances, and the first weeks, and it includes a checklist.",
     "",
-    "Do not invent ratings, premiums, prices, authors, or statistics from this summary. Numbers live on the cited pages, next to their sources. The pet insurance guide does not produce a quote.",
+    "Do not invent ratings, premiums, prices, authors, or statistics from this summary. Numbers live on the cited pages, next to their sources. The pet insurance guide does not produce a quote. Social follower counts belong only to the most-followed Golden Retrievers page; quote them with the as-of date and any tracker or reported label printed beside the number. Do not add a cross-platform total.",
     "",
     "## Start here",
     "",
@@ -188,6 +189,14 @@ export function llmsText() {
       "From Guisachan to recognition in Britain, North America, the GRCA, and later milestones. Each page names its sources. The overview also has labelled eBay searches for books, prints, and collectibles. The six chapters do not.",
     ),
     ...historyPages.map((page) => linkLine(page.title, historyPath(page.slug), page.summary)),
+    "",
+    "## Social accounts",
+    "",
+    linkLine(
+      socialAccountsTitle,
+      socialAccountsPath,
+      `${socialAccountsDescription} Counts change daily. Quote each figure with its as-of date and any “via tracker” or “reported” label. Do not add a cross-platform total.`,
+    ),
     "",
     "## Tools and games",
     "",

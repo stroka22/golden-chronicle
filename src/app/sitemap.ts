@@ -3,6 +3,7 @@ import { historyPath, historyPages } from "@/content/history";
 import { articlePath, articles, articlesByStage, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
+import { socialAccountsLastChecked, socialAccountsPath } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
@@ -46,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/puppies", latest([puppiesUpdated, copyTouch])),
     ...chapters.map((chapter) => entry(chapterPath(chapter.slug), chapter.reviewed)),
     entry("/leo", editorial),
+    entry(socialAccountsPath, socialAccountsLastChecked),
     entry("/tools", copyTouch),
     entry("/tools/growth-tracker", editorial),
     entry("/tools/feeding-calculator", editorial),
