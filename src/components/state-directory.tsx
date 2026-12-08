@@ -11,18 +11,69 @@ const jumpLinkClass =
 const textLinkClass =
   "inline-flex min-h-11 items-center font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
 
+const visitButtonClass =
+  "mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-5 text-sm font-semibold text-[var(--gc-surface)] no-underline";
+
 function cardBlob(sectionLabel: string, card: DirectoryCard) {
-  return [sectionLabel, card.name, card.area, card.base, card.note, card.linkLabel].filter(Boolean).join(" ").toLowerCase();
+  return [sectionLabel, card.name, card.area, card.base, card.note, card.linkLabel, card.placementLabel, card.sourceTag]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+export function DirectoryCardList({
+  cards,
+  listId,
+  heading = "h3",
+}: {
+  cards: DirectoryCard[];
+  listId: string;
+  heading?: "h3" | "h4";
+}) {
+  const Title = heading;
+  return (
+    <ul className="mt-4 grid gap-4">
+      {cards.map((card) => (
+        <li key={`${listId}-${card.id}`} className="rounded-2xl border border-[var(--gc-line)] bg-white/75 p-4 sm:p-5">
+          <Title className="font-serif text-2xl text-[var(--gc-brown-deep)]">{card.name}</Title>
+          {card.placement === "also-serves" ? (
+            <p className="mt-2 text-sm font-semibold text-[var(--gc-brown-deep)]">
+              {card.placementLabel ?? "Also serves this state"}
+            </p>
+          ) : null}
+          <p className="mt-2 text-base leading-7 text-[var(--gc-brown-soft)]">{card.area}</p>
+          {card.base ? <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-deep)]">Based in {card.base}</p> : null}
+          {card.sourceTag ? <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[var(--gc-brown-soft)]">{card.sourceTag}</p> : null}
+          {card.note ? <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">{card.note}</p> : null}
+          {card.href ? (
+            <p className="mt-1">
+              <a
+                href={card.href}
+                target="_blank"
+                rel="noopener"
+                className={card.linkLabel === "Visit site" ? visitButtonClass : textLinkClass}
+              >
+                {card.linkLabel}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function StateDirectory({
   sections,
   searchLabel,
   emptyStates,
+  hideJumpNav = false,
 }: {
   sections: DirectorySection[];
   searchLabel: string;
   emptyStates: string;
+  hideJumpNav?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const normalized = query.trim().toLowerCase();
@@ -59,7 +110,7 @@ export function StateDirectory({
         <p className="mt-3 text-sm text-[var(--gc-brown-soft)]" role="status">
           {matchCount === 0 ? "No listings match that search." : `${matchCount} matching ${matchCount === 1 ? "card" : "cards"}.`}
         </p>
-      ) : (
+      ) : hideJumpNav ? null : (
         <nav aria-label="States" className="mt-6">
           <ul className="flex flex-wrap gap-2">
             {sections.map((section) => (
@@ -80,27 +131,7 @@ export function StateDirectory({
               <h2 id={`${section.id}-heading`} className="text-3xl text-[var(--gc-brown-deep)]">
                 {section.label}
               </h2>
-              <ul className="mt-4 grid gap-4">
-                {section.cards.map((card) => (
-                  <li key={`${section.id}-${card.id}`} className="rounded-2xl border border-[var(--gc-line)] bg-white/75 p-4 sm:p-5">
-                    <h3 className="font-serif text-2xl text-[var(--gc-brown-deep)]">{card.name}</h3>
-                    {card.placement === "also-serves" ? (
-                      <p className="mt-2 text-sm font-semibold text-[var(--gc-brown-deep)]">Also serves this state</p>
-                    ) : null}
-                    <p className="mt-2 text-base leading-7 text-[var(--gc-brown-soft)]">{card.area}</p>
-                    {card.base ? <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-deep)]">Based in {card.base}</p> : null}
-                    {card.note ? <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">{card.note}</p> : null}
-                    {card.href ? (
-                      <p className="mt-3">
-                        <a href={card.href} target="_blank" rel="noopener" className={textLinkClass}>
-                          {card.linkLabel}
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      </p>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
+              <DirectoryCardList cards={section.cards} listId={section.id} />
             </section>
           ))}
         </div>

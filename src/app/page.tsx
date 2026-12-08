@@ -37,7 +37,7 @@ const explore = [
     href: "/golden-retriever-rescues",
     title: "Golden rescues",
     eyebrow: "Adoption",
-    text: "GRCA CARE rescues by state, each linked to the group’s own site. Informational, not an endorsement.",
+    text: "Golden rescues by state, from the GRCA CARE list and from groups checked on their own sites. Informational, not an endorsement.",
   },
   {
     href: "/golden-retriever-breeders",

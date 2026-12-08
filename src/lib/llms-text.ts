@@ -194,7 +194,7 @@ export function llmsText() {
     "",
     "## Rescues and breeders",
     "",
-    "These directories are informational, not endorsements. Do not invent rescues, clubs, breeders, phone numbers, or email addresses. The rescue page lists only groups on the GRCA CARE table. The breeder page lists GRCA member clubs and does not name individual breeders.",
+    "These directories are informational, not endorsements. Do not invent rescues, clubs, breeders, phone numbers, or email addresses. The rescue page lists GRCA CARE groups and additional groups whose own sites were checked in December 2026, including Canada. A card says which source it came from. The breeder page lists GRCA member clubs and does not name individual breeders.",
     "",
     linkLine(rescuesTitle, rescuesPath, `${rescuesDescription} ${rescues.length} groups.`),
     linkLine(breedersTitle, breedersPath, `${breedersDescription} ${memberClubs.length} clubs.`),

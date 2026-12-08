@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Breadcrumbs, PageIntro } from "@/components/article-parts";
 import { pageMetadata } from "@/lib/metadata";
+import { canadianRescueCount, grcaRescueCount, independentRescueCount, rescues } from "@/content/rescues";
 
 export const metadata = pageMetadata({
   title: "Rescues and breeders",
   description:
-    "Two directories: Golden Retriever rescues from the GRCA CARE list, and guidance on finding a responsible breeder through GRCA member clubs. Informational, not endorsements.",
+    "Two directories: Golden Retriever rescues by state, including the GRCA CARE list and groups checked on their own sites, and guidance on finding a responsible breeder through GRCA member clubs. Informational, not endorsements.",
   path: "/directory",
 });
 
@@ -15,7 +16,7 @@ const cards = [
   {
     href: "/golden-retriever-rescues",
     title: "Golden Retriever rescues",
-    text: "The GRCA CARE list, grouped by state, with each group’s own website. No phone numbers.",
+    text: `${rescues.length} groups: ${grcaRescueCount} from the GRCA CARE list and ${independentRescueCount} checked on their own sites, including ${canadianRescueCount} in Canada. Pick a state, or browse the list. No phone numbers.`,
   },
   {
     href: "/golden-retriever-breeders",
@@ -32,8 +33,9 @@ export default function DirectoryPage() {
         <PageIntro kicker="Directories" title="Rescues and breeders">
           <p>
             These pages link out to organizations. They are not endorsements, and they are not a placement service. The
-            rescue list follows the Golden Retriever Club of America’s CARE table. The breeder page follows GRCA’s member
-            clubs and does not name individual breeders.
+            rescue list starts with the Golden Retriever Club of America’s CARE table and adds groups whose own sites were
+            checked in December 2026, including Canada. The breeder page follows GRCA’s member clubs and does not name
+            individual breeders.
           </p>
         </PageIntro>
       </div>

@@ -1,19 +1,30 @@
 import type { Source } from "@/content/types";
 import { usStates, type StateCode } from "@/content/us-states";
-import type { DirectorySection } from "@/content/directory-types";
+import { canadianProvinces } from "@/content/canada";
+import type { DirectoryCard, DirectorySection } from "@/content/directory-types";
+import { isProvinceCode, isStateCode, regionKind, regionName, type RegionCode } from "@/content/regions";
+import type { RescueDraft, RescueListing, RescueSource } from "@/content/rescue-types";
+import { independentRescues } from "@/content/rescues-independent";
+import { nearestStates, stateNeighbors } from "@/content/state-neighbors";
+
+export type { RescueListing, RescueSource };
 
 /**
- * Golden Retriever rescues from the GRCA CARE table
+ * Golden Retriever rescues.
+ * The first set is the GRCA CARE table
  * (https://grca.org/find-a-golden/care-grca-committee-to-assist-rescue-efforts/),
  * which the page labels “Revised 09/09/2026”.
- * Each group’s own site was opened on 2026-12-07.
- * No phone numbers or personal email addresses are stored here.
+ * Each of those sites was opened on 2026-12-07.
+ * Groups in rescues-independent.ts were opened on their own sites on 2026-12-08
+ * and were not taken from that table.
+ * No phone numbers, personal names, or street addresses are stored here.
  */
 export const rescuesPath = "/golden-retriever-rescues";
 export const rescuesTitle = "Golden Retriever Rescues by State";
-export const rescuesChecked = "2026-12-07";
+export const rescuesChecked = "2026-12-08";
+export const grcaRescuesChecked = "2026-12-07";
 export const rescuesDescription =
-  "A state-by-state directory of Golden Retriever rescues on the GRCA CARE list, checked against each group’s own site on December 7, 2026. Informational, not an endorsement.";
+  "Golden Retriever rescues by state and Canadian province. GRCA CARE groups were checked on December 7, 2026. Additional groups were checked on their own sites on December 8, 2026. Informational, not an endorsement.";
 
 export const grcaCareSource = {
   title: "CARE: GRCA Committee to Assist Rescue Efforts",
@@ -27,28 +38,14 @@ export const grccWantAGoldenSource = {
   url: "https://grcc.net/want-a-golden/",
 } as const satisfies Source;
 
-export type RescueVerification = "verified_on_own_site" | "listed_by_grca_site_unreachable";
-
-export type RescueListing = {
-  id: string;
-  name: string;
-  websiteUrl: string;
-  homeState: StateCode;
-  alsoServes: readonly StateCode[];
-  areaServed: string;
-  base: string | null;
-  verification: RescueVerification;
-  note: string | null;
-};
-
-export const rescues: readonly RescueListing[] = [
+const grcaRescueDrafts: readonly RescueDraft[] = [
   {
     id: "wags",
     name: "With A Golden Spirit, Inc.",
     websiteUrl: "http://wagsrescue.homestead.com/",
     homeState: "PA",
     alsoServes: [],
-    areaServed: "Southwestern Pennsylvania. GRCA lists the home state as Pennsylvania.",
+    areaServed: "Southwestern Pennsylvania.",
     base: null,
     verification: "verified_on_own_site",
     note: "The group’s site describes WAGS Golden Retriever Rescue in southwestern Pennsylvania.",
@@ -70,7 +67,7 @@ export const rescues: readonly RescueListing[] = [
     websiteUrl: "https://www.ragom.org/",
     homeState: "MN",
     alsoServes: ["IA", "ND", "SD", "WI"],
-    areaServed: "Minnesota, Iowa, North Dakota, South Dakota, and Wisconsin. GRCA lists those states. The site names western Wisconsin.",
+    areaServed: "Minnesota, Iowa, North Dakota, South Dakota, and western Wisconsin.",
     base: "Minnetonka, Minnesota",
     verification: "verified_on_own_site",
     note: "The site publishes a Minnetonka street address. This directory records the city only.",
@@ -125,7 +122,7 @@ export const rescues: readonly RescueListing[] = [
     websiteUrl: "https://homewardboundgoldens.org/",
     homeState: "CA",
     alsoServes: ["NV"],
-    areaServed: "California. GRCA also lists Reno, Nevada.",
+    areaServed: "California and Reno, Nevada.",
     base: null,
     verification: "verified_on_own_site",
     note: null,
@@ -169,7 +166,7 @@ export const rescues: readonly RescueListing[] = [
     websiteUrl: "https://www.adoptagoldennashville.org/",
     homeState: "TN",
     alsoServes: ["KY", "AL"],
-    areaServed: "Nashville, Tennessee. GRCA also lists southern Kentucky and northern Alabama.",
+    areaServed: "Nashville, Tennessee, southern Kentucky, and northern Alabama.",
     base: "Nashville, Tennessee",
     verification: "verified_on_own_site",
     note: "GRCA’s table uses the legal name Middle TN Golden Retriever Rescue DBA Adopt A Golden Nashville. The site uses Adopt a Golden Nashville and describes Golden Retriever rescue.",
@@ -224,7 +221,7 @@ export const rescues: readonly RescueListing[] = [
     websiteUrl: "https://goldenbondrescue.org/",
     homeState: "OR",
     alsoServes: ["WA"],
-    areaServed: "Oregon and Washington. The site says Oregon and the Pacific Northwest.",
+    areaServed: "Oregon and the Pacific Northwest.",
     base: null,
     verification: "verified_on_own_site",
     note: "GRCA lists www.goldenbondrescue.com. That host did not serve the rescue’s pages. goldenbondrescue.org did, and its description names Golden Bond Retriever Rescue for Golden Retrievers and retriever mixes.",
@@ -246,8 +243,7 @@ export const rescues: readonly RescueListing[] = [
     websiteUrl: "https://sunshinegoldenrescue.com/index.html",
     homeState: "CT",
     alsoServes: ["ME", "MA", "NY", "NJ", "NH", "VT"],
-    areaServed:
-      "Connecticut, Maine, Massachusetts, eastern New York, New Jersey, New Hampshire, and Vermont. GRCA’s table says Connecticut and the Northeast US. The list above is from the group’s about page.",
+    areaServed: "Connecticut, Maine, Massachusetts, eastern New York, New Jersey, New Hampshire, and Vermont.",
     base: null,
     verification: "verified_on_own_site",
     note: "The site says it places Golden Retrievers, Golden mixes, and other retriever mixes.",
@@ -291,7 +287,7 @@ export const rescues: readonly RescueListing[] = [
     websiteUrl: "https://grandstrandgrr.org/",
     homeState: "SC",
     alsoServes: ["NC"],
-    areaServed: "South Carolina, and also North Carolina. The site describes rescue and rehoming around Myrtle Beach.",
+    areaServed: "South Carolina and North Carolina, around Myrtle Beach.",
     base: "Myrtle Beach, South Carolina",
     verification: "verified_on_own_site",
     note: null,
@@ -518,51 +514,152 @@ export const rescues: readonly RescueListing[] = [
   },
 ];
 
-export function rescueVerificationLabel(rescue: RescueListing) {
-  if (rescue.verification === "verified_on_own_site") return "Verified on the group’s own site, December 7, 2026.";
-  return "Listed by GRCA. The group’s site could not be opened on December 7, 2026.";
+export const rescues: readonly RescueListing[] = [
+  ...grcaRescueDrafts.map((rescue) => ({
+    ...rescue,
+    source: "grca-care" as const,
+    checked: grcaRescuesChecked,
+  })),
+  ...independentRescues,
+];
+
+const checkedLabel = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+export function rescueSourceLabel(rescue: RescueListing) {
+  const when = checkedLabel.format(new Date(`${rescue.checked}T00:00:00Z`));
+  if (rescue.verification === "listed_by_grca_site_unreachable") {
+    return `GRCA CARE list. The group’s site could not be opened on ${when}.`;
+  }
+  if (rescue.source === "grca-care") return `GRCA CARE list. Site checked ${when}.`;
+  return `Independently verified, checked ${when}. Not on the GRCA CARE list.`;
+}
+
+export function rescuePlace(rescue: RescueListing) {
+  return rescue.base ?? regionName(rescue.homeState);
+}
+
+export function rescueServesLabel(rescue: RescueListing, viewedCode: RegionCode) {
+  const kind = regionKind(viewedCode);
+  const noun = kind === "province" ? "province" : "state";
+  return `Serves this ${noun}, based in ${regionName(rescue.homeState)}`;
+}
+
+function sourceTag(rescue: RescueListing) {
+  return rescue.source === "grca-care" ? "GRCA rescue network" : "Verified Dec 2026";
+}
+
+function toCard(rescue: RescueListing, viewedCode: RegionCode, placement: DirectoryCard["placement"], placementLabel: string | null): DirectoryCard {
+  return {
+    id: rescue.id,
+    name: rescue.name,
+    area: rescue.areaServed,
+    base: rescuePlace(rescue),
+    href: rescue.websiteUrl,
+    linkLabel: "Visit site",
+    note: null,
+    placement,
+    placementLabel,
+    sourceTag: sourceTag(rescue),
+  };
+}
+
+function rescuesTouching(code: RegionCode) {
+  return rescues
+    .filter((rescue) => rescue.homeState === code || rescue.alsoServes.includes(code))
+    .sort((a, b) => {
+      const aHome = a.homeState === code ? 0 : 1;
+      const bHome = b.homeState === code ? 0 : 1;
+      if (aHome !== bHome) return aHome - bHome;
+      return a.name.localeCompare(b.name, "en");
+    });
+}
+
+export function rescueCardsFor(code: RegionCode): DirectoryCard[] {
+  return rescuesTouching(code).map((rescue) =>
+    toCard(
+      rescue,
+      code,
+      rescue.homeState === code ? "based-here" : "also-serves",
+      rescue.homeState === code ? null : rescueServesLabel(rescue, code),
+    ),
+  );
+}
+
+export type CoverageLevel = "based" | "served" | "none";
+
+export function stateCoverage(code: StateCode): CoverageLevel {
+  const here = rescues.filter((rescue) => rescue.homeState === code || rescue.alsoServes.includes(code));
+  if (here.some((rescue) => rescue.homeState === code)) return "based";
+  if (here.length > 0) return "served";
+  return "none";
+}
+
+export const stateCoverageByCode: Record<StateCode, CoverageLevel> = Object.fromEntries(
+  usStates.map((state) => [state.code, stateCoverage(state.code)]),
+) as Record<StateCode, CoverageLevel>;
+
+export function neighborFallback(code: StateCode): { heading: string; cards: DirectoryCard[] } | null {
+  if (stateCoverage(code) !== "none") return null;
+  const neighbors = stateNeighbors[code];
+  const nearest = neighbors.length > 0 ? neighbors : (nearestStates[code] ?? []);
+  const nearbyWord = neighbors.length > 0 ? "neighboring" : "nearest";
+  const cards = nearest.flatMap((neighbor) =>
+    rescues
+      .filter((rescue) => rescue.homeState === neighbor)
+      .sort((a, b) => a.name.localeCompare(b.name, "en"))
+      .map((rescue) =>
+        toCard(rescue, code, "also-serves", `Based in a ${nearbyWord} state`),
+      ),
+  );
+  return {
+    heading:
+      neighbors.length > 0
+        ? `No group in this directory is based in ${regionName(code)} or says it serves ${regionName(code)}. These groups are based in neighboring states.`
+        : `No group in this directory is based in ${regionName(code)} or says it serves ${regionName(code)}. These groups are based in the nearest state in this directory.`,
+    cards,
+  };
+}
+
+export function parseRescueRegion(value: string | undefined) {
+  if (!value) return null;
+  const code = value.trim().toUpperCase();
+  if (isStateCode(code) || isProvinceCode(code)) return code;
+  return null;
+}
+
+function sectionsFor(regions: readonly { code: RegionCode; name: string }[], idPrefix: string): DirectorySection[] {
+  return regions.flatMap((region) => {
+    const cards = rescueCardsFor(region.code);
+    if (cards.length === 0) return [];
+    return [{ id: `${idPrefix}-${region.code.toLowerCase()}`, label: region.name, cards }];
+  });
+}
+
+export function rescueSections(): DirectorySection[] {
+  return [...sectionsFor(usStates, "state"), ...sectionsFor(canadianProvinces, "province")];
+}
+
+export function canadaRescueSections(): DirectorySection[] {
+  return sectionsFor(canadianProvinces, "province");
+}
+
+export function statesWithoutRescues() {
+  return usStates.filter((state) => stateCoverage(state.code) === "none").map((state) => state.name);
+}
+
+export function statesWithoutBasedRescue() {
+  return usStates.filter((state) => !rescues.some((rescue) => rescue.homeState === state.code)).map((state) => state.name);
+}
+
+export function rescuesBasedIn(code: RegionCode) {
+  return rescues.filter((rescue) => rescue.homeState === code).length;
 }
 
 export const rescueVerifiedCount = rescues.filter((rescue) => rescue.verification === "verified_on_own_site").length;
 export const rescueUnreachableCount = rescues.length - rescueVerifiedCount;
-
-export function rescueSections(): DirectorySection[] {
-  return usStates.flatMap((state) => {
-    const cards = rescues
-      .filter((rescue) => rescue.homeState === state.code || rescue.alsoServes.includes(state.code))
-      .sort((a, b) => {
-        const aHome = a.homeState === state.code ? 0 : 1;
-        const bHome = b.homeState === state.code ? 0 : 1;
-        if (aHome !== bHome) return aHome - bHome;
-        return a.name.localeCompare(b.name, "en");
-      })
-      .map((rescue) => ({
-        id: rescue.id,
-        name: rescue.name,
-        area: rescue.areaServed,
-        base: rescue.base,
-        href: rescue.websiteUrl,
-        linkLabel: "Visit site",
-        note: [rescueVerificationLabel(rescue), rescue.note].filter(Boolean).join(" "),
-        placement: rescue.homeState === state.code ? ("based-here" as const) : ("also-serves" as const),
-      }));
-    if (cards.length === 0) return [];
-    return [{ id: `state-${state.code.toLowerCase()}`, label: state.name, cards }];
-  });
-}
-
-export function statesWithoutRescues() {
-  const covered = new Set<string>();
-  for (const rescue of rescues) {
-    covered.add(rescue.homeState);
-    for (const code of rescue.alsoServes) covered.add(code);
-  }
-  return usStates.filter((state) => !covered.has(state.code)).map((state) => state.name);
-}
-
-export function rescuesBasedIn(code: StateCode) {
-  return rescues.filter((rescue) => rescue.homeState === code).length;
-}
+export const grcaRescueCount = rescues.filter((rescue) => rescue.source === "grca-care").length;
+export const independentRescueCount = rescues.filter((rescue) => rescue.source === "independently-verified").length;
+export const canadianRescueCount = rescues.filter((rescue) => isProvinceCode(rescue.homeState)).length;
 
 export const rescueStateCounts = usStates
   .map((state) => ({
