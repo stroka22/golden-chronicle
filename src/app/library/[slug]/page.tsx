@@ -97,7 +97,17 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           <h2 id="related-heading" className="text-2xl">
             Related articles
           </h2>
-          <EntryCards items={related.map(libraryCard)} />
+          <EntryCards
+            items={related.map((item) => {
+              const card = libraryCard(item);
+              const itemGuide = guides.find((entry) => entry.href === card.href);
+              const itemSection = itemGuide ? sectionById(itemGuide.section) : undefined;
+              const itemSubgroup = itemGuide ? subgroupById(itemGuide.section, itemGuide.subgroup) : undefined;
+              if (!itemSection) return card;
+              const label = itemSubgroup ? `${itemSection.label} · ${itemSubgroup.label}` : itemSection.label;
+              return { ...card, meta: `${label} · ${libraryReadingMinutes(item)} min read` };
+            })}
+          />
         </section>
       ) : null}
       {guide?.section === "history" ? <HistoryMore href={libraryPath(article.slug)} guide={guide} /> : null}
