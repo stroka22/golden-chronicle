@@ -1,10 +1,11 @@
 import { absoluteUrl, JsonLd, websiteId } from "@/components/json-ld";
+import { SectionHub } from "@/components/section-hub";
 import { TrainingHub } from "@/components/training-hub";
 import { trainingDescription, trainingGuides, trainingPath, trainingTitle } from "@/content/training-hub";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: trainingTitle,
+  title: "Training & Activities",
   description: trainingDescription,
   path: trainingPath,
 });
@@ -36,7 +37,8 @@ function collectionLd() {
 export default function TrainingPage() {
   return (
     <>
-      <TrainingHub />
+      <SectionHub sectionId="training" />
+      <TrainingHub embedded />
       <JsonLd data={collectionLd()} />
     </>
   );

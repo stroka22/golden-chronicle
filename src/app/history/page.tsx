@@ -1,15 +1,20 @@
 import Link from "next/link";
-import { Breadcrumbs, ChronicleCta, EntryCards, PageIntro, ReviewedLine, SourceList } from "@/components/article-parts";
+import { ChronicleCta, SourceList } from "@/components/article-parts";
 import { EbaySearches } from "@/components/ebay-searches";
+import { SectionHub } from "@/components/section-hub";
 import { kickerClass } from "@/components/ui";
 import { historyEbaySearches } from "@/content/ebay-searches";
-import { historyCard, historyPages, historyPath } from "@/content/history";
+import { historyPages, historyPath } from "@/content/history";
+import { sectionById } from "@/content/taxonomy";
 import { pageMetadata } from "@/lib/metadata";
 
+const section = sectionById("history");
+
 export const metadata = pageMetadata({
-  title: "The History of the Golden Retriever",
+  title: "History & Heritage",
   description:
-    "How the Golden Retriever began at Guisachan in the Scottish Highlands, won recognition in Britain, crossed to North America, and became one of the world’s best-loved breeds. Every page names its sources and shows when it was last reviewed.",
+    section?.description ??
+    "How the Golden Retriever began at Guisachan, won recognition in Britain, crossed to North America, and became one of the world’s best-loved breeds.",
   path: "/history",
 });
 
@@ -46,35 +51,39 @@ const overviewSources = [
   },
 ];
 
+const keptElsewhere = [
+  { href: "/library/akc-registration", title: "AKC registration", note: "Part of Get a Golden: limited and full registration, and what a paper does not prove." },
+  { href: "/library/grca-code-of-ethics", title: "The GRCA code of ethics", note: "Part of Get a Golden: what breeders should show you." },
+  { href: "/library/what-a-parent-club-does", title: "What a parent club does", note: "Part of Get a Golden: what a club roster does, and does not, tell you about a puppy." },
+  { href: "/library/grca-care", title: "GRCA CARE", note: "Part of Get a Golden: the rescue network, if you are adopting." },
+  { href: "/library/finding-a-golden-in-the-uk", title: "Finding a Golden in the United Kingdom", note: "Part of Get a Golden: where to look for a puppy in the United Kingdom." },
+  { href: "/library/finding-a-golden-in-canada", title: "Finding a Golden in Canada", note: "Part of Get a Golden: where to look for a puppy in Canada." },
+  { href: "/library/golden-vs-flat-coated", title: "Golden vs Flat-Coated Retriever", note: "Part of Get a Golden: how the two retrievers compare when you are choosing." },
+];
+
 export default function HistoryPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <Breadcrumbs currentPath="/history" items={[{ label: "History" }]} />
-      <div className="mt-6">
-        <PageIntro kicker="The History" title="The history of the Golden Retriever">
-          <p>
-            The Golden Retriever is a Scottish breed, fewer than two hundred years old, with an unusually well-documented
-            beginning. From a single kennel at Guisachan in the Scottish Highlands, the breed reached the show benches of
-            Britain, the farms and ranches of North America, and, eventually, the White House. This is the story, told in six
-            parts, each with its own sources.
-          </p>
-          <p>
-            Every claim here is checked against a real source — the AKC, the GRCA, the Golden Retriever Club of Canada, the
-            Friends of Guisachan, the Gerald R. Ford Presidential Library, and (clearly labelled where used) Wikipedia. Where
-            sources disagree on a date, we say so.
-          </p>
-        </PageIntro>
-        <ReviewedLine reviewed="2026-12-06" minutes={18} />
-      </div>
-
-      <section aria-labelledby="chapters-heading" className="mt-12">
-        <h2 id="chapters-heading" className="text-3xl">
-          The story in six parts
+    <SectionHub sectionId="history">
+      <section aria-labelledby="kept-elsewhere-heading" className="mt-14">
+        <h2 id="kept-elsewhere-heading" className="text-3xl">
+          Connected from other sections
         </h2>
         <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
-          Read in order, or start wherever the story takes you. Each part stands on its own.
+          Choosing, breeding, and rescue live in Get a Golden. These guides point back to the breed’s history.
         </p>
-        <EntryCards items={historyPages.map(historyCard)} />
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {keptElsewhere.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="block h-full rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5 text-inherit no-underline hover:border-[var(--gc-gold)]"
+              >
+                <span className="block font-serif text-xl text-[var(--gc-accent)]">{item.title}</span>
+                <span className="mt-1 block text-sm leading-6 text-[var(--gc-brown-soft)]">{item.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="timeline-heading" className="mt-14">
@@ -108,37 +117,14 @@ export default function HistoryPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="continue-heading" className="mt-14">
-        <h2 id="continue-heading" className="text-2xl">
-          Keep reading
-        </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          <li>
-            <Link
-              href="/knowledge"
-              className="block h-full rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5 text-inherit no-underline hover:border-[var(--gc-gold)]"
-            >
-              <span className={`block ${kickerClass}`}>For today</span>
-              <span className="mt-1 block font-serif text-xl text-[var(--gc-accent)]">The Knowledge Library</span>
-              <span className="mt-1 block text-sm leading-6 text-[var(--gc-brown-soft)]">
-                Plain-English guidance for every stage of a Golden’s life.
-              </span>
-            </Link>
-          </li>
-          <li>
-            <Link
-              href={historyPath(historyPages[0].slug)}
-              className="block h-full rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5 text-inherit no-underline hover:border-[var(--gc-gold)]"
-            >
-              <span className={`block ${kickerClass}`}>Start at the beginning</span>
-              <span className="mt-1 block font-serif text-xl text-[var(--gc-accent)]">Origins in the Scottish Highlands</span>
-              <span className="mt-1 block text-sm leading-6 text-[var(--gc-brown-soft)]">
-                Nous, Belle, and the litter of 1868.
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </section>
+      <p className="mt-10 text-sm leading-7 text-[var(--gc-brown-soft)]">
+        Every claim on the six chapters is checked against a named source. Where sources disagree on a date, the chapter says
+        so. Read them in order, starting with{" "}
+        <Link href={historyPath(historyPages[0].slug)} className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          Origins in the Scottish Highlands
+        </Link>
+        .
+      </p>
 
       <SourceList sources={overviewSources} />
 
@@ -153,6 +139,6 @@ export default function HistoryPage() {
         The Golden’s story began at Guisachan, and it is still being written — add your Golden to the story. A Chronicle keeps
         their life record, from Gotcha Day onward, with the warmth and dignity a long history deserves.
       </ChronicleCta>
-    </div>
+    </SectionHub>
   );
 }

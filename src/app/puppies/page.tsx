@@ -5,7 +5,7 @@ import { chapterPath, chapters, checklist } from "@/content/puppy-guide";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Puppy Guide: choosing and the first weeks",
+  title: "Puppy Guide, Part 1: choosing and the first weeks",
   description:
     "Ten chapters on bringing home a Golden Retriever puppy, from deciding whether a Golden is right for you to Gotcha Day, with a printable checklist.",
   path: "/puppies",
@@ -15,7 +15,7 @@ export default function PuppiesPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8 print:max-w-none print:p-0">
       <div className="print:hidden">
-        <PageIntro kicker="The Puppy Guide" title="Choosing and the first weeks">
+        <PageIntro kicker="Puppy Guide, Part 1" title="Choosing and the first weeks">
           <p>
             Ten short chapters, in the order most families need them: deciding whether a Golden is right for you, choosing a
             breeder or rescue, reading health clearances, getting your home ready, and the first week, the first vet visits,
@@ -26,9 +26,9 @@ export default function PuppiesPage() {
             sources. Your veterinarian, and your breeder or rescue, know your puppy best.
           </p>
           <p>
-            Day-to-day chapters for the house, feeding, crate training, and the first year are in the{" "}
+            This is Part 1. Day-to-day chapters for the house, feeding, crate training, and the first year are in{" "}
             <Link href="/puppy-guide" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
-              first-year Puppy Guide
+              Part 2, the first year at home
             </Link>
             . The training chapter, with every other training guide on the site, is listed in the{" "}
             <Link href="/training" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
@@ -77,7 +77,7 @@ export default function PuppiesPage() {
       <section
         id="checklist"
         aria-labelledby="checklist-heading"
-        className="mt-16 scroll-mt-6 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 sm:p-10 print:mt-0 print:rounded-none print:border-0 print:bg-transparent print:p-0"
+        className="mt-16 scroll-mt-24 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 sm:p-10 print:mt-0 print:rounded-none print:border-0 print:bg-transparent print:p-0"
       >
         <p className={kickerClass}>Golden Chronicle · The Puppy Guide</p>
         <h2 id="checklist-heading" className="mt-2 text-3xl">

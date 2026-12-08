@@ -164,9 +164,29 @@ export default function Home() {
           Guides for every Golden
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-          Life-stage guides for health, training, and senior care, plus topic articles in the Library. Written in plain
-          English from named public sources, with a review date on every article.
+          Six sections, written in plain English from named public sources, with a review date on every article. The
+          library index lists every guide, A to Z.
         </p>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {[
+            ["/get-a-golden", "Get a Golden"],
+            ["/knowledge", "Life Stages"],
+            ["/health", "Health & Care"],
+            ["/training", "Training & Activities"],
+            ["/explore", "Golden World"],
+            ["/registry", "Chronicles"],
+            ["/library", "All guides"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="inline-flex min-h-11 items-center rounded-full border border-[var(--gc-line)] bg-white/70 px-4 text-sm font-semibold text-[var(--gc-accent)] no-underline hover:border-[var(--gc-gold)]"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {lifeStages.map((stage) => (
             <li key={stage.id}>
@@ -201,16 +221,16 @@ export default function Home() {
           </Link>
           <Link href="/puppy-guide" className={cardClass}>
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
-              The first year
+              Puppy Guide, Part 2
             </span>
-            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Puppy Guide</span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">The first year at home</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
               Ten chapters from preparing the house through feeding, crate training, socialization, and the first year.
             </span>
           </Link>
           <Link href="/puppies" className={cardClass}>
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
-              Bringing a puppy home
+              Puppy Guide, Part 1
             </span>
             <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Choosing and the first weeks</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
@@ -222,7 +242,7 @@ export default function Home() {
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
               Where the breed began
             </span>
-            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">The History of the Golden</span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">History & Heritage</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
               From Guisachan in the Scottish Highlands to the AKC, the GRCA, and a Golden in the White House — every fact
               sourced.
@@ -232,7 +252,7 @@ export default function Home() {
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
               Every stage
             </span>
-            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Life-stage guides</span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Life Stages</span>
             <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
               Every age-based article, including how to read a health clearance.
             </span>
