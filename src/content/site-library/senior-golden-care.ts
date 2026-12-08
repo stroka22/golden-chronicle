@@ -49,6 +49,10 @@ export const seniorGoldenCare: LibraryArticle = {
           label: "House training an adult rescue Golden",
         },
         { href: "/library/lumps-and-bumps", label: "Lumps and bumps: when to see a vet" },
+        { href: "/library/senior-bloodwork", label: "Senior bloodwork, questions to ask" },
+        { href: "/library/senior-incontinence", label: "Leaking in an older Golden" },
+        { href: "/library/senior-senses", label: "Blindness and hearing loss" },
+        { href: "/library/senior-car-and-stairs", label: "Helping a senior into the car" },
       ],
     },
     {

@@ -25,7 +25,10 @@ export const swimmingSafety: LibraryArticle = {
       paragraphs: [
         "The AKC article treats a canine life jacket as the first piece of equipment, not as a crutch for a weak swimmer only. Jackets that cover more of the dog help with flotation and visibility on boats. Lighter vests are described as more comfortable for calm pool time. Either way, fit it at home. A loose vest rides up over the head. A tight one changes the dog’s stroke and rubs the armpits. Let the dog wear it for a few minutes indoors, with treats, before it ever means “we are going in.”",
         "Start where the dog can stand. Wet feet, then a belly, then a chance to follow you or a toy a body-length farther. The AKC piece is explicit: do not pull the dog in, and wear your own flotation if you are in water where you could be climbed. A frightened Golden will try to use you as the shore. That is dangerous for both of you in water over your waist. If you have a calm dog friend who already swims, the same article suggests letting your dog watch and, if the dogs are friendly, follow. End the session while it is still a game. A tired dog in water makes poor decisions.",
-        "Puppies can be introduced gently and should not be asked to swim for exercise the way an adult might. Growth plates, cold, and exhaustion all argue for short, warm, supervised paddles. If your puppy shivers, leave. There will be another day.",
+        "Puppies can be introduced gently and should not be asked to swim for exercise the way an adult might. Growth plates, cold, and exhaustion all argue for short, warm, supervised paddles. If your puppy shivers, leave. There will be another day. The puppy-swim article is that introduction on its own.",
+      ],
+      links: [
+        { href: "/library/when-puppies-can-swim", label: "When a Golden puppy can swim" },
       ],
     },
     {

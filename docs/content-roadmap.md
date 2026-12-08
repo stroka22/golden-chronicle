@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 189 are published. 225 are planned.
+This map holds **414** topics across 18 clusters. 207 are published. 207 are planned.
 
 ## Batch 2
 
@@ -32,13 +32,15 @@ The following shelf is also published: eye clearances and the eye diseases owner
 
 The buyer, rescue, and money shelf is published as well: OFA lookup, what a CHIC number is not, cardiac clearances, DNA tests, the GRCA code, breeder-visit questions, listing red flags, scam ads, CARE, adopting a senior, the first 30 days, adoption records, rescue versus breeder, first-year veterinary costs, an emergency fund, waiting periods, pre-existing conditions, and antifreeze versus ice melt.
 
+The health, senior, puppy, and everyday-care detail shelf is published as well: lipomas, ear hematomas, anal glands, urinary infections, pancreatitis, ears that keep returning, how to use a wellness visit, senior bloodwork questions, leaking in older dogs, failing senses, the car and the stairs, nail trims, mats in the feathering, night waking, puppy naps, non-core vaccines, microchips, and when a puppy can swim.
+
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
 ### Health conditions
 
-56 topics. 37 published.
+56 topics. 44 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -72,16 +74,16 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Spay and neuter timing | `/library/spay-and-neuter-timing` | Informational | P1 | Published |
 | Hemangiosarcoma research updates | `/library/hemangiosarcoma-research` | Informational | P2 | Planned |
 | Lymphoma treatment questions to ask | `/library/lymphoma-questions-for-the-oncologist` | Informational | P2 | Planned |
-| Skin lumps vs lipomas | `/library/lipomas` | Informational | P2 | Planned |
-| Ear hematomas | `/library/ear-hematomas` | Informational | P2 | Planned |
-| Anal gland problems | `/library/anal-glands` | Informational | P2 | Planned |
-| Urinary tract infections | `/library/urinary-tract-infections` | Informational | P2 | Planned |
+| Skin lumps vs lipomas | `/library/lipomas` | Informational | P2 | Published |
+| Ear hematomas | `/library/ear-hematomas` | Informational | P2 | Published |
+| Anal gland problems | `/library/anal-glands` | Informational | P2 | Published |
+| Urinary tract infections | `/library/urinary-tract-infections` | Informational | P2 | Published |
 | Kidney disease in older Goldens | `/library/kidney-disease` | Informational | P2 | Planned |
 | Liver problems owners ask about | `/library/liver-disease` | Informational | P2 | Planned |
-| Pancreatitis | `/library/pancreatitis` | Informational | P2 | Planned |
+| Pancreatitis | `/library/pancreatitis` | Informational | P2 | Published |
 | Addison's disease | `/library/addisons-disease` | Informational | P2 | Planned |
 | Cushing's disease | `/library/cushings-disease` | Informational | P2 | Planned |
-| Allergic otitis that keeps returning | `/library/chronic-ear-disease` | Informational | P2 | Planned |
+| Allergic otitis that keeps returning | `/library/chronic-ear-disease` | Informational | P2 | Published |
 | Food allergy vs environmental allergy | `/library/food-allergy-vs-environmental` | Informational | P2 | Published |
 | Pyoderma and skin infections | `/library/pyoderma` | Informational | P2 | Published |
 | Grass awns and foxtails | `/library/foxtails` | Informational | P2 | Published |
@@ -97,7 +99,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Ectopic ureter and juvenile incontinence | `/library/ectopic-ureter` | Informational | P3 | Planned |
 | von Willebrand disease and clotting questions | `/library/von-willebrand` | Informational | P3 | Planned |
 | Obesity as a disease | `/library/obesity` | Informational | P1 | Published |
-| How to use a wellness visit | `/library/wellness-visit-checklist` | Informational | P2 | Planned |
+| How to use a wellness visit | `/library/wellness-visit-checklist` | Informational | P2 | Published |
 
 ### Nutrition
 
@@ -132,7 +134,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 ### Grooming and shedding
 
-18 topics. 9 published.
+18 topics. 11 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -143,8 +145,8 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Shedding season and blowing coat | `/library/shedding-season` | Informational | P1 | Published |
 | Undercoat rakes and slicker brushes, how to choose | `/library/choosing-a-brush` | Commercial | P2 | Planned |
 | How often to bathe a Golden | `/library/how-often-to-bathe` | Informational | P1 | Published |
-| Mats behind the ears and in the feathering | `/library/mats-and-feathering` | Informational | P2 | Planned |
-| Nail trims | `/library/nail-trims` | Informational | P2 | Planned |
+| Mats behind the ears and in the feathering | `/library/mats-and-feathering` | Informational | P2 | Published |
+| Nail trims | `/library/nail-trims` | Informational | P2 | Published |
 | Ear hair and whether to pluck | `/library/ear-hair` | Informational | P2 | Planned |
 | Professional grooming, what to ask for | `/library/professional-grooming` | Commercial | P2 | Planned |
 | Never shave a Golden, and the exceptions a vet might make | `/library/shaving-a-golden` | Informational | P1 | Published |
@@ -159,7 +161,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 Published guides are gathered on the Training hub at `/training`. That page does not add article text.
 
-40 topics. 28 published.
+40 topics. 29 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -201,12 +203,12 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Published |
 | Training and behavior for a senior Golden | `/library/senior-training` | Informational | P2 | Published |
 | Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Planned |
-| Night waking in puppies | `/library/night-waking` | Informational | P2 | Planned |
+| Night waking in puppies | `/library/night-waking` | Informational | P2 | Published |
 | Submissive urination | `/library/submissive-urination` | Informational | P3 | Planned |
 
 ### Puppy stages
 
-31 topics. 21 published.
+31 topics. 25 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -229,14 +231,14 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | The vaccination window and socialization | `/library/socialization-and-vaccines` | Informational | P1 | Published |
 | Puppy classes | `/library/puppy-classes` | Commercial | P2 | Planned |
 | Puppy biting in the evening | `/library/puppy-witching-hour` | Informational | P2 | Planned |
-| Sleep, enforced naps, and overtired puppies | `/library/puppy-naps` | Informational | P2 | Planned |
+| Sleep, enforced naps, and overtired puppies | `/library/puppy-naps` | Informational | P2 | Published |
 | Puppy-proofing a house | `/library/puppy-proofing` | Informational | P1 | Published |
 | Choosing a veterinarian | `/library/choosing-a-veterinarian` | Informational | P1 | Published |
 | First vaccines, what AAHA calls core | `/library/core-vaccines` | Informational | P1 | Published |
-| Leptospirosis, Lyme, and other non-core vaccines | `/library/non-core-vaccines` | Informational | P2 | Planned |
-| Microchips | `/library/microchips` | Informational | P2 | Planned |
+| Leptospirosis, Lyme, and other non-core vaccines | `/library/non-core-vaccines` | Informational | P2 | Published |
+| Microchips | `/library/microchips` | Informational | P2 | Published |
 | Puppy growth plates and stairs | `/library/stairs-and-growth-plates` | Informational | P2 | Planned |
-| When a Golden puppy can swim | `/library/when-puppies-can-swim` | Informational | P2 | Planned |
+| When a Golden puppy can swim | `/library/when-puppies-can-swim` | Informational | P2 | Published |
 | Littermate syndrome, what is known | `/library/two-puppies-at-once` | Informational | P2 | Planned |
 | Bringing a puppy home to resident dogs | `/library/puppy-and-resident-dog` | Informational | P2 | Planned |
 | Puppy diarrhea in the first week | `/library/puppy-diarrhea` | Informational | P1 | Published |
@@ -244,7 +246,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Senior care and end of life
 
-18 topics. 13 published.
+18 topics. 17 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -256,11 +258,11 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Golden age calculator | `/tools/golden-age-calculator` | Informational | P2 | Published |
 | When a Golden becomes a senior | `/library/when-is-a-golden-a-senior` | Informational | P1 | Published |
 | Canine cognitive dysfunction | `/library/cognitive-dysfunction` | Informational | P1 | Published |
-| Helping a senior into the car | `/library/senior-car-and-stairs` | Informational | P2 | Planned |
+| Helping a senior into the car | `/library/senior-car-and-stairs` | Informational | P2 | Published |
 | Pain signs owners miss | `/library/pain-signs` | Informational | P1 | Published |
-| Senior bloodwork, questions to ask | `/library/senior-bloodwork` | Informational | P2 | Planned |
-| Incontinence in older Goldens | `/library/senior-incontinence` | Informational | P2 | Planned |
-| Blindness and hearing loss | `/library/senior-senses` | Informational | P2 | Planned |
+| Senior bloodwork, questions to ask | `/library/senior-bloodwork` | Informational | P2 | Published |
+| Incontinence in older Goldens | `/library/senior-incontinence` | Informational | P2 | Published |
+| Blindness and hearing loss | `/library/senior-senses` | Informational | P2 | Published |
 | Hospice care at home | `/library/hospice-care` | Informational | P1 | Published |
 | Quality-of-life scales, how to use one with your vet | `/library/quality-of-life-scales` | Informational | P2 | Published |
 | After the euthanasia appointment | `/library/after-euthanasia` | Informational | P2 | Published |

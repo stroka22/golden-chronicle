@@ -774,6 +774,36 @@ export const librarySources = {
     publisher: "Merck Veterinary Manual",
     url: "https://www.merckvetmanual.com/integumentary-system/pyoderma/pyoderma-in-dogs-and-cats",
   },
+  merckSkinTumors: {
+    title: "Tumors of the Skin in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/tumors-of-the-skin-in-dogs",
+  },
+  merckOuterEar: {
+    title: "Disorders of the Outer Ear in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/disorders-of-the-outer-ear-in-dogs",
+  },
+  merckAnalSac: {
+    title: "Anal Sac Disease in Dogs and Cats",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/digestive-system/diseases-of-the-rectum-and-anus/anal-sac-disease-in-dogs-and-cats",
+  },
+  merckUrine: {
+    title: "Infectious Diseases of the Urinary System in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/infectious-diseases-of-the-urinary-system-in-dogs",
+  },
+  merckPancreatitis: {
+    title: "Pancreatitis and Other Disorders of the Pancreas in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/pancreatitis-and-other-disorders-of-the-pancreas-in-dogs",
+  },
+  avmaMicrochip: {
+    title: "Microchips reunite pets with families",
+    publisher: avma,
+    url: "https://www.avma.org/resources-tools/pet-owners/petcare/microchips-reunite-pets-families",
+  },
   ucdavisFoxtails: {
     title: "Foxtails and Dogs",
     publisher: "UC Davis School of Veterinary Medicine",

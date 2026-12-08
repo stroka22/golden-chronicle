@@ -45,6 +45,7 @@ export const adoptionMedicalRecords: LibraryArticle = {
         { href: "/library/grca-care", label: "GRCA CARE" },
         { href: "/library/core-vaccines", label: "Core vaccines for Golden Retrievers" },
         { href: "/library/heartworm", label: "Heartworm disease" },
+        { href: "/library/microchips", label: "Microchips" },
       ],
     },
     {

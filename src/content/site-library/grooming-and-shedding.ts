@@ -58,8 +58,12 @@ export const groomingAndShedding: LibraryArticle = {
     {
       heading: "Nails, feet, ears, and teeth",
       paragraphs: [
-        "Nails that click on the floor are usually too long. Long nails change how the foot meets the ground and they snag and tear. The AKC grooming guidance suggests trimming about monthly for a companion dog, more often if the nails grow quickly or the dog spends most of the day on soft surfaces that do not wear them down. If you can hear a click with every step, book a trim or learn to use a grinder or clipper. Take off a little, look for the quick, and stop. A single bad nick can make the next trim harder. Many owners do nails at the vet or the groomer and handle the rest at home. That is a perfectly sound division of labor.",
+        "Nails that click on the floor are usually too long. Long nails change how the foot meets the ground and they snag and tear. The AKC grooming guidance suggests trimming about monthly for a companion dog, more often if the nails grow quickly or the dog spends most of the day on soft surfaces that do not wear them down. If you can hear a click with every step, book a trim or learn to use a grinder or clipper. Take off a little, look for the quick, and stop. A single bad nick can make the next trim harder. Many owners do nails at the vet or the groomer and handle the rest at home. That is a perfectly sound division of labor. The nail article is that job on its own. The mat article is the ears, the feathering, the collar line, and the tail.",
         "Hair between the pads collects sand, salt, and foxtails and reduces traction on tile. Trim it level with the pads, using blunt-nose scissors if you are new to the job. Check the ears once a week. Goldens have coated, hanging ears, and the AKC article notes that this shape makes infections more likely, especially in dogs who swim. A normal ear smells faintly of dog, not of yeast or decay, and the flap is not red or thickened. Wipe only what you can see, with a cleaner your veterinarian has approved, and do not push anything down the canal. Teeth are a separate habit, covered in the dental-care article: brushing with toothpaste made for dogs is the home step the American Veterinary Medical Association emphasizes, and it is easier if you fold it into the same evening as the brush and the ear check.",
+      ],
+      links: [
+        { href: "/library/nail-trims", label: "Nail trims" },
+        { href: "/library/mats-and-feathering", label: "Mats behind the ears and in the feathering" },
       ],
     },
     {

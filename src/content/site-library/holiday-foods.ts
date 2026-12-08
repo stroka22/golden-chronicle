@@ -61,6 +61,7 @@ export const holidayFoods: LibraryArticle = {
       ],
       links: [
         { href: "/library/bloat-and-gdv", label: "Bloat and GDV" },
+        { href: "/library/pancreatitis", label: "Pancreatitis" },
       ],
     },
     {

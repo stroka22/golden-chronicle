@@ -58,6 +58,8 @@ export const earInfections: LibraryArticle = {
           href: "/library/swimming-safety",
           label: "Swimming safety for Golden Retrievers",
         },
+        { href: "/library/ear-hematomas", label: "Ear hematomas" },
+        { href: "/library/chronic-ear-disease", label: "When ear infections keep coming back" },
       ],
     },
     {
