@@ -879,6 +879,41 @@ export const librarySources = {
     publisher: "Golden Retriever Foundation",
     url: "https://www.goldenretrieverfoundation.org/",
   },
+  akcTracking: {
+    title: "AKC Tracking",
+    publisher: akc,
+    url: "https://www.akc.org/sports/tracking/",
+  },
+  akcTrackingStart: {
+    title: "Getting Started in AKC Tracking",
+    publisher: akc,
+    url: "https://www.akc.org/sports/tracking/getting-started/",
+  },
+  akcTrickDog: {
+    title: "AKC Trick Dog",
+    publisher: akc,
+    url: "https://www.akc.org/sports/trick-dog/",
+  },
+  akcConformation: {
+    title: "AKC Conformation",
+    publisher: akc,
+    url: "https://www.akc.org/sports/conformation/",
+  },
+  akcChessie: {
+    title: "Chesapeake Bay Retriever",
+    publisher: akc,
+    url: "https://www.akc.org/dog-breeds/chesapeake-bay-retriever/",
+  },
+  akcPyrenees: {
+    title: "Great Pyrenees",
+    publisher: akc,
+    url: "https://www.akc.org/dog-breeds/great-pyrenees/",
+  },
+  grccHome: {
+    title: "Golden Retriever Club of Canada",
+    publisher: "Golden Retriever Club of Canada",
+    url: "https://www.grcc.net/",
+  },
   akcGolden: {
     title: "Golden Retriever Dog Breed Information",
     publisher: akc,
