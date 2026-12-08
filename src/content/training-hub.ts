@@ -131,6 +131,8 @@ const barkingGuide = fromLibrary("barking");
 const canineGoodCitizen = fromLibrary("canine-good-citizen");
 const leashReactivity = fromLibrary("leash-reactivity");
 const puppyClasses = fromLibrary("puppy-classes");
+const forceFree = fromLibrary("force-free-training");
+const whenToHire = fromLibrary("when-to-hire-a-trainer");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -307,6 +309,18 @@ export const trainingProblems: TrainingProblem[] = [
     title: "Canine Good Citizen",
     description: "The AKC’s ten-skill manners test, and what the title does not make the dog.",
     guides: [canineGoodCitizen],
+  },
+  {
+    id: "force-free",
+    title: "Force-free training",
+    description: "What AVSAB means by reward-based training, and what that rules out.",
+    guides: [forceFree],
+  },
+  {
+    id: "hire-a-trainer",
+    title: "When to hire a trainer",
+    description: "Ordinary class versus a behavior referral after a growl, a bite, or a plan that is getting harsh.",
+    guides: [whenToHire],
   },
 ];
 

@@ -191,6 +191,24 @@ import { stairsAndGrowthPlates } from "@/content/site-library/stairs-and-growth-
 import { supplements } from "@/content/site-library/supplements";
 import { whenDoGoldensCalmDown } from "@/content/site-library/when-do-goldens-calm-down";
 import { whenFullGrown } from "@/content/site-library/when-full-grown";
+import { breederContracts } from "@/content/site-library/breeder-contracts";
+import { choosingABrush } from "@/content/site-library/choosing-a-brush";
+import { cushingsDisease } from "@/content/site-library/cushings-disease";
+import { doggyDaycare } from "@/content/site-library/doggy-daycare";
+import { earHair } from "@/content/site-library/ear-hair";
+import { forceFreeTraining } from "@/content/site-library/force-free-training";
+import { interstateTravel } from "@/content/site-library/interstate-travel";
+import { kidneyDisease } from "@/content/site-library/kidney-disease";
+import { lifeJackets } from "@/content/site-library/life-jackets";
+import { lymphomaQuestionsForTheOncologist } from "@/content/site-library/lymphoma-questions-for-the-oncologist";
+import { multiDogHouseholds } from "@/content/site-library/multi-dog-households";
+import { oneOrTwoGoldens } from "@/content/site-library/one-or-two-goldens";
+import { orthopedicSurgeryQuestions } from "@/content/site-library/orthopedic-surgery-questions";
+import { pawCare } from "@/content/site-library/paw-care";
+import { petSitterInstructions } from "@/content/site-library/pet-sitter-instructions";
+import { puppyAndResidentDog } from "@/content/site-library/puppy-and-resident-dog";
+import { twoPuppiesAtOnce } from "@/content/site-library/two-puppies-at-once";
+import { whenToHireATrainer } from "@/content/site-library/when-to-hire-a-trainer";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -199,6 +217,9 @@ export const libraryArticles: LibraryArticle[] = [
   rescueVsBreeder,
   grcaCodeOfEthics,
   breederVisitQuestions,
+  breederContracts,
+  oneOrTwoGoldens,
+  twoPuppiesAtOnce,
   puppyListingRedFlags,
   puppyScams,
   ofaLookup,
@@ -226,6 +247,9 @@ export const libraryArticles: LibraryArticle[] = [
   pennhipAndOfa,
   readingAnEyeClearance,
   groomingAndShedding,
+  choosingABrush,
+  earHair,
+  pawCare,
   nailTrims,
   matsAndFeathering,
   puppyCoat,
@@ -268,6 +292,9 @@ export const libraryArticles: LibraryArticle[] = [
   addisonsDisease,
   hemangiosarcoma,
   lymphoma,
+  lymphomaQuestionsForTheOncologist,
+  cushingsDisease,
+  kidneyDisease,
   osteosarcoma,
   mastCellTumors,
   lumpsAndBumps,
@@ -275,6 +302,7 @@ export const libraryArticles: LibraryArticle[] = [
   hipDysplasia,
   elbowDysplasia,
   cruciateLigament,
+  orthopedicSurgeryQuestions,
   arthritis,
   obesity,
   subvalvularAorticStenosis,
@@ -308,6 +336,7 @@ export const libraryArticles: LibraryArticle[] = [
   socializationAndVaccines,
   puppyProofing,
   puppyClasses,
+  puppyAndResidentDog,
   puppyWitchingHour,
   whenFullGrown,
   microchips,
@@ -321,6 +350,8 @@ export const libraryArticles: LibraryArticle[] = [
   puppyDiarrhea,
   puppyLimping,
   trainingBasics,
+  forceFreeTraining,
+  whenToHireATrainer,
   dropItAndLeaveIt,
   settleAndPlace,
   adolescentRegression,
@@ -343,6 +374,7 @@ export const libraryArticles: LibraryArticle[] = [
   biteInhibition,
   resourceGuarding,
   goldensAndChildren,
+  multiDogHouseholds,
   goodWithKids,
   goldensAndCats,
   houseTrainingAnAdult,
@@ -361,6 +393,7 @@ export const libraryArticles: LibraryArticle[] = [
   tickSeason,
   harmfulAlgae,
   swimmingSafety,
+  lifeJackets,
   whenPuppiesCanSwim,
   dockDiving,
   traveling,
@@ -368,6 +401,9 @@ export const libraryArticles: LibraryArticle[] = [
   motionSickness,
   flying,
   boardingVsSitter,
+  doggyDaycare,
+  petSitterInstructions,
+  interstateTravel,
   whenIsAGoldenASenior,
   cognitiveDysfunction,
   painSigns,
