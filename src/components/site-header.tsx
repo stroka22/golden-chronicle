@@ -11,6 +11,7 @@ type MenuName = "more" | "mobile";
 
 const primaryLinks: NavLink[] = [
   { href: "/library", label: "Library" },
+  { href: "/training", label: "Training" },
   { href: "/puppy-guide", label: "Puppy Guide" },
   { href: "/leo", label: "Leo" },
   { href: "/registry", label: "Chronicles" },
@@ -57,7 +58,7 @@ function linkIsCurrent(pathname: string, links: NavLink[]) {
 }
 
 function barLinkClass(current: boolean) {
-  return `inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm underline-offset-[0.7rem] ${
+  return `inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm underline-offset-[0.7rem] ${
     current
       ? "font-semibold text-[var(--gc-brown-deep)] underline decoration-[var(--gc-gold)] decoration-2"
       : "font-medium text-[var(--gc-accent)] hover:bg-white/75 hover:text-[var(--gc-brown-deep)]"
@@ -225,7 +226,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
         </Link>
 
         <nav ref={navRef} aria-label="Primary" className="relative ml-auto hidden lg:block">
-          <ul className="flex flex-nowrap items-center gap-1.5">
+          <ul className="flex flex-nowrap items-center gap-1">
             {primaryLinks.map((link) => {
               const current = isCurrentSection(pathname, link.href);
               return (

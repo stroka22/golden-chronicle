@@ -26,6 +26,10 @@ export default function PuppyGuidePage() {
           <Link href="/puppies" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
             choosing and the first weeks
           </Link>
+          . Training chapters from this guide, and the behavior articles for later ages, are in the{" "}
+          <Link href="/training" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            Training hub
+          </Link>
           .
         </p>
       </PageIntro>

@@ -16,6 +16,7 @@ export async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       links: [
         { href: "/", label: "Home" },
         { href: "/library", label: "Library" },
+        { href: "/training", label: "Training" },
         { href: "/puppy-guide", label: "Puppy Guide" },
         { href: "/leo", label: "Leo’s Corner" },
         { href: "/history", label: "History" },

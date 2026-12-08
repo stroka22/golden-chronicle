@@ -12,6 +12,8 @@ import {
 } from "@/components/article-parts";
 import { EbaySearches } from "@/components/ebay-searches";
 import { faqLd, JsonLd } from "@/components/json-ld";
+import { TrainingHubLink } from "@/components/training-hub";
+import { isTrainingHubHref } from "@/content/training-hub";
 import {
   getLibraryArticle,
   libraryArticles,
@@ -78,6 +80,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
         <VetNote subject="article" />
         {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         <SourceList sources={article.sources} />
+        {isTrainingHubHref(libraryPath(article.slug)) ? <TrainingHubLink /> : null}
         {searches ? (
           <EbaySearches
             headingId="library-gear-heading"

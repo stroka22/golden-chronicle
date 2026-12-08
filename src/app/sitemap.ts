@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry(stagePath(stage.id), latest([editorial, ...articlesByStage(stage.id).map((article) => article.reviewed)])),
     ),
     ...articles.map((article) => entry(articlePath(article.slug), article.reviewed)),
+    entry("/training", copyTouch),
     entry("/library", latest([libraryUpdated, copyTouch])),
     ...libraryArticles.map((article) => entry(libraryPath(article.slug), article.updated)),
     entry("/puppy-guide", latest([puppyGuideUpdated, copyTouch])),

@@ -16,6 +16,8 @@ import { kickerClass } from "@/components/ui";
 import { articleCard, getArticle } from "@/content/library";
 import { adjacentChapters, chapterPath, chapters, getChapter } from "@/content/puppy-guide";
 import type { ChapterCta, GuideChapter } from "@/content/types";
+import { TrainingHubLink } from "@/components/training-hub";
+import { isTrainingHubHref } from "@/content/training-hub";
 import { pageMetadata } from "@/lib/metadata";
 
 type ChapterPageProps = {
@@ -96,6 +98,7 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
         ) : null}
         {chapter.links ? <SiteLinks links={chapter.links} /> : null}
         <SourceList sources={chapter.sources} />
+        {isTrainingHubHref(chapterPath(chapter.slug)) ? <TrainingHubLink /> : null}
       </article>
 
       <nav aria-label="Puppy Guide chapters" className="mt-14 grid gap-4 sm:grid-cols-2 print:hidden">

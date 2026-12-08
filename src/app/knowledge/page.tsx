@@ -28,6 +28,10 @@ export default function KnowledgePage() {
           <Link href="/library" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
             Library
           </Link>
+          . Training and behavior guides from this set and the Library are gathered in the{" "}
+          <Link href="/training" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            Training hub
+          </Link>
           .
         </p>
       </PageIntro>

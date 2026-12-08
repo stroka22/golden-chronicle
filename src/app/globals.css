@@ -51,6 +51,41 @@ html:not(:has(a[data-creator-filter]:target)) #filter-all {
   color: var(--gc-brown-deep);
 }
 
+/* Training hub: one browse mode at a time, with no JavaScript. */
+.training-browse fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.training-browse:has(#browse-problem:checked) [data-training-view="age"],
+.training-browse:not(:has(#browse-problem:checked)) [data-training-view="problem"] {
+  display: none;
+}
+
+.training-browse:has(#browse-age:checked) label[for="browse-age"],
+.training-browse:not(:has(#browse-problem:checked)) label[for="browse-age"],
+.training-browse:has(#browse-problem:checked) label[for="browse-problem"] {
+  background: var(--gc-gold);
+  color: var(--gc-brown-deep);
+}
+
+.training-browse input:focus-visible {
+  outline: none;
+}
+
+.training-browse input:focus-visible + label {
+  outline: 2px solid var(--gc-accent);
+  outline-offset: 3px;
+}
+
+@media print {
+  .training-browse [data-training-view] {
+    display: block !important;
+  }
+}
+
 body {
   margin: 0;
   background:

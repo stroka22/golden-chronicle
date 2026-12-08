@@ -181,6 +181,15 @@ export default function Home() {
           ))}
         </ul>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Link href="/training" className={cardClass}>
+            <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+              Training
+            </span>
+            <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">Training hub</span>
+            <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+              Every training and behavior guide, by age and by the problem in front of you.
+            </span>
+          </Link>
           <Link href="/library" className={cardClass}>
             <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
               Topic guides
