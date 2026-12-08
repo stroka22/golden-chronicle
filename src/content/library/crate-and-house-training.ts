@@ -7,7 +7,7 @@ export const crateAndHouseTraining: Article = {
   summary:
     "How to make a crate a calm den rather than a cage, and how routine, timing, and quiet praise help a Golden puppy learn where to go.",
   stage: "puppy",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 3,
   sections: [
     {
@@ -57,4 +57,11 @@ export const crateAndHouseTraining: Article = {
     },
   ],
   sources: [sources.akcGolden, sources.avmaPetOwners],
+  links: [
+    {
+      href: "/library/house-training-an-adult",
+      label: "House training an adult rescue Golden",
+      description: "The same timing and rewards, when the dog is grown and the early history is a kennel, a yard, or a blank.",
+    },
+  ],
 };

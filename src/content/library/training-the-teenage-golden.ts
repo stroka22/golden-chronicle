@@ -7,7 +7,7 @@ export const trainingTheTeenageGolden: Article = {
   summary:
     "Between puppyhood and adulthood, many Goldens test limits, forget cues, and find the world wildly exciting. How to keep training kind, consistent, and fun through adolescence.",
   stage: "adolescent",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 3,
   sections: [
     {
@@ -52,4 +52,16 @@ export const trainingTheTeenageGolden: Article = {
     },
   ],
   sources: [sources.akcGolden, sources.grcaHealth, sources.avmaPetOwners],
+  links: [
+    {
+      href: "/library/recall",
+      label: "Recall for a Golden who loves everyone",
+      description: "How to teach come when other people and dogs are more interesting than you.",
+    },
+    {
+      href: "/library/jumping",
+      label: "Jumping on people",
+      description: "A greeting with four paws on the floor, taught by paying attention instead of shoving the dog down.",
+    },
+  ],
 };

@@ -10,7 +10,7 @@ export const adoptingAGolden: LibraryArticle = {
   topic: "Getting a Golden",
   published: "2026-12-08",
   updated: "2026-12-08",
-  related: ["choosing-a-breeder-or-rescue", "training-basics", "pet-insurance-basics", "common-health-issues"],
+  related: ["choosing-a-breeder-or-rescue", "training-basics", "house-training-an-adult", "pet-insurance-basics"],
   sources: [s.grcaCare, s.grcaFindAGolden, s.grcaParents, s.akcCrate],
   faqs: [
     {
@@ -84,6 +84,14 @@ export const adoptingAGolden: LibraryArticle = {
         {
           href: "/library/training-basics",
           label: "Training basics for a Golden Retriever",
+        },
+        {
+          href: "/library/house-training-an-adult",
+          label: "House training an adult rescue Golden",
+        },
+        {
+          href: "/library/separation-anxiety",
+          label: "Separation anxiety in Golden Retrievers",
         },
         {
           href: "/library/pet-insurance-basics",

@@ -9,7 +9,7 @@ export const seniorGoldenCare: LibraryArticle = {
   stage: "senior",
   topic: "Senior years",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["golden-retriever-lifespan", "hemangiosarcoma", "end-of-life-and-memorials", "common-health-issues", "exercise-needs"],
   sources: [s.avmaPetOwners, s.akcLargeBreed, s.ofaHip, s.grcaHealth, s.avmaDental],
   sections: [
@@ -33,6 +33,12 @@ export const seniorGoldenCare: LibraryArticle = {
         "Weigh the dog. A stable number can hide muscle loss if fat replaces it through the middle. You should still be able to feel ribs. The feeding article explains body condition; in a senior, appetite changes are also medical clues. Eating less, drinking more, asking to go out at night, or having accidents in a previously reliable dog needs an appointment. Those signs have many causes, including pain, cognitive change, infection, and organ disease. None of them is “just old age” until someone has looked.",
         "Teeth matter more, not less, with age. The American Veterinary Medical Association notes that periodontal disease is the most common dental condition in pets and that much of the damage sits below the gumline. Bad breath, dropping food, or chewing on one side is a reason to schedule a dental assessment, not a reason to switch to soft food and call the problem solved. Anesthesia in an older dog is a real conversation about risk and benefit. It is a conversation with your veterinarian, who can run bloodwork and tell you what they recommend for this heart, these kidneys, and this mouth. Avoiding a needed dental forever because of a general fear of anesthesia can leave a dog in daily pain.",
         "Lumps are common on older Goldens and they are not all the same. Some are benign fatty tumors. Some are not. The health article explains why this breed’s cancer risk belongs in an honest household. Have new lumps checked, measure ones your vet is monitoring, and do not wait for a lump to “declare itself.” Grooming is a good census. Run your hands over the dog once a week, including the armpits, the groin, and the ribs, and note anything new.",
+      ],
+      links: [
+        {
+          href: "/library/house-training-an-adult",
+          label: "House training an adult rescue Golden",
+        },
       ],
     },
     {
