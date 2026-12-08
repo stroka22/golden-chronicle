@@ -299,6 +299,8 @@ import { tearStains } from "@/content/site-library/tear-stains";
 import { tracking } from "@/content/site-library/tracking";
 import { trainingCosts } from "@/content/site-library/training-costs";
 import { trickTitles } from "@/content/site-library/trick-titles";
+import { famousSportingGoldens } from "@/content/site-library/famous-sporting-goldens";
+import { goldensInPopularCulture } from "@/content/site-library/goldens-in-popular-culture";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -309,6 +311,8 @@ export const libraryArticles: LibraryArticle[] = [
   whatAParentClubDoes,
   lordTweedmouth,
   nous,
+  famousSportingGoldens,
+  goldensInPopularCulture,
   nationalSpecialty,
   yellowRetrieverInBritain,
   akcRecognition,
