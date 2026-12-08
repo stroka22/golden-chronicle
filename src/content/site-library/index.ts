@@ -209,6 +209,24 @@ import { petSitterInstructions } from "@/content/site-library/pet-sitter-instruc
 import { puppyAndResidentDog } from "@/content/site-library/puppy-and-resident-dog";
 import { twoPuppiesAtOnce } from "@/content/site-library/two-puppies-at-once";
 import { whenToHireATrainer } from "@/content/site-library/when-to-hire-a-trainer";
+import { akcColorStandard } from "@/content/site-library/akc-color-standard";
+import { akcRegistration } from "@/content/site-library/akc-registration";
+import { colorAndTemperament } from "@/content/site-library/color-and-temperament";
+import { creamVsField } from "@/content/site-library/cream-vs-field";
+import { disasterEvacuation } from "@/content/site-library/disaster-evacuation";
+import { homeCookedDiets } from "@/content/site-library/home-cooked-diets";
+import { lifeStages } from "@/content/site-library/life-stages";
+import { mentalExercise } from "@/content/site-library/mental-exercise";
+import { overexercise } from "@/content/site-library/overexercise";
+import { panosteitis } from "@/content/site-library/panosteitis";
+import { professionalGrooming } from "@/content/site-library/professional-grooming";
+import { rehoming } from "@/content/site-library/rehoming";
+import { rescuePuppies } from "@/content/site-library/rescue-puppies";
+import { roadTripPacking } from "@/content/site-library/road-trip-packing";
+import { taurineAndPulses } from "@/content/site-library/taurine-and-pulses";
+import { weightRecords } from "@/content/site-library/weight-records";
+import { whatAParentClubDoes } from "@/content/site-library/what-a-parent-club-does";
+import { whiteMarkings } from "@/content/site-library/white-markings";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -216,6 +234,8 @@ export const libraryArticles: LibraryArticle[] = [
   choosingABreederOrRescue,
   rescueVsBreeder,
   grcaCodeOfEthics,
+  whatAParentClubDoes,
+  akcRegistration,
   breederVisitQuestions,
   breederContracts,
   oneOrTwoGoldens,
@@ -227,11 +247,17 @@ export const libraryArticles: LibraryArticle[] = [
   cardiacClearances,
   dnaTests,
   adoptingAGolden,
+  rescuePuppies,
+  rehoming,
   grcaCare,
   adoptingASenior,
   first30DaysRescue,
   adoptionMedicalRecords,
   englishCream,
+  akcColorStandard,
+  whiteMarkings,
+  colorAndTemperament,
+  creamVsField,
   britishVsAmerican,
   canadianGoldenRetrievers,
   fieldAndShow,
@@ -258,6 +284,7 @@ export const libraryArticles: LibraryArticle[] = [
   howOftenToBathe,
   faqBathing,
   shavingAGolden,
+  professionalGrooming,
   doGoldensShed,
   areGoldensHypoallergenic,
   feedingByLifeStage,
@@ -272,8 +299,14 @@ export const libraryArticles: LibraryArticle[] = [
   weightLossFeeding,
   mealSizeAndBowls,
   rawDiets,
+  homeCookedDiets,
+  taurineAndPulses,
   grainFreeDietsAndDcm,
   exerciseNeeds,
+  mentalExercise,
+  overexercise,
+  lifeStages,
+  weightRecords,
   energyLevel,
   stairsAndGrowthPlates,
   exerciseByAge,
@@ -349,6 +382,7 @@ export const libraryArticles: LibraryArticle[] = [
   nonCoreVaccines,
   puppyDiarrhea,
   puppyLimping,
+  panosteitis,
   trainingBasics,
   forceFreeTraining,
   whenToHireATrainer,
@@ -397,6 +431,8 @@ export const libraryArticles: LibraryArticle[] = [
   whenPuppiesCanSwim,
   dockDiving,
   traveling,
+  roadTripPacking,
+  disasterEvacuation,
   carHarnesses,
   motionSickness,
   flying,
