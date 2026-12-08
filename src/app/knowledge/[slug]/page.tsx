@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import {
   ArticleJsonLd,
   Breadcrumbs,
@@ -23,6 +24,7 @@ import {
 } from "@/content/library";
 import { TrainingHubLink } from "@/components/training-hub";
 import { isTrainingHubHref } from "@/content/training-hub";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 type ArticlePageProps = {
@@ -70,7 +72,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <ReviewedLine reviewed={article.reviewed} minutes={article.readingMinutes} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={article.sections} />
+        <EntryBody
+          sections={article.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(articlePath(article.slug)))}
+        />
         <VetNote subject="article" />
         {article.links ? <SiteLinks links={article.links} /> : null}
         <SourceList sources={article.sources} />

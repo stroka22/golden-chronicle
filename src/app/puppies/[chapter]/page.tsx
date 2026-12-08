@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import {
   ArticleJsonLd,
   Breadcrumbs,
@@ -18,6 +19,7 @@ import { adjacentChapters, chapterPath, chapters, getChapter } from "@/content/p
 import type { ChapterCta, GuideChapter } from "@/content/types";
 import { TrainingHubLink } from "@/components/training-hub";
 import { isTrainingHubHref } from "@/content/training-hub";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 type ChapterPageProps = {
@@ -86,7 +88,10 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
           <ReviewedLine reviewed={chapter.reviewed} minutes={chapter.readingMinutes} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={chapter.sections} />
+        <EntryBody
+          sections={chapter.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(chapterPath(chapter.slug)))}
+        />
         {chapter.healthNote ? <VetNote subject="chapter" /> : null}
         {library.length > 0 ? (
           <section aria-labelledby="library-heading" className="mt-12 print:hidden">

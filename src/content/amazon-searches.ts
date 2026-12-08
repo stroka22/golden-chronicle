@@ -1,0 +1,677 @@
+import { articlePath, articles } from "@/content/library";
+import { chapterPath, chapters } from "@/content/puppy-guide";
+import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
+import { libraryArticles, libraryPath } from "@/content/site-library";
+import type { AmazonSectionPlacement } from "@/components/amazon-shop";
+import { amazonSearchUrl, type AmazonSearch } from "@/lib/amazon";
+
+/**
+ * Amazon search links for pages that already recommend a kind of item.
+ * Keywords are the thing the page names. They are not a brand, a price, or an ASIN.
+ */
+
+function search(id: string, keywords: string, label: string, note: string): AmazonSearch {
+  return { id, keywords, label, note };
+}
+
+function block(section: string, searches: AmazonSearch[]): AmazonSectionPlacement {
+  return { section, searches };
+}
+
+export type AmazonPageLinks = {
+  path: string;
+  sections: readonly AmazonSectionPlacement[];
+};
+
+export const amazonPages: readonly AmazonPageLinks[] = [
+  {
+    path: "/gear",
+    sections: [
+      block("", [
+        search(
+          "gear-slicker",
+          "dog slicker brush",
+          "Slicker brush",
+          "Golden Gear is where we point people who are looking for a brush. This search is not a brush we have tested.",
+        ),
+        search(
+          "gear-rake",
+          "dog undercoat rake",
+          "Undercoat rake",
+          "Named with slicker brushes for a heavy shed. A search, not a rake we own.",
+        ),
+        search(
+          "gear-crate",
+          "large dog crate",
+          "Large dog crate",
+          "A crate a large dog can stand and turn in. Listings change. We do not name a brand.",
+        ),
+        search(
+          "gear-bed",
+          "large dog bed",
+          "Large dog bed",
+          "A search for a bed. We do not name a size chart or a seller.",
+        ),
+        search(
+          "gear-jacket",
+          "dog life jacket large breed",
+          "Dog life jacket",
+          "A life jacket made for a dog. Fit is yours to check.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: "/memory-book",
+    sections: [
+      block("", [
+        search(
+          "memory-frame",
+          "dog photo frame",
+          "Photo frame",
+          "For a picture while a Chronicle cannot be printed. A search, not a frame we sell.",
+        ),
+        search(
+          "memory-album",
+          "dog photo album",
+          "Photo album",
+          "A search for an album. This is not a product Memory Book Press sells.",
+        ),
+        search(
+          "memory-stone",
+          "pet memorial stone",
+          "Memorial stone",
+          "A garden stone or small memorial, if you want one. Nothing here is required.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: "/puppies",
+    sections: [
+      block("", [
+        search("checklist-crate", "large dog crate with divider", "Adult-sized crate with a divider", "The checklist asks for a crate a Golden can grow into, divided down while the puppy is small."),
+        search("checklist-bed", "washable dog bed", "Washable bedding", "Soft bedding the checklist says to put in the quiet corner."),
+        search("checklist-bowls", "dog food and water bowls", "Food and water bowls", "The supply list names bowls. Not a raised bowl, and not a brand."),
+        search("checklist-collar", "puppy dog collar", "Puppy collar", "A collar that fits now, with room for an ID tag."),
+        search("checklist-harness", "puppy dog harness", "Puppy harness", "The checklist says a collar or a harness. This is the harness search."),
+        search("checklist-leash", "6 foot dog leash", "Leash", "A leash you can hold. The preparing-the-home chapter says not a retractable one for the first weeks."),
+        search("checklist-toys", "puppy chew toys", "Puppy chew toys", "Safe chews made for puppies, large enough not to swallow."),
+        search("checklist-treats", "soft dog training treats", "Soft training treats", "Small, soft treats, as the checklist lists them."),
+        search("checklist-slicker", "dog slicker brush", "Slicker brush", "The checklist names a slicker brush."),
+        search("checklist-comb", "dog grooming comb", "Comb", "Listed with the slicker brush."),
+        search("checklist-clippers", "dog nail clippers", "Nail clippers", "The checklist names nail clippers."),
+        search("checklist-brush", "dog toothbrush", "Dog toothbrush", "Listed with toothpaste made for dogs."),
+        search("checklist-paste", "dog toothpaste", "Dog toothpaste", "Toothpaste made for dogs, not a human tube."),
+        search("checklist-enzyme", "enzyme cleaner for dog urine", "Enzyme cleaner", "For accidents. Ordinary cleaners that leave a smell invite a puppy back."),
+        search("checklist-bags", "dog poop bags", "Poop bags", "On the supply list."),
+        search("checklist-gate", "dog baby gate", "Baby gate", "The checklist says to fit baby gates around the rooms the puppy will use."),
+        search("checklist-pen", "large dog exercise pen", "Exercise pen", "Named with the gates, for a sturdy pen a Golden will not outgrow in a month."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("grooming-and-shedding"),
+    sections: [
+      block("A brushing routine that actually keeps up", [
+        search(
+          "groom-pin",
+          "dog pin brush",
+          "Pin brush",
+          "The article says a pin brush reaches a Golden coat better than a bristle brush.",
+        ),
+      ]),
+      block("Baths, and why shaving is a poor shortcut", [
+        search("groom-shampoo", "dog shampoo", "Dog shampoo", "The article says to use a shampoo made for dogs, and to rinse it out."),
+      ]),
+      block("Nails, feet, ears, and teeth", [
+        search("groom-grinder", "dog nail grinder", "Nail grinder", "The article says to learn a grinder or a clipper if nails click on the floor."),
+        search("groom-clipper", "dog nail clippers", "Nail clippers", "The other tool the article names for that trim."),
+        search(
+          "groom-paste",
+          "dog toothpaste",
+          "Dog toothpaste",
+          "Toothpaste made for dogs is the home step the article points to. The dental article is the full habit.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("jumping"),
+    sections: [
+      block("The door, the guests, and the leash", [
+        search(
+          "jump-gate",
+          "dog baby gate",
+          "Baby gate",
+          "A gate between the dog and the door, so the wrong greeting does not get ten free repetitions.",
+        ),
+        search(
+          "jump-mat",
+          "dog training mat",
+          "Mat",
+          "A mat a few feet back from the door, which is where the article says to ask for the sit.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("loose-leash-walking"),
+    sections: [
+      block("Start where the sidewalk is not the teacher", [
+        search(
+          "leash-harness",
+          "front clip dog harness large breed",
+          "Front-clip harness",
+          "The AKC guidance quoted here recommends a front-clip harness when a large puppy pulls. It does not teach the walk.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("adopting-a-golden-retriever"),
+    sections: [
+      block("Gear, without a shopping list of brands", [
+        search("adopt-collar", "large dog collar", "Collar", "An adult needs a collar that fits today. Measure the dog. Do not buy the puppy size."),
+        search("adopt-harness", "large dog harness", "Harness", "The article says a collar or a harness that fits today. This is the harness search."),
+        search("adopt-leash", "large dog leash", "Leash", "A leash for the dog you are bringing home, not a puppy lead."),
+        search("adopt-crate", "large dog crate", "Large dog crate", "Large enough to stand and turn in, if you will use one. A borrowed crate of the right size is fine."),
+        search("adopt-bed", "large dog bed", "Large dog bed", "A bed for a grown dog. The eBay searches below are the same kind of look."),
+        search("adopt-bowl", "dog food and water bowl", "Bowl", "A bowl. The article does not name a brand or a raised stand."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("alone-time"),
+    sections: [
+      block("Make the place good before you close the door", [
+        search("alone-crate", "puppy dog crate", "Crate", "AKC’s confinement area, as this article uses it: a place to relax, not a punishment."),
+        search("alone-pen", "dog exercise pen", "Exercise pen", "Named with the crate, for a puppy-proof spot."),
+        search("alone-gate", "dog baby gate", "Gate", "Gates around one puppy-proof room, which is the third option the article lists."),
+        search("alone-chew", "stuffable dog chew toy", "Food-stuffed chew", "The job AKC uses for the minutes you are gone. Puppy-sized, and watch a new one."),
+        search("alone-puzzle", "dog food puzzle toy", "Food puzzle", "Hidden kibble and food puzzles are the other options the article lists."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("bite-inhibition"),
+    sections: [
+      block("End the game, and hand over a legal chew", [
+        search("bite-chew", "dog chew toy large breed", "Chew toy", "A legal chew you can reach before the teeth do."),
+        search("bite-tug", "dog tug toy", "Tug toy", "A tug toy with rules, which the article prefers to a forearm."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("swimming-safety"),
+    sections: [
+      block("A vest, a shallow start, and a person in the water", [
+        search(
+          "swim-jacket",
+          "dog life jacket large breed",
+          "Dog life jacket",
+          "The AKC article treats a canine life jacket as the first piece of equipment. Fit it at home.",
+        ),
+      ]),
+      block("Lakes, the ocean, and Florida wildlife", [
+        search(
+          "swim-line",
+          "long line dog leash",
+          "Long line",
+          "A vest and a long line are how the article says you end a swim.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("heat-safety-in-florida"),
+    sections: [
+      block("Planning the walk", [
+        search(
+          "heat-bowl",
+          "collapsible dog bowl",
+          "Collapsible bowl",
+          "A bowl in the leash pouch, so you can offer water before the dog is frantic.",
+        ),
+      ]),
+      block("A Florida week that is fair to the dog", [
+        search(
+          "heat-chew",
+          "dog chew toy",
+          "Chew toy",
+          "The midday plan in this article is indoor training and a chew, not a noon walk.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("senior-golden-care"),
+    sections: [
+      block("Mobility and pain you might not call pain", [
+        search(
+          "senior-ramp",
+          "large dog car ramp",
+          "Ramp",
+          "A ramp for the car or the porch, once your vet agrees the plan fits this dog.",
+        ),
+      ]),
+      block("The shape of the day", [
+        search(
+          "senior-bed",
+          "large dog bed low bolster",
+          "Thick bed",
+          "A thick bed with a low bolster edge, so a stiff dog can lie down without a drop.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("hip-dysplasia"),
+    sections: [
+      block("What you might see at home", [
+        search(
+          "hip-bed",
+          "large padded dog bed",
+          "Padded bed",
+          "OFA’s page, as this article quotes it, says a warm, padded bed helps arthritic pain. Not a drug, and not a price.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("recall"),
+    sections: [
+      block("A long line is the safety tool", [
+        search(
+          "recall-line",
+          "long line dog leash",
+          "Long line",
+          "The line this article uses so you can practice a recall you are allowed to lose.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("house-training-an-adult"),
+    sections: [
+      block("The plan is a leash, a spot, and a paycheck", [
+        search("house-leash", "dog leash", "Leash", "Merck’s plan, as this article gives it: the dog stays on a leash indoors while you watch."),
+        search("house-crate", "large dog crate", "Crate", "A crate where the dog eats and sleeps, when you cannot watch. A bedroom, not a workday jail."),
+        search("house-pen", "dog exercise pen", "Pen", "The article’s other confinement option when a crate is the wrong tool."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("goldens-and-children"),
+    sections: [
+      block("A place the dog is allowed to keep", [
+        search("kids-crate", "large dog crate", "Crate", "A place the dog can reach without passing through a child’s arms."),
+        search("kids-bed", "large dog bed", "Bed", "A bed in a gated room, which is the other opt-out the article names."),
+        search("kids-gate", "dog baby gate", "Gate", "For the room the children are taught not to climb into."),
+        search(
+          "kids-chew",
+          "long lasting dog chew",
+          "Long-lasting chew",
+          "Fed in that place, with the door closed if a child is too young to leave a bowl alone. Skip a chew you cannot dent; the dental article says why.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("dental-care"),
+    sections: [
+      block("What you can do at home", [
+        search("dental-brush", "dog toothbrush", "Dog toothbrush", "The article’s home step is a brush on the outer surfaces, after the dog accepts the touch."),
+        search("dental-paste", "dog toothpaste", "Dog toothpaste", "Toothpaste made for dogs. Not a dental chew, which the article says to clear with your vet."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("cost-of-owning-a-golden-retriever"),
+    sections: [
+      block("Food, grooming, and the ordinary month", [
+        search("cost-brush", "dog brush", "Brush", "The article calls a brush ordinary equipment, not a luxury brand."),
+        search("cost-rake", "dog undercoat rake", "Coat rake", "A decent coat rake, named in the same sentence. The gear page has the used-gear searches."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("traveling-with-a-golden-retriever"),
+    sections: [
+      block("What to pack, and what the searches below are", [
+        search(
+          "travel-crate",
+          "large dog crate",
+          "Large dog crate",
+          "Measure your dog against the stand-turn-lie-down test before you buy. The eBay search below is the same kind of look.",
+        ),
+        search("travel-bowl", "collapsible dog bowl", "Collapsible bowl", "For stretches where a bowl is not sitting on a counter."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("training-basics"),
+    sections: [
+      block("The small set of skills that carry a household", [
+        search(
+          "basics-harness",
+          "front clip dog harness large breed",
+          "Front-clip harness",
+          "The article says a front-clip harness can make the physics kinder while you teach loose-leash walking. It does not replace the lesson.",
+        ),
+        search("basics-mat", "dog training mat", "Mat", "A mat or a bed taught as place, so the dog can settle while the family eats."),
+      ]),
+      block("Manners that prevent the classic Golden problems", [
+        search("basics-toy", "dog chew toy", "Chew toy", "The redirect the article uses the moment teeth touch skin."),
+      ]),
+    ],
+  },
+  {
+    path: libraryPath("senior-training"),
+    sections: [
+      block("A mind that still has a job", [
+        search("senior-train-puzzle", "dog food puzzle toy", "Food toy", "A food toy an older dog can solve without standing for long."),
+        search("senior-train-gate", "dog baby gate", "Gate", "Gates where stairs or a yard opening would let a confused dog get hurt."),
+        search("senior-train-leash", "dog leash", "Leash", "A leash in the same places, as this section describes."),
+        search("senior-train-ramp", "dog ramp for seniors", "Ramp", "Ramps where the floor or the step is the problem."),
+        search("senior-train-rug", "non slip rug runner", "Non-slip rug", "Rugs where the floor is slippery."),
+      ]),
+    ],
+  },
+  {
+    path: articlePath("grooming-and-shedding"),
+    sections: [
+      block("A simple brushing routine", [
+        search(
+          "know-groom-slicker",
+          "dog slicker brush",
+          "Slicker brush",
+          "AKC’s suggestion, as this guide quotes it: a slicker brush once or twice a week, and daily in a heavy shed.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: articlePath("senior-comfort-and-mobility"),
+    sections: [
+      block("Make home easier to navigate", [
+        search("know-senior-ramp", "large dog car ramp", "Ramp or steps", "For the car or a favorite sofa."),
+        search("know-senior-bed", "large supportive dog bed", "Supportive bed", "A thick, supportive bed, low enough to step onto, in a warm spot."),
+        search("know-senior-harness", "dog lift harness with handle", "Harness with a handle", "To steady a dog on steps or in and out of the car."),
+        search("know-senior-gate", "dog stair gate", "Stair gate", "The guide says to consider gating steep stairs."),
+      ]),
+    ],
+  },
+  {
+    path: articlePath("crate-and-house-training"),
+    sections: [
+      block("Make the crate a good place to be", [
+        search("know-crate", "large dog crate with divider", "Crate with a divider", "Room to stand, turn, and lie down, divided while the puppy is small."),
+        search("know-crate-chew", "puppy chew toy", "Chew toy", "A safe chew in the crate, which this guide lists with the bedding."),
+      ]),
+      block("Reward, supervise, repeat", [
+        search("know-crate-pen", "dog exercise pen", "Puppy-safe pen", "The guide’s alternative when you cannot watch."),
+        search("know-crate-cleaner", "pet accident cleaner", "Pet-accident cleaner", "A cleaner made for pet accidents, so the smell does not invite the puppy back."),
+      ]),
+    ],
+  },
+  {
+    path: articlePath("teething-and-mouthing"),
+    sections: [
+      block("Getting through teething", [
+        search("know-teeth-toy", "puppy chew toys", "Chew toys", "A few safe chews with different textures, rotated so they stay interesting."),
+      ]),
+      block("Start tooth care early", [
+        search("know-teeth-paste", "dog toothpaste", "Dog toothpaste", "Toothpaste made for dogs, while you teach the mouth to be handled."),
+      ]),
+    ],
+  },
+  {
+    path: articlePath("training-the-teenage-golden"),
+    sections: [
+      block("Keep sessions short and rewarding", [
+        search("know-teen-gate", "dog baby gate", "Gate", "A gate across the kitchen, so the habit you are changing does not get rehearsed."),
+        search("know-teen-line", "long line dog leash", "Long line", "A long line in the park, named in the same sentence as the gate."),
+      ]),
+      block("The manners that matter most", [
+        search("know-teen-mat", "dog training mat", "Mat or bed", "A mat or a bed to settle on while life goes on."),
+      ]),
+      block("Exercise for body and mind", [
+        search("know-teen-puzzle", "dog food puzzle toy", "Food puzzle", "Food puzzles are one of the mental jobs this guide lists."),
+      ]),
+    ],
+  },
+  {
+    path: puppyChapterPath("preparing-the-home"),
+    sections: [
+      block("A room the puppy can succeed in", [
+        search("prep-gate", "dog baby gate", "Baby gate", "Gates beat a closed door the puppy will scratch."),
+        search("prep-pen", "large dog exercise pen", "Exercise pen", "A pen sturdy enough that a growing Golden does not turn it into a toy."),
+      ]),
+      block("The crate, the bed, and the toilet spot", [
+        search("prep-crate", "large dog crate with divider", "Crate with a divider", "An adult-sized crate, divided so the puppy cannot toilet at the far end."),
+        search("prep-mat", "washable dog crate mat", "Flat crate mat", "Many puppies do better on a flat mat before a bed they might shred."),
+        search("prep-enzyme", "enzyme cleaner for dog urine", "Enzyme cleaner", "Keep it where you can reach it. Enzymatic products are what the chapter says break the residue down."),
+      ]),
+      block("A short shopping list", [
+        search("prep-collar", "puppy dog collar", "Puppy collar", "Fitted so two fingers slide under it, with an ID tag from day one."),
+        search("prep-harness", "puppy dog harness", "Puppy harness", "The chapter says a collar or a harness. This is the harness search."),
+        search("prep-tag", "dog id tag", "ID tag", "A tag with a phone number. A microchip is not a substitute."),
+        search("prep-leash", "6 foot dog leash", "6-foot leash", "A leash you can hold. The chapter says not a retractable leash for the first weeks."),
+        search("prep-toys", "puppy chew toys", "Puppy chew toys", "A few toys dull enough not to shatter and large enough not to swallow."),
+        search("prep-slicker", "dog slicker brush", "Slicker brush", "The chapter says a slicker or a pin brush."),
+        search("prep-pin", "dog pin brush", "Pin brush", "The other brush the chapter names."),
+        search("prep-comb", "dog grooming comb", "Soft comb", "Listed with the brushes."),
+        search("prep-clippers", "dog nail clippers", "Nail clippers", "Clippers or a grinder you are willing to learn."),
+        search("prep-grinder", "dog nail grinder", "Nail grinder", "The other nail tool the chapter names."),
+        search("prep-paste", "dog toothpaste", "Dog toothpaste", "Dog toothpaste, with a small brush. You will not do a full groom in week one."),
+        search("prep-tooth", "dog toothbrush", "Dog toothbrush", "The small brush that goes with that toothpaste."),
+        search("prep-pouch", "dog treat pouch", "Treat pouch", "Useful if you are going to pay the puppy for paw, ear, and mouth touches."),
+      ]),
+    ],
+  },
+  {
+    path: puppyChapterPath("feeding-a-puppy"),
+    sections: [
+      block("What else not to feed", [
+        search(
+          "feed-chew",
+          "stuffable dog chew toy",
+          "Stuffed chew",
+          "The chapter’s way to keep a puppy near the table without feeding from the plate: a stuffed chew on their mat.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: puppyChapterPath("crate-and-potty-training"),
+    sections: [
+      block("What the crate is for", [
+        search("crate-box", "large dog crate with divider", "Crate with a divider", "Stand, turn, and lie down. Extra space becomes a toilet until the puppy is reliable."),
+        search("crate-toy", "stuffable dog chew toy", "Stuffed food toy", "The AKC suggestion this chapter uses for making a closing door predict something good."),
+      ]),
+      block("The potty rhythm", [
+        search("crate-enzyme", "enzyme cleaner for dog urine", "Enzymatic cleaner", "The chapter says to clean indoor accidents with an enzymatic cleaner, and to skip the lecture."),
+      ]),
+    ],
+  },
+  {
+    path: puppyChapterPath("teething"),
+    sections: [
+      block("What to hand the puppy", [
+        search("teeth-rubber", "stuffable rubber dog toy", "Stuffable rubber toy", "A rubber toy you can stuff and freeze, which is one of the options the chapter names."),
+        search("teeth-chew", "puppy chew toys", "Puppy chews", "A few safe chews. If a piece could be swallowed whole, it is too small."),
+      ]),
+      block("Keep the mouth a place you can touch", [
+        search("teeth-brush", "dog toothbrush", "Dog toothbrush", "Start when the gums are not acutely sore."),
+        search("teeth-paste", "dog toothpaste", "Dog toothpaste", "Toothpaste made for dogs. Skip human toothpaste."),
+      ]),
+    ],
+  },
+  {
+    path: puppyChapterPath("basic-commands"),
+    sections: [
+      block("Come, on a line you trust", [
+        search("cmd-line", "long line dog leash", "Long line", "For outdoor recalls, so a squirrel does not become the teacher."),
+      ]),
+      block("Taking the cues into the house", [
+        search("cmd-harness", "puppy dog harness", "Harness", "The chapter says a well-fitted harness can make the first leash steps kinder."),
+      ]),
+    ],
+  },
+  {
+    path: puppyChapterPath("grooming-a-puppy"),
+    sections: [
+      block("Handling first, tools second", [
+        search("pup-groom-pin", "dog pin brush", "Pin brush", "The adult routine this chapter is building toward uses a pin brush."),
+        search("pup-groom-grinder", "dog nail grinder", "Nail grinder", "Introduce it turned off, then the sound, before it ever trims a nail."),
+        search("pup-groom-clipper", "dog nail clippers", "Nail clippers", "The other tool the chapter says to show before you use it."),
+      ]),
+      block("Ears, teeth, and the bath", [
+        search("pup-groom-paste", "dog toothpaste", "Dog toothpaste", "Dog toothpaste on the outer surfaces. A few seconds count."),
+        search("pup-groom-finger", "dog finger toothbrush", "Finger brush", "The chapter’s first toothbrush is a finger brush."),
+        search("pup-groom-shampoo", "dog shampoo", "Dog shampoo", "If you use shampoo, the chapter says it should be made for dogs."),
+      ]),
+    ],
+  },
+  {
+    path: puppyChapterPath("the-first-year-milestones"),
+    sections: [
+      block("About 4 to 6 months", [
+        search(
+          "year-line",
+          "long line dog leash",
+          "Long line",
+          "A recall on a long line in a quiet field is the outdoor step this stretch names.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: chapterPath("is-a-golden-right-for-you"),
+    sections: [
+      block("A mouth that wants to carry things", [
+        search(
+          "right-toys",
+          "puppy chew toys",
+          "Suitable toys",
+          "The chapter says a mouthy Golden needs plenty of suitable toys, and consistent teaching.",
+        ),
+      ]),
+    ],
+  },
+  {
+    path: chapterPath("getting-the-home-ready"),
+    sections: [
+      block("Set up a calm home base", [
+        search("ready-crate", "large dog crate", "Crate", "A crate in the quiet corner, near enough that the puppy is still with the family."),
+        search("ready-bed", "washable dog bed", "Washable bedding", "Soft bedding in that crate."),
+        search("ready-chew", "puppy chew toy", "Chew toy", "A safe chew in the den the chapter describes."),
+        search("ready-gate", "dog baby gate", "Baby gate", "To keep the puppy in safe, easy-to-clean rooms."),
+        search("ready-pen", "dog exercise pen", "Exercise pen", "Named with the gates."),
+      ]),
+      block("Gather the supplies", [
+        search("ready-collar", "puppy dog collar", "Collar", "A collar or a harness with an ID tag. This is the collar search."),
+        search("ready-harness", "puppy dog harness", "Harness", "The other option the supply list names."),
+        search("ready-leash", "dog leash", "Leash", "On the short list for the first weeks."),
+        search("ready-toys", "puppy chew toys", "Chew toys", "Safe chew toys. You do not need everything in the pet store."),
+        search("ready-treats", "soft dog training treats", "Training treats", "Small, soft treats."),
+        search("ready-slicker", "dog slicker brush", "Slicker brush", "Named on the supply list."),
+        search("ready-clippers", "dog nail clippers", "Nail clippers", "Named on the supply list."),
+        search("ready-tooth", "dog toothbrush", "Dog toothbrush", "Named with the enzyme cleaner and the brush."),
+        search("ready-enzyme", "enzyme cleaner for dog urine", "Enzyme cleaner", "For accidents."),
+        search("ready-bowls", "dog food and water bowls", "Bowls", "Bowls, plus the food the puppy already eats. This search is the bowls, not a new diet."),
+      ]),
+    ],
+  },
+  {
+    path: chapterPath("the-first-week"),
+    sections: [
+      block("Build a simple routine", [
+        search(
+          "week-brush",
+          "soft dog brush",
+          "Soft brush",
+          "The first week’s handling includes a soft brush, a little at a time, with treats.",
+        ),
+      ]),
+    ],
+  },
+];
+
+export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {
+  return amazonPages.find((page) => page.path === path)?.sections.filter((section) => section.section) ?? [];
+}
+
+export function amazonFootSearches(path: string): readonly AmazonSearch[] {
+  const foot = amazonPages.find((page) => page.path === path)?.sections.find((section) => section.section === "");
+  return foot?.searches ?? [];
+}
+
+export function amazonLinkInventory() {
+  return amazonPages.map((page) => ({
+    path: page.path,
+    links: page.sections.flatMap((section) =>
+      section.searches.map((item) => ({
+        section: section.section || null,
+        label: item.label,
+        keywords: item.keywords,
+        href: amazonSearchUrl(item.keywords),
+      })),
+    ),
+  }));
+}
+
+const ids = new Set<string>();
+const knownPaths = new Set<string>([
+  "/gear",
+  "/memory-book",
+  "/puppies",
+  ...libraryArticles.map((article) => libraryPath(article.slug)),
+  ...articles.map((article) => articlePath(article.slug)),
+  ...puppyChapters.map((chapter) => puppyChapterPath(chapter.slug)),
+  ...chapters.map((chapter) => chapterPath(chapter.slug)),
+]);
+
+const headingsByPath = new Map<string, string[]>([
+  ...libraryArticles.map((article) => [libraryPath(article.slug), article.sections.map((section) => section.heading)] as const),
+  ...articles.map((article) => [articlePath(article.slug), article.sections.map((section) => section.heading)] as const),
+  ...puppyChapters.map((chapter) => [puppyChapterPath(chapter.slug), chapter.sections.map((section) => section.heading)] as const),
+  ...chapters.map((chapter) => [chapterPath(chapter.slug), chapter.sections.map((section) => section.heading)] as const),
+]);
+
+for (const page of amazonPages) {
+  if (!knownPaths.has(page.path)) {
+    throw new Error(`Amazon links point at an unknown page: ${page.path}`);
+  }
+  if (page.sections.length === 0) {
+    throw new Error(`Amazon page has no sections: ${page.path}`);
+  }
+  const headings = headingsByPath.get(page.path);
+  const seenSections = new Set<string>();
+  for (const section of page.sections) {
+    if (seenSections.has(section.section)) {
+      throw new Error(`Duplicate Amazon section on ${page.path}: ${section.section}`);
+    }
+    seenSections.add(section.section);
+    if (section.section && headings && !headings.includes(section.section)) {
+      throw new Error(`Amazon section not found on ${page.path}: ${section.section}`);
+    }
+    if (!section.section && headings) {
+      throw new Error(`Amazon foot box used on a sectioned page: ${page.path}`);
+    }
+    if (section.searches.length === 0) {
+      throw new Error(`Empty Amazon box on ${page.path}`);
+    }
+    for (const item of section.searches) {
+      if (ids.has(item.id)) throw new Error(`Duplicate Amazon search id: ${item.id}`);
+      ids.add(item.id);
+      if (!item.label.trim() || !item.note.trim()) throw new Error(`Amazon search ${item.id} needs a label and a note.`);
+      const href = amazonSearchUrl(item.keywords);
+      const url = new URL(href);
+      if (url.searchParams.get("tag") !== "goldenchronic-20" || url.hostname !== "www.amazon.com" || url.pathname !== "/s") {
+        throw new Error(`Malformed Amazon URL for ${item.id}: ${href}`);
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import {
   SourceList,
   VetNote,
 } from "@/components/article-parts";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import { EbaySearches } from "@/components/ebay-searches";
 import { faqLd, JsonLd } from "@/components/json-ld";
 import { TrainingHubLink } from "@/components/training-hub";
@@ -23,6 +24,7 @@ import {
   relatedLibraryArticles,
 } from "@/content/site-library";
 import { stageLabels } from "@/content/site-library/types";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { libraryEbaySearches } from "@/content/ebay-searches";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -76,7 +78,10 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           <ReviewedLine reviewed={article.updated} minutes={libraryReadingMinutes(article)} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={article.sections} />
+        <EntryBody
+          sections={article.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(libraryPath(article.slug)))}
+        />
         <VetNote subject="article" />
         {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         <SourceList sources={article.sources} />

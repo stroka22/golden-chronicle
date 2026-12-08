@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import {
   ArticleJsonLd,
   Breadcrumbs,
@@ -22,6 +23,7 @@ import {
 import type { PuppyChapter } from "@/content/puppy-chapters/types";
 import { TrainingHubLink } from "@/components/training-hub";
 import { isTrainingHubHref } from "@/content/training-hub";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 type ChapterPageProps = {
@@ -85,7 +87,10 @@ export default async function PuppyChapterPage({ params }: ChapterPageProps) {
           <ReviewedLine reviewed={chapter.updated} minutes={puppyReadingMinutes(chapter)} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={chapter.sections} />
+        <EntryBody
+          sections={chapter.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(puppyChapterPath(chapter.slug)))}
+        />
         <VetNote subject="chapter" />
         {related.length > 0 ? (
           <section aria-labelledby="library-heading" className="mt-12">

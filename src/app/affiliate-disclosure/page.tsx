@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Affiliate disclosure",
   description:
-    "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network; as an Amazon Associate we earn from qualifying purchases. Insurance quote buttons are not affiliate links.",
+    "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network. As an Amazon Associate I earn from qualifying purchases. Insurance quote buttons are not affiliate links.",
   path: "/affiliate-disclosure",
 });
 
@@ -16,8 +16,9 @@ const sections: Section[] = [
   {
     heading: "The short version",
     paragraphs: [
-      "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network; as an Amazon Associate we earn from qualifying purchases.",
-      "eBay links on this site open a search for a kind of item, such as a used crate, a breed book, or a photo frame. They are not links to one listing. A listing expires, and a search does not. We may earn a commission if you buy something after using one of those links. The link is labelled where it appears. It does not name a price, a rating, or a seller we prefer.",
+      "Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network.",
+      "As an Amazon Associate I earn from qualifying purchases.",
+      "eBay links on this site open a search for a kind of item, such as a used crate, a breed book, or a photo frame. They are not links to one listing. A listing expires, and a search does not. Amazon links do the same kind of thing: they open a search for a kind of item, such as a front-clip harness or an enzyme cleaner, and the address carries our Associates tag. We may earn a commission if you buy something after using one of those links. The link is labelled where it appears. It does not name a price, a star rating, or a seller we prefer.",
       "The pet insurance guide links to insurers’ own public quote pages. Those buttons are labeled, and they are not affiliate links. If one is later replaced with an approved affiliate link, the guide will say so beside the button and this page will be updated. A commission will not decide what an article says, and it will not change a sourced figure.",
     ],
   },
@@ -26,19 +27,26 @@ const sections: Section[] = [
     paragraphs: [
       "Golden Gear links to eBay searches for used and hard-to-find gear: brushes, crates, beds, and life jackets. That page is not yet the short list of products we actually use. Those searches are a way to look, not a recommendation of a particular item.",
       "The history overview links to searches for breed books, prints, and collectibles. The six history chapters do not.",
-      "Memory Book Press links to searches for frames, albums, and keepsakes. Two Library articles do as well: traveling with a Golden Retriever links to searches for a large crate and a collapsible bowl, and adopting a Golden Retriever links to searches for a large crate and a large bed. The other Library articles, the puppy guide, and Chronicles do not carry these links.",
+      "Memory Book Press links to searches for frames, albums, and keepsakes. Two Library articles do as well: traveling with a Golden Retriever links to searches for a large crate and a collapsible bowl, and adopting a Golden Retriever links to searches for a large crate and a large bed. The other Library articles, the puppy guide, and Chronicles do not carry eBay links.",
+    ],
+  },
+  {
+    heading: "Where the Amazon links are",
+    paragraphs: [
+      "Amazon search links appear only where a page already tells you to get that kind of item. Golden Gear searches for a slicker brush, an undercoat rake, a large crate, a large bed, and a life jacket. Memory Book Press searches for a frame, an album, and a memorial stone. Library articles, the life-stage guides, the training articles gathered in the Training hub, and the puppy guide add a search when the text names the thing: a crate, a baby gate, a brush, a nail grinder, a food puzzle, a chew, a long line, a front-clip harness, a life jacket, a ramp, a padded or supportive bed, an enzyme or pet-accident cleaner, and the other supplies those pages already list.",
+      "Best Amazon picks, at /gear/amazon-picks, is the page for a specific product. It stays empty until that product has been checked. It does not show a price or a star rating. The Training hub index does not add a product of its own. Chronicles do not carry Amazon links. The history chapters do not. The bloat article mentions a slow feeder only to say this site does not sell a bowl, and it has no shopping link.",
     ],
   },
   {
     heading: "In the future: labelled links",
     paragraphs: [
-      "Golden Chronicle may later earn commissions from some product links, including in a planned gear list of products we actually use. No Amazon product links are published today. Any such link will be clearly labelled where it appears.",
+      "Golden Chronicle may later name specific products we actually use. That gear list is not written yet, and it is not the same thing as an Amazon search. Any product link will be clearly labelled where it appears, and it will not show a price or a star rating.",
     ],
   },
   {
     heading: "Commissions never choose the products",
     paragraphs: [
-      "A commission will never affect which products we choose, or what an article says. The curated gear list will include only things we actually use. An eBay search is not that list. We would rather leave a product off the list than recommend something we do not believe in.",
+      "A commission will never affect which products we choose, or what an article says. The curated gear list will include only things we actually use. An eBay search is not that list, and neither is an Amazon search. We would rather leave a product off the list than recommend something we do not believe in.",
     ],
   },
   {
@@ -62,7 +70,12 @@ const links: SiteLink[] = [
   {
     href: "/gear",
     label: "Golden Gear",
-    description: "eBay searches for used gear. The list of products we use is not published yet.",
+    description: "eBay and Amazon searches for gear. Specific products are listed only after they are checked.",
+  },
+  {
+    href: "/gear/amazon-picks",
+    label: "Best Amazon picks",
+    description: "Specific products, after each one is checked. Empty until then. No prices or star ratings.",
   },
   {
     href: "/history",
@@ -72,7 +85,7 @@ const links: SiteLink[] = [
   {
     href: "/memory-book",
     label: "Memory Book Press",
-    description: "Not ready to print a Chronicle. The page links to eBay searches for frames, albums, and keepsakes.",
+    description: "Not ready to print a Chronicle. The page links to eBay and Amazon searches for frames, albums, and keepsakes.",
   },
   {
     href: "/editorial-standards",
