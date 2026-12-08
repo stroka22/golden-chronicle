@@ -1,4 +1,5 @@
 import { adoptingAGolden } from "@/content/site-library/adopting-a-golden";
+import { aloneTime } from "@/content/site-library/alone-time";
 import { allergiesAndItchySkin } from "@/content/site-library/allergies-and-itchy-skin";
 import { biteInhibition } from "@/content/site-library/bite-inhibition";
 import { bloatAndGdv } from "@/content/site-library/bloat-and-gdv";
@@ -25,6 +26,8 @@ import { houseTrainingAnAdult } from "@/content/site-library/house-training-an-a
 import { hypothyroidism } from "@/content/site-library/hypothyroidism";
 import { ichthyosis } from "@/content/site-library/ichthyosis";
 import { jumping } from "@/content/site-library/jumping";
+import { leashGreetings } from "@/content/site-library/leash-greetings";
+import { looseLeashWalking } from "@/content/site-library/loose-leash-walking";
 import { lifespan } from "@/content/site-library/lifespan";
 import { lymphoma } from "@/content/site-library/lymphoma";
 import { pennhipAndOfa } from "@/content/site-library/pennhip-and-ofa";
@@ -32,6 +35,7 @@ import { petInsuranceBasics } from "@/content/site-library/pet-insurance-basics"
 import { recall } from "@/content/site-library/recall";
 import { resourceGuarding } from "@/content/site-library/resource-guarding";
 import { seniorGoldenCare } from "@/content/site-library/senior-golden-care";
+import { seniorTraining } from "@/content/site-library/senior-training";
 import { separationAnxiety } from "@/content/site-library/separation-anxiety";
 import { subvalvularAorticStenosis } from "@/content/site-library/subvalvular-aortic-stenosis";
 import { swimmingSafety } from "@/content/site-library/swimming-safety";
@@ -66,12 +70,16 @@ export const libraryArticles: LibraryArticle[] = [
   bloatAndGdv,
   trainingBasics,
   separationAnxiety,
+  aloneTime,
   recall,
   jumping,
   biteInhibition,
   resourceGuarding,
   goldensAndChildren,
   houseTrainingAnAdult,
+  looseLeashWalking,
+  leashGreetings,
+  seniorTraining,
   heatSafetyInFlorida,
   swimmingSafety,
   traveling,

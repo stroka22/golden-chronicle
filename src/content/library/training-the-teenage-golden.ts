@@ -35,6 +35,16 @@ export const trainingTheTeenageGolden: Article = {
         "“Drop it” and “leave it,” taught as a fair trade rather than a chase.",
         "Waiting at doors and car hatches until released.",
       ],
+      links: [
+        {
+          href: "/library/loose-leash-walking",
+          label: "Loose-leash walking for a Golden Retriever",
+        },
+        {
+          href: "/library/leash-greetings",
+          label: "Other dogs on the leash",
+        },
+      ],
     },
     {
       heading: "Exercise for body and mind",

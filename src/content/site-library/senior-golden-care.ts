@@ -10,7 +10,7 @@ export const seniorGoldenCare: LibraryArticle = {
   topic: "Senior years",
   published: "2026-12-06",
   updated: "2026-12-08",
-  related: ["golden-retriever-lifespan", "hemangiosarcoma", "end-of-life-and-memorials", "common-health-issues", "exercise-needs"],
+  related: ["senior-training", "golden-retriever-lifespan", "hemangiosarcoma", "end-of-life-and-memorials", "exercise-needs"],
   sources: [s.avmaPetOwners, s.akcLargeBreed, s.ofaHip, s.grcaHealth, s.avmaDental],
   sections: [
     {
@@ -46,6 +46,12 @@ export const seniorGoldenCare: LibraryArticle = {
       paragraphs: [
         "Many older dogs lose some hearing and some clarity of vision. They startle more easily if you touch them while they are asleep. Approach from the front, speak before you reach, and keep furniture where the dog expects it. Night lights help a dog who is less sure in the dark. Cataracts, sudden vision loss, or a cloudiness your vet has not already explained should be seen. Not every cloudy eye is a cataract, and not every cataract is an emergency, but you should not be the one to decide which.",
         "Some older dogs become anxious in the evening, forget a cue they knew, stare at walls, or wander. Sometimes that is pain, a sensory loss, or a medical illness that looks like confusion. Sometimes veterinarians discuss cognitive dysfunction, a condition compared loosely with dementia. Do not apply the label yourself. Film a short clip of the behavior if you can do it kindly, and bring it to the visit. Meanwhile, keep the schedule steady. A predictable meal, a predictable toilet trip, and a quiet bed reduce the number of decisions a confused dog has to make.",
+      ],
+      links: [
+        {
+          href: "/library/senior-training",
+          label: "Training a senior Golden Retriever",
+        },
       ],
     },
     {

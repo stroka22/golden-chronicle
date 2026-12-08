@@ -10,7 +10,7 @@ export const separationAnxiety: LibraryArticle = {
   topic: "Training",
   published: "2026-12-08",
   updated: "2026-12-08",
-  related: ["house-training-an-adult", "training-basics", "adopting-a-golden-retriever", "exercise-needs"],
+  related: ["alone-time", "house-training-an-adult", "training-basics", "adopting-a-golden-retriever"],
   sources: [
     s.merckBehavior,
     s.akcSeparationAnxiety,
@@ -58,6 +58,10 @@ export const separationAnxiety: LibraryArticle = {
         {
           href: "/knowledge/puppy-socialization",
           label: "Puppy socialization: the early window",
+        },
+        {
+          href: "/library/alone-time",
+          label: "Teaching a Golden puppy to be alone",
         },
       ],
     },
