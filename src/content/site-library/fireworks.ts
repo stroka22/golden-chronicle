@@ -10,7 +10,7 @@ export const fireworks: LibraryArticle = {
   topic: "Safety",
   published: "2026-12-08",
   updated: "2026-12-08",
-  related: ["separation-anxiety", "summer-heat", "training-basics"],
+  related: ["noise-fear", "separation-anxiety", "summer-heat", "training-basics"],
   sources: [s.ucdavisSummer, s.vcaNoise, s.merckBehavior, s.aahaBehavior],
   faqs: [
     {
@@ -71,6 +71,7 @@ export const fireworks: LibraryArticle = {
       ],
       links: [
         { href: "/library/separation-anxiety", label: "Separation anxiety in Golden Retrievers" },
+        { href: "/library/noise-fear", label: "Fear of thunderstorms and fireworks" },
       ],
     },
   ],

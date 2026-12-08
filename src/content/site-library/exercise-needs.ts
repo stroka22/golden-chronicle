@@ -36,6 +36,7 @@ export const exerciseNeeds: LibraryArticle = {
       links: [
         { href: "/library/repetitive-fetch", label: "Fetch, shoulders, and repetition" },
         { href: "/library/running", label: "Running with a Golden Retriever" },
+        { href: "/library/exercise-by-age", label: "Daily exercise by age" },
       ],
     },
     {

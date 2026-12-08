@@ -121,6 +121,12 @@ const looseLeash = fromLibrary("loose-leash-walking");
 const otherDogs = fromLibrary("leash-greetings");
 const alone = fromLibrary("alone-time");
 const seniorTraining = fromLibrary("senior-training");
+const dropIt = fromLibrary("drop-it-and-leave-it");
+const settle = fromLibrary("settle-and-place");
+const adolescent = fromLibrary("adolescent-regression");
+const noiseFear = fromLibrary("noise-fear");
+const newBaby = fromLibrary("dog-and-new-baby");
+const counterSurfing = fromLibrary("counter-surfing");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -144,6 +150,8 @@ export const trainingStages: TrainingStage[] = [
       looseLeash,
       otherDogs,
       alone,
+      dropIt,
+      settle,
     ],
   },
   {
@@ -152,7 +160,7 @@ export const trainingStages: TrainingStage[] = [
     ages: "6–24 months",
     description:
       "From about six months to two years: the teenage stretch of training, plus recall, jumping, mouthing, and the leash.",
-    guides: [teenage, recall, jumping, biteInhibition, looseLeash, otherDogs],
+    guides: [teenage, adolescent, recall, jumping, biteInhibition, looseLeash, otherDogs, dropIt],
   },
   {
     id: "adult",
@@ -160,7 +168,21 @@ export const trainingStages: TrainingStage[] = [
     ages: "2–7 years",
     description:
       "From two to about seven years. These guides are written for every age. They are the behavior shelf for an adult Golden.",
-    guides: [recall, jumping, biteInhibition, resourceGuarding, separation, children, looseLeash, otherDogs],
+    guides: [
+      recall,
+      jumping,
+      biteInhibition,
+      resourceGuarding,
+      separation,
+      children,
+      newBaby,
+      looseLeash,
+      otherDogs,
+      dropIt,
+      settle,
+      noiseFear,
+      counterSurfing,
+    ],
   },
   {
     id: "rescue",
@@ -242,7 +264,29 @@ export const trainingProblems: TrainingProblem[] = [
   {
     id: "kids",
     title: "Kids and the family dog",
-    guides: [children],
+    guides: [children, newBaby],
+  },
+  {
+    id: "drop-it",
+    title: "Drop it and leave it",
+    description: "A trade for what is already in the mouth, and a refusal for what is still on the ground.",
+    guides: [dropIt],
+  },
+  {
+    id: "settle",
+    title: "Settle and an off switch",
+    guides: [settle],
+  },
+  {
+    id: "noise",
+    title: "Storms and fireworks",
+    description: "Fear of noise, and the holiday plan for a night when the training session is over.",
+    guides: [noiseFear],
+  },
+  {
+    id: "counters",
+    title: "Stealing food",
+    guides: [counterSurfing],
   },
 ];
 

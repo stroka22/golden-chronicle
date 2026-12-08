@@ -54,6 +54,10 @@ export const bloatAndGdv: LibraryArticle = {
           href: "/library/feeding-by-life-stage",
           label: "Feeding a Golden Retriever by life stage",
         },
+        {
+          href: "/library/meal-size-and-bowls",
+          label: "Meal size and raised bowls",
+        },
       ],
     },
     {
