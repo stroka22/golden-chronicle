@@ -14,6 +14,7 @@ import {
 } from "@/components/article-parts";
 import { kickerClass } from "@/components/ui";
 import { articleCard, getArticle } from "@/content/library";
+import { getLibraryArticle, libraryCard } from "@/content/site-library";
 import { adjacentChapters, chapterPath, chapters, getChapter } from "@/content/puppy-guide";
 import type { ChapterCta, GuideChapter } from "@/content/types";
 import { TrainingHubLink } from "@/components/training-hub";
@@ -67,14 +68,19 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
   const chapter = getChapter((await params).chapter);
   if (!chapter) notFound();
   const { previous, next } = adjacentChapters(chapter);
-  const library = (chapter.library ?? []).flatMap((slug) => getArticle(slug) ?? []);
+  const library = (chapter.library ?? []).flatMap((slug) => {
+    const knowledge = getArticle(slug);
+    if (knowledge) return [articleCard(knowledge)];
+    const article = getLibraryArticle(slug);
+    return article ? [libraryCard(article)] : [];
+  });
   const cta = chapter.cta ?? defaultCta;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
       <Breadcrumbs
         currentPath={chapterPath(chapter.slug)}
-        items={[{ label: "Puppy Guide", href: "/puppies" }, { label: chapter.title }]}
+        items={[{ label: "Puppy Guide, Part 1", href: "/puppies" }, { label: chapter.title }]}
       />
       <article className="mt-6">
         <header>
@@ -93,7 +99,7 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
             <h2 id="library-heading" className="text-2xl">
               From the Library
             </h2>
-            <EntryCards items={library.map(articleCard)} />
+            <EntryCards items={library} />
           </section>
         ) : null}
         {chapter.links ? <SiteLinks links={chapter.links} /> : null}

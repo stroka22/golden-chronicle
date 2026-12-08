@@ -57,12 +57,15 @@ export function TrainingHubLink() {
   );
 }
 
-export function TrainingHub() {
+export function TrainingHub({ embedded = false }: { embedded?: boolean }) {
   const adultStart = trainingStages.find((stage) => stage.id === "rescue")?.guides[0];
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <Breadcrumbs currentPath="/training" items={[{ label: "Home", href: "/" }, { label: "Training" }]} />
+    <div className={`mx-auto max-w-6xl px-4 sm:px-8 ${embedded ? "pb-12" : "py-12"}`}>
+      {embedded ? null : <Breadcrumbs currentPath="/training" items={[{ label: "Home", href: "/" }, { label: "Training" }]} />}
+      {embedded ? (
+        <h2 className="text-3xl text-[var(--gc-brown-deep)]">Browse training by age or problem</h2>
+      ) : (
       <div className="mt-6">
         <PageIntro kicker="Training" title="Training a Golden Retriever" />
         <figure className="mt-2">
@@ -92,7 +95,9 @@ export function TrainingHub() {
           then browse by age or by the problem in front of you.
         </p>
       </div>
+      )}
 
+      {embedded ? null : (
       <section
         aria-labelledby="start-here-heading"
         className="mt-10 rounded-2xl border-2 border-[rgba(217,164,65,0.3)] bg-white/70 p-5 sm:p-8"
@@ -135,8 +140,9 @@ export function TrainingHub() {
           </p>
         ) : null}
       </section>
+      )}
 
-      <div className="training-browse mt-12">
+      <div className={`training-browse ${embedded ? "mt-6" : "mt-12"}`}>
         <p id="training-browse-label" className={kickerClass}>
           Browse
         </p>
@@ -224,15 +230,15 @@ export function TrainingHub() {
         </Link>
         , the{" "}
         <Link href="/knowledge" className={textLinkClass}>
-          life-stage guides
+          Life Stages
         </Link>
-        , the{" "}
+        ,{" "}
         <Link href="/puppy-guide" className={textLinkClass}>
-          Puppy Guide
+          Puppy Guide Part 2
         </Link>
         , and{" "}
         <Link href="/puppies" className={textLinkClass}>
-          choosing and the first weeks
+          Puppy Guide Part 1
         </Link>
         .
       </p>

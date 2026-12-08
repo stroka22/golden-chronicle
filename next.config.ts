@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/knowledge/grooming-and-shedding",
+        destination: "/library/grooming-and-shedding",
+        permanent: true,
+      },
+      {
         source: "/:path*",
         has: [{ type: "host", value: "goldenchronicle.com" }],
         destination: "https://www.goldenchronicle.com/:path*",

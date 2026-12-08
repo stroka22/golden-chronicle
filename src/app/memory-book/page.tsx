@@ -1,6 +1,7 @@
 import { ComingSoon } from "@/components/coming-soon";
 import { EbaySearches } from "@/components/ebay-searches";
 import { memoryEbaySearches } from "@/content/ebay-searches";
+import { getSession } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -10,13 +11,17 @@ export const metadata = pageMetadata({
   path: "/memory-book",
 });
 
-export default function MemoryBookPage() {
+export default async function MemoryBookPage() {
+  const session = await getSession();
   return (
     <ComingSoon
       title="Memory Book Press"
       lede="A free digital keepsake can be composed from a Chronicle you keep. The pages are sized for a hardcover later."
       note="The hardcover edition is still being set. Nothing is charged for the digital book."
-      secondaryLink={{ href: "/dashboard", label: "Compose a digital keepsake" }}
+      secondaryLink={{
+        href: session.userId ? "/dashboard" : "/signup",
+        label: "Compose a digital keepsake",
+      }}
       below={
         <EbaySearches
           headingId="keepsakes-heading"

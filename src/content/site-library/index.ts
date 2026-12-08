@@ -281,10 +281,17 @@ import { reverseSneezing } from "@/content/site-library/reverse-sneezing";
 import { submissiveUrination } from "@/content/site-library/submissive-urination";
 import { vonWillebrand } from "@/content/site-library/von-willebrand";
 import { yellowRetrieverInBritain } from "@/content/site-library/yellow-retriever-in-britain";
+import { libraryPlacement } from "@/content/library-placement";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
+import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
-export const libraryArticles: LibraryArticle[] = [
+export type PlacedLibraryArticle = LibraryArticle & {
+  section: SectionId;
+  subgroup: string;
+};
+
+const libraryArticleRecords: LibraryArticle[] = [
   choosingABreederOrRescue,
   rescueVsBreeder,
   grcaCodeOfEthics,
@@ -569,6 +576,12 @@ export const libraryArticles: LibraryArticle[] = [
   firstYearVetCosts,
   emergencyFund,
 ];
+
+export const libraryArticles: PlacedLibraryArticle[] = libraryArticleRecords.map((article) => {
+  const place = libraryPlacement[article.slug];
+  if (!place) throw new Error(`Library article "${article.slug}" has no section or subgroup.`);
+  return { ...article, section: place.section, subgroup: place.subgroup };
+});
 
 export function libraryPath(slug: string) {
   return `/library/${slug}`;

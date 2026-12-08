@@ -57,7 +57,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <Breadcrumbs
         currentPath={articlePath(article.slug)}
         items={[
-          { label: "Life-stage guides", href: "/knowledge" },
+          { label: "Life Stages", href: "/knowledge" },
           { label: stage.label, href: stagePath(stage.id) },
           { label: article.title },
         ]}

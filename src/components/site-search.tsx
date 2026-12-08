@@ -1,0 +1,284 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+
+type PagefindResultData = {
+  url: string;
+  excerpt: string;
+  meta?: { title?: string };
+};
+
+type PagefindModule = {
+  options?: (options: { bundlePath: string }) => Promise<void>;
+  init?: () => Promise<void>;
+  search: (query: string) => Promise<{ results: { data: () => Promise<PagefindResultData> }[] }>;
+};
+
+type Hit = { url: string; title: string; excerpt: string };
+
+const resultLimit = 8;
+
+function SearchIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Excerpt({ excerpt }: { excerpt: string }) {
+  const plain = excerpt.replace(/<(?!\/?mark\b)[^>]*>/gi, "");
+  const nodes: ReactNode[] = [];
+  const pattern = /<mark>(.*?)<\/mark>/gi;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = pattern.exec(plain))) {
+    if (match.index > last) nodes.push(plain.slice(last, match.index));
+    nodes.push(
+      <mark key={key} className="bg-[var(--gc-gold-soft)] text-[var(--gc-brown-deep)]">
+        {match[1]}
+      </mark>,
+    );
+    key += 1;
+    last = match.index + match[0].length;
+  }
+  if (last < plain.length) nodes.push(plain.slice(last));
+  return <>{nodes}</>;
+}
+
+let pagefindPromise: Promise<PagefindModule | null> | null = null;
+
+function loadPagefind() {
+  if (!pagefindPromise) {
+    const importUrl = new Function("specifier", "return import(specifier)") as (specifier: string) => Promise<PagefindModule>;
+    pagefindPromise = importUrl("/pagefind/pagefind.js")
+      .then(async (mod) => {
+        await mod.options?.({ bundlePath: "/pagefind/" });
+        await mod.init?.();
+        return mod;
+      })
+      .catch(() => null);
+  }
+  return pagefindPromise;
+}
+
+function useGuideSearch(query: string) {
+  const [hits, setHits] = useState<Hit[]>([]);
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "missing">("idle");
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      return;
+    }
+
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      setState("loading");
+      void loadPagefind().then(async (pagefind) => {
+        if (cancelled) return;
+        if (!pagefind) {
+          setHits([]);
+          setState("missing");
+          return;
+        }
+        const search = await pagefind.search(trimmed);
+        const data = await Promise.all(search.results.slice(0, resultLimit).map((result) => result.data()));
+        if (cancelled) return;
+        setHits(
+          data.map((item) => ({
+            url: item.url,
+            title: item.meta?.title || item.url,
+            excerpt: item.excerpt,
+          })),
+        );
+        setState("ready");
+      });
+    }, 180);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [query]);
+
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return { hits: [] as Hit[], state: "idle" as const };
+  return { hits, state };
+}
+
+function ResultList({ hits, state, query, onNavigate }: { hits: Hit[]; state: string; query: string; onNavigate?: () => void }) {
+  if (query.trim().length < 2) {
+    return <p className="px-3 py-2 text-sm leading-6 text-[var(--gc-brown-soft)]">Type at least two letters. Results show the guide title and a short snippet.</p>;
+  }
+  if (state === "loading" || state === "idle") {
+    return <p className="px-3 py-2 text-sm text-[var(--gc-brown-soft)]">Searching guides…</p>;
+  }
+  if (state === "missing") {
+    return (
+      <p className="px-3 py-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+        The search index is built with the site. Until then, browse the{" "}
+        <Link href="/library" onClick={onNavigate} className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          A–Z index
+        </Link>
+        .
+      </p>
+    );
+  }
+  if (hits.length === 0) {
+    return (
+      <p className="px-3 py-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+        No matches. Try the{" "}
+        <Link href="/library" onClick={onNavigate} className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          A–Z index
+        </Link>
+        .
+      </p>
+    );
+  }
+  return (
+    <ul aria-label="Search results">
+      {hits.map((hit) => (
+        <li key={hit.url}>
+          <Link
+            href={hit.url}
+            onClick={onNavigate}
+            className="block min-h-11 rounded-xl px-3 py-2 text-inherit no-underline hover:bg-white/80"
+          >
+            <span className="block font-serif text-lg text-[var(--gc-brown-deep)]">{hit.title}</span>
+            <span className="mt-1 block text-sm leading-6 text-[var(--gc-brown-soft)]">
+              <Excerpt excerpt={hit.excerpt} />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function SiteSearch({
+  variant,
+  open = false,
+  onClose,
+}: {
+  variant: "dialog" | "inline";
+  open?: boolean;
+  onClose?: () => void;
+}) {
+  const [query, setQuery] = useState("");
+  const { hits, state } = useGuideSearch(variant === "dialog" && !open ? "" : query);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const listId = useId();
+
+  useEffect(() => {
+    if (variant !== "dialog" || !open) return;
+    inputRef.current?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose?.();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const items = [...dialogRef.current.querySelectorAll<HTMLElement>("a[href], button, input")];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose, variant]);
+
+  const field = (
+    <label className="block">
+      <span className="sr-only">Search guides</span>
+      <span className="flex min-h-11 items-center gap-2 rounded-full border border-[var(--gc-line)] bg-white/90 px-3 focus-within:border-[var(--gc-accent)]">
+        <SearchIcon />
+        <input
+          ref={inputRef}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          type="search"
+          enterKeyHint="search"
+          placeholder="Search guides"
+          aria-controls={listId}
+          className="search-field min-h-11 w-full bg-transparent text-base text-[var(--gc-brown-deep)]"
+        />
+      </span>
+    </label>
+  );
+
+  const results = (
+    <div id={listId} aria-live="polite" className="mt-3 max-h-[50vh] overflow-y-auto pb-2">
+      <ResultList hits={hits} state={state} query={query} onNavigate={onClose} />
+    </div>
+  );
+
+  if (variant === "inline") {
+    return (
+      <div>
+        {field}
+        {results}
+      </div>
+    );
+  }
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-x-hidden bg-[rgba(20,48,71,0.45)] px-4 py-6 xl:py-24">
+      <button type="button" aria-label="Close search" className="absolute inset-0 cursor-default" onClick={onClose} />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className="relative z-10 w-full max-w-xl overflow-x-hidden rounded-2xl border border-[var(--gc-line)] bg-[var(--gc-surface)] p-4 shadow-[0_18px_40px_rgba(59,42,26,0.18)]"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <h2 id={titleId} className="font-serif text-2xl text-[var(--gc-brown-deep)]">
+            Search
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-[var(--gc-accent)]"
+          >
+            Close
+          </button>
+        </div>
+        <div className="mt-3">
+          {field}
+          {results}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function SearchButton({ open, controls, onClick }: { open: boolean; controls: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label="Search guides"
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onClick}
+      className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--gc-accent)] hover:bg-white/75"
+    >
+      <SearchIcon />
+    </button>
+  );
+}

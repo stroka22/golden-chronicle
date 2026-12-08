@@ -6,6 +6,7 @@ import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
 import { breedersPath, breedersReviewed } from "@/content/breeder-guide";
 import { rescuesChecked, rescuesPath } from "@/content/rescues";
 import { socialAccountsLastChecked, socialAccountsPath } from "@/content/social-accounts";
+import { subgroupPages } from "@/content/guides";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
@@ -76,5 +77,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/affiliate-disclosure", copyTouch),
     entry("/contact", editorial),
     entry("/memory-book", editorial),
+    entry("/get-a-golden", copyTouch),
+    entry("/health", copyTouch),
+    entry("/explore", copyTouch),
+    ...subgroupPages().map((page) => entry(page.href, copyTouch)),
   ];
 }

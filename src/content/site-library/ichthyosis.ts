@@ -110,7 +110,7 @@ export const ichthyosis: LibraryArticle = {
           label: "Common health issues in Golden Retrievers",
         },
         {
-          href: "/knowledge/grooming-and-shedding",
+          href: "/library/grooming-and-shedding",
           label: "Caring for the double coat",
         },
       ],

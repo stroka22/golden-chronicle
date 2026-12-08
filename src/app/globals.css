@@ -110,6 +110,18 @@ h4 {
   outline-offset: 3px;
 }
 
+.search-field:focus,
+.search-field:focus-visible {
+  outline: none;
+}
+
+.search-field::-webkit-search-cancel-button,
+.search-field::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .us-rescue-map a:focus-visible {
   outline: none;
 }

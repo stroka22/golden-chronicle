@@ -93,7 +93,7 @@ export default async function RootLayout({
         </a>
         <SiteHeader signedIn={signedIn} />
         <main id="main">{children}</main>
-        <SiteFooter signedIn={signedIn} />
+        <SiteFooter />
         <BackToTop />
         <Analytics />
         <SpeedInsights />

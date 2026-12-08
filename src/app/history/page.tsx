@@ -4,6 +4,8 @@ import { EbaySearches } from "@/components/ebay-searches";
 import { kickerClass } from "@/components/ui";
 import { historyEbaySearches } from "@/content/ebay-searches";
 import { historyCard, historyPages, historyPath } from "@/content/history";
+import { guidesIn } from "@/content/guides";
+import { guideCard } from "@/components/section-hub";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -75,6 +77,24 @@ export default function HistoryPage() {
           Read in order, or start wherever the story takes you. Each part stands on its own.
         </p>
         <EntryCards items={historyPages.map(historyCard)} />
+      </section>
+
+      <section aria-labelledby="history-library-heading" className="mt-14">
+        <h2 id="history-library-heading" className="text-3xl">
+          More on the breed
+        </h2>
+        <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
+          Library guides on the people and the clubs behind the breed, and the most-followed accounts. This page is part of{" "}
+          <Link href="/explore" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            Golden World
+          </Link>
+          .
+        </p>
+        <EntryCards
+          items={guidesIn("golden-world", "history")
+            .filter((guide) => guide.href.startsWith("/library/") || guide.href === "/most-followed-golden-retrievers")
+            .map(guideCard)}
+        />
       </section>
 
       <section aria-labelledby="timeline-heading" className="mt-14">

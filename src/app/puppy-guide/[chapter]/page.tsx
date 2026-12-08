@@ -73,7 +73,7 @@ export default async function PuppyChapterPage({ params }: ChapterPageProps) {
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
       <Breadcrumbs
         currentPath={puppyChapterPath(chapter.slug)}
-        items={[{ label: "Puppy Guide", href: "/puppy-guide" }, { label: chapter.title }]}
+        items={[{ label: "Puppy Guide, Part 2", href: "/puppy-guide" }, { label: chapter.title }]}
       />
       <article className="mt-6">
         <header>
