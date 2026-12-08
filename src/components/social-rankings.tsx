@@ -1,18 +1,14 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { AccountAvatar } from "@/components/account-avatar";
 import { CreatorFilters } from "@/components/creator-filters";
 import {
   creatorSortCount,
   formatCountSum,
-  organizationSection,
   platformOrder,
   rankedCreators,
-  rankedOrganizations,
-  socialAccountsAsOfLabel,
-  socialAccountsLastChecked,
   tuckerMemorial,
   verificationLabel,
-  withRanks,
   type CreatorFilter,
   type SocialAccount,
   type SocialPlatformId,
@@ -124,7 +120,6 @@ const chipClass =
 
 export function SocialRankings() {
   const ranked = rankedCreators("all");
-  const organizations = withRanks(rankedOrganizations());
 
   return (
     <div className="mt-10">
@@ -224,34 +219,12 @@ export function SocialRankings() {
         })}
       </ol>
 
-      <section id={organizationSection.id} aria-labelledby="organizations-heading" className="mt-16">
-        <h2 id="organizations-heading" className="text-3xl text-[var(--gc-brown-deep)]">
-          {organizationSection.title}
-        </h2>
-        <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">{organizationSection.summary}</p>
-        <p className="mt-3 text-sm text-[var(--gc-brown-soft)]">
-          As of <time dateTime={socialAccountsLastChecked}>{socialAccountsAsOfLabel}</time>.
-        </p>
-        <ol className="mt-6 grid gap-3">
-          {organizations.map(({ account, rank }) => (
-            <li key={account.id} className="rounded-2xl border border-[var(--gc-line)] bg-white/70 p-4">
-              <div className="flex items-start gap-3">
-                <p className="font-serif text-2xl tabular-nums text-[var(--gc-brown-deep)]">{rank}</p>
-                <AccountAvatar name={account.accountName} src={account.avatarUrl} href={account.profileUrl} />
-                <div className="min-w-0">
-                  <h3 className="font-serif text-xl text-[var(--gc-brown-deep)]">{account.accountName}</h3>
-                  <p className="mt-1 text-sm text-[var(--gc-brown-soft)]">{account.description}</p>
-                  <p className="mt-2">
-                    <ExternalLink href={account.profileUrl}>
-                      {account.handle} · {account.countDisplay} {account.countType}
-                    </ExternalLink>
-                  </p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <p className="mt-16 text-base leading-7 text-[var(--gc-brown-soft)]">
+        <Link href="/golden-retriever-rescues" className={textLinkClass}>
+          Golden Retriever rescues, listed by state
+        </Link>
+        .
+      </p>
     </div>
   );
 }

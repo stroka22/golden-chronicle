@@ -84,7 +84,7 @@ export default function MostFollowedGoldenRetrieversPage() {
         <PageIntro kicker="Social accounts" title={socialAccountsTitle}>
           <p>
             Some Golden Retrievers have large public followings. Each card is one creator’s Goldens, with every platform
-            where that same creator was checked. Clubs and rescues are listed on their own, below the ranking.
+            where that same creator was checked.
           </p>
           <p>
             Each platform count is the figure the source showed on {socialAccountsCheckedLabel}, including numbers a

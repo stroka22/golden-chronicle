@@ -26,11 +26,6 @@ const chronicleKinds = [
 
 const comingSoon = [
   {
-    href: "/directory",
-    title: "Breeders & Rescues",
-    text: "A curated, link-out directory of rescues and guidance on finding a responsible breeder, drawn from official sources.",
-  },
-  {
     href: "/events",
     title: "Events",
     text: "GRCA National and Regional Specialties and local club events, each linking to its organizer.",
@@ -38,6 +33,18 @@ const comingSoon = [
 ];
 
 const explore = [
+  {
+    href: "/golden-retriever-rescues",
+    title: "Golden rescues",
+    eyebrow: "Adoption",
+    text: "GRCA CARE rescues by state, each linked to the group’s own site. Informational, not an endorsement.",
+  },
+  {
+    href: "/golden-retriever-breeders",
+    title: "Finding a breeder",
+    eyebrow: "A puppy search",
+    text: "What GRCA asks you to check, then member clubs and their referral pages. No individual breeders.",
+  },
   {
     href: "/tools",
     title: "Tools",

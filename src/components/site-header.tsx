@@ -19,6 +19,8 @@ const primaryLinks: NavLink[] = [
 
 const exploreLinks: NavLink[] = [
   { href: "/history", label: "History" },
+  { href: "/golden-retriever-rescues", label: "Golden rescues" },
+  { href: "/golden-retriever-breeders", label: "Finding a breeder" },
   { href: "/tools", label: "Tools" },
   { href: "/tools/pet-insurance", label: "Pet insurance guide" },
   { href: "/games", label: "Games" },
@@ -26,7 +28,6 @@ const exploreLinks: NavLink[] = [
 ];
 
 const comingSoonLinks: NavLink[] = [
-  { href: "/directory", label: "Breeders & Rescues", note: "Coming soon" },
   { href: "/gear", label: "Golden Gear", note: "Coming soon" },
   { href: "/events", label: "Events", note: "Coming soon" },
 ];

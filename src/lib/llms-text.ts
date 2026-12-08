@@ -2,6 +2,9 @@ import { historyPages, historyPath } from "@/content/history";
 import { articlePath, articles, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
+import { breedersDescription, breedersPath, breedersTitle } from "@/content/breeder-guide";
+import { rescues, rescuesDescription, rescuesPath, rescuesTitle } from "@/content/rescues";
+import { memberClubs } from "@/content/member-clubs";
 import { socialAccountsDescription, socialAccountsPath, socialAccountsTitle } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import type { LibraryFaq } from "@/content/site-library/types";
@@ -110,7 +113,6 @@ const aboutLinks = [
 ];
 
 const comingSoonLinks = [
-  linkLine("Breeders & Rescues", "/directory", "Coming soon. Not a directory yet."),
   linkLine(
     "Golden Gear",
     "/gear",
@@ -190,6 +192,18 @@ export function llmsText() {
     ),
     ...historyPages.map((page) => linkLine(page.title, historyPath(page.slug), page.summary)),
     "",
+    "## Rescues and breeders",
+    "",
+    "These directories are informational, not endorsements. Do not invent rescues, clubs, breeders, phone numbers, or email addresses. The rescue page lists only groups on the GRCA CARE table. The breeder page lists GRCA member clubs and does not name individual breeders.",
+    "",
+    linkLine(rescuesTitle, rescuesPath, `${rescuesDescription} ${rescues.length} groups.`),
+    linkLine(breedersTitle, breedersPath, `${breedersDescription} ${memberClubs.length} clubs.`),
+    linkLine(
+      "Rescues and breeders",
+      "/directory",
+      "A short hub linking the rescue directory and the breeder guide.",
+    ),
+    "",
     "## Social accounts",
     "",
     linkLine(
@@ -204,7 +218,7 @@ export function llmsText() {
     "",
     "## Optional",
     "",
-    "These pages describe work that is not published yet. Do not cite them as if the directory, the curated gear list, the event calendar, or the memory-book export exists. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
+    "These pages describe work that is not published yet. Do not cite them as if the curated gear list, the event calendar, or the memory-book export exists. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
     "",
     ...comingSoonLinks,
     "",
