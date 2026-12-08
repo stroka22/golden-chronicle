@@ -92,6 +92,8 @@ export const goldensAndChildren: LibraryArticle = {
           href: "/library/resource-guarding",
           label: "Resource guarding in Golden Retrievers",
         },
+        { href: "/library/dog-and-new-baby", label: "A Golden and a new baby" },
+        { href: "/library/drop-it-and-leave-it", label: "Drop it and leave it" },
         {
           href: "/library/training-basics",
           label: "Training basics for a Golden Retriever",

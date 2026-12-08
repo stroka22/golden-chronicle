@@ -679,4 +679,69 @@ export const librarySources = {
     publisher: "World Small Animal Veterinary Association",
     url: "https://wsava.org/wp-content/uploads/2025/06/WSAVA_BCSCat_BCSDog_Nutrition_250612.pdf",
   },
+  wsavaTreats: {
+    title: "Feeding treats to your dog",
+    publisher: "World Small Animal Veterinary Association",
+    url: "https://wsava.org/wp-content/uploads/2024/06/Feeding-treats-to-your-dog-v2.pdf",
+  },
+  wsavaNutritionFaq: {
+    title: "Frequently Asked Questions and Myths (nutrition toolkit)",
+    publisher: "World Small Animal Veterinary Association",
+    url: "https://wsava.org/wp-content/uploads/2020/01/Frequently-Asked-Questions-and-Myths.pdf",
+  },
+  avmaRaw: {
+    title: "Raw diets for dogs and cats",
+    publisher: avma,
+    url: "https://www.avma.org/resources-tools/avma-policies/raw-or-undercooked-animal-source-protein-cat-and-dog-diets",
+  },
+  fdaRaw: {
+    title: "Get the Facts! Raw Pet Food Diets Can Be Dangerous to You and Your Pet",
+    publisher: "U.S. Food and Drug Administration",
+    url: "https://www.fda.gov/animal-veterinary/animal-health-literacy/get-facts-raw-pet-food-diets-can-be-dangerous-you-and-your-pet",
+  },
+  akcDropIt: {
+    title: "How to Teach Your Dog to Drop It",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/teaching-your-dog-to-drop-it/",
+  },
+  akcLeaveIt: {
+    title: "How to Teach Your Dog the Leave It Command",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/learning-the-leave-it-command/",
+  },
+  akcAdolescent: {
+    title: "Your Adolescent Puppy and Changes to Expect",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/adolescent-puppy-changes/",
+  },
+  akcTrainingLapse: {
+    title: "When Training Falls Apart",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/when-dog-training-falls-apart/",
+  },
+  akcNewBaby: {
+    title: "Expecting a New Human Addition: Prep Your Dog Before the Arrival",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/expecting-a-new-human/",
+  },
+  akcDogsAndBabies: {
+    title: "How Can I Keep My Baby Safe Around the Dog?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/ask-our-trainers-dogs-and-babies/",
+  },
+  vcaInfants: {
+    title: "Children and Pets: Infants and Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/children-and-pets---infants-and-dogs",
+  },
+  cornellTeenage: {
+    title: "The teenage years: puppy-proofing and training tips",
+    publisher: "Cornell University College of Veterinary Medicine",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/teenage-years-puppy-proofing-and-training-tips",
+  },
+  akcStealing: {
+    title: "How to Prevent Your Dog From Stealing Things",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/does-your-dog-steal-things/",
+  },
 } as const satisfies Record<string, Source>;

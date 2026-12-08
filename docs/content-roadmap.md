@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 137 are published. 277 are planned.
+This map holds **414** topics across 18 clusters. 153 are published. 261 are planned.
 
 ## Batch 2
 
@@ -26,7 +26,9 @@ The grooming-mechanics P1 articles are published, including how often to brush: 
 
 The unpublished P1 shelf of health conditions is published: osteosarcoma, mast cell tumors, lumps, hot spots, cruciate tears, arthritis, epilepsy, heartworm, flea and tick prevention, urgent vomiting and diarrhea, collapse emergencies, spay and neuter timing, common poisons, puppy limping, and obesity.
 
-Batch 2 as originally scoped is complete. State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
+Batch 2 as originally scoped is complete. The next shelf is published too: the nutrition P1s (large-breed puppy food, adult portions, senior feeding, body condition, raw diets, and weight-loss feeding), plus treats, food switches, and meal size; the remaining training P1s (noise fear, a new baby, adolescent regression, and drop it and leave it), plus counter surfing and settle; and daily exercise by age.
+
+State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
@@ -95,7 +97,7 @@ Batch 2 as originally scoped is complete. State-by-state rescue hubs are P2 and 
 
 ### Nutrition
 
-24 topics. 5 published.
+24 topics. 14 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -104,17 +106,17 @@ Batch 2 as originally scoped is complete. State-by-state rescue hubs are P2 and 
 | Puppy guide: feeding a Golden puppy | `/puppy-guide/feeding-a-puppy` | Informational | P1 | Published |
 | Puppy guide: vet visits, nutrition, and growth | `/puppies/vet-visits-nutrition-and-growth` | Informational | P1 | Published |
 | Feeding calculator | `/tools/feeding-calculator` | Commercial | P1 | Published |
-| Large-breed puppy food, what the label means | `/library/large-breed-puppy-food` | Informational | P1 | Planned |
-| How much to feed an adult Golden | `/library/how-much-to-feed-an-adult` | Informational | P1 | Planned |
-| Feeding a senior Golden | `/library/feeding-a-senior` | Informational | P1 | Planned |
-| Body condition score, how to feel the ribs | `/library/body-condition-score` | Informational | P1 | Planned |
-| Treats and table scraps | `/library/treats-and-table-scraps` | Informational | P2 | Planned |
-| Raw diets, what is and is not known | `/library/raw-diets` | Informational | P1 | Planned |
+| Large-breed puppy food, what the label means | `/library/large-breed-puppy-food` | Informational | P1 | Published |
+| How much to feed an adult Golden | `/library/how-much-to-feed-an-adult` | Informational | P1 | Published |
+| Feeding a senior Golden | `/library/feeding-a-senior` | Informational | P1 | Published |
+| Body condition score, how to feel the ribs | `/library/body-condition-score` | Informational | P1 | Published |
+| Treats and table scraps | `/library/treats-and-table-scraps` | Informational | P2 | Published |
+| Raw diets, what is and is not known | `/library/raw-diets` | Informational | P1 | Published |
 | Home-cooked diets and the board-certified nutritionist | `/library/home-cooked-diets` | Informational | P2 | Planned |
 | Taurine, pulses, and the DCM question in more detail | `/library/taurine-and-pulses` | Informational | P2 | Planned |
 | Fresh food and refrigerated diets | `/library/fresh-food-diets` | Commercial | P2 | Planned |
-| Switching foods without an upset stomach | `/library/switching-dog-food` | Informational | P2 | Planned |
-| Weight-loss feeding | `/library/weight-loss-feeding` | Informational | P1 | Planned |
+| Switching foods without an upset stomach | `/library/switching-dog-food` | Informational | P2 | Published |
+| Weight-loss feeding | `/library/weight-loss-feeding` | Informational | P1 | Published |
 | Feeding after surgery | `/library/feeding-after-surgery` | Informational | P3 | Planned |
 | Bones, antlers, and broken teeth | `/library/bones-and-chews` | Informational | P2 | Planned |
 | Water intake and excessive drinking | `/library/excessive-drinking` | Informational | P2 | Planned |
@@ -122,7 +124,7 @@ Batch 2 as originally scoped is complete. State-by-state rescue hubs are P2 and 
 | Pregnant and nursing Golden nutrition | `/library/pregnancy-nutrition` | Informational | P3 | Planned |
 | Supplements: what not to add on your own | `/library/supplements` | Informational | P2 | Planned |
 | Fish oil, questions for a vet | `/library/fish-oil` | Informational | P3 | Planned |
-| Raised bowls and meal size | `/library/meal-size-and-bowls` | Informational | P2 | Planned |
+| Raised bowls and meal size | `/library/meal-size-and-bowls` | Informational | P2 | Published |
 
 ### Grooming and shedding
 
@@ -153,7 +155,7 @@ Batch 2 as originally scoped is complete. State-by-state rescue hubs are P2 and 
 
 Published guides are gathered on the Training hub at `/training`. That page does not add article text.
 
-40 topics. 22 published.
+40 topics. 28 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -176,22 +178,22 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Alone-time training for puppies | `/library/alone-time` | Informational | P1 | Published |
 | Resource guarding | `/library/resource-guarding` | Informational | P1 | Published |
 | Mouthing and bite inhibition after teething | `/library/bite-inhibition` | Informational | P1 | Published |
-| Counter surfing and stealing food | `/library/counter-surfing` | Informational | P2 | Planned |
+| Counter surfing and stealing food | `/library/counter-surfing` | Informational | P2 | Published |
 | Digging | `/library/digging` | Informational | P3 | Planned |
 | Barking at the door | `/library/barking` | Informational | P2 | Planned |
-| Fear of thunderstorms and fireworks | `/library/noise-fear` | Informational | P1 | Planned |
+| Fear of thunderstorms and fireworks | `/library/noise-fear` | Informational | P1 | Published |
 | Reactivity on walks | `/library/leash-reactivity` | Informational | P2 | Planned |
-| Introduction to a new baby | `/library/dog-and-new-baby` | Informational | P1 | Planned |
+| Introduction to a new baby | `/library/dog-and-new-baby` | Informational | P1 | Published |
 | Golden Retrievers and children | `/library/goldens-and-children` | Informational | P1 | Published |
 | Living with a cat | `/library/goldens-and-cats` | Informational | P2 | Planned |
 | Multi-dog households | `/library/multi-dog-households` | Informational | P2 | Planned |
 | Marker training and clickers | `/library/marker-training` | Informational | P2 | Planned |
 | Force-free training, what the words mean | `/library/force-free-training` | Informational | P2 | Planned |
 | When to hire a trainer | `/library/when-to-hire-a-trainer` | Commercial | P2 | Planned |
-| Adolescent regression | `/library/adolescent-regression` | Informational | P1 | Planned |
-| Place, settle, and an off switch | `/library/settle-and-place` | Informational | P2 | Planned |
+| Adolescent regression | `/library/adolescent-regression` | Informational | P1 | Published |
+| Place, settle, and an off switch | `/library/settle-and-place` | Informational | P2 | Published |
 | Retrieving as a trained behavior, not only a game | `/library/trained-retrieve` | Informational | P2 | Planned |
-| Drop it and leave it | `/library/drop-it-and-leave-it` | Informational | P1 | Planned |
+| Drop it and leave it | `/library/drop-it-and-leave-it` | Informational | P1 | Published |
 | House training an adult rescue | `/library/house-training-an-adult` | Informational | P1 | Published |
 | Training and behavior for a senior Golden | `/library/senior-training` | Informational | P2 | Published |
 | Crate size for a full-grown Golden | `/library/crate-size` | Informational | P2 | Planned |
@@ -346,7 +348,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Lifespan and life stages
 
-10 topics. 5 published.
+10 topics. 6 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -356,7 +358,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Exercise needs | `/library/exercise-needs` | Informational | P1 | Published |
 | Growth and weight tracker | `/tools/growth-tracker` | Informational | P2 | Published |
 | Puppy, adolescent, adult, senior: the age bands this site uses | `/library/life-stages` | Informational | P2 | Planned |
-| Daily exercise by age | `/library/exercise-by-age` | Informational | P1 | Planned |
+| Daily exercise by age | `/library/exercise-by-age` | Informational | P1 | Published |
 | Mental exercise | `/library/mental-exercise` | Informational | P2 | Planned |
 | Rest days and overdoing it | `/library/overexercise` | Informational | P2 | Planned |
 | Weight trends to show your vet | `/library/weight-records` | Informational | P2 | Planned |
