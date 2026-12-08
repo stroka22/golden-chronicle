@@ -133,6 +133,7 @@ const leashReactivity = fromLibrary("leash-reactivity");
 const puppyClasses = fromLibrary("puppy-classes");
 const forceFree = fromLibrary("force-free-training");
 const whenToHire = fromLibrary("when-to-hire-a-trainer");
+const markerTraining = fromLibrary("marker-training");
 
 export const trainingStartHere: TrainingGuide[] = [basics, crateKnowledge, socializationKnowledge];
 
@@ -321,6 +322,12 @@ export const trainingProblems: TrainingProblem[] = [
     title: "When to hire a trainer",
     description: "Ordinary class versus a behavior referral after a growl, a bite, or a plan that is getting harsh.",
     guides: [whenToHire],
+  },
+  {
+    id: "marker",
+    title: "Marker training",
+    description: "A click or a word that marks the moment, then a reward. Not a gadget.",
+    guides: [markerTraining],
   },
 ];
 

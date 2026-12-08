@@ -227,6 +227,24 @@ import { taurineAndPulses } from "@/content/site-library/taurine-and-pulses";
 import { weightRecords } from "@/content/site-library/weight-records";
 import { whatAParentClubDoes } from "@/content/site-library/what-a-parent-club-does";
 import { whiteMarkings } from "@/content/site-library/white-markings";
+import { agility } from "@/content/site-library/agility";
+import { costOfAllergies } from "@/content/site-library/cost-of-allergies";
+import { costOfCancerCare } from "@/content/site-library/cost-of-cancer-care";
+import { costOfCruciateSurgery } from "@/content/site-library/cost-of-cruciate-surgery";
+import { darkGoldens } from "@/content/site-library/dark-goldens";
+import { dentalCleaningCosts } from "@/content/site-library/dental-cleaning-costs";
+import { fallShedding } from "@/content/site-library/fall-shedding";
+import { foxtailSeason } from "@/content/site-library/foxtail-season";
+import { goldenVsLabradoodle } from "@/content/site-library/golden-vs-labradoodle";
+import { hemangiosarcomaResearch } from "@/content/site-library/hemangiosarcoma-research";
+import { markerTraining } from "@/content/site-library/marker-training";
+import { petFriendlyHotels } from "@/content/site-library/pet-friendly-hotels";
+import { redGoldenRetrievers } from "@/content/site-library/red-golden-retrievers";
+import { seniorCareBudget } from "@/content/site-library/senior-care-budget";
+import { springShedding } from "@/content/site-library/spring-shedding";
+import { swimmingLessons } from "@/content/site-library/swimming-lessons";
+import { wellnessPlansVsInsurance } from "@/content/site-library/wellness-plans-vs-insurance";
+import { winterExercise } from "@/content/site-library/winter-exercise";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
 
@@ -254,6 +272,8 @@ export const libraryArticles: LibraryArticle[] = [
   first30DaysRescue,
   adoptionMedicalRecords,
   englishCream,
+  darkGoldens,
+  redGoldenRetrievers,
   akcColorStandard,
   whiteMarkings,
   colorAndTemperament,
@@ -265,6 +285,7 @@ export const libraryArticles: LibraryArticle[] = [
   goldenVsYellowLab,
   parentHealthTests,
   goldenVsGoldendoodle,
+  goldenVsLabradoodle,
   goldenVsStandardPoodle,
   maleVsFemale,
   puppyVsAdult,
@@ -281,6 +302,8 @@ export const libraryArticles: LibraryArticle[] = [
   puppyCoat,
   howOftenToBrush,
   sheddingSeason,
+  springShedding,
+  fallShedding,
   howOftenToBathe,
   faqBathing,
   shavingAGolden,
@@ -324,6 +347,7 @@ export const libraryArticles: LibraryArticle[] = [
   lifetimeStudyGuide,
   addisonsDisease,
   hemangiosarcoma,
+  hemangiosarcomaResearch,
   lymphoma,
   lymphomaQuestionsForTheOncologist,
   cushingsDisease,
@@ -384,6 +408,7 @@ export const libraryArticles: LibraryArticle[] = [
   puppyLimping,
   panosteitis,
   trainingBasics,
+  markerTraining,
   forceFreeTraining,
   whenToHireATrainer,
   dropItAndLeaveIt,
@@ -421,16 +446,21 @@ export const libraryArticles: LibraryArticle[] = [
   foxtails,
   hotPavement,
   winterPaws,
+  winterExercise,
+  foxtailSeason,
   antifreezeAndIceMelt,
   holidayFoods,
   fireworks,
   tickSeason,
   harmfulAlgae,
   swimmingSafety,
+  swimmingLessons,
+  agility,
   lifeJackets,
   whenPuppiesCanSwim,
   dockDiving,
   traveling,
+  petFriendlyHotels,
   roadTripPacking,
   disasterEvacuation,
   carHarnesses,
@@ -455,6 +485,12 @@ export const libraryArticles: LibraryArticle[] = [
   afterEuthanasia,
   childrenAndGrief,
   petInsuranceBasics,
+  wellnessPlansVsInsurance,
+  costOfAllergies,
+  costOfCruciateSurgery,
+  costOfCancerCare,
+  dentalCleaningCosts,
+  seniorCareBudget,
   insuranceWaitingPeriods,
   preExistingConditions,
   costOfOwning,

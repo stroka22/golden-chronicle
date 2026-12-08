@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 280 are published. 134 are planned.
+This map holds **414** topics across 18 clusters. 298 are published. 116 are planned.
 
 ## Batch 2
 
@@ -42,13 +42,15 @@ The care-question shelf is published as well: kidney disease, Cushing’s diseas
 
 The color, care, and paperwork shelf is published as well: panosteitis, home-cooked diets, taurine and pulses, the AKC color wording, white markings, color and temperament, cream versus field, professional grooming, the age bands this site uses, mental work, rest days, weight notes, rehoming, rescue puppies, limited registration, evacuation, road-trip packing, and what a parent club does.
 
+The cost, season, and sport shelf is published as well: what to ask about allergy, cruciate, cancer, and dental bills, wellness plans versus insurance, saving for a senior dog, dark and red coats, winter exercise, foxtail season, spring and fall shedding, hotels, swimming lessons, agility and joints, marker training, Labradoodles, and how to read hemangiosarcoma research.
+
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
 
 ## Clusters
 
 ### Health conditions
 
-56 topics. 51 published.
+56 topics. 52 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -80,7 +82,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 | Vomiting and diarrhea: when it is urgent | `/library/vomiting-and-diarrhea` | Informational | P1 | Published |
 | Bloat vs heatstroke vs collapse | `/library/collapse-emergencies` | Informational | P1 | Published |
 | Spay and neuter timing | `/library/spay-and-neuter-timing` | Informational | P1 | Published |
-| Hemangiosarcoma research updates | `/library/hemangiosarcoma-research` | Informational | P2 | Planned |
+| Hemangiosarcoma research updates | `/library/hemangiosarcoma-research` | Informational | P2 | Published |
 | Lymphoma treatment questions to ask | `/library/lymphoma-questions-for-the-oncologist` | Informational | P2 | Published |
 | Skin lumps vs lipomas | `/library/lipomas` | Informational | P2 | Published |
 | Ear hematomas | `/library/ear-hematomas` | Informational | P2 | Published |
@@ -169,7 +171,7 @@ State-by-state rescue hubs are P2 and should wait until the directory can link t
 
 Published guides are gathered on the Training hub at `/training`. That page does not add article text.
 
-40 topics. 36 published.
+40 topics. 37 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -201,7 +203,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Golden Retrievers and children | `/library/goldens-and-children` | Informational | P1 | Published |
 | Living with a cat | `/library/goldens-and-cats` | Informational | P2 | Published |
 | Multi-dog households | `/library/multi-dog-households` | Informational | P2 | Published |
-| Marker training and clickers | `/library/marker-training` | Informational | P2 | Planned |
+| Marker training and clickers | `/library/marker-training` | Informational | P2 | Published |
 | Force-free training, what the words mean | `/library/force-free-training` | Informational | P2 | Published |
 | When to hire a trainer | `/library/when-to-hire-a-trainer` | Commercial | P2 | Published |
 | Adolescent regression | `/library/adolescent-regression` | Informational | P1 | Published |
@@ -279,7 +281,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Colors and types
 
-11 topics. 7 published.
+11 topics. 9 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -287,11 +289,11 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Field-bred and show-bred Goldens | `/library/field-and-show-golden-retrievers` | Informational | P1 | Published |
 | AKC Golden color standard, in plain language | `/library/akc-color-standard` | Informational | P2 | Published |
 | White markings and what the standard penalizes | `/library/white-markings` | Informational | P2 | Published |
-| Dark Goldens and setter red | `/library/dark-goldens` | Informational | P2 | Planned |
+| Dark Goldens and setter red | `/library/dark-goldens` | Informational | P2 | Published |
 | Canadian Golden Retrievers | `/library/canadian-golden-retrievers` | Informational | P1 | Published |
 | British versus American type | `/library/british-vs-american` | Informational | P1 | Published |
 | Coat color does not predict temperament | `/library/color-and-temperament` | Informational | P2 | Published |
-| Red Golden Retrievers | `/library/red-golden-retrievers` | Informational | P2 | Planned |
+| Red Golden Retrievers | `/library/red-golden-retrievers` | Informational | P2 | Published |
 | Gray muzzle and aging coat | `/library/gray-muzzle` | Informational | P3 | Planned |
 | Black spots and off-color hair | `/library/off-color-hair` | Informational | P3 | Planned |
 
@@ -339,7 +341,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Costs and insurance
 
-16 topics. 8 published.
+16 topics. 14 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -349,16 +351,16 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | First-year cost planner | `/tools/first-year-cost-planner` | Commercial | P1 | Published |
 | First-year veterinary line items to price locally | `/library/first-year-vet-costs` | Commercial | P1 | Published |
 | Emergency fund, how to think about it | `/library/emergency-fund` | Commercial | P1 | Published |
-| The cost of allergy care over years | `/library/cost-of-allergies` | Commercial | P2 | Planned |
-| The cost of a cruciate surgery conversation | `/library/cost-of-cruciate-surgery` | Commercial | P2 | Planned |
-| The cost of cancer care, questions not prices | `/library/cost-of-cancer-care` | Commercial | P2 | Planned |
-| Dental cleaning costs, how to ask | `/library/dental-cleaning-costs` | Commercial | P2 | Planned |
+| The cost of allergy care over years | `/library/cost-of-allergies` | Commercial | P2 | Published |
+| The cost of a cruciate surgery conversation | `/library/cost-of-cruciate-surgery` | Commercial | P2 | Published |
+| The cost of cancer care, questions not prices | `/library/cost-of-cancer-care` | Commercial | P2 | Published |
+| Dental cleaning costs, how to ask | `/library/dental-cleaning-costs` | Commercial | P2 | Published |
 | Training class costs | `/library/training-costs` | Commercial | P3 | Planned |
 | Grooming costs | `/library/grooming-costs` | Commercial | P3 | Planned |
 | Pet insurance waiting periods | `/library/insurance-waiting-periods` | Commercial | P1 | Published |
 | Pre-existing conditions | `/library/pre-existing-conditions` | Commercial | P1 | Published |
-| Wellness plans versus insurance | `/library/wellness-plans-vs-insurance` | Commercial | P2 | Planned |
-| Saving for a senior dog | `/library/senior-care-budget` | Commercial | P2 | Planned |
+| Wellness plans versus insurance | `/library/wellness-plans-vs-insurance` | Commercial | P2 | Published |
+| Saving for a senior dog | `/library/senior-care-budget` | Commercial | P2 | Published |
 
 ### Lifespan and life stages
 
@@ -379,7 +381,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Activities
 
-21 topics. 10 published.
+21 topics. 12 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -389,7 +391,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Upland hunting with a Golden | `/library/hunting` | Informational | P2 | Planned |
 | Obedience | `/library/obedience` | Informational | P2 | Planned |
 | Rally | `/library/rally` | Informational | P2 | Planned |
-| Agility, and joints | `/library/agility` | Informational | P2 | Planned |
+| Agility, and joints | `/library/agility` | Informational | P2 | Published |
 | Scent work | `/library/scent-work` | Informational | P2 | Planned |
 | Tracking | `/library/tracking` | Informational | P3 | Planned |
 | Therapy dog work | `/library/therapy-dogs` | Informational | P1 | Published |
@@ -402,12 +404,12 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Running with a Golden, and when not to | `/library/running` | Informational | P1 | Published |
 | Bike attachment risks | `/library/biking-with-a-dog` | Informational | P2 | Planned |
 | Fetch, shoulders, and repetition | `/library/repetitive-fetch` | Informational | P1 | Published |
-| Swimming lessons | `/library/swimming-lessons` | Informational | P2 | Planned |
+| Swimming lessons | `/library/swimming-lessons` | Informational | P2 | Published |
 | Life jackets | `/library/life-jackets` | Commercial | P2 | Published |
 
 ### Travel
 
-11 topics. 9 published.
+11 topics. 10 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -415,7 +417,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Car safety and crash-tested harnesses | `/library/car-harnesses` | Informational | P1 | Published |
 | Motion sickness | `/library/motion-sickness` | Informational | P2 | Published |
 | Flying with a large dog | `/library/flying` | Informational | P1 | Published |
-| Hotels that allow dogs, how to check | `/library/pet-friendly-hotels` | Informational | P2 | Planned |
+| Hotels that allow dogs, how to check | `/library/pet-friendly-hotels` | Informational | P2 | Published |
 | Road-trip packing list | `/library/road-trip-packing` | Informational | P2 | Published |
 | Crossing state lines with a dog | `/library/interstate-travel` | Informational | P2 | Published |
 | International travel, where the official rules live | `/library/international-pet-travel` | Informational | P2 | Planned |
@@ -425,7 +427,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Seasonal care
 
-14 topics. 10 published.
+14 topics. 14 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -433,20 +435,20 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Summer heat, beyond Florida | `/library/summer-heat` | Informational | P1 | Published |
 | Hot pavement | `/library/hot-pavement` | Informational | P1 | Published |
 | Winter paw care and salt | `/library/winter-paws` | Informational | P1 | Published |
-| Cold-weather exercise | `/library/winter-exercise` | Informational | P2 | Planned |
+| Cold-weather exercise | `/library/winter-exercise` | Informational | P2 | Published |
 | Holiday foods that are dangerous | `/library/holiday-foods` | Informational | P1 | Published |
 | Fireworks and the Fourth of July | `/library/fireworks` | Informational | P1 | Published |
 | Tick season | `/library/tick-season` | Informational | P1 | Published |
-| Foxtail season | `/library/foxtail-season` | Informational | P2 | Planned |
-| Spring shedding | `/library/spring-shedding` | Informational | P2 | Planned |
-| Fall shedding | `/library/fall-shedding` | Informational | P2 | Planned |
+| Foxtail season | `/library/foxtail-season` | Informational | P2 | Published |
+| Spring shedding | `/library/spring-shedding` | Informational | P2 | Published |
+| Fall shedding | `/library/fall-shedding` | Informational | P2 | Published |
 | Algae and lakes | `/library/harmful-algae` | Informational | P1 | Published |
 | Ice melts and antifreeze | `/library/antifreeze-and-ice-melt` | Informational | P2 | Published |
 | Hurricane and wildfire evacuation with a dog | `/library/disaster-evacuation` | Informational | P2 | Published |
 
 ### Comparisons
 
-15 topics. 8 published.
+15 topics. 9 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -459,7 +461,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Golden Retriever vs Great Pyrenees | `/library/golden-vs-great-pyrenees` | Comparison | P3 | Planned |
 | Golden Retriever vs Australian Shepherd | `/library/golden-vs-australian-shepherd` | Comparison | P2 | Planned |
 | Golden Retriever vs Standard Poodle | `/library/golden-vs-standard-poodle` | Comparison | P1 | Published |
-| Golden Retriever vs Labradoodle | `/library/golden-vs-labradoodle` | Comparison | P2 | Planned |
+| Golden Retriever vs Labradoodle | `/library/golden-vs-labradoodle` | Comparison | P2 | Published |
 | Male vs female Golden Retrievers | `/library/male-vs-female` | Comparison | P1 | Published |
 | Puppy vs adult adoption | `/library/puppy-vs-adult` | Comparison | P1 | Published |
 | One Golden or two | `/library/one-or-two-goldens` | Comparison | P2 | Published |
