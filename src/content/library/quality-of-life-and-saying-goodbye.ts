@@ -7,7 +7,7 @@ export const qualityOfLifeAndSayingGoodbye: Article = {
   summary:
     "A gentle guide to the hardest season: talking with your vet about quality of life, noticing good days and bad days, planning ahead, and finding support in grief.",
   stage: "senior",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 4,
   sections: [
     {
@@ -60,6 +60,11 @@ export const qualityOfLifeAndSayingGoodbye: Article = {
   ],
   sources: [sources.avmaEuthanasia],
   links: [
+    {
+      href: "/library/hospice-care",
+      label: "Hospice care at home",
+      description: "Questions to ask a veterinarian when comfort, a crisis plan, and the manner of death need to be written down.",
+    },
     {
       href: "/registry#memory",
       label: "In Loving Memory",

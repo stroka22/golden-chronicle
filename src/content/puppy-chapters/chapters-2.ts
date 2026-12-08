@@ -9,7 +9,7 @@ export const vetVisitsAndVaccines: PuppyChapter = {
     "What to bring to the first visits, how a general puppy vaccine series is structured, and why your own veterinarian sets the schedule.",
   published: "2026-12-06",
   updated: "2026-12-06",
-  library: ["common-health-issues", "pet-insurance-basics"],
+  library: ["common-health-issues", "pet-insurance-basics", "core-vaccines", "socialization-and-vaccines"],
   sources: [s.aahaVaccines, s.aahaCore, s.avmaPetOwners],
   sections: [
     {

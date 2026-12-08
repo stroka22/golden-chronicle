@@ -4,7 +4,10 @@ import { allergiesAndItchySkin } from "@/content/site-library/allergies-and-itch
 import { biteInhibition } from "@/content/site-library/bite-inhibition";
 import { bloatAndGdv } from "@/content/site-library/bloat-and-gdv";
 import { choosingABreederOrRescue } from "@/content/site-library/choosing-a-breeder-or-rescue";
+import { choosingAVeterinarian } from "@/content/site-library/choosing-a-veterinarian";
+import { cognitiveDysfunction } from "@/content/site-library/cognitive-dysfunction";
 import { commonHealthIssues } from "@/content/site-library/common-health-issues";
+import { coreVaccines } from "@/content/site-library/core-vaccines";
 import { costOfOwning } from "@/content/site-library/cost-of-owning";
 import { dentalCare } from "@/content/site-library/dental-care";
 import { dockDiving } from "@/content/site-library/dock-diving";
@@ -26,6 +29,7 @@ import { heatSafetyInFlorida } from "@/content/site-library/heat-safety-in-flori
 import { hemangiosarcoma } from "@/content/site-library/hemangiosarcoma";
 import { hipDysplasia } from "@/content/site-library/hip-dysplasia";
 import { holidayFoods } from "@/content/site-library/holiday-foods";
+import { hospiceCare } from "@/content/site-library/hospice-care";
 import { hotPavement } from "@/content/site-library/hot-pavement";
 import { houseTrainingAnAdult } from "@/content/site-library/house-training-an-adult";
 import { huntTests } from "@/content/site-library/hunt-tests";
@@ -36,8 +40,14 @@ import { leashGreetings } from "@/content/site-library/leash-greetings";
 import { looseLeashWalking } from "@/content/site-library/loose-leash-walking";
 import { lifespan } from "@/content/site-library/lifespan";
 import { lymphoma } from "@/content/site-library/lymphoma";
+import { painSigns } from "@/content/site-library/pain-signs";
 import { pennhipAndOfa } from "@/content/site-library/pennhip-and-ofa";
 import { petInsuranceBasics } from "@/content/site-library/pet-insurance-basics";
+import { puppyDiarrhea } from "@/content/site-library/puppy-diarrhea";
+import { puppyMonths3To4 } from "@/content/site-library/puppy-months-3-to-4";
+import { puppyMonths4To6 } from "@/content/site-library/puppy-months-4-to-6";
+import { puppyProofing } from "@/content/site-library/puppy-proofing";
+import { puppyWeeks8To10 } from "@/content/site-library/puppy-weeks-8-to-10";
 import { recall } from "@/content/site-library/recall";
 import { repetitiveFetch } from "@/content/site-library/repetitive-fetch";
 import { resourceGuarding } from "@/content/site-library/resource-guarding";
@@ -45,6 +55,7 @@ import { running } from "@/content/site-library/running";
 import { seniorGoldenCare } from "@/content/site-library/senior-golden-care";
 import { seniorTraining } from "@/content/site-library/senior-training";
 import { separationAnxiety } from "@/content/site-library/separation-anxiety";
+import { socializationAndVaccines } from "@/content/site-library/socialization-and-vaccines";
 import { subvalvularAorticStenosis } from "@/content/site-library/subvalvular-aortic-stenosis";
 import { summerHeat } from "@/content/site-library/summer-heat";
 import { swimmingSafety } from "@/content/site-library/swimming-safety";
@@ -52,6 +63,7 @@ import { therapyDogs } from "@/content/site-library/therapy-dogs";
 import { tickSeason } from "@/content/site-library/tick-season";
 import { trainingBasics } from "@/content/site-library/training-basics";
 import { traveling } from "@/content/site-library/traveling";
+import { whenIsAGoldenASenior } from "@/content/site-library/when-is-a-golden-a-senior";
 import { winterPaws } from "@/content/site-library/winter-paws";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
@@ -84,6 +96,14 @@ export const libraryArticles: LibraryArticle[] = [
   earInfections,
   allergiesAndItchySkin,
   bloatAndGdv,
+  puppyWeeks8To10,
+  puppyMonths3To4,
+  puppyMonths4To6,
+  socializationAndVaccines,
+  puppyProofing,
+  choosingAVeterinarian,
+  coreVaccines,
+  puppyDiarrhea,
   trainingBasics,
   separationAnxiety,
   aloneTime,
@@ -107,6 +127,10 @@ export const libraryArticles: LibraryArticle[] = [
   swimmingSafety,
   dockDiving,
   traveling,
+  whenIsAGoldenASenior,
+  cognitiveDysfunction,
+  painSigns,
+  hospiceCare,
   seniorGoldenCare,
   lifespan,
   endOfLifeAndMemorials,

@@ -62,5 +62,10 @@ export const puppySocialization: Article = {
       label: "Golden Retrievers and children",
       description: "Friendliness is the breed’s aim. Supervision, and a dog who can walk away, are what keep children safe.",
     },
+    {
+      href: "/library/socialization-and-vaccines",
+      label: "Socialization during the vaccine series",
+      description: "Why behavior specialists want puppies out in the world before the last shot, and which places to skip.",
+    },
   ],
 };
