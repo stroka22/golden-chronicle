@@ -180,7 +180,7 @@ export function llmsText() {
     linkLine(
       "Golden Knowledge Library",
       "/library",
-      "Topic guides: choosing a dog, coat, feeding, exercise, activities, seasonal care, dental care, health conditions, training, heat, swimming, senior care, goodbye, and pet insurance basics.",
+      "Topic guides: choosing a dog, coat, feeding, exercise, activities, seasonal care, puppy stages, senior care, dental care, health conditions, training, heat, swimming, goodbye, and pet insurance basics.",
     ),
     ...libraryArticles.map((article) => linkLine(article.title, libraryPath(article.slug), article.description)),
     "",

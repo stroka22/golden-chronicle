@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 106 are published. 308 are planned.
+This map holds **414** topics across 18 clusters. 118 are published. 296 are planned.
 
 ## Batch 2
 
@@ -20,10 +20,10 @@ The training and behavior set of Batch 2 is published: separation anxiety, recal
 
 The activities and seasonal-care sets of Batch 2 are published. Activities: dock diving, hunt tests, therapy work, running, and repetitive fetch. Seasonal care: summer heat beyond Florida, hot pavement, winter paws, holiday foods, fireworks, tick season, and lake algae.
 
-The rest of Batch 2 is still the next P1 gaps that are not yet articles:
+The puppy-detail and senior-detail P1 articles are published. Puppy detail includes the first weeks at home, months 3 to 4, months 4 to 6, socialization during vaccines, puppy-proofing, choosing a veterinarian, core vaccines, and diarrhea in the first week. Senior detail includes when a Golden becomes a senior, cognitive dysfunction, pain signs, and hospice questions.
 
-- Puppy detail that the existing chapters do not isolate: the vaccine-and-socialization window, months 3 to 6, and puppy diarrhea in the first week.
-- Senior detail: cognitive dysfunction, missed pain signs, and hospice questions to ask a vet.
+The rest of Batch 2 is still the next P1 gap that is not yet an article:
+
 - Grooming mechanics: shedding season, how often to bathe, and why shaving a double coat is not routine care.
 
 State-by-state rescue hubs are P2 and should wait until the directory can link to real GRCA CARE organizations. Do not publish a state page that invents a rescue list.
@@ -200,7 +200,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Puppy stages
 
-31 topics. 13 published.
+31 topics. 21 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -217,28 +217,28 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Questions to ask, and red flags | `/puppies/questions-and-red-flags` | Informational | P1 | Published |
 | Exercise while growing | `/knowledge/exercise-while-growing` | Informational | P1 | Published |
 | Golden name finder | `/tools/golden-name-finder` | Informational | P3 | Published |
-| Week 8 to 10 at home | `/library/puppy-weeks-8-to-10` | Informational | P1 | Planned |
-| Months 3 to 4 | `/library/puppy-months-3-to-4` | Informational | P1 | Planned |
-| Months 4 to 6 | `/library/puppy-months-4-to-6` | Informational | P1 | Planned |
-| The vaccination window and socialization | `/library/socialization-and-vaccines` | Informational | P1 | Planned |
+| Week 8 to 10 at home | `/library/puppy-weeks-8-to-10` | Informational | P1 | Published |
+| Months 3 to 4 | `/library/puppy-months-3-to-4` | Informational | P1 | Published |
+| Months 4 to 6 | `/library/puppy-months-4-to-6` | Informational | P1 | Published |
+| The vaccination window and socialization | `/library/socialization-and-vaccines` | Informational | P1 | Published |
 | Puppy classes | `/library/puppy-classes` | Commercial | P2 | Planned |
 | Puppy biting in the evening | `/library/puppy-witching-hour` | Informational | P2 | Planned |
 | Sleep, enforced naps, and overtired puppies | `/library/puppy-naps` | Informational | P2 | Planned |
-| Puppy-proofing a house | `/library/puppy-proofing` | Informational | P1 | Planned |
-| Choosing a veterinarian | `/library/choosing-a-veterinarian` | Informational | P1 | Planned |
-| First vaccines, what AAHA calls core | `/library/core-vaccines` | Informational | P1 | Planned |
+| Puppy-proofing a house | `/library/puppy-proofing` | Informational | P1 | Published |
+| Choosing a veterinarian | `/library/choosing-a-veterinarian` | Informational | P1 | Published |
+| First vaccines, what AAHA calls core | `/library/core-vaccines` | Informational | P1 | Published |
 | Leptospirosis, Lyme, and other non-core vaccines | `/library/non-core-vaccines` | Informational | P2 | Planned |
 | Microchips | `/library/microchips` | Informational | P2 | Planned |
 | Puppy growth plates and stairs | `/library/stairs-and-growth-plates` | Informational | P2 | Planned |
 | When a Golden puppy can swim | `/library/when-puppies-can-swim` | Informational | P2 | Planned |
 | Littermate syndrome, what is known | `/library/two-puppies-at-once` | Informational | P2 | Planned |
 | Bringing a puppy home to resident dogs | `/library/puppy-and-resident-dog` | Informational | P2 | Planned |
-| Puppy diarrhea in the first week | `/library/puppy-diarrhea` | Informational | P1 | Planned |
+| Puppy diarrhea in the first week | `/library/puppy-diarrhea` | Informational | P1 | Published |
 | Dewclaws | `/library/dewclaws` | Informational | P3 | Planned |
 
 ### Senior care and end of life
 
-18 topics. 6 published.
+18 topics. 10 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -248,14 +248,14 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | End-of-life planning and memorials | `/library/end-of-life-and-memorials` | Informational | P1 | Published |
 | Golden Retriever lifespan | `/library/golden-retriever-lifespan` | Informational | P1 | Published |
 | Golden age calculator | `/tools/golden-age-calculator` | Informational | P2 | Published |
-| When a Golden becomes a senior | `/library/when-is-a-golden-a-senior` | Informational | P1 | Planned |
-| Canine cognitive dysfunction | `/library/cognitive-dysfunction` | Informational | P1 | Planned |
+| When a Golden becomes a senior | `/library/when-is-a-golden-a-senior` | Informational | P1 | Published |
+| Canine cognitive dysfunction | `/library/cognitive-dysfunction` | Informational | P1 | Published |
 | Helping a senior into the car | `/library/senior-car-and-stairs` | Informational | P2 | Planned |
-| Pain signs owners miss | `/library/pain-signs` | Informational | P1 | Planned |
+| Pain signs owners miss | `/library/pain-signs` | Informational | P1 | Published |
 | Senior bloodwork, questions to ask | `/library/senior-bloodwork` | Informational | P2 | Planned |
 | Incontinence in older Goldens | `/library/senior-incontinence` | Informational | P2 | Planned |
 | Blindness and hearing loss | `/library/senior-senses` | Informational | P2 | Planned |
-| Hospice care at home | `/library/hospice-care` | Informational | P1 | Planned |
+| Hospice care at home | `/library/hospice-care` | Informational | P1 | Published |
 | Quality-of-life scales, how to use one with your vet | `/library/quality-of-life-scales` | Informational | P2 | Planned |
 | After the euthanasia appointment | `/library/after-euthanasia` | Informational | P2 | Planned |
 | Children and the death of a dog | `/library/children-and-grief` | Informational | P2 | Planned |

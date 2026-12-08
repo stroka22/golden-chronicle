@@ -19,6 +19,11 @@ export const seniorGoldenCare: LibraryArticle = {
         "There is no birthday on which a Golden Retriever becomes old. Many families start to use the word somewhere around seven or eight, when the dog is a little slower to rise or the muzzle has lightened. Large dogs often age on a shorter clock than small dogs, and individual Goldens vary widely. A dog who still wants a long hike at nine and a dog who is stiff at seven can both be normal. Your veterinarian’s exam is a better label than the cake.",
         "The useful habit is comparison. What did this dog do last spring? How did they get into the car? How long did a walk last before they asked to turn around? Write a few lines a few times a year. Memory flattens change, and a slow change is the kind families miss until a visitor says the dog looks different. Senior care is mostly the same good care you already know, done more attentively: weight, teeth, pain, and a person who notices.",
       ],
+      links: [
+        { href: "/library/when-is-a-golden-a-senior", label: "When a Golden becomes a senior" },
+        { href: "/library/pain-signs", label: "Pain signs owners miss" },
+        { href: "/library/cognitive-dysfunction", label: "Canine cognitive dysfunction" },
+      ],
     },
     {
       heading: "Mobility and pain you might not call pain",

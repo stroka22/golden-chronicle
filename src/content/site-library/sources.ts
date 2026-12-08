@@ -559,4 +559,74 @@ export const librarySources = {
     publisher: aaha,
     url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/behavior-management/2015_aaha_canine_and_feline_behavior_management_guidelines_final.pdf",
   },
+  avsabPuppySocialization: {
+    title: "Position Statement on Puppy Socialization",
+    publisher: "American Veterinary Society of Animal Behavior",
+    url: "https://www.avsab.org/wp-content/uploads/2024/12/Puppy-Socialization-Position-Statement-FINAL.pdf",
+  },
+  aahaLifeStage: {
+    title: "Canine Life Stage Definitions (2019 AAHA Canine Life Stage Guidelines)",
+    publisher: aaha,
+    url: "https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/",
+  },
+  aahaSeniorDefined: {
+    title: "Defining the Senior Patient",
+    publisher: aaha,
+    url: "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/defining-the-senior-patient/",
+  },
+  aahaCcd: {
+    title: "Managing Cognitive Dysfunction and Behavioral Anxiety",
+    publisher: aaha,
+    url: "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/managing-cognitive-dysfunction-and-behavioral-anxiety/",
+  },
+  aahaCcdGuidelines2026: {
+    title: "First ever guidelines published for diagnosis and monitoring of canine cognitive dysfunction",
+    publisher: aaha,
+    url: "https://www.aaha.org/trends-magazine/publications/first-ever-guidelines-published-for-diagnosis-and-monitoring-of-canine-cognitive-dysfunction/",
+  },
+  aahaHospice: {
+    title: "Palliative Care or Hospice?",
+    publisher: aaha,
+    url: "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/palliative-care-or-hospice/",
+  },
+  aahaPainOwners: {
+    title: "Pain Management for Pets",
+    publisher: aaha,
+    url: "https://www.aaha.org/resources/pain-management-for-pets/",
+  },
+  aahaPainGuidelines: {
+    title: "2022 AAHA Pain Management Guidelines for Dogs and Cats",
+    publisher: aaha,
+    url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2022-pain-management/resources/2022-aaha-pain-management-guidelines-for-dog-and-cats_updated_060622.pdf",
+  },
+  aahaEmergency: {
+    title: "Help! Is This a Pet Emergency?",
+    publisher: aaha,
+    url: "https://www.aaha.org/resources/help-is-this-a-pet-emergency/",
+  },
+  avmaParvo: {
+    title: "Canine Parvovirus (client brochure)",
+    publisher: avma,
+    url: "https://ebusiness.avma.org/files/productdownloads/MCM-ClientBrochures-20-CanineParvovirus.pdf",
+  },
+  cornellParvo: {
+    title: "Parvovirus: Transmission to treatment",
+    publisher: "Cornell University College of Veterinary Medicine",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/parvovirus-transmission-treatment",
+  },
+  akcTeething: {
+    title: "Puppy Teething and Nipping: What to Expect",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/puppy-information/puppy-teething-and-nipping/",
+  },
+  aahaPetProof: {
+    title: "Essential Tips for Pet-Proofing Your Home",
+    publisher: aaha,
+    url: "https://www.aaha.org/resources/essential-tips-for-pet-proofing-your-home/",
+  },
+  aahaAccreditation: {
+    title: "Why AAHA Accreditation Matters",
+    publisher: aaha,
+    url: "https://www.aaha.org/for-pet-parents/why-accreditation-matters/",
+  },
 } as const satisfies Record<string, Source>;
