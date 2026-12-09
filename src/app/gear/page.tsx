@@ -42,7 +42,7 @@ export default function GearPage() {
                 className="flex h-full flex-col rounded-2xl border border-[#1B3B2B] bg-[#1B3B2B] p-5 text-[#FCF7EE] no-underline"
               >
                 <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#F0C977] uppercase">
-                  <HollySprig className="h-6 w-8" /> Holiday 2026
+                  <HollySprig onDark className="h-6 w-8" /> Holiday 2026
                 </span>
                 <span className="mt-2 font-serif text-2xl">{CHRISTMAS_GIFTS_TITLE}</span>
                 <span className="mt-2 text-sm leading-6 text-[#f1e9d8]">Gifts by stocking: cozy beds, puzzles, fetch toys, grooming, puppy and senior picks.</span>

@@ -100,7 +100,7 @@ export default function AmazonPicksPage() {
         href={CHRISTMAS_GIFTS_PATH}
         className="relative mt-5 flex items-center gap-4 overflow-hidden rounded-2xl bg-[#1B3B2B] px-5 py-4 text-[#FCF7EE] no-underline sm:mt-6 sm:px-8"
       >
-        <HollySprig className="h-10 w-14 shrink-0" />
+        <HollySprig onDark className="h-10 w-14 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block text-xs font-semibold tracking-[0.22em] text-[#F0C977] uppercase">Holiday 2026</span>
           <span className="mt-1 block font-serif text-lg leading-snug sm:text-xl">{CHRISTMAS_GIFTS_TITLE}</span>

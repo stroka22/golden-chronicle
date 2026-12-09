@@ -57,15 +57,15 @@ export function PineBough({ className = "" }: { className?: string }) {
 }
 
 /** Two holly leaves and three berries. */
-export function HollySprig({ className = "" }: { className?: string }) {
+export function HollySprig({ className = "", onDark = false }: { className?: string; onDark?: boolean }) {
   const leaf = "M0 0 C8 -14 22 -14 30 -4 C36 -10 44 -10 52 0 C44 10 36 10 30 4 C22 14 8 14 0 0 Z";
   return (
     <svg viewBox="0 0 80 56" className={className} aria-hidden="true" focusable="false">
       <g transform="translate(40 30) rotate(-28)">
-        <path d={leaf} fill={PINE} stroke="#3C6B52" strokeWidth="1.2" />
+        <path d={leaf} fill={onDark ? "#4E8A66" : PINE} stroke={onDark ? GOLD_SOFT : "#3C6B52"} strokeWidth="1.2" />
       </g>
       <g transform="translate(40 30) rotate(-152)">
-        <path d={leaf} fill={PINE_LIGHT} stroke="#3C6B52" strokeWidth="1.2" />
+        <path d={leaf} fill={onDark ? "#3C7A57" : PINE_LIGHT} stroke={onDark ? GOLD_SOFT : "#3C6B52"} strokeWidth="1.2" />
       </g>
       <circle cx="38" cy="32" r="7" fill={HOLLY} />
       <circle cx="49" cy="36" r="6.5" fill="#9A2C3A" />
@@ -101,30 +101,34 @@ export function Ornament({ className = "", fill = HOLLY }: { className?: string;
   );
 }
 
-/** A soft field of snow and twinkling stars. Fixed positions, so the page is stable and server-rendered. */
+/**
+ * A soft field of snow and a few twinkling stars. Tiled at a fixed size so the
+ * flakes stay small on any banner shape.
+ */
 export function Snowfall({ className = "" }: { className?: string }) {
   const flakes = [
-    [30, 28, 2], [88, 70, 1.6], [150, 20, 2.2], [210, 90, 1.4], [270, 40, 2], [330, 110, 1.8], [390, 30, 1.5],
-    [450, 80, 2.2], [510, 22, 1.6], [570, 100, 2], [630, 50, 1.4], [690, 18, 2], [750, 86, 1.8], [810, 36, 1.5],
-    [60, 120, 1.5], [180, 150, 2], [300, 160, 1.4], [420, 140, 2], [540, 170, 1.6], [660, 150, 1.8], [780, 160, 1.4],
+    [18, 22, 1.6], [74, 64, 1.1], [126, 12, 1.8], [170, 96, 1.2], [44, 120, 1.3], [104, 148, 1.7], [162, 168, 1.1],
+    [20, 176, 1.4], [138, 52, 1.0],
   ] as const;
-  const stars = [[120, 56, 7], [360, 66, 6], [600, 30, 8], [720, 120, 6]] as const;
   return (
-    <svg
-      viewBox="0 0 840 200"
-      preserveAspectRatio="xMidYMid slice"
-      className={className}
-      aria-hidden="true"
-      focusable="false"
-    >
-      {flakes.map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill={SNOW} opacity={0.55 + (i % 3) * 0.12} />
-      ))}
-      {stars.map(([x, y, r], i) => (
-        <g key={i} className="gc-twinkle" style={{ animationDelay: `${i * 0.9}s` }}>
-          <Star x={x} y={y} r={r} fill={GOLD_SOFT} />
-        </g>
-      ))}
+    <svg className={className} width="100%" height="100%" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="gc-snow" width="190" height="190" patternUnits="userSpaceOnUse">
+          {flakes.map(([x, y, r], i) => (
+            <circle key={i} cx={x} cy={y} r={r} fill={SNOW} opacity={0.3 + (i % 3) * 0.12} />
+          ))}
+        </pattern>
+        <pattern id="gc-stars" width="260" height="230" patternUnits="userSpaceOnUse">
+          <g className="gc-twinkle">
+            <Star x={60} y={40} r={6} fill={GOLD_SOFT} />
+          </g>
+          <g className="gc-twinkle" style={{ animationDelay: "1.6s" }}>
+            <Star x={196} y={150} r={5} fill={GOLD_SOFT} />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#gc-snow)" />
+      <rect width="100%" height="100%" fill="url(#gc-stars)" opacity="0.6" />
     </svg>
   );
 }
