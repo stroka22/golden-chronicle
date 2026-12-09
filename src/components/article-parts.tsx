@@ -74,7 +74,13 @@ export function ReviewedLine({ reviewed, minutes }: { reviewed: string; minutes:
   );
 }
 
-export function EntryBody({ sections }: { sections: Section[] }) {
+export function EntryBody({
+  sections,
+  afterSection,
+}: {
+  sections: Section[];
+  afterSection?: Readonly<Record<string, ReactNode>>;
+}) {
   return (
     <div className="mt-10 space-y-10">
       {sections.map((section) => (
@@ -102,6 +108,7 @@ export function EntryBody({ sections }: { sections: Section[] }) {
               </Link>
             </p>
           ))}
+          {afterSection?.[section.heading]}
         </section>
       ))}
     </div>

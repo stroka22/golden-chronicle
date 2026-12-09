@@ -1,12 +1,14 @@
+import { AmazonShopBox } from "@/components/amazon-shop";
 import { ComingSoon } from "@/components/coming-soon";
 import { EbaySearches } from "@/components/ebay-searches";
+import { amazonFootSearches } from "@/content/amazon-searches";
 import { memoryEbaySearches } from "@/content/ebay-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Memory Book Press",
   description:
-    "Compose a free digital keepsake from a Chronicle. A hardcover edition is still ahead. The page also links to eBay searches for frames, albums, and keepsakes.",
+    "Compose a free digital keepsake from a Chronicle. A hardcover edition is still ahead. The page also links to eBay and Amazon searches for frames, albums, and keepsakes.",
   path: "/memory-book",
 });
 
@@ -18,12 +20,15 @@ export default function MemoryBookPage() {
       note="The hardcover edition is still being set. Nothing is charged for the digital book."
       secondaryLink={{ href: "/dashboard", label: "Compose a digital keepsake" }}
       below={
-        <EbaySearches
-          headingId="keepsakes-heading"
-          heading="Frames, albums, and keepsakes"
-          intro="Memory Book Press cannot print a Chronicle yet. If you want a frame, an album, or a small keepsake in the meantime, these open eBay searches. Take your time. A purchase is not part of saying goodbye."
-          searches={memoryEbaySearches}
-        />
+        <>
+          <EbaySearches
+            headingId="keepsakes-heading"
+            heading="Frames, albums, and keepsakes"
+            intro="Memory Book Press cannot print a Chronicle yet. If you want a frame, an album, or a small keepsake in the meantime, these open eBay searches. Take your time. A purchase is not part of saying goodbye."
+            searches={memoryEbaySearches}
+          />
+          <AmazonShopBox searches={amazonFootSearches("/memory-book")} showPicksLink headingLevel={2} />
+        </>
       }
     />
   );

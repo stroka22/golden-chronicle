@@ -69,6 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/games/fetch", copyTouch),
     entry("/directory", copyTouch),
     entry("/gear", copyTouch),
+    entry("/gear/amazon-picks", copyTouch),
     entry("/events", copyTouch),
     entry("/editorial-standards", copyTouch),
     entry("/about", copyTouch),
