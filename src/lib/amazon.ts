@@ -15,7 +15,11 @@ export const AMAZON_ASSOCIATE_DISCLOSURE = "As an Amazon Associate I earn from q
 
 export const AMAZON_PICKS_PATH = "/gear/amazon-picks";
 
-export const AMAZON_PICKS_TITLE = "Best Amazon Picks for Golden Retrievers";
+export const AMAZON_PICKS_TITLE = "Best-Selling Amazon Products for Golden Retrievers";
+
+export const CHRISTMAS_GIFTS_PATH = "/gear/christmas-gifts";
+
+export const CHRISTMAS_GIFTS_TITLE = "Best Christmas Presents for Golden Retrievers";
 
 /** Re-exported so Amazon anchors match the eBay ones. */
 export const AMAZON_AFFILIATE_REL = AFFILIATE_REL;

@@ -70,6 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/directory", copyTouch),
     entry("/gear", copyTouch),
     entry("/gear/amazon-picks", copyTouch),
+    entry("/gear/christmas-gifts", copyTouch),
     entry("/events", copyTouch),
     entry("/editorial-standards", copyTouch),
     entry("/about", copyTouch),

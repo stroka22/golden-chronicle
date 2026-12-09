@@ -4,7 +4,8 @@ import { ComingSoon } from "@/components/coming-soon";
 import { EbaySearches } from "@/components/ebay-searches";
 import { amazonFootSearches } from "@/content/amazon-searches";
 import { gearEbaySearches } from "@/content/ebay-searches";
-import { AMAZON_PICKS_PATH } from "@/lib/amazon";
+import { HollySprig } from "@/components/christmas-art";
+import { AMAZON_PICKS_PATH, AMAZON_PICKS_TITLE, CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -17,12 +18,37 @@ export const metadata = pageMetadata({
 export default function GearPage() {
   return (
     <ComingSoon
-      kicker="Coming soon"
+      kicker="Golden Gear"
       title="Golden Gear"
-      lede="Golden Gear will be a short, honest list of products we actually use, from brushes to beds, each with a plain note on why it earned its place. That list is not written yet. The searches below are a way to look for used and hard-to-find gear. A search is not an endorsement, and a commission will never decide what makes the list."
+      lede="Start with the best-selling Amazon products for Golden Retrievers, checked for size and safety, or the Christmas gift list below. A separate, shorter list of products we use ourselves is still being written. The searches further down look for used and hard-to-find gear. A search is not an endorsement, and a commission will never decide what makes a list."
+      note="Every product page shows no prices, and a rating is only the figure from the day we checked."
       secondaryLink={{ href: "/library", label: "Browse the Library" }}
       below={
         <>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            <li>
+              <Link
+                href={AMAZON_PICKS_PATH}
+                className="flex h-full flex-col rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5 text-inherit no-underline hover:border-[var(--gc-gold)]"
+              >
+                <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">Checked list</span>
+                <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">{AMAZON_PICKS_TITLE}</span>
+                <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">67 products in 12 categories, with the size for a Golden and a safety note where needed.</span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href={CHRISTMAS_GIFTS_PATH}
+                className="flex h-full flex-col rounded-2xl border border-[#1B3B2B] bg-[#1B3B2B] p-5 text-[#FCF7EE] no-underline"
+              >
+                <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#F0C977] uppercase">
+                  <HollySprig className="h-6 w-8" /> Holiday 2026
+                </span>
+                <span className="mt-2 font-serif text-2xl">{CHRISTMAS_GIFTS_TITLE}</span>
+                <span className="mt-2 text-sm leading-6 text-[#f1e9d8]">Gifts by stocking: cozy beds, puzzles, fetch toys, grooming, puppy and senior picks.</span>
+              </Link>
+            </li>
+          </ul>
           <EbaySearches
             headingId="used-gear-heading"
             heading="Used and hard-to-find gear"
@@ -46,7 +72,7 @@ export default function GearPage() {
           href={AMAZON_PICKS_PATH}
           className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
         >
-          Best Amazon picks
+          {AMAZON_PICKS_TITLE}
         </Link>
         .
       </p>

@@ -76,7 +76,7 @@ export function AmazonShopBox({
       {showPicksLink ? (
         <p className="border-t border-[var(--gc-line)] pt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
           <Link href={AMAZON_PICKS_PATH} className={textLinkClass}>
-            Best Amazon picks for Golden Retrievers
+            Best-selling Amazon products for Golden Retrievers
           </Link>{" "}
           is the checked list, with the size for a Golden and any safety note.
         </p>

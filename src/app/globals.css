@@ -168,3 +168,20 @@ h4 {
   line-height: 1.8;
   white-space: pre-wrap;
 }
+
+/* Christmas gift page: a slow twinkle that stays still for readers who ask for less motion. */
+@keyframes gc-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.gc-twinkle {
+  animation: gc-twinkle 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-twinkle {
+    animation: none;
+    opacity: 0.8;
+  }
+}

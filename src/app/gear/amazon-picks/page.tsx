@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { AmazonPicksNav } from "@/components/amazon-picks-nav";
 import { Breadcrumbs } from "@/components/article-parts";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { JsonLd } from "@/components/json-ld";
+import { HollySprig, PineBough } from "@/components/christmas-art";
 import { buttonClass, kickerClass } from "@/components/ui";
 import {
   amazonPickCategories,
@@ -14,6 +16,8 @@ import {
   AMAZON_AFFILIATE_REL,
   AMAZON_PICKS_PATH,
   AMAZON_PICKS_TITLE,
+  CHRISTMAS_GIFTS_PATH,
+  CHRISTMAS_GIFTS_TITLE,
   amazonPicksItemList,
   amazonProductUrl,
 } from "@/lib/amazon";
@@ -22,7 +26,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: AMAZON_PICKS_TITLE,
   description:
-    "67 Amazon products checked for a Golden Retriever on December 8, 2026. Sizes, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
+    "The best-selling Amazon products for Golden Retrievers: 67 products checked on December 8, 2026. Sizes, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
   path: AMAZON_PICKS_PATH,
 });
 
@@ -69,7 +73,7 @@ export default function AmazonPicksPage() {
         currentPath={AMAZON_PICKS_PATH}
         items={[
           { label: "Golden Gear", href: "/gear" },
-          { label: "Best Amazon picks" },
+          { label: "Best-selling Amazon products" },
         ]}
       />
       <header className="mt-3 sm:mt-6">
@@ -84,13 +88,27 @@ export default function AmazonPicksPage() {
             that fits a Golden, why it suits the breed, and a note when one is needed.
           </p>
           <p>
-            These are Amazon best sellers in each category, checked on{" "}
+            These are the best-selling Amazon products for Golden Retrievers in each category, checked on{" "}
             <time dateTime={amazonPicksLastChecked}>Dec 8, 2026</time>, with products vets warn against for Goldens left
             out. Prices are not shown. A rating is the figure Amazon showed that day, not a live score.
           </p>
           <AmazonDisclosure />
         </div>
       </header>
+
+      <Link
+        href={CHRISTMAS_GIFTS_PATH}
+        className="relative mt-5 flex items-center gap-4 overflow-hidden rounded-2xl bg-[#1B3B2B] px-5 py-4 text-[#FCF7EE] no-underline sm:mt-6 sm:px-8"
+      >
+        <HollySprig className="h-10 w-14 shrink-0" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-semibold tracking-[0.22em] text-[#F0C977] uppercase">Holiday 2026</span>
+          <span className="mt-1 block font-serif text-lg leading-snug sm:text-xl">{CHRISTMAS_GIFTS_TITLE}</span>
+          <span className="mt-1 block text-sm leading-6 text-[#f1e9d8]">Gift ideas by stocking, from puzzles to cozy beds.</span>
+        </span>
+        <span className="hidden shrink-0 rounded-full bg-[#D9A441] px-5 py-3 text-sm font-semibold text-[#1B3B2B] sm:inline-flex">See the gifts</span>
+        <PineBough className="pointer-events-none absolute -right-3 -bottom-3 h-12 w-24 -scale-x-100 opacity-50" />
+      </Link>
 
       <AmazonPicksNav categories={populated.map(({ id, title }) => ({ id, title }))} />
 
