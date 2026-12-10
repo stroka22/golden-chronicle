@@ -72,6 +72,14 @@ export default function LibraryPage() {
         <Link href="/puppy-guide" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
           Puppy Guide
         </Link>
+        . Shopping for the holidays? See the{" "}
+        <Link href="/gear/christmas-gifts" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          best Christmas gifts for Golden Retrievers
+        </Link>{" "}
+        or the{" "}
+        <Link href="/gear/amazon-picks" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          best Amazon products for Golden Retrievers
+        </Link>
         . How these articles are written is on the{" "}
         <Link href="/editorial-standards" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
           editorial standards

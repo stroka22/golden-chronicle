@@ -3,7 +3,7 @@ import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import type { AmazonSectionPlacement } from "@/components/amazon-shop";
-import { amazonPicks } from "@/data/amazon-picks";
+import { amazonPickCategories, amazonPicks, type AmazonPickCategoryId } from "@/data/amazon-picks";
 import { amazonOfferUrl, amazonProductUrl, type AmazonSearch } from "@/lib/amazon";
 
 /**
@@ -153,8 +153,15 @@ function search(id: string, keywords: string, label: string, note: string): Amaz
   return { id, keywords, label, note: product.note, asin: product.asin };
 }
 
-function block(section: string, searches: AmazonSearch[]): AmazonSectionPlacement {
-  return { section, searches };
+function block(section: string, searches: AmazonSearch[], categories?: readonly AmazonPickCategoryId[]): AmazonSectionPlacement {
+  return categories && categories.length > 0 ? { section, searches, categories } : { section, searches };
+}
+
+/** A row for one product on the checked list, looked up by ASIN. The ASIN is validated against `amazonPicks` below. */
+function checked(id: string, asin: string, label: string, note: string): AmazonSearch {
+  const pick = amazonPicks.find((item) => item.asin === asin);
+  if (!pick) throw new Error(`Amazon link ${id} uses an ASIN that is not on the checked list: ${asin}`);
+  return { id, keywords: pick.displayName.slice(0, 80), label, note, asin };
 }
 
 export type AmazonPageLinks = {
@@ -736,6 +743,176 @@ export const amazonPages: readonly AmazonPageLinks[] = [
       ]),
     ],
   },
+  {
+    path: libraryPath("choosing-a-brush"),
+    sections: [
+      block(
+        "Buy one brush you will use",
+        [
+          checked("brush-slicker", "B000YIWVA0", "Coastal Pet Safari slicker brush (Large)", "Checked product, self-cleaning slicker brush. We have not used it on a Golden."),
+          checked("brush-rake", "B07P2N8HQH", "Maxpower Planet undercoat rake (Large)", "Checked product. A rake reaches the undercoat a slicker alone skims over. Use it gently, on the body only."),
+          checked("brush-deshed", "B07MZDTG76", "FURminator deShedding tool (Large)", "Checked product. Use it on a dry, brushed coat, not over mats, and not every day."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("crate-size"),
+    sections: [
+      block(
+        "Buy for the adult, live with the puppy",
+        [
+          checked("crate-size-midwest", "B000QFT1RC", "MidWest iCrate (42 in)", "Checked product, a 42-inch double-door crate listed for about 71–90 lb. Measure your dog first."),
+          checked("crate-size-basics", "B09G4MP29H", "Amazon Basics crate with a divider (42 in)", "Checked product. The divider lets the space start small for a puppy. Measure your dog."),
+        ],
+        ["crates-gates"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("car-harnesses"),
+    sections: [
+      block(
+        "Fit, and the practice before the highway",
+        [
+          checked("car-sleepypod", "B08JQQF9YX", "Sleepypod Clickit Sport harness (Medium)", "Checked product, on the Center for Pet Safety certified-harness list; that site rates this size for 45–90 lb. Follow the maker’s fit guide and check the chest measurement before you order."),
+          checked("car-kurgo", "B0064ACNLO", "Kurgo Tru-Fit harness (Large)", "Checked product. The maker states it is crash tested. It is not on the Center for Pet Safety certified list."),
+        ],
+        ["travel", "harnesses-leashes"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("bones-and-chews"),
+    sections: [
+      block(
+        "Hard is the problem",
+        [
+          checked("chews-kong", "B0002DHNZA", "KONG Extreme (X-Large)", "Checked product, flexible rubber rather than a hard nylon bone or antler. Supervise, and replace it when chunks break off."),
+          checked("chews-hurley", "B004A7X21I", "West Paw Hurley bone (Large)", "Checked product, a flexible rubber bone that floats. Supervise, and retire it when damaged."),
+          checked("chews-goughnuts", "B0996YDBXX", "Goughnuts chew toy (Large)", "Checked product, firm rubber. Do the fingernail test, supervise, and follow the maker’s wear guidance."),
+        ],
+        ["chews"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("large-breed-puppy-food"),
+    sections: [
+      block(
+        "How the food is used",
+        [
+          checked("puppy-food-treats", "B000H0ZJIG", "Zuke’s Mini Naturals, peanut butter (16 oz)", "Checked product, a small soft training treat. Count treats in the day’s food. This is a treat, not a puppy food."),
+        ],
+        ["training", "food-puzzles"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("fall-shedding"),
+    sections: [
+      block(
+        "Brush before the winter mats",
+        [
+          checked("fall-rake", "B07P2N8HQH", "Maxpower Planet undercoat rake (Large)", "Checked product. Use it gently, on the body only."),
+          checked("fall-deshed", "B07MZDTG76", "FURminator deShedding tool (Large)", "Checked product. Use it on a dry, brushed coat, not over mats, and not every day."),
+          checked("fall-roller", "B00BAGTNAQ", "ChomChom roller", "Checked product, a reusable roller for pulling hair from fabric and carpet."),
+        ],
+        ["grooming", "cleanup"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("spring-shedding"),
+    sections: [
+      block(
+        "Daily, to the skin",
+        [
+          checked("spring-slicker", "B00ZGPI3OY", "Hertzko slicker brush", "Checked product. We have not used it on a Golden."),
+          checked("spring-rake", "B07P2N8HQH", "Maxpower Planet undercoat rake (Large)", "Checked product. Use it gently, on the body only."),
+          checked("spring-roller", "B00BAGTNAQ", "ChomChom roller", "Checked product, a reusable roller for pulling hair from fabric and carpet."),
+        ],
+        ["grooming", "cleanup"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("puppy-proofing"),
+    sections: [
+      block(
+        "Look at the room from puppy height",
+        [
+          checked("proof-regalo", "B001OC5UNA", "Regalo baby gate (36 in)", "Checked product, a 36-inch gate. For stairs, use a gate that is bolted to the wall."),
+          checked("proof-cumbor", "B0GG92XCQT", "Cumbor dog gate (36 in)", "Checked product, a tall wide gate for big doorways. For stairs, use a gate that is bolted to the wall."),
+        ],
+        ["crates-gates", "chews"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("supplements"),
+    sections: [
+      block(
+        "A veterinarian can add one. A forum should not.",
+        [
+          checked("supp-cosequin", "B003ULL1NQ", "Nutramax Cosequin (132 ct)", "Checked product, a joint supplement. Ask your vet before starting; it is a supplement, not a treatment."),
+          checked("supp-dasuquin", "B0081KTPQQ", "Nutramax Dasuquin (Large)", "Checked product, formulated for large dogs. Ask your vet before starting."),
+        ],
+        ["senior"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("nail-trims"),
+    sections: [
+      block(
+        "A little, then stop",
+        [
+          checked("nails-grinder", "B07W85ZPL1", "Casfuy nail grinder", "Checked product, a quiet 2-speed grinder for shortening nails gradually. Introduce it slowly, with treats."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("meal-size-and-bowls"),
+    sections: [
+      block(
+        "The size of the meal is part of the risk conversation",
+        [
+          checked("meal-slobowl", "B0787KPCPX", "Outward Hound Slo Bowl (Large)", "Checked product, a slow feeder that sits on the floor. It can help a dog who gulps. It is not a guarantee against bloat, and we have not tested it."),
+        ],
+        ["food-puzzles"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("feeding-by-life-stage"),
+    sections: [
+      block(
+        "Adult years: lean is the goal",
+        [
+          checked("stage-treats", "B000H0ZJIG", "Zuke’s Mini Naturals, peanut butter (16 oz)", "Checked product, a small soft training treat. Count treats in the day’s food."),
+          checked("stage-slobowl", "B0787KPCPX", "Outward Hound Slo Bowl (Large)", "Checked product, a slow feeder for a dog who gulps. It sits on the floor."),
+        ],
+        ["food-puzzles", "training"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("dental-chews-and-brushing"),
+    sections: [
+      block(
+        "What a chew is allowed to be",
+        [
+          checked("dental-kong", "B0002DHNZA", "KONG Extreme (X-Large)", "Checked product, flexible rubber rather than a hard nylon bone or antler. It is a chew, not a dental product. Brushing is the job. Supervise, and replace it when chunks break off."),
+          checked("dental-hurley", "B004A7X21I", "West Paw Hurley bone (Large)", "Checked product, a flexible rubber bone. It is a chew, not a dental product. Supervise, and retire it when damaged."),
+        ],
+        ["chews", "grooming"],
+      ),
+    ],
+  },
 ];
 
 export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {
@@ -801,6 +978,11 @@ for (const page of amazonPages) {
     }
     if (section.searches.length === 0) {
       throw new Error(`Empty Amazon box on ${page.path}`);
+    }
+    for (const categoryId of section.categories ?? []) {
+      if (!amazonPickCategories.some((category) => category.id === categoryId)) {
+        throw new Error(`Unknown Amazon category on ${page.path}: ${categoryId}`);
+      }
     }
     for (const item of section.searches) {
       if (ids.has(item.id)) throw new Error(`Duplicate Amazon search id: ${item.id}`);

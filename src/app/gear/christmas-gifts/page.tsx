@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { AmazonPicksNav } from "@/components/amazon-picks-nav";
 import { AmazonDisclosure } from "@/components/amazon-shop";
-import { Breadcrumbs } from "@/components/article-parts";
+import { Breadcrumbs, FaqList } from "@/components/article-parts";
+import { TopPicksBox, type TopPick } from "@/components/amazon-top-picks";
 import { HollySprig, Ornament, PineBough, Snowfall, StarDivider } from "@/components/christmas-art";
-import { JsonLd } from "@/components/json-ld";
+import { faqLd, JsonLd } from "@/components/json-ld";
 import {
   allGiftPicks,
   giftCategories,
@@ -21,22 +22,36 @@ import {
   amazonPicksItemList,
   amazonProductUrl,
 } from "@/lib/amazon";
+import { christmasGiftsFaqs } from "@/data/gear-faqs";
 import { pageMetadata } from "@/lib/metadata";
 
 const TITLE = CHRISTMAS_GIFTS_TITLE;
 
 export const metadata = pageMetadata({
   title: TITLE,
-  description: `${allGiftPicks.length} gift ideas for a Golden Retriever, from big cozy beds to puzzle stocking stuffers, all checked on Amazon on December 8, 2026. Sizes for a Golden and safety notes. No prices.`,
+  description: `The best Christmas gifts for Golden Retrievers: ${allGiftPicks.length} gift ideas, from big cozy beds to puzzle stocking stuffers, curated by breed fit, size, and safety and checked on Amazon on December 8, 2026. Sizes for a Golden and safety notes. No prices.`,
   path: CHRISTMAS_GIFTS_PATH,
 });
 
 const linkClass =
   "font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
 
+const topGifts: readonly TopPick[] = [
+  { need: "The big gift", product: "EHEYCIGA Dog Bed (XL)", asin: "B0BDLGZCTY" },
+  { need: "Stocking stuffer", product: "LUKITO Lick Mat (Large)", asin: "B09FPTDBRZ" },
+  { need: "Puzzle gift", product: "Nina Ottosson Dog Brick Puzzle", asin: "B0711Y9XTF" },
+  { need: "For the retriever", product: "Chuckit! Ultra Ball (Large)", asin: "B00280MUVM" },
+  { need: "Spa day", product: "Coastal Pet Safari Slicker Brush (Large)", asin: "B000YIWVA0" },
+  { need: "For a senior", product: "PetSafe Happy Ride Ramp (Extra Long)", asin: "B0016HPTFW" },
+].map(({ need, product, asin }) => ({ need, product, href: `#gift-${asin}` }));
+
+if (topGifts.some((item) => !allGiftPicks.some((pick) => `#gift-${pick.asin}` === item.href))) {
+  throw new Error("A Top Picks link points at a gift that is not on the checked list.");
+}
+
 function GiftCard({ pick }: { pick: AmazonPick }) {
   return (
-    <li className="relative flex flex-col overflow-hidden rounded-2xl border border-[#d9c9a8] bg-[#fffdf7] p-5 pt-6 shadow-[0_1px_0_rgba(27,59,43,0.06)]">
+    <li id={`gift-${pick.asin}`} className="scroll-mt-28 relative flex flex-col overflow-hidden rounded-2xl border border-[#d9c9a8] bg-[#fffdf7] p-5 pt-6 shadow-[0_1px_0_rgba(27,59,43,0.06)]">
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#7A1F2B] via-[#D9A441] to-[#1B3B2B]" />
       <h3 title={pick.name} className="text-xl leading-snug text-[#1B3B2B]">
         {pick.displayName}
@@ -72,7 +87,7 @@ export default function ChristmasGiftsPage() {
     <article className="mx-auto max-w-5xl px-4 pt-6 sm:px-8 sm:py-12">
       <Breadcrumbs
         currentPath={CHRISTMAS_GIFTS_PATH}
-        items={[{ label: "Golden Gear", href: "/gear" }, { label: "Christmas presents" }]}
+        items={[{ label: "Golden Gear", href: "/gear" }, { label: "Christmas gifts" }]}
       />
 
       <header className="relative mt-3 overflow-hidden rounded-3xl bg-[#1B3B2B] px-5 pt-14 pb-8 text-[#FCF7EE] sm:mt-6 sm:px-12 sm:pt-16 sm:pb-12">
@@ -124,6 +139,13 @@ export default function ChristmasGiftsPage() {
       <div className="mt-4 rounded-2xl border border-[#d9c9a8] bg-[#fffdf7] px-4 py-3">
         <AmazonDisclosure />
       </div>
+
+      <TopPicksBox
+        heading="Top gifts by stocking"
+        intro="Standout checked gifts to start with. Each link jumps to its card below. Or use the stocking menu."
+        picks={topGifts}
+        tone="holiday"
+      />
 
       <AmazonPicksNav categories={jumps} />
 
@@ -203,7 +225,10 @@ export default function ChristmasGiftsPage() {
         </p>
       </div>
 
+      <FaqList faqs={[...christmasGiftsFaqs]} />
+
       <JsonLd data={{ ...amazonPicksItemList(allGiftPicks), name: TITLE }} />
+      <JsonLd data={faqLd([...christmasGiftsFaqs])} />
     </article>
   );
 }

@@ -54,6 +54,7 @@ export const puppyProofing: LibraryArticle = {
       ],
       links: [
         { href: "/library/holiday-foods", label: "Holiday foods that are dangerous for dogs" },
+        { href: "/gear/christmas-gifts", label: "Best Christmas gifts for Golden Retrievers" },
       ],
     },
     {

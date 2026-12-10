@@ -33,8 +33,8 @@ const sections: Section[] = [
   {
     heading: "Where the Amazon links are",
     paragraphs: [
-      "Amazon links appear only where a page already tells you to get that kind of item. When Most popular Amazon products has a checked product for that item, the link opens that product. Otherwise it opens a search. Memory Book Press still searches for a frame, an album, and a memorial stone, because those are not on the checked list. The same is true of a pin brush, nail clippers, a puppy harness, and the other items the list does not name.",
-      "Most popular Amazon products, at /gear/amazon-picks, is the checked list. It was checked on Amazon on December 8, 2026. Each card has the size for a Golden, why it suits the breed, and a note when the listing needs one. It does not show a price. A rating on that page is the figure Amazon showed that day, printed with the date. The Training hub index does not add a product of its own. Chronicles do not carry Amazon links. The history chapters do not. The bloat article mentions a slow feeder only to say this site does not sell a bowl, and it has no shopping link.",
+      "Amazon links appear only where a page already tells you to get that kind of item. When Best Amazon Products for Golden Retrievers has a checked product for that item, the link opens that product. Otherwise it opens a search. Memory Book Press still searches for a frame, an album, and a memorial stone, because those are not on the checked list. The same is true of a pin brush, nail clippers, a puppy harness, and the other items the list does not name.",
+      "Best Amazon Products for Golden Retrievers, at /gear/amazon-picks, is the checked list. We curate it by Golden Retriever breed fit, size, safety, and owner demand, and we did not lab-test the products ourselves. It was checked on Amazon on December 8, 2026. Each card has the size for a Golden, why it suits the breed, and a note when the listing needs one. It does not show a price. A rating on that page is the figure Amazon showed that day, printed with the date. The Training hub index does not add a product of its own. Chronicles do not carry Amazon links. The history chapters do not. The bloat article mentions a slow feeder only to say this site does not sell a bowl, and it has no shopping link.",
     ],
   },
   {
@@ -70,16 +70,16 @@ const links: SiteLink[] = [
   {
     href: "/gear",
     label: "Golden Gear",
-    description: "eBay and Amazon searches for gear. Specific products are listed only after they are checked.",
+    description: "The Golden Retriever buying hub: checked Amazon products, Christmas gifts, and eBay searches for used gear.",
   },
   {
     href: "/gear/amazon-picks",
-    label: "Most popular Amazon products",
+    label: "Best Amazon Products for Golden Retrievers",
     description: "Products checked on Amazon on December 8, 2026. No prices. Ratings are the figures from that day.",
   },
   {
     href: "/gear/christmas-gifts",
-    label: "Most Popular Christmas Presents for Golden Retrievers",
+    label: "Best Christmas Gifts for Golden Retrievers",
     description: "Gift ideas drawn from the same checked products. Amazon links are tagged and disclosed. No prices.",
   },
   {

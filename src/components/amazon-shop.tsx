@@ -1,10 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { amazonPickCategories } from "@/data/amazon-picks";
 import {
   AMAZON_ASSOCIATE_DISCLOSURE,
   AMAZON_AFFILIATE_REL,
   AMAZON_PICKS_PATH,
+  AMAZON_PICKS_TITLE,
   amazonOfferUrl,
+  amazonPicksCategoryHref,
   type AmazonSearch,
 } from "@/lib/amazon";
 
@@ -15,6 +18,8 @@ export type AmazonSectionPlacement = {
   /** Article heading this box follows. Empty string means the page renders the box itself. */
   section: string;
   searches: readonly AmazonSearch[];
+  /** Category ids on the picks page. Each becomes a link to that category's heading. */
+  categories?: readonly string[];
 };
 
 export function AmazonDisclosure({ className = "" }: { className?: string }) {
@@ -34,15 +39,21 @@ export function AmazonDisclosure({ className = "" }: { className?: string }) {
  */
 export function AmazonShopBox({
   searches,
+  categories = [],
   showPicksLink = false,
   headingLevel = 3,
 }: {
   searches: readonly AmazonSearch[];
+  categories?: readonly string[];
   showPicksLink?: boolean;
   headingLevel?: 2 | 3;
 }) {
   if (searches.length === 0) return null;
   const Heading = headingLevel === 2 ? "h2" : "h3";
+  const categoryLinks = categories.flatMap((id) => {
+    const category = amazonPickCategories.find((item) => item.id === id);
+    return category ? [{ id, title: category.title }] : [];
+  });
 
   return (
     <aside className="mt-6 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-4 print:hidden sm:px-5">
@@ -76,9 +87,22 @@ export function AmazonShopBox({
       {showPicksLink ? (
         <p className="border-t border-[var(--gc-line)] pt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
           <Link href={AMAZON_PICKS_PATH} className={textLinkClass}>
-            Most popular Amazon products for Golden Retrievers
+            {AMAZON_PICKS_TITLE}
           </Link>{" "}
           is the checked list, with the size for a Golden and any safety note.
+        </p>
+      ) : null}
+      {categoryLinks.length > 0 ? (
+        <p className="border-t border-[var(--gc-line)] pt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
+          More checked products:{" "}
+          {categoryLinks.map((category, index) => (
+            <span key={category.id}>
+              {index > 0 ? <span aria-hidden="true"> · </span> : null}
+              <Link href={amazonPicksCategoryHref(category.id)} className={`inline-flex min-h-11 items-center ${textLinkClass}`}>
+                {category.title}
+              </Link>
+            </span>
+          ))}
         </p>
       ) : null}
     </aside>
@@ -94,7 +118,12 @@ export function amazonAfterSections(
   return Object.fromEntries(
     blocks.map((placement, index) => [
       placement.section,
-      <AmazonShopBox key={placement.section} searches={placement.searches} showPicksLink={index === 0} />,
+      <AmazonShopBox
+        key={placement.section}
+        searches={placement.searches}
+        categories={placement.categories}
+        showPicksLink={index === 0}
+      />,
     ]),
   );
 }
