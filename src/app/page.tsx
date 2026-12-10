@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { HollySprig } from "@/components/christmas-art";
 import { BrandSeal } from "@/components/brand-seal";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import { stagePath, stages } from "@/content/library";
 import { socialAccountsCheckedLabel, socialAccountsPath } from "@/content/social-accounts";
 import { leo } from "@/content/leo";
+import { CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -66,8 +68,8 @@ const explore = [
   {
     href: "/gear",
     title: "Golden Gear",
-    eyebrow: "Coming soon",
-    text: "The list of products we actually use is still being written. The page has labelled eBay searches for used gear.",
+    eyebrow: "Shop",
+    text: "Best-selling Amazon products for Golden Retrievers, checked for size and safety, plus labelled eBay searches for used gear.",
   },
   {
     href: socialAccountsPath,
@@ -246,7 +248,7 @@ export default function Home() {
           Tools, games, videos, and gear
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-          Calculators and planners for everyday care, a small games room, Leo’s videos, a gear list still being set, and a
+          Calculators and planners for everyday care, a small games room, Leo’s videos, best-selling gear, and a
           ranking of large Golden accounts.
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -262,6 +264,17 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <Link
+          href={CHRISTMAS_GIFTS_PATH}
+          className="mt-4 flex items-center gap-4 rounded-2xl bg-[#1B3B2B] px-5 py-4 text-[#FCF7EE] no-underline"
+        >
+          <HollySprig onDark className="h-10 w-14 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-semibold tracking-[0.22em] text-[#F0C977] uppercase">Holiday 2026</span>
+            <span className="mt-1 block font-serif text-lg leading-snug sm:text-xl">{CHRISTMAS_GIFTS_TITLE}</span>
+          </span>
+          <span aria-hidden="true" className="shrink-0 text-xl text-[#F0C977]">→</span>
+        </Link>
       </section>
 
       <section aria-labelledby="leo-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
