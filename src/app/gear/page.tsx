@@ -9,9 +9,9 @@ import { AMAZON_PICKS_PATH, AMAZON_PICKS_TITLE, CHRISTMAS_GIFTS_PATH, CHRISTMAS_
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Golden Gear",
+  title: "Golden Retriever Gear: Best Products to Buy",
   description:
-    "eBay and Amazon searches for dog gear, while a short list of products we actually use with Golden Retrievers is still being written. Affiliate links are disclosed.",
+    "A Golden Retriever buying hub: the best Amazon products for Golden Retrievers and the best Christmas gifts, curated by breed fit, size, and safety, plus eBay searches for used gear. No prices. Affiliate links are disclosed.",
   path: "/gear",
 });
 
@@ -20,7 +20,7 @@ export default function GearPage() {
     <ComingSoon
       kicker="Golden Gear"
       title="Golden Gear"
-      lede="Start with the most popular Amazon products for Golden Retrievers, checked for size and safety, or the Christmas gift list below. A separate, shorter list of products we use ourselves is still being written. The searches further down look for used and hard-to-find gear. A search is not an endorsement, and a commission will never decide what makes a list."
+      lede="Your Golden Retriever buying hub. Start with the best Amazon products for Golden Retrievers, curated by breed fit, size, and safety, or the best Christmas gifts below. The eBay searches further down look for used and hard-to-find gear. Our lists are curated, not lab-tested, and a commission will never decide what makes a list."
       note="Every product page shows no prices, and a rating is only the figure from the day we checked."
       secondaryLink={{ href: "/library", label: "Browse the Library" }}
       below={
@@ -33,7 +33,7 @@ export default function GearPage() {
               >
                 <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">Checked list</span>
                 <span className="mt-2 font-serif text-2xl text-[var(--gc-brown-deep)]">{AMAZON_PICKS_TITLE}</span>
-                <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">67 products in 12 categories, with the size for a Golden and a safety note where needed.</span>
+                <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">67 products in 12 categories: beds, crates, grooming, chews, harnesses and more, each with the size for a Golden and a safety note where needed.</span>
               </Link>
             </li>
             <li>
@@ -67,7 +67,7 @@ export default function GearPage() {
         >
           affiliate disclosure
         </Link>{" "}
-        to see how product links are handled. Specific products, once each one is checked, are on{" "}
+        to see how product links are handled. Specific checked products are on{" "}
         <Link
           href={AMAZON_PICKS_PATH}
           className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { AmazonPicksNav } from "@/components/amazon-picks-nav";
-import { Breadcrumbs } from "@/components/article-parts";
+import { Breadcrumbs, FaqList } from "@/components/article-parts";
+import { TopPicksBox, type TopPick } from "@/components/amazon-top-picks";
 import { AmazonDisclosure } from "@/components/amazon-shop";
-import { JsonLd } from "@/components/json-ld";
+import { faqLd, JsonLd } from "@/components/json-ld";
 import { HollySprig, PineBough } from "@/components/christmas-art";
 import { buttonClass, kickerClass } from "@/components/ui";
 import {
@@ -21,18 +22,34 @@ import {
   amazonPicksItemList,
   amazonProductUrl,
 } from "@/lib/amazon";
+import { amazonPicksFaqs } from "@/data/gear-faqs";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: AMAZON_PICKS_TITLE,
   description:
-    "The most popular Amazon products for Golden Retrievers: 67 products checked on December 8, 2026. Sizes, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
+    "The best Amazon products for Golden Retrievers, curated by breed fit, size, safety, and owner demand: 67 products checked on December 8, 2026. Sizes for a Golden, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
   path: AMAZON_PICKS_PATH,
 });
 
+const topPicks: readonly TopPick[] = [
+  { need: "A bed", product: "EHEYCIGA Dog Bed (XL)", asin: "B0BDLGZCTY" },
+  { need: "A crate", product: "MidWest iCrate (42 in)", asin: "B000QFT1RC" },
+  { need: "A brush", product: "Coastal Pet Safari Slicker Brush (Large)", asin: "B000YIWVA0" },
+  { need: "A safe chew", product: "KONG Extreme (X-Large)", asin: "B0002DHNZA" },
+  { need: "A harness", product: "PetSafe Easy Walk Harness (Large)", asin: "B000BHT5OE" },
+  { need: "A car harness", product: "Sleepypod Clickit Sport Harness (Medium)", asin: "B08JQQF9YX" },
+  { need: "A food puzzle", product: "West Paw Toppl (Large)", asin: "B00N54E9MI" },
+  { need: "A fetch toy", product: "Chuckit! Ultra Ball (Large)", asin: "B00280MUVM" },
+].map(({ need, product, asin }) => ({ need, product, href: `#pick-${asin}` }));
+
+if (topPicks.some((item) => !amazonPicks.some((pick) => `#pick-${pick.asin}` === item.href))) {
+  throw new Error("A Top Picks link points at a product that is not on the checked list.");
+}
+
 function ProductCard({ pick }: { pick: AmazonPick }) {
   return (
-    <li className="flex flex-col rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5">
+    <li id={`pick-${pick.asin}`} className="scroll-mt-28 flex flex-col rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5">
       <h3 title={pick.name} className="text-xl leading-snug text-[var(--gc-brown-deep)]">
         {pick.displayName}
       </h3>
@@ -73,7 +90,7 @@ export default function AmazonPicksPage() {
         currentPath={AMAZON_PICKS_PATH}
         items={[
           { label: "Golden Gear", href: "/gear" },
-          { label: "Most popular Amazon products" },
+          { label: "Best Amazon products" },
         ]}
       />
       <header className="mt-3 sm:mt-6">
@@ -88,9 +105,10 @@ export default function AmazonPicksPage() {
             that fits a Golden, why it suits the breed, and a note when one is needed.
           </p>
           <p>
-            These are the most popular Amazon products for Golden Retrievers in each category, checked on{" "}
-            <time dateTime={amazonPicksLastChecked}>Dec 8, 2026</time>, with products vets warn against for Goldens left
-            out. Prices are not shown. A rating is the figure Amazon showed that day, not a live score.
+            These are the best Amazon products for Golden Retrievers in each category, curated by breed fit, size, safety,
+            and owner demand, and checked on <time dateTime={amazonPicksLastChecked}>Dec 8, 2026</time>. Products vets warn
+            against for Goldens are left out. These are products, not our own lab testing. Prices are not shown. A rating is
+            the figure Amazon showed that day, not a live score.
           </p>
           <AmazonDisclosure />
         </div>
@@ -109,6 +127,12 @@ export default function AmazonPicksPage() {
         <span className="hidden shrink-0 rounded-full bg-[#D9A441] px-5 py-3 text-sm font-semibold text-[#1B3B2B] sm:inline-flex">See the gifts</span>
         <PineBough className="pointer-events-none absolute -right-3 -bottom-3 h-12 w-24 -scale-x-100 opacity-50" />
       </Link>
+
+      <TopPicksBox
+        heading="Top picks by need"
+        intro="Standout checked products to start with. Each link jumps to its card below. Or use the category menu."
+        picks={topPicks}
+      />
 
       <AmazonPicksNav categories={populated.map(({ id, title }) => ({ id, title }))} />
 
@@ -132,7 +156,10 @@ export default function AmazonPicksPage() {
         );
       })}
 
+      <FaqList faqs={[...amazonPicksFaqs]} />
+
       <JsonLd data={amazonPicksItemList(amazonPicks)} />
+      <JsonLd data={faqLd([...amazonPicksFaqs])} />
     </article>
   );
 }
