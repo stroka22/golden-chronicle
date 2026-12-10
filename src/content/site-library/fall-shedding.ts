@@ -56,6 +56,7 @@ export const fallShedding: LibraryArticle = {
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/winter-exercise", label: "Cold-weather exercise" },
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
     },
     {

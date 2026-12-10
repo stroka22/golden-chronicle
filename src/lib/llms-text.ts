@@ -16,6 +16,7 @@ import {
 } from "@/content/training-hub";
 import type { LibraryFaq } from "@/content/site-library/types";
 import type { Section, Source } from "@/content/types";
+import { buyingGuides } from "@/data/buying-guides";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
 
@@ -123,8 +124,9 @@ const comingSoonLinks = [
   linkLine(
     "Golden Gear",
     "/gear",
-    "The Golden Retriever buying hub. The page links to the best Amazon products for Golden Retrievers, checked for size and safety, at /gear/amazon-picks, and the best Christmas gifts at /gear/christmas-gifts, plus labelled eBay searches for used gear. A curated list of products we use ourselves is not published yet.",
+    "The Golden Retriever buying hub. The page links to the best Amazon products for Golden Retrievers, checked for size and safety, at /gear/amazon-picks, and the best Christmas gifts at /gear/christmas-gifts, five category buying guides (best brushes, crates and gates, orthopedic dog beds, vacuums and hair cleanup tools, and harnesses, leashes and car restraints), plus labelled eBay searches for used gear. A curated list of products we use ourselves is not published yet.",
   ),
+  ...buyingGuides.map((guide) => linkLine(guide.title, guide.path, `${guide.description} Products come from the checked Amazon list; no prices.`)),
   linkLine("Events", "/events", "Coming soon. No event calendar is published yet."),
   linkLine(
     "Memory Book",

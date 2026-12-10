@@ -7,11 +7,13 @@ import { breedersPath, breedersReviewed } from "@/content/breeder-guide";
 import { rescuesChecked, rescuesPath } from "@/content/rescues";
 import { socialAccountsLastChecked, socialAccountsPath } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import { buyingGuides } from "@/data/buying-guides";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
 
 const editorial = "2026-12-06";
 const copyTouch = "2026-12-08";
+const buyingGuidesTouch = "2026-12-10";
 
 function absolute(path: string) {
   return new URL(path, siteConfig.url).toString();
@@ -68,9 +70,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/games/memory-match", copyTouch),
     entry("/games/fetch", copyTouch),
     entry("/directory", copyTouch),
-    entry("/gear", copyTouch),
+    entry("/gear", buyingGuidesTouch),
     entry("/gear/amazon-picks", copyTouch),
     entry("/gear/christmas-gifts", copyTouch),
+    ...buyingGuides.map((guide) => entry(guide.path, buyingGuidesTouch)),
     entry("/events", copyTouch),
     entry("/editorial-standards", copyTouch),
     entry("/about", copyTouch),

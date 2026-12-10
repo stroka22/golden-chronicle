@@ -100,11 +100,14 @@ export function amazonOfferUrl(item: Pick<AmazonSearch, "keywords" | "asin">): s
 }
 
 /** ItemList of Product nodes. No offers, prices, or ratings. */
-export function amazonPicksItemList(picks: readonly (AmazonPickFields & { safetyNote?: string })[]) {
+export function amazonPicksItemList(
+  picks: readonly (AmazonPickFields & { safetyNote?: string })[],
+  listName: string = AMAZON_PICKS_TITLE,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: AMAZON_PICKS_TITLE,
+    name: listName,
     numberOfItems: picks.length,
     itemListElement: picks.map((pick, index) => ({
       "@type": "ListItem",

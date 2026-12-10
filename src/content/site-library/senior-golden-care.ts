@@ -34,6 +34,7 @@ export const seniorGoldenCare: LibraryArticle = {
       links: [
         { href: "/library/arthritis", label: "Arthritis in dogs" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },
+        { href: "/gear/best-dog-beds", label: "Best orthopedic dog beds for Golden Retrievers" },
       ],
     },
     {

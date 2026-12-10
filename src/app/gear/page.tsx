@@ -5,13 +5,14 @@ import { EbaySearches } from "@/components/ebay-searches";
 import { amazonFootSearches } from "@/content/amazon-searches";
 import { gearEbaySearches } from "@/content/ebay-searches";
 import { HollySprig } from "@/components/christmas-art";
+import { buyingGuides, guideProducts } from "@/data/buying-guides";
 import { AMAZON_PICKS_PATH, AMAZON_PICKS_TITLE, CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Golden Retriever Gear: Best Products to Buy",
   description:
-    "A Golden Retriever buying hub: the best Amazon products for Golden Retrievers and the best Christmas gifts, curated by breed fit, size, and safety, plus eBay searches for used gear. No prices. Affiliate links are disclosed.",
+    "A Golden Retriever buying hub: five category buying guides, the best Amazon products for Golden Retrievers and the best Christmas gifts, curated by breed fit, size, and safety, plus eBay searches for used gear. No prices. Affiliate links are disclosed.",
   path: "/gear",
 });
 
@@ -49,6 +50,30 @@ export default function GearPage() {
               </Link>
             </li>
           </ul>
+          <section aria-labelledby="buying-guides-heading" className="mt-10">
+            <h2 id="buying-guides-heading" className="text-2xl text-[var(--gc-brown-deep)] sm:text-3xl">
+              Category Buying Guides
+            </h2>
+            <p className="mt-2 max-w-2xl text-base leading-7 text-[var(--gc-brown-soft)]">
+              Focused guides for the gear a Golden’s household buys most: what to look for, what to avoid, and the checked products that fit.
+            </p>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              {buyingGuides.map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    href={guide.path}
+                    className="flex h-full flex-col rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5 text-inherit no-underline hover:border-[var(--gc-gold)]"
+                  >
+                    <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+                      {guideProducts(guide).length} checked products
+                    </span>
+                    <span className="mt-2 font-serif text-2xl leading-snug text-[var(--gc-brown-deep)]">{guide.title}</span>
+                    <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">{guide.cardBlurb}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <EbaySearches
             headingId="used-gear-heading"
             heading="Used and hard-to-find gear"

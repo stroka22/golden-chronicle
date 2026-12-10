@@ -66,6 +66,7 @@ export const choosingABrush: LibraryArticle = {
       links: [
         { href: "/library/puppy-coat", label: "Puppy coat and the adult coat" },
         { href: "/library/do-goldens-shed", label: "Do Golden Retrievers shed?" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
     },
   ],
