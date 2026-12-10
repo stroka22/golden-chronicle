@@ -26,10 +26,10 @@ const exploreLinks: NavLink[] = [
   { href: "/tools/pet-insurance", label: "Pet insurance guide" },
   { href: "/games", label: "Games" },
   { href: "/most-followed-golden-retrievers", label: "Most-followed Goldens" },
+  { href: "/gear", label: "Golden Gear" },
 ];
 
 const comingSoonLinks: NavLink[] = [
-  { href: "/gear", label: "Golden Gear", note: "Coming soon" },
   { href: "/events", label: "Events", note: "Coming soon" },
 ];
 

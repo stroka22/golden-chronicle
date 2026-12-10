@@ -87,7 +87,35 @@ const cardClass =
 export default function Home() {
   return (
     <div>
-      <header className="mx-auto max-w-3xl px-4 pt-12 pb-10 text-center sm:px-8">
+      <Link
+        href={CHRISTMAS_GIFTS_PATH}
+        aria-label={`Holiday 2026: ${CHRISTMAS_GIFTS_TITLE}. See the Christmas gift guide`}
+        className="group block border-b-2 border-[#D9A441] bg-[#1B3B2B] text-[#FCF7EE] no-underline"
+      >
+        <span className="mx-auto flex min-h-14 max-w-5xl items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-8">
+          <HollySprig onDark className="h-8 w-11 shrink-0 sm:h-10 sm:w-14" />
+          <span aria-hidden="true" className="min-w-0 flex-1">
+            <span className="block text-[0.68rem] font-semibold tracking-[0.2em] text-[#F0C977] uppercase">Holiday 2026</span>
+            <span className="mt-0.5 block font-serif text-base leading-snug text-balance sm:text-xl">
+              {CHRISTMAS_GIFTS_TITLE}
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden min-h-11 shrink-0 items-center rounded-full border border-[#F0C977] bg-[#7A1F2B] px-4 text-sm font-semibold whitespace-nowrap text-[#FCF7EE] transition-colors group-hover:bg-[#8E2635] sm:inline-flex"
+          >
+            See the Christmas Gift Guide →
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[#F0C977] bg-[#7A1F2B] text-lg text-[#F0C977] sm:hidden"
+          >
+            →
+          </span>
+        </span>
+      </Link>
+
+      <header className="mx-auto max-w-3xl px-4 pt-8 pb-10 text-center sm:px-8 sm:pt-12">
         <div className="mb-6 flex justify-center">
           <BrandSeal size="hero" priority />
         </div>
@@ -264,17 +292,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <Link
-          href={CHRISTMAS_GIFTS_PATH}
-          className="mt-4 flex items-center gap-4 rounded-2xl bg-[#1B3B2B] px-5 py-4 text-[#FCF7EE] no-underline"
-        >
-          <HollySprig onDark className="h-10 w-14 shrink-0" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-semibold tracking-[0.22em] text-[#F0C977] uppercase">Holiday 2026</span>
-            <span className="mt-1 block font-serif text-lg leading-snug sm:text-xl">{CHRISTMAS_GIFTS_TITLE}</span>
-          </span>
-          <span aria-hidden="true" className="shrink-0 text-xl text-[#F0C977]">→</span>
-        </Link>
       </section>
 
       <section aria-labelledby="leo-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
