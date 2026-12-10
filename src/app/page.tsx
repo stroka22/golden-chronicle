@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HollySprig } from "@/components/christmas-art";
-import { BrandSeal } from "@/components/brand-seal";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
+import { libraryArticles } from "@/content/site-library";
+import { amazonPicks } from "@/data/amazon-picks";
 import { stagePath, stages } from "@/content/library";
 import { socialAccountsCheckedLabel, socialAccountsPath } from "@/content/social-accounts";
 import { leo } from "@/content/leo";
@@ -79,6 +81,13 @@ const explore = [
   },
 ];
 
+// Counts come from live content, never hard-coded, except tools (the /tools hub lists 9 free tools).
+const trustStats = [
+  { value: `${Math.floor(libraryArticles.length / 50) * 50}+`, label: "Breed guides" },
+  { value: String(amazonPicks.length), label: "Amazon picks" },
+  { value: "9", label: "Free tools" },
+];
+
 const lifeStages = stages.filter((stage) => stage.id !== "all");
 
 const cardClass =
@@ -87,57 +96,76 @@ const cardClass =
 export default function Home() {
   return (
     <div>
-      <Link
-        href={CHRISTMAS_GIFTS_PATH}
-        aria-label={`Holiday 2026: ${CHRISTMAS_GIFTS_TITLE}. See the Christmas gift guide`}
-        className="group block border-b-2 border-[#D9A441] bg-[#1B3B2B] text-[#FCF7EE] no-underline"
-      >
-        <span className="mx-auto flex min-h-14 max-w-5xl items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-8">
-          <HollySprig onDark className="h-8 w-11 shrink-0 sm:h-10 sm:w-14" />
-          <span aria-hidden="true" className="min-w-0 flex-1">
-            <span className="block text-[0.68rem] font-semibold tracking-[0.2em] text-[#F0C977] uppercase">Holiday 2026</span>
-            <span className="mt-0.5 block font-serif text-base leading-snug text-balance sm:text-xl">
-              {CHRISTMAS_GIFTS_TITLE}
+      <section aria-labelledby="home-hero-heading" className="relative overflow-hidden border-b border-[var(--gc-line)] bg-[radial-gradient(ellipse_at_top_right,rgba(217,164,65,0.16),transparent_60%)]">
+        <div className="mx-auto max-w-6xl px-4 pt-4 pb-8 sm:px-8 sm:pt-6 lg:pt-8 lg:pb-12">
+          <Link
+            href={CHRISTMAS_GIFTS_PATH}
+            aria-label={`Holiday 2026: ${CHRISTMAS_GIFTS_TITLE}. See the Christmas gift guide`}
+            className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[var(--gc-gold)] bg-[var(--gc-accent)] py-1.5 pr-4 pl-3 text-[#FCF7EE] no-underline transition-colors hover:bg-[#1c405c]"
+          >
+            <HollySprig onDark className="h-6 w-8 shrink-0" />
+            <span aria-hidden="true" className="min-w-0 text-[0.8rem] leading-tight sm:text-sm">
+              <span className="font-semibold tracking-[0.12em] text-[var(--gc-gold-soft)] uppercase">Holiday 2026</span>
+              <span className="mx-1.5 text-[var(--gc-gold)]">·</span>
+              <span className="font-serif">
+                Christmas gifts<span className="hidden sm:inline"> for Goldens</span>
+              </span>
             </span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden min-h-11 shrink-0 items-center rounded-full border border-[#F0C977] bg-[#7A1F2B] px-4 text-sm font-semibold whitespace-nowrap text-[#FCF7EE] transition-colors group-hover:bg-[#8E2635] sm:inline-flex"
-          >
-            See the Christmas Gift Guide →
-          </span>
-          <span
-            aria-hidden="true"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[#F0C977] bg-[#7A1F2B] text-lg text-[#F0C977] sm:hidden"
-          >
-            →
-          </span>
-        </span>
-      </Link>
+            <span aria-hidden="true" className="text-[var(--gc-gold-soft)] transition-transform group-hover:translate-x-0.5">
+              →
+            </span>
+          </Link>
 
-      <header className="mx-auto max-w-3xl px-4 pt-8 pb-10 text-center sm:px-8 sm:pt-12">
-        <div className="mb-6 flex justify-center">
-          <BrandSeal size="hero" priority />
+          <div className="mt-6 grid items-center gap-8 lg:mt-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+            <div>
+              <p className={kickerClass}>Golden Chronicle</p>
+              <h1
+                id="home-hero-heading"
+                className="mt-3 text-[2.35rem] leading-[1.08] text-balance text-[var(--gc-brown-deep)] sm:text-5xl lg:text-[3.6rem]"
+              >
+                The definitive Golden Retriever guide
+              </h1>
+              <div className="my-5 h-[3px] w-16 bg-gradient-to-r from-[var(--gc-gold)] to-transparent" />
+              <p className="max-w-xl text-[1.05rem] leading-7 text-[var(--gc-brown-soft)] sm:text-lg sm:leading-8">
+                Plain-English care guides, curated gear picks, and the Heritage Registry for every Golden’s story.
+              </p>
+              <p className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                <Link href="/library" className={`${buttonClass} px-3 whitespace-nowrap no-underline sm:px-6`}>
+                  Explore the Library
+                </Link>
+                <Link href="/gear" className={`${quietButtonClass} bg-white/60 px-3 whitespace-nowrap no-underline sm:px-6`}>
+                  Shop Best Golden Gear
+                </Link>
+              </p>
+              <dl className="mt-7 grid max-w-xl grid-cols-3 gap-2 border-t border-[var(--gc-line)] pt-5 sm:gap-6">
+                {trustStats.map((stat) => (
+                  <div key={stat.label}>
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd className="font-serif text-2xl leading-none text-[var(--gc-accent)] sm:text-3xl">{stat.value}</dd>
+                    <dd aria-hidden="true" className="mt-1.5 text-[0.7rem] leading-4 font-semibold tracking-[0.1em] text-[var(--gc-brown-soft)] uppercase sm:text-xs">
+                      {stat.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+              <div className="overflow-hidden rounded-t-[999px] rounded-b-2xl border-2 border-[var(--gc-gold)] bg-white p-1.5 shadow-[0_18px_40px_rgba(59,42,26,0.16)]">
+                <Image
+                  src="/home-hero-golden.jpg"
+                  alt="A Golden Retriever lying on a stone step beside a tennis ball"
+                  width={900}
+                  height={1196}
+                  priority
+                  sizes="(min-width: 1024px) 420px, (min-width: 448px) 448px, 90vw"
+                  className="aspect-[4/3] w-full rounded-t-[999px] rounded-b-xl object-cover object-[50%_28%] lg:aspect-[4/5]"
+                />
+              </div>
+            </div>
+          </div>
         </div>
-        <p className={kickerClass}>Everything Golden Retriever</p>
-        <h1 className="mt-3 text-4xl text-balance text-[var(--gc-brown-deep)] sm:text-5xl">
-          The home of everything Golden Retriever
-        </h1>
-        <div className="mx-auto my-6 h-[3px] w-20 bg-gradient-to-r from-transparent via-[var(--gc-gold)] to-transparent" />
-        <p className="mx-auto max-w-xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-          Golden Chronicle is a home for the library, the puppy guide, breed history, care tools, games, Leo’s videos, and
-          gear. The signature of the house is the Chronicle: an edited life story, preserved with warmth, dignity, and
-          timeless care.
-        </p>
-        <p className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/signup" className={`${buttonClass} no-underline`}>
-            Start a Chronicle
-          </Link>
-          <Link href="/registry" className={`${quietButtonClass} no-underline`}>
-            Explore the Registry
-          </Link>
-        </p>
-      </header>
+      </section>
 
       <section aria-labelledby="registry-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
         <div className="rounded-2xl border-2 border-[rgba(217,164,65,0.25)] bg-white/70 p-6 shadow-[0_4px_20px_rgba(59,42,26,0.08)] sm:p-10">
