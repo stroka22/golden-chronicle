@@ -107,7 +107,7 @@ const aboutLinks = [
   linkLine(
     "Affiliate disclosure",
     "/affiliate-disclosure",
-    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Amazon links, tagged goldenchronic-20, appear where a page already recommends that kind of item. Best-selling Amazon products (/gear/amazon-picks) and Best Christmas Presents (/gear/christmas-gifts) list products checked on December 8, 2026, with no prices. A rating there is the figure from that date. As an Amazon Associate I earn from qualifying purchases. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
+    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Amazon links, tagged goldenchronic-20, appear where a page already recommends that kind of item. Most popular Amazon products (/gear/amazon-picks) and Most Popular Christmas Presents (/gear/christmas-gifts) list products checked on December 8, 2026, with no prices. A rating there is the figure from that date. As an Amazon Associate I earn from qualifying purchases. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
   ),
   linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
   linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),
@@ -123,7 +123,7 @@ const comingSoonLinks = [
   linkLine(
     "Golden Gear",
     "/gear",
-    "The curated list of products we use is not published yet. The page includes labelled eBay and Amazon searches for gear. Best-selling Amazon products for Golden Retrievers, checked for size and safety, are at /gear/amazon-picks, and Christmas gift ideas are at /gear/christmas-gifts.",
+    "The curated list of products we use is not published yet. The page includes labelled eBay and Amazon searches for gear. Most popular Amazon products for Golden Retrievers, checked for size and safety, are at /gear/amazon-picks, and Christmas gift ideas are at /gear/christmas-gifts.",
   ),
   linkLine("Events", "/events", "Coming soon. No event calendar is published yet."),
   linkLine(

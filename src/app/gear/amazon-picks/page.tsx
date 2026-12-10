@@ -26,7 +26,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: AMAZON_PICKS_TITLE,
   description:
-    "The best-selling Amazon products for Golden Retrievers: 67 products checked on December 8, 2026. Sizes, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
+    "The most popular Amazon products for Golden Retrievers: 67 products checked on December 8, 2026. Sizes, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
   path: AMAZON_PICKS_PATH,
 });
 
@@ -73,7 +73,7 @@ export default function AmazonPicksPage() {
         currentPath={AMAZON_PICKS_PATH}
         items={[
           { label: "Golden Gear", href: "/gear" },
-          { label: "Best-selling Amazon products" },
+          { label: "Most popular Amazon products" },
         ]}
       />
       <header className="mt-3 sm:mt-6">
@@ -88,7 +88,7 @@ export default function AmazonPicksPage() {
             that fits a Golden, why it suits the breed, and a note when one is needed.
           </p>
           <p>
-            These are the best-selling Amazon products for Golden Retrievers in each category, checked on{" "}
+            These are the most popular Amazon products for Golden Retrievers in each category, checked on{" "}
             <time dateTime={amazonPicksLastChecked}>Dec 8, 2026</time>, with products vets warn against for Goldens left
             out. Prices are not shown. A rating is the figure Amazon showed that day, not a live score.
           </p>

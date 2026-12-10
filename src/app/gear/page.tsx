@@ -20,7 +20,7 @@ export default function GearPage() {
     <ComingSoon
       kicker="Golden Gear"
       title="Golden Gear"
-      lede="Start with the best-selling Amazon products for Golden Retrievers, checked for size and safety, or the Christmas gift list below. A separate, shorter list of products we use ourselves is still being written. The searches further down look for used and hard-to-find gear. A search is not an endorsement, and a commission will never decide what makes a list."
+      lede="Start with the most popular Amazon products for Golden Retrievers, checked for size and safety, or the Christmas gift list below. A separate, shorter list of products we use ourselves is still being written. The searches further down look for used and hard-to-find gear. A search is not an endorsement, and a commission will never decide what makes a list."
       note="Every product page shows no prices, and a rating is only the figure from the day we checked."
       secondaryLink={{ href: "/library", label: "Browse the Library" }}
       below={

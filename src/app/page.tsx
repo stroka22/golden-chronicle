@@ -69,7 +69,7 @@ const explore = [
     href: "/gear",
     title: "Golden Gear",
     eyebrow: "Shop",
-    text: "Best-selling Amazon products for Golden Retrievers, checked for size and safety, plus labelled eBay searches for used gear.",
+    text: "Most popular Amazon products for Golden Retrievers, checked for size and safety, plus labelled eBay searches for used gear.",
   },
   {
     href: socialAccountsPath,
