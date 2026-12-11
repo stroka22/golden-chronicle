@@ -14,6 +14,8 @@ import { amazonAfterSections } from "@/components/amazon-shop";
 import { EbaySearches } from "@/components/ebay-searches";
 import { LeoClip } from "@/components/leo-clip";
 import { faqLd, JsonLd } from "@/components/json-ld";
+import { TrainingVideoPlayer } from "@/components/training-video";
+import { trainingVideos } from "@/content/training-videos";
 import { TrainingHubLink } from "@/components/training-hub";
 import { isTrainingHubHref } from "@/content/training-hub";
 import {
@@ -56,6 +58,15 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
   const stage = stageLabels[article.stage];
   const related = relatedLibraryArticles(article);
   const searches = libraryEbaySearches[article.slug];
+  const videos = trainingVideos[article.slug];
+  const sectionVideos = videos?.sections
+    ? Object.fromEntries(
+        Object.entries(videos.sections).map(([heading, video]) => [
+          heading,
+          <TrainingVideoPlayer key={heading} video={video} label="Video" />,
+        ]),
+      )
+    : undefined;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
@@ -79,9 +90,11 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           <ReviewedLine reviewed={article.updated} minutes={libraryReadingMinutes(article)} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
+        {videos?.top ? <TrainingVideoPlayer video={videos.top} /> : null}
         <EntryBody
           sections={article.sections}
           afterSection={amazonAfterSections(amazonPlacementsFor(libraryPath(article.slug)))}
+          afterHeading={sectionVideos}
         />
         <LeoClip path={libraryPath(article.slug)} />
         <VetNote subject="article" />
