@@ -37,7 +37,12 @@ export type TrainingDrill = {
   goal: string;
   /** Life stages where this drill is a good place to start. */
   startsAt: readonly Exclude<TrainingStageId, "all">[];
+  /** A Leo Says No Short on YouTube that fits this problem (link only). */
   leo: { id: string; caption: string };
+  /** AI-animated Leo clip of the rule being broken: public/videos/training/leo-before-<id>.mp4 (+ -poster.jpg). */
+  before: { caption: string };
+  /** A Golden owner's confession, for personality. */
+  confession: string;
   /** Three plain steps, condensed from the training video. */
   steps: readonly [string, string, string];
   /** Verified ASINs from src/data/amazon-picks.ts, with why each is in this kit. */
@@ -52,6 +57,8 @@ export const trainingDrills: readonly TrainingDrill[] = [
     problem: "Jumping on people",
     goal: "Four paws on the floor to say hello",
     startsAt: ["puppy", "adolescent"],
+    before: { caption: "Leo answers the door before you can. With his whole body." },
+    confession: "Yes, he knows “off.” No, he does not care when guests walk in.",
     leo: {
       id: "MSQNZGj65Sc",
       caption: "Leo hears the doorbell… on TV. A real guest at the door is the same big moment, with paws.",
@@ -68,12 +75,14 @@ export const trainingDrills: readonly TrainingDrill[] = [
     ],
   },
   {
-    id: "leash",
+    id: "pulling",
     slug: "loose-leash-walking",
     chip: "Pulling on leash",
     problem: "Pulling on the leash",
     goal: "A slack leash from the door to the corner",
     startsAt: ["adolescent", "adult"],
+    before: { caption: "Leo, the furry sled dog, has somewhere to be." },
+    confession: "He doesn’t mean to pull. He just has urgent business 40 feet ahead.",
     leo: {
       id: "U0vWMnoPGEw",
       caption: "Leo goes on strike during the walk. A tight leash and a stubborn Golden are the same standoff.",
@@ -90,12 +99,14 @@ export const trainingDrills: readonly TrainingDrill[] = [
     ],
   },
   {
-    id: "counter",
+    id: "counter-surfing",
     slug: "counter-surfing",
     chip: "Counter surfing",
     problem: "Counter surfing",
     goal: "Four feet on the floor while you cook",
     startsAt: ["adolescent", "adult"],
+    before: { caption: "Paws on the counter. Eyes on the sandwich. Innocence: claimed." },
+    confession: "The sandwich was unattended for four seconds. He considers that an invitation.",
     leo: {
       id: "pocH_GtvxaA",
       caption: "Leo hears a cheese wrapper. If food is in reach, the kitchen is next on his list.",
@@ -118,6 +129,8 @@ export const trainingDrills: readonly TrainingDrill[] = [
     problem: "Ignoring “come”",
     goal: "A fast, happy U-turn when you call",
     startsAt: ["puppy", "adolescent"],
+    before: { caption: "A squirrel said hi. Leo has left the conversation." },
+    confession: "He comes every single time. Unless anything at all is more interesting.",
     leo: {
       id: "acrsbv7UA_8",
       caption: "Operation Squirrel: Leo versus a squirrel. Your voice has to beat that, so make coming back the best offer.",
@@ -140,6 +153,8 @@ export const trainingDrills: readonly TrainingDrill[] = [
     problem: "Won’t settle, always wound up",
     goal: "Lying on a mat while life goes on",
     startsAt: ["puppy", "adult"],
+    before: { caption: "Everyone is relaxing except the zoomie department." },
+    confession: "He has two speeds: asleep and laps around the coffee table.",
     leo: {
       id: "Vomr49VdOhY",
       caption: "Leo joins the staff meeting. Calm is a skill: this drill teaches him to park on a mat instead.",
@@ -156,12 +171,14 @@ export const trainingDrills: readonly TrainingDrill[] = [
     ],
   },
   {
-    id: "drop",
+    id: "drop-it",
     slug: "drop-it-and-leave-it",
     chip: "Stealing / won’t drop it",
     problem: "Stealing things and won’t give them back",
     goal: "A happy trade instead of a tug-of-war",
     startsAt: ["puppy", "adult"],
+    before: { caption: "One sock, one victory lap, zero intention of giving it back." },
+    confession: "We own eleven single socks. He owns the twelfth.",
     leo: {
       id: "0UJ4GTmXAzc",
       caption: "Leo is the reason you only have one sock. The fix is a trade, not a chase.",

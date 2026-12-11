@@ -46,11 +46,16 @@ function drillKitLd() {
   );
 }
 
-export default function TrainingPage() {
+export default async function TrainingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ drill?: string | string[] }>;
+}) {
+  const { drill } = await searchParams;
   return (
     <>
       <TrainingHub>
-        <TrainingCenter />
+        <TrainingCenter key={typeof drill === "string" ? drill : ""} initialDrill={typeof drill === "string" ? drill : undefined} />
       </TrainingHub>
       <JsonLd data={collectionLd()} />
       <JsonLd data={drillKitLd()} />

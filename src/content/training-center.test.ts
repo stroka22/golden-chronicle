@@ -21,6 +21,13 @@ test("each drill pairs a real Leo Short with its saved cover", () => {
   }
 });
 
+test("each drill has its Leo before clip and poster", () => {
+  for (const drill of trainingDrills) {
+    assert.ok(existsSync(`public/videos/training/leo-before-${drill.id}.mp4`), drill.id);
+    assert.ok(existsSync(`public/videos/training/leo-before-${drill.id}-poster.jpg`), drill.id);
+  }
+});
+
 test("each drill has a real training video file and poster", () => {
   for (const drill of trainingDrills) {
     const video = trainingVideos[drill.slug]?.top;

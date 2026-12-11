@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AmazonDisclosure } from "@/components/amazon-shop";
-import { LitePlayer } from "@/components/tools/lite-youtube";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import {
   TRACKER_DAYS,
@@ -64,68 +63,85 @@ function Beat({ n, label, children }: { n: number; label: string; children: Reac
   );
 }
 
-function DrillCard({
+const linkClass =
+  "font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4";
+
+function DrillStage({
   drill,
   index,
-  active,
   stage,
+  onStep,
 }: {
   drill: TrainingDrill;
   index: number;
-  active: boolean;
   stage: TrainingStageId;
+  onStep: (delta: number) => void;
 }) {
   const video = trainingVideos[drill.slug]?.top;
   if (!video) throw new Error(`No training video for ${drill.slug}`);
   const leo = getLeoVideo(drill.leo.id);
   const fitsStage = stage !== "all" && drill.startsAt.includes(stage);
+  const prev = trainingDrills[(index + trainingDrills.length - 1) % trainingDrills.length];
+  const next = trainingDrills[(index + 1) % trainingDrills.length];
 
   return (
     <article
-      id={`drill-${drill.id}`}
-      aria-labelledby={`drill-${drill.id}-title`}
-      className={`scroll-mt-28 rounded-3xl border bg-white/75 p-4 sm:p-6 ${
-        active ? "border-[var(--gc-gold)] ring-2 ring-[var(--gc-gold)]" : "border-[var(--gc-line)]"
-      }`}
+      id="drill-stage"
+      aria-labelledby="drill-stage-title"
+      aria-live="polite"
+      className="scroll-mt-24 rounded-3xl border border-[var(--gc-gold)] bg-[var(--gc-surface)] p-4 shadow-[0_18px_40px_-28px_rgba(20,48,71,0.45)] sm:p-7"
     >
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
-          <p className={kickerClass}>Drill {index + 1} of 6</p>
-          <h3 id={`drill-${drill.id}-title`} className="mt-1 text-2xl leading-tight text-[var(--gc-brown-deep)] sm:text-3xl">
+          <p className={kickerClass}>
+            Drill {index + 1} of {trainingDrills.length}
+          </p>
+          <h3 id="drill-stage-title" tabIndex={-1} className="mt-1 text-3xl leading-tight text-[var(--gc-brown-deep)] sm:text-4xl">
             {drill.problem}
           </h3>
-          <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-soft)]">Goal: {drill.goal}</p>
+          <p className="mt-2 max-w-2xl font-serif text-lg leading-7 text-[var(--gc-brown-soft)] italic">
+            “{drill.confession}”
+          </p>
         </div>
         {fitsStage ? (
           <span className="rounded-full border border-[var(--gc-gold)] bg-[#fbf3e1] px-3 py-1 text-xs font-semibold text-[var(--gc-brown-deep)]">
-            Good place to start at this age
+            ★ Start here at this age
           </span>
         ) : null}
       </header>
 
-      <div className="mt-5 grid gap-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-        <Beat n={1} label="The problem">
-          <div className="mx-auto mt-3 w-full max-w-[13rem] overflow-hidden rounded-2xl border border-[var(--gc-line)] md:mx-0">
-            <LitePlayer video={leo} compact />
+      <div className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <Beat n={1} label="Leo breaking the rule">
+          <div className="relative mt-3 aspect-video w-full overflow-hidden rounded-2xl bg-[var(--gc-accent)]">
+            <video
+              key={drill.id}
+              className="absolute inset-0 h-full w-full object-cover"
+              controls
+              muted
+              loop
+              autoPlay
+              playsInline
+              preload="metadata"
+              poster={`/videos/training/leo-before-${drill.id}-poster.jpg`}
+              aria-label={`Leo breaking the rule: ${drill.problem}`}
+            >
+              <source src={`/videos/training/leo-before-${drill.id}.mp4`} type="video/mp4" />
+            </video>
           </div>
-          <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-deep)]">
-            <span className="font-semibold">Leo breaking the rule: </span>
-            {drill.leo.caption}
+          <p className="mt-3 text-base leading-7 text-[var(--gc-brown-deep)]">{drill.before.caption}</p>
+          <p className="mt-1 text-xs leading-5 text-[var(--gc-brown-soft)]">
+            AI-animated Leo, the star of Leo Says No.{" "}
+            <a href={leo.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${linkClass}`}>
+              Watch a related Short
+              <span className="sr-only"> (opens in a new tab): {leo.title}</span>
+            </a>
           </p>
-          <a
-            href={leo.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
-          >
-            Watch on YouTube
-            <span className="sr-only"> (opens in a new tab): {leo.title}</span>
-          </a>
         </Beat>
 
         <Beat n={2} label="The fix">
           <div className="relative mt-3 aspect-video w-full overflow-hidden rounded-2xl bg-[var(--gc-accent)]">
             <video
+              key={video.id}
               className="absolute inset-0 h-full w-full object-contain"
               controls
               playsInline
@@ -140,7 +156,8 @@ function DrillCard({
           <p className="mt-2 text-xs text-[var(--gc-brown-soft)]">
             {video.title} · {video.duration} · AI-generated demo with captions
           </p>
-          <ol className="mt-3 grid gap-2">
+          <p className="mt-3 text-sm font-semibold text-[var(--gc-brown-deep)]">Goal: {drill.goal}</p>
+          <ol className="mt-2 grid gap-2">
             {drill.steps.map((step, i) => (
               <li key={step} className="flex gap-3 text-base leading-7 text-[var(--gc-brown-deep)]">
                 <span aria-hidden="true" className="w-5 shrink-0 font-serif text-2xl leading-7 text-[var(--gc-gold)]">
@@ -156,13 +173,13 @@ function DrillCard({
         </Beat>
       </div>
 
-      <div className="mt-6 border-t border-[var(--gc-line)] pt-5">
+      <div className="mt-7 border-t border-[var(--gc-line)] pt-5">
         <Beat n={3} label="The Drill Kit">
           <ul className="mt-3 grid gap-3 md:grid-cols-3">
             {drill.kit.map((item) => {
               const pick = pickFor(item.asin);
               return (
-                <li key={item.asin} className="flex flex-col rounded-2xl border border-[var(--gc-line)] bg-[var(--gc-surface)] p-4">
+                <li key={item.asin} className="flex flex-col rounded-2xl border border-[var(--gc-line)] bg-white/80 p-4">
                   <p title={pick.name} className="font-serif text-lg leading-snug text-[var(--gc-brown-deep)]">
                     {pick.displayName}
                   </p>
@@ -186,17 +203,38 @@ function DrillCard({
             })}
           </ul>
           <p className="mt-3 text-xs leading-5 text-[var(--gc-brown-soft)]">
-            Affiliate links. {AMAZON_ASSOCIATE_DISCLOSURE}
+            Affiliate links. {AMAZON_ASSOCIATE_DISCLOSURE}{" "}
+            <Link href="/affiliate-disclosure" className={linkClass}>
+              Disclosure
+            </Link>
           </p>
         </Beat>
       </div>
+
+      <nav aria-label="More drills" className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--gc-line)] pt-5">
+        <button
+          type="button"
+          onClick={() => onStep(-1)}
+          className="flex min-h-14 flex-col items-start justify-center rounded-2xl border border-[var(--gc-line)] bg-white/80 px-4 py-2 text-left hover:border-[var(--gc-gold)]"
+        >
+          <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">← Previous</span>
+          <span className="text-sm font-semibold text-[var(--gc-accent)]">{prev.chip}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onStep(1)}
+          className="flex min-h-14 flex-col items-end justify-center rounded-2xl border border-[var(--gc-accent)] bg-[var(--gc-accent)] px-4 py-2 text-right"
+        >
+          <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-gold-soft)] uppercase">Next drill →</span>
+          <span className="text-sm font-semibold text-[var(--gc-surface)]">{next.chip}</span>
+        </button>
+      </nav>
     </article>
   );
 }
 
-function Tracker() {
+function Tracker({ drill, onFocus }: { drill: TrainingDrill; onFocus: (id: string) => void }) {
   const { value, setValue, ready } = useBrowserStore(trackerStore);
-  const drill = trainingDrills.find((d) => d.id === value.focus) ?? trainingDrills[0];
   const checks = value.days[drill.id] ?? Array.from({ length: TRACKER_DAYS }, () => false);
   const done = checks.filter(Boolean).length;
 
@@ -219,8 +257,9 @@ function Tracker() {
         The 7-Day Fix
       </h2>
       <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
-        Five minutes a day for one week. Pick one behavior, check off each day, and print the fridge sheet. Your
-        progress is saved in this browser only.
+        Five minutes a day for one week. Leo did not learn to steal socks in a day, and he will not unlearn it in one
+        either. Check off each day and stick the fridge sheet where everyone can see it. Progress is saved in this
+        browser only.
       </p>
 
       <div role="group" aria-label="Choose your focus behavior" className="mt-5 flex flex-wrap gap-2">
@@ -229,7 +268,7 @@ function Tracker() {
             key={d.id}
             type="button"
             aria-pressed={d.id === drill.id}
-            onClick={() => setValue((current) => ({ ...current, focus: d.id }))}
+            onClick={() => onFocus(d.id)}
             className={`${chipBase} ${d.id === drill.id ? chipOn : chipOff}`}
           >
             {d.chip}
@@ -238,18 +277,17 @@ function Tracker() {
       </div>
 
       <p className="mt-6 text-sm font-semibold text-[var(--gc-brown-soft)]" aria-live="polite">
-        {ready ? `${done} of ${TRACKER_DAYS} days done` : `0 of ${TRACKER_DAYS} days done`}
-        {done === TRACKER_DAYS ? " 🎉 Seven for seven!" : ""}
+        {ready ? done : 0} of {TRACKER_DAYS} days done{done === TRACKER_DAYS ? ". Seven for seven. Good dog, good human." : ""}
       </p>
-      <ol className="mt-3 grid gap-2">
+      <ol className="mt-3 grid gap-2 sm:grid-cols-2">
         {trackerPlan.map((item, i) => {
           const id = `day-${item.day}`;
           const text = item.stepIndex === null ? "Try it in real life; keep rewards flowing." : drill.steps[item.stepIndex];
           return (
-            <li key={id}>
+            <li key={id} className={item.day === 7 ? "sm:col-span-2" : undefined}>
               <label
                 htmlFor={id}
-                className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border p-3 sm:p-4 ${
+                className={`flex h-full min-h-14 cursor-pointer items-start gap-3 rounded-2xl border p-3 sm:p-4 ${
                   checks[i] ? "border-[var(--gc-gold)] bg-[#fbf3e1]" : "border-[var(--gc-line)] bg-[var(--gc-surface)]"
                 }`}
               >
@@ -289,9 +327,8 @@ function Tracker() {
 }
 
 /** One page, black on white, shown only when printing. */
-function FridgeSheet() {
+function FridgeSheet({ drill }: { drill: TrainingDrill }) {
   const { value } = useBrowserStore(trackerStore);
-  const drill = trainingDrills.find((d) => d.id === value.focus) ?? trainingDrills[0];
   const checks = value.days[drill.id] ?? [];
 
   const isClient = useSyncExternalStore(
@@ -361,107 +398,116 @@ const printCss = `@media print {
   #fridge-sheet { display: block !important; width: 100%; color: #000; background: #fff; }
 }`;
 
-export function TrainingCenter() {
-  const [activeId, setActiveId] = useState<string | null>(null);
+export function TrainingCenter({ initialDrill }: { initialDrill?: string }) {
+  const startIndex = Math.max(
+    0,
+    trainingDrills.findIndex((d) => d.id === initialDrill),
+  );
+  const [activeId, setActiveId] = useState<string>(trainingDrills[startIndex].id);
   const [stage, setStage] = useState<TrainingStageId>("all");
+  const { setValue } = useBrowserStore(trackerStore);
+  const index = Math.max(0, trainingDrills.findIndex((d) => d.id === activeId));
+  const drill = trainingDrills[index];
 
-  const goTo = useCallback((id: string) => {
-    setActiveId(id);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    requestAnimationFrame(() => {
-      const el = document.getElementById(`drill-${id}`);
-      el?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      el?.querySelector<HTMLElement>("h3")?.setAttribute("tabindex", "-1");
-      el?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-    });
-  }, []);
+  const select = useCallback(
+    (id: string, scroll = false) => {
+      setActiveId(id);
+      setValue((current) => (current.focus === id ? current : { ...current, focus: id }));
+      const url = new URL(window.location.href);
+      url.searchParams.set("drill", id);
+      window.history.replaceState(window.history.state, "", url);
+      if (scroll) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        requestAnimationFrame(() => {
+          document.getElementById("drill-stage")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          document.getElementById("drill-stage-title")?.focus({ preventScroll: true });
+        });
+      }
+    },
+    [setValue],
+  );
+
+  const step = (delta: number) =>
+    select(trainingDrills[(index + delta + trainingDrills.length) % trainingDrills.length].id, true);
 
   const stageInfo = trainingCenterStages.find((s) => s.id === stage) ?? trainingCenterStages[0];
-  const recommended = trainingDrills.filter((d) => stage !== "all" && d.startsAt.includes(stage));
 
   return (
     <section aria-labelledby="training-center-title" className="mt-10">
       <style>{printCss}</style>
       <div className="print:hidden">
-        <p className={kickerClass}>Training Center</p>
-        <h2 id="training-center-title" className="mt-2 text-3xl leading-tight text-[var(--gc-brown-deep)] sm:text-5xl">
-          Pick your challenge
-        </h2>
-        <div className="my-4 h-px w-16 bg-[var(--gc-gold)]" />
-        <p className="max-w-2xl text-base leading-7 text-[var(--gc-brown-soft)] sm:text-lg sm:leading-8">
-          What is your Golden doing right now? Tap it, and we jump to the drill: Leo breaking the rule, a short
-          video fix, and the gear that helps.
-        </p>
-
-        <div className="mt-6 rounded-3xl border border-[var(--gc-line)] bg-white/70 p-4 sm:p-6">
-          <p className="text-sm font-semibold text-[var(--gc-brown-deep)]">1. How old is your dog?</p>
-          <div role="group" aria-label="Life stage" className="mt-2 flex flex-wrap gap-2">
-            {trainingCenterStages.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                aria-pressed={s.id === stage}
-                onClick={() => setStage(s.id)}
-                className={`${chipBase} ${s.id === stage ? chipOn : chipOff}`}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-          <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]" aria-live="polite">
-            {stageInfo.note}
-            {recommended.length > 0 && recommended.length < trainingDrills.length
-              ? ` Good first drills now (★): ${recommended.map((d) => d.chip.toLowerCase()).join(", ")}.`
-              : ""}
+        <div className="overflow-hidden rounded-3xl bg-[var(--gc-accent)] px-5 py-6 text-[var(--gc-surface)] sm:px-8 sm:py-8">
+          <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-gold-soft)] uppercase">
+            The Training Center
+          </p>
+          <h2 id="training-center-title" className="mt-2 text-3xl leading-tight text-[var(--gc-surface)] sm:text-5xl">
+            Pick your challenge
+          </h2>
+          <div className="my-4 h-px w-16 bg-[var(--gc-gold)]" />
+          <p className="max-w-2xl text-base leading-7 text-[#f1e9d8] sm:text-lg sm:leading-8">
+            Meet our <span className="font-semibold text-[var(--gc-gold-soft)]">Chief Rule-Breaker, Leo</span>. He has
+            personally tested every bad habit on this page so you don’t have to. Tap what your Golden is doing right
+            now: watch Leo do it wrong, then watch the fix.
           </p>
 
-          <p className="mt-5 text-sm font-semibold text-[var(--gc-brown-deep)]">2. What is the problem?</p>
-          <div role="group" aria-label="Challenge" className="mt-2 grid gap-2 sm:flex sm:flex-wrap">
-            {trainingDrills.map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                aria-pressed={d.id === activeId}
-                aria-controls={`drill-${d.id}`}
-                onClick={() => goTo(d.id)}
-                className={`${chipBase} justify-between gap-2 ${d.id === activeId ? chipOn : chipOff}`}
-              >
-                {d.chip}
-                {stage !== "all" && d.startsAt.includes(stage) ? (
-                  <span aria-label="good first drill for this age" className="text-[var(--gc-gold)]">
-                    ★
-                  </span>
-                ) : null}
-              </button>
-            ))}
+          <div className="mt-6 rounded-2xl bg-[var(--gc-surface)] p-4 text-[var(--gc-brown-deep)] sm:p-5">
+            <p className="text-sm font-semibold">What is your Golden up to?</p>
+            <div role="group" aria-label="Challenge" className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {trainingDrills.map((d) => {
+                const star = stage !== "all" && d.startsAt.includes(stage);
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    aria-pressed={d.id === activeId}
+                    aria-controls="drill-stage"
+                    onClick={() => select(d.id)}
+                    className={`${chipBase} justify-center gap-1.5 text-center leading-tight ${d.id === activeId ? chipOn : chipOff}`}
+                  >
+                    {star ? (
+                      <span aria-hidden="true" className="text-[var(--gc-gold)]">
+                        ★
+                      </span>
+                    ) : null}
+                    {d.chip}
+                    {star ? <span className="sr-only"> (start here at this age)</span> : null}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-4 text-sm font-semibold">How old is your dog?</p>
+            <div role="group" aria-label="Life stage" className="mt-2 flex flex-wrap gap-2">
+              {trainingCenterStages.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={s.id === stage}
+                  onClick={() => setStage(s.id)}
+                  className={`${chipBase} min-h-10 px-3 text-xs sm:text-sm ${s.id === stage ? chipOn : chipOff}`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]" aria-live="polite">
+              {stageInfo.note}
+              {stage !== "all" ? " ★ marks the best drills to start with." : ""}
+            </p>
           </div>
         </div>
 
         <div className="mt-6">
+          <DrillStage drill={drill} index={index} stage={stage} onStep={step} />
+        </div>
+
+        <div className="mt-4">
           <AmazonDisclosure />
         </div>
-
-        <div className="mt-8 grid gap-6">
-          {trainingDrills.map((drill, i) => (
-            <DrillCard key={drill.id} drill={drill} index={i} active={drill.id === activeId} stage={stage} />
-          ))}
-        </div>
-
-        <p className="mt-6 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          Training videos are AI-generated demonstrations of the steps in our guides. More Leo is at{" "}
-          <Link
-            href="/leo"
-            className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
-          >
-            Leo’s Corner
-          </Link>
-          .
-        </p>
       </div>
 
       <div className="mt-10">
-        <Tracker />
-        <FridgeSheet />
+        <Tracker drill={drill} onFocus={(id) => select(id)} />
+        <FridgeSheet drill={drill} />
       </div>
     </section>
   );
