@@ -23,6 +23,7 @@ import {
   amazonProductUrl,
 } from "@/lib/amazon";
 import { christmasGiftsFaqs } from "@/data/gear-faqs";
+import { LeoClip } from "@/components/leo-clip";
 import { pageMetadata } from "@/lib/metadata";
 
 const TITLE = CHRISTMAS_GIFTS_TITLE;
@@ -146,6 +147,8 @@ export default function ChristmasGiftsPage() {
         picks={topGifts}
         tone="holiday"
       />
+
+      <LeoClip path="/gear/christmas-gifts" />
 
       <AmazonPicksNav categories={jumps} />
 

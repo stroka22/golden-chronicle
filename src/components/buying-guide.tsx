@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LeoClip } from "@/components/leo-clip";
 import { Breadcrumbs, FaqList } from "@/components/article-parts";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { TopPicksBox } from "@/components/amazon-top-picks";
@@ -114,6 +115,8 @@ export function BuyingGuidePage({ guide }: { guide: BuyingGuide }) {
           <CriteriaList heading="Avoid for a Golden" items={guide.avoid} />
         </div>
       </section>
+
+      <LeoClip path={guide.path} />
 
       {guide.sections.map((section) => {
         const headingId = `${guide.slug}-${section.id}`;

@@ -12,6 +12,7 @@ import {
 } from "@/components/article-parts";
 import { amazonAfterSections } from "@/components/amazon-shop";
 import { EbaySearches } from "@/components/ebay-searches";
+import { LeoClip } from "@/components/leo-clip";
 import { faqLd, JsonLd } from "@/components/json-ld";
 import { TrainingHubLink } from "@/components/training-hub";
 import { isTrainingHubHref } from "@/content/training-hub";
@@ -82,6 +83,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           sections={article.sections}
           afterSection={amazonAfterSections(amazonPlacementsFor(libraryPath(article.slug)))}
         />
+        <LeoClip path={libraryPath(article.slug)} />
         <VetNote subject="article" />
         {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         <SourceList sources={article.sources} />

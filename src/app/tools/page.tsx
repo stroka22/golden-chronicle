@@ -13,7 +13,7 @@ const cards = [
   { href: "/tools/pet-insurance", title: "Pet insurance guide", detail: "Published research and official plan terms for Golden Retrievers. Not a quote.", icon: "page", category: "Read the research" },
   { href: "/tools/is-a-golden-right-for-me", title: "Is a Golden right for me?", detail: "Ten planning questions, transparent scoring, and a reason for every result.", icon: "check", category: "Find your fit" },
   { href: "/tools/golden-name-finder", title: "Golden name finder", detail: "Browse a curated name collection and keep a shortlist in this browser.", icon: "tag", category: "Make it personal" },
-  { href: "/tools/leo-videos", title: "Leo’s videos", detail: "Visit the video collection.", icon: "play", category: "Watch" },
+  { href: "/leo", title: "Leo’s Corner", detail: "Watch all of Leo’s Shorts.", icon: "play", category: "Watch" },
   { href: "/tools/leo-photos", title: "Leo’s photos", detail: "Visit the photo collection.", icon: "frame", category: "Look around" },
   { href: "/games", title: "Golden games", detail: "Visit the games room.", icon: "game", category: "Take a break" },
 ];
