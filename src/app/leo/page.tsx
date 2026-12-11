@@ -77,6 +77,22 @@ export default function LeoPage() {
       </p>
       <p className="mt-3 text-sm text-[var(--gc-brown-soft)]">{leoChannel.handle}</p>
 
+      <Link
+        href="/training"
+        className="mt-6 block rounded-2xl border border-[var(--gc-gold)] bg-[#fbf3e1] p-4 text-inherit no-underline hover:bg-[#f7ebcf] sm:p-5"
+      >
+        <span className="block text-xs font-semibold tracking-[0.18em] text-[var(--gc-brown-soft)] uppercase">
+          Training Center
+        </span>
+        <span className="mt-1 block font-serif text-xl text-[var(--gc-brown-deep)]">
+          Leo breaks the rules. Here’s the fix.
+        </span>
+        <span className="mt-1 block text-sm leading-6 text-[var(--gc-brown-soft)]">
+          Jumping, pulling, counter surfing, recall, settling, and drop it: each with a Leo clip, a training video, and
+          a free 7-Day Fix.
+        </span>
+      </Link>
+
       <section aria-labelledby="shorts-heading" className="mt-10 sm:mt-12">
         <h2 id="shorts-heading" className="text-3xl">
           Shorts

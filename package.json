@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/amazon.test.ts src/data/buying-guides.test.ts src/data/leo-videos.test.ts"
+    "test": "tsx --test src/lib/amazon.test.ts src/data/buying-guides.test.ts src/data/leo-videos.test.ts src/content/training-center.test.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

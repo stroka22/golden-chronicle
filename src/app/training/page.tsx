@@ -1,6 +1,10 @@
 import { absoluteUrl, JsonLd, websiteId } from "@/components/json-ld";
+import { TrainingCenter } from "@/components/training-center";
 import { TrainingHub } from "@/components/training-hub";
 import { trainingDescription, trainingGuides, trainingPath, trainingTitle } from "@/content/training-hub";
+import { trainingDrills } from "@/content/training-center";
+import { amazonPicks } from "@/data/amazon-picks";
+import { amazonPicksItemList } from "@/lib/amazon";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -33,11 +37,23 @@ function collectionLd() {
   };
 }
 
+/** Drill Kit products as an ItemList of Thing nodes (no offers, prices, or ratings). */
+function drillKitLd() {
+  const asins = [...new Set(trainingDrills.flatMap((drill) => drill.kit.map((item) => item.asin)))];
+  return amazonPicksItemList(
+    asins.map((asin) => amazonPicks.find((pick) => pick.asin === asin)!),
+    "Golden Retriever training Drill Kits",
+  );
+}
+
 export default function TrainingPage() {
   return (
     <>
-      <TrainingHub />
+      <TrainingHub>
+        <TrainingCenter />
+      </TrainingHub>
       <JsonLd data={collectionLd()} />
+      <JsonLd data={drillKitLd()} />
     </>
   );
 }
