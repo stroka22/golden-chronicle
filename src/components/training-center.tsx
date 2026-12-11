@@ -81,6 +81,7 @@ function DrillStage({
   if (!video) throw new Error(`No training video for ${drill.slug}`);
   const leo = getLeoVideo(drill.leo.id);
   const fitsStage = stage !== "all" && drill.startsAt.includes(stage);
+  const [leoPlayed, setLeoPlayed] = useState(false);
   const prev = trainingDrills[(index + trainingDrills.length - 1) % trainingDrills.length];
   const next = trainingDrills[(index + 1) % trainingDrills.length];
 
@@ -117,20 +118,30 @@ function DrillStage({
               key={drill.id}
               className="absolute inset-0 h-full w-full object-cover"
               controls
-              muted
-              loop
-              autoPlay
               playsInline
               preload="metadata"
               poster={`/videos/training/leo-before-${drill.id}-poster.jpg`}
+              onPlay={() => setLeoPlayed(true)}
               aria-label={`Leo breaking the rule: ${drill.problem}`}
             >
               <source src={`/videos/training/leo-before-${drill.id}.mp4`} type="video/mp4" />
             </video>
+            {leoPlayed ? null : (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3 left-3 rounded-full bg-[var(--gc-surface)]/95 px-3 py-1 text-xs font-semibold text-[var(--gc-accent)] shadow"
+              >
+                🔊 Play with Leo’s voice
+              </span>
+            )}
           </div>
-          <p className="mt-3 text-base leading-7 text-[var(--gc-brown-deep)]">{drill.before.caption}</p>
+          <p className="mt-3 font-serif text-lg leading-7 text-[var(--gc-brown-deep)]">
+            <span className="font-sans text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">Leo: </span>
+            “{drill.before.line}”
+          </p>
+          <p className="mt-1 text-base leading-7 text-[var(--gc-brown-soft)]">{drill.before.caption}</p>
           <p className="mt-1 text-xs leading-5 text-[var(--gc-brown-soft)]">
-            AI-animated Leo, the star of Leo Says No.{" "}
+            Sound on: that’s Leo’s inner voice, from Leo Says No. Captions are built in.{" "}
             <a href={leo.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${linkClass}`}>
               Watch a related Short
               <span className="sr-only"> (opens in a new tab): {leo.title}</span>
@@ -497,7 +508,7 @@ export function TrainingCenter({ initialDrill }: { initialDrill?: string }) {
         </div>
 
         <div className="mt-6">
-          <DrillStage drill={drill} index={index} stage={stage} onStep={step} />
+          <DrillStage key={drill.id} drill={drill} index={index} stage={stage} onStep={step} />
         </div>
 
         <div className="mt-4">
