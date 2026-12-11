@@ -184,8 +184,14 @@ export function leoShortUrl(id: string) {
   return `https://www.youtube.com/shorts/${id}`;
 }
 
+/** Clean vertical cover (Brian's TikTok/IG/FB cover art), saved at public/images/leo-thumbs/<id>.jpg. */
+export function leoThumbnailPath(id: string) {
+  return `/images/leo-thumbs/${id}.jpg`;
+}
+
+/** Absolute URL of the vertical cover, for structured data. */
 export function leoThumbnailUrl(id: string) {
-  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  return `https://www.goldenchronicle.com${leoThumbnailPath(id)}`;
 }
 
 export function getLeoVideo(id: string): LeoVideo {

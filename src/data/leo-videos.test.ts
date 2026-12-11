@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { getLeoVideo, leoClipPlacements, leoTopics, leoVideos } from "./leo-videos";
+import { getLeoVideo, leoThumbnailPath, leoThumbnailUrl, leoClipPlacements, leoTopics, leoVideos } from "./leo-videos";
 
 const audit = [
   "acrsbv7UA_8", "hth_C-UhwlU", "0UJ4GTmXAzc", "F43S7Licrhw", "8Q17epiHrxE",
@@ -43,5 +43,14 @@ test("clip placements reference real Shorts on live pages", () => {
   for (const [path, id] of Object.entries(leoClipPlacements)) {
     assert.ok(routeExists(path), path);
     assert.ok(getLeoVideo(id));
+  }
+});
+
+test("every Short has its vertical cover saved in public/images/leo-thumbs", () => {
+  for (const video of leoVideos) {
+    const path = leoThumbnailPath(video.id);
+    assert.equal(path, `/images/leo-thumbs/${video.id}.jpg`);
+    assert.ok(existsSync(`public${path}`), `missing cover for ${video.id}`);
+    assert.equal(leoThumbnailUrl(video.id), `https://www.goldenchronicle.com${path}`);
   }
 });

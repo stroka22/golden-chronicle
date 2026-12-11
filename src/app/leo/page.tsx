@@ -82,8 +82,8 @@ export default function LeoPage() {
           Shorts
         </h2>
         <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
-          Newest first. A Short loads its player only when you press play; otherwise you see a thumbnail from
-          YouTube. Upload dates are published only where they have been confirmed.
+          Newest first. A Short loads its player only when you press play; otherwise you see Leo’s
+          cover art. Upload dates are published only where they have been confirmed.
         </p>
         <div className="mt-6">
           <LeoHub videos={leoVideos} />

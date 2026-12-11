@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { LeoVideo } from "@/data/leo-videos";
+import { leoThumbnailPath, type LeoVideo } from "@/data/leo-videos";
 import { textLinkClass } from "@/components/tools/tool-page";
 
 type Playable = Pick<LeoVideo, "id" | "title">;
@@ -45,12 +45,12 @@ export function LitePlayer({
           }}
           className="absolute inset-0 h-full w-full focus-visible:-outline-offset-4 focus-visible:outline-white"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- YouTube thumbnails load directly; no player loads before activation. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- Static vertical covers are already optimized; no player loads before activation. */}
           <img
-            src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+            src={leoThumbnailPath(video.id)}
             alt=""
-            width={480}
-            height={360}
+            width={540}
+            height={960}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
