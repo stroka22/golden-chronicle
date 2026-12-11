@@ -59,7 +59,7 @@ describe("amazon picks structured data", () => {
     const json = JSON.stringify(data);
     assert.equal(data["@type"], "ItemList");
     assert.equal(data.numberOfItems, 1);
-    assert.equal(data.itemListElement[0].item["@type"], "Product");
+    assert.equal(data.itemListElement[0].item["@type"], "Thing");
     assert.equal(data.itemListElement[0].item.url, amazonProductUrl("B00EXAMPLE"));
     assert.equal(json.includes("offers"), false);
     assert.equal(json.includes("price"), false);
