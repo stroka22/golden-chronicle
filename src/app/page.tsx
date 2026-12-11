@@ -62,10 +62,10 @@ const explore = [
     text: "Daily Golden trivia, memory match, and a round of fetch. Scores stay in this browser.",
   },
   {
-    href: "/tools/leo-videos",
-    title: "Leo’s videos",
+    href: "/leo",
+    title: "Leo’s Corner",
     eyebrow: "Watch",
-    text: "Leo’s YouTube Shorts from Leo Says No, collected in one place.",
+    text: "All of Leo’s YouTube Shorts from Leo Says No, filterable by topic, with matching guides and gear.",
   },
   {
     href: "/gear",
@@ -343,10 +343,10 @@ export default function Home() {
               Visit Leo’s Corner
             </Link>
             <Link
-              href="/tools/leo-videos"
+              href="/tools/leo-photos"
               className="inline-flex min-h-11 items-center justify-center rounded-full border border-[rgba(252,247,238,0.4)] px-5 text-sm font-semibold text-[var(--gc-surface)] no-underline"
             >
-              Watch Leo’s videos
+              See Leo’s photos
             </Link>
           </p>
         </div>

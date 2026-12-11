@@ -82,7 +82,7 @@ const toolLinks = [
     "Ten planning questions with transparent scoring. A conversation starter, not a scientific assessment.",
   ),
   linkLine("Golden name finder", "/tools/golden-name-finder", "A curated name list with a shortlist kept in the browser."),
-  linkLine("Leo’s videos", "/tools/leo-videos", "YouTube Shorts about Leo, the Golden on the Leo Says No channel."),
+  linkLine("Leo’s Corner", "/leo", "All of Leo’s YouTube Shorts from the Leo Says No channel, filterable by topic, with matching guides and gear."),
   linkLine("Leo’s photos", "/tools/leo-photos", "Photographs of Leo supplied for the site."),
   linkLine(
     "Golden games",

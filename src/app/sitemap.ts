@@ -63,7 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/tools/pet-insurance", LAST_REVIEWED),
     entry("/tools/is-a-golden-right-for-me", editorial),
     entry("/tools/golden-name-finder", editorial),
-    entry("/tools/leo-videos", editorial),
     entry("/tools/leo-photos", editorial),
     entry("/games", copyTouch),
     entry("/games/daily-trivia", copyTouch),
