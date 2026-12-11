@@ -99,7 +99,7 @@ export function amazonOfferUrl(item: Pick<AmazonSearch, "keywords" | "asin">): s
   return item.asin ? amazonProductUrl(item.asin) : amazonSearchUrl(item.keywords);
 }
 
-/** ItemList of Product nodes. No offers, prices, or ratings. */
+/** ItemList of Thing nodes (no offers, prices, or ratings, avoiding Google Product snippet errors). */
 export function amazonPicksItemList(
   picks: readonly (AmazonPickFields & { safetyNote?: string })[],
   listName: string = AMAZON_PICKS_TITLE,
@@ -114,7 +114,7 @@ export function amazonPicksItemList(
       position: index + 1,
       name: pick.name,
       item: {
-        "@type": "Product",
+        "@type": "Thing",
         name: pick.name,
         description: [`Size for a Golden: ${pick.sizeForGolden}. ${pick.reason}`, pick.safetyNote]
           .filter(Boolean)
