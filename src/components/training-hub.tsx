@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Breadcrumbs, EntryCards, PageIntro } from "@/components/article-parts";
 import { kickerClass } from "@/components/ui";
 import {
@@ -57,7 +58,7 @@ export function TrainingHubLink() {
   );
 }
 
-export function TrainingHub() {
+export function TrainingHub({ children }: { children?: ReactNode }) {
   const adultStart = trainingStages.find((stage) => stage.id === "rescue")?.guides[0];
 
   return (
@@ -92,6 +93,8 @@ export function TrainingHub() {
           then browse by age or by the problem in front of you.
         </p>
       </div>
+
+      {children}
 
       <section
         aria-labelledby="start-here-heading"
