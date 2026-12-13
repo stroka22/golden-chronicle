@@ -6,6 +6,7 @@ import { amazonFootSearches } from "@/content/amazon-searches";
 import { gearEbaySearches } from "@/content/ebay-searches";
 import { HollySprig } from "@/components/christmas-art";
 import { buyingGuides, guideProducts } from "@/data/buying-guides";
+import { vacuumGuidePath, vacuumGuideTitle, vacuumPicks } from "@/data/owner-consensus-vacuums";
 import { AMAZON_PICKS_PATH, AMAZON_PICKS_TITLE, CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -73,6 +74,27 @@ export default function GearPage() {
                 </li>
               ))}
             </ul>
+          </section>
+          <section aria-labelledby="owner-consensus-heading" className="mt-10">
+            <h2 id="owner-consensus-heading" className="text-2xl text-[var(--gc-brown-deep)] sm:text-3xl">
+              Golden Owner Consensus
+            </h2>
+            <p className="mt-2 max-w-2xl text-base leading-7 text-[var(--gc-brown-soft)]">
+              What Golden owners keep recommending, and complaining about, pulled together from owner communities and maker specs. Not
+              lab testing.
+            </p>
+            <Link
+              href={vacuumGuidePath}
+              className="mt-4 flex flex-col rounded-2xl border border-[var(--gc-gold)] bg-white/80 p-5 text-inherit no-underline hover:bg-[var(--gc-background)]"
+            >
+              <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+                New: {vacuumPicks.length} owner-consensus picks
+              </span>
+              <span className="mt-2 font-serif text-2xl leading-snug text-[var(--gc-brown-deep)]">{vacuumGuideTitle}</span>
+              <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+                Upright, cordless stick, robot, and dog grooming vacuums, with the praise and the complaints Golden owners repeat.
+              </span>
+            </Link>
           </section>
           <EbaySearches
             headingId="used-gear-heading"

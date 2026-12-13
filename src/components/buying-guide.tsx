@@ -7,6 +7,7 @@ import { faqLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import { amazonPicksLastChecked, type AmazonPick } from "@/data/amazon-picks";
+import { vacuumGuidePath, vacuumGuideTitle } from "@/data/owner-consensus-vacuums";
 import { buyingGuides, guidePick, guideProducts, guideTopPicks, type BuyingGuide } from "@/data/buying-guides";
 import {
   AMAZON_AFFILIATE_REL,
@@ -157,6 +158,13 @@ export function BuyingGuidePage({ guide }: { guide: BuyingGuide }) {
               {CHRISTMAS_GIFTS_TITLE}
             </Link>
           </li>
+          {guide.slug === "best-vacuums" ? (
+            <li>
+              <Link href={vacuumGuidePath} className={linkClass}>
+                {vacuumGuideTitle}
+              </Link>
+            </li>
+          ) : null}
           {library.map((article) => (
             <li key={article.slug}>
               <Link href={libraryPath(article.slug)} className={linkClass}>
