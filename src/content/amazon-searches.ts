@@ -525,19 +525,6 @@ export const amazonPages: readonly AmazonPageLinks[] = [
     ],
   },
   {
-    path: articlePath("grooming-and-shedding"),
-    sections: [
-      block("A simple brushing routine", [
-        search(
-          "know-groom-slicker",
-          "dog slicker brush",
-          "Slicker brush",
-          "AKC’s suggestion, as this guide quotes it: a slicker brush once or twice a week, and daily in a heavy shed.",
-        ),
-      ]),
-    ],
-  },
-  {
     path: articlePath("senior-comfort-and-mobility"),
     sections: [
       block("Make home easier to navigate", [

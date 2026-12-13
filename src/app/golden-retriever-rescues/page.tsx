@@ -147,7 +147,7 @@ export default async function GoldenRetrieverRescuesPage({
         </p>
         <RescueStatePicker selected={region ? region.toLowerCase() : ""} groups={pickerGroups} path={rescuesPath} />
         <UsRescueMap coverage={stateCoverageByCode} selected={region && isStateCode(region) ? region : null} />
-        <div id="rescue-results" className="scroll-mt-6">
+        <div id="rescue-results" className="scroll-mt-24">
           {invalid ? (
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]" role="status">
               That code is not a state, the District of Columbia, or a Canadian province in this directory.

@@ -5,12 +5,12 @@ import { buttonClass, kickerClass } from "@/components/ui";
 import type { HistoryImage, Section, SiteLink, Source, StageInfo } from "@/content/types";
 import { formatIsoDate } from "@/lib/dates";
 
-export type Crumb = { label: string; href?: string };
+export type Crumb = { label: string; href?: string; visible?: boolean };
 
 export function PageIntro({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) {
   return (
     <header>
-      <p className={kickerClass}>{kicker}</p>
+      <p data-pagefind-ignore="" className={kickerClass}>{kicker}</p>
       <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{title}</h1>
       <div className="my-6 h-px w-16 bg-[var(--gc-gold)]" />
       {children ? <div className="max-w-2xl space-y-4 text-lg leading-8 text-[var(--gc-brown-soft)]">{children}</div> : null}
@@ -23,18 +23,21 @@ export function Breadcrumbs({ items, currentPath }: { items: Crumb[]; currentPat
     name: item.label,
     path: item.href ?? (index === items.length - 1 ? currentPath : undefined),
   }));
+  const visible = items.filter((item) => item.visible !== false);
 
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-[var(--gc-brown-soft)]">
+    <nav aria-label="Breadcrumb" data-pagefind-ignore="" className="text-sm text-[var(--gc-brown-soft)]">
       {items.length > 1 ? <JsonLd data={breadcrumbLd(trail)} /> : null}
       <ol className="flex flex-wrap items-center gap-x-2">
-        {items.map((item, index) => (
+        {visible.map((item, index) => (
           <li key={`${index}-${item.label}`} className="flex items-center gap-2">
             {index > 0 ? <span aria-hidden="true">/</span> : null}
             {item.href ? (
               <Link
                 href={item.href}
-                className="inline-flex min-h-11 items-center text-[var(--gc-accent)] underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center text-[var(--gc-accent)] underline-offset-4 hover:underline ${
+                  item.href === "/" ? "min-w-11 px-3" : ""
+                }`}
               >
                 {item.label}
               </Link>
@@ -53,6 +56,7 @@ export function Breadcrumbs({ items, currentPath }: { items: Crumb[]; currentPat
 export function StageBadge({ stage }: { stage: StageInfo }) {
   return (
     <Link
+      data-pagefind-ignore=""
       href={`/knowledge/stage/${stage.id}`}
       className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--gc-line)] bg-white/70 px-4 text-xs font-semibold tracking-[0.14em] text-[var(--gc-accent)] uppercase no-underline hover:border-[var(--gc-gold)]"
     >

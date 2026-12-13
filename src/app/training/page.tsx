@@ -1,4 +1,5 @@
 import { absoluteUrl, JsonLd, websiteId } from "@/components/json-ld";
+import { SectionHub } from "@/components/section-hub";
 import { TrainingCenter } from "@/components/training-center";
 import { TrainingHub } from "@/components/training-hub";
 import { trainingDescription, trainingGuides, trainingPath, trainingTitle } from "@/content/training-hub";
@@ -8,7 +9,7 @@ import { amazonPicksItemList } from "@/lib/amazon";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: trainingTitle,
+  title: "Training & Activities",
   description: trainingDescription,
   path: trainingPath,
 });
@@ -54,9 +55,13 @@ export default async function TrainingPage({
   const { drill } = await searchParams;
   return (
     <>
-      <TrainingHub>
-        <TrainingCenter key={typeof drill === "string" ? drill : ""} initialDrill={typeof drill === "string" ? drill : undefined} />
-      </TrainingHub>
+      <SectionHub
+        sectionId="training"
+        lead={
+          <TrainingCenter key={typeof drill === "string" ? drill : ""} initialDrill={typeof drill === "string" ? drill : undefined} />
+        }
+      />
+      <TrainingHub embedded />
       <JsonLd data={collectionLd()} />
       <JsonLd data={drillKitLd()} />
     </>

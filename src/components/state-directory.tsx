@@ -127,7 +127,7 @@ export function StateDirectory({
       {visible.length === 0 ? null : (
         <div className="mt-8 space-y-12">
           {visible.map((section) => (
-            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-6">
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="scroll-mt-24">
               <h2 id={`${section.id}-heading`} className="text-3xl text-[var(--gc-brown-deep)]">
                 {section.label}
               </h2>

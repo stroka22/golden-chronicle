@@ -103,11 +103,24 @@ h4 {
   font-family: var(--font-serif);
   font-weight: 560;
   letter-spacing: -0.02em;
+  scroll-margin-top: 5rem;
 }
 
 :focus-visible {
   outline: 2px solid var(--gc-accent);
   outline-offset: 3px;
+}
+
+.search-field:focus,
+.search-field:focus-visible {
+  outline: none;
+}
+
+.search-field::-webkit-search-cancel-button,
+.search-field::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
 .us-rescue-map a:focus-visible {
