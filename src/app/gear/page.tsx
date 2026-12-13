@@ -6,7 +6,7 @@ import { amazonFootSearches } from "@/content/amazon-searches";
 import { gearEbaySearches } from "@/content/ebay-searches";
 import { HollySprig } from "@/components/christmas-art";
 import { buyingGuides, guideProducts } from "@/data/buying-guides";
-import { vacuumGuidePath, vacuumGuideTitle, vacuumPicks } from "@/data/owner-consensus-vacuums";
+import { ownerConsensusGuides } from "@/data/owner-consensus-guides";
 import { AMAZON_PICKS_PATH, AMAZON_PICKS_TITLE, CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -83,18 +83,22 @@ export default function GearPage() {
               What Golden owners keep recommending, and complaining about, pulled together from owner communities and maker specs. Not
               lab testing.
             </p>
-            <Link
-              href={vacuumGuidePath}
-              className="mt-4 flex flex-col rounded-2xl border border-[var(--gc-gold)] bg-white/80 p-5 text-inherit no-underline hover:bg-[var(--gc-background)]"
-            >
-              <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
-                New: {vacuumPicks.length} owner-consensus picks
-              </span>
-              <span className="mt-2 font-serif text-2xl leading-snug text-[var(--gc-brown-deep)]">{vacuumGuideTitle}</span>
-              <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-                Upright, cordless stick, robot, and dog grooming vacuums, with the praise and the complaints Golden owners repeat.
-              </span>
-            </Link>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              {ownerConsensusGuides.map((guide) => (
+                <li key={guide.path}>
+                  <Link
+                    href={guide.path}
+                    className="flex h-full flex-col rounded-2xl border border-[var(--gc-gold)] bg-white/80 p-5 text-inherit no-underline hover:bg-[var(--gc-background)]"
+                  >
+                    <span className="text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">
+                      {guide.pickCount} owner-consensus picks
+                    </span>
+                    <span className="mt-2 font-serif text-2xl leading-snug text-[var(--gc-brown-deep)]">{guide.title}</span>
+                    <span className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">{guide.blurb}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
           <EbaySearches
             headingId="used-gear-heading"
