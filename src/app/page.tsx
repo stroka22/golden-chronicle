@@ -154,9 +154,9 @@ export default function Home() {
               <div className="overflow-hidden rounded-t-[999px] rounded-b-2xl border-2 border-[var(--gc-gold)] bg-white p-1.5 shadow-[0_18px_40px_rgba(59,42,26,0.16)]">
                 <Image
                   src="/home-hero-golden.jpg"
-                  alt="A Golden Retriever lying on a stone step beside a tennis ball"
-                  width={900}
-                  height={1196}
+                  alt="A smiling Golden Retriever sitting in a sunlit meadow of yellow wildflowers at golden hour"
+                  width={864}
+                  height={1152}
                   priority
                   sizes="(min-width: 1024px) 420px, (min-width: 448px) 448px, 90vw"
                   className="aspect-[4/3] w-full rounded-t-[999px] rounded-b-xl object-cover object-[50%_28%] lg:aspect-[4/5]"
