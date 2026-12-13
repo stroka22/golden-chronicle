@@ -7,6 +7,7 @@ import { rescues, rescuesDescription, rescuesPath, rescuesTitle } from "@/conten
 import { memberClubs } from "@/content/member-clubs";
 import { socialAccountsDescription, socialAccountsPath, socialAccountsTitle } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import { vacuumGuideDescription, vacuumGuidePath, vacuumGuideTitle } from "@/data/owner-consensus-vacuums";
 import {
   trainingDescription,
   trainingPath,
@@ -127,6 +128,7 @@ const comingSoonLinks = [
     "The Golden Retriever buying hub. The page links to the best Amazon products for Golden Retrievers, checked for size and safety, at /gear/amazon-picks, and the best Christmas gifts at /gear/christmas-gifts, five category buying guides (best brushes, crates and gates, orthopedic dog beds, vacuums and hair cleanup tools, and harnesses, leashes and car restraints), plus labelled eBay searches for used gear. A curated list of products we use ourselves is not published yet.",
   ),
   ...buyingGuides.map((guide) => linkLine(guide.title, guide.path, `${guide.description} Products come from the checked Amazon list; no prices.`)),
+  linkLine(vacuumGuideTitle, vacuumGuidePath, vacuumGuideDescription),
   linkLine("Events", "/events", "Coming soon. No event calendar is published yet."),
   linkLine(
     "Memory Book",

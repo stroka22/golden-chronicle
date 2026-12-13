@@ -8,6 +8,7 @@ import { rescuesChecked, rescuesPath } from "@/content/rescues";
 import { socialAccountsLastChecked, socialAccountsPath } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import { buyingGuides } from "@/data/buying-guides";
+import { vacuumGuidePath, vacuumGuideResearched } from "@/data/owner-consensus-vacuums";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
 
@@ -73,6 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/gear/amazon-picks", copyTouch),
     entry("/gear/christmas-gifts", copyTouch),
     ...buyingGuides.map((guide) => entry(guide.path, buyingGuidesTouch)),
+    entry(vacuumGuidePath, vacuumGuideResearched),
     entry("/events", copyTouch),
     entry("/editorial-standards", copyTouch),
     entry("/about", copyTouch),
