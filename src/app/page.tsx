@@ -17,6 +17,10 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
+// Holiday Leo (Santa hat) from his Instagram profile picture, used through Christmas.
+// After Christmas, switch back to the red-bandana Leo: const LEO_AVATAR = "/leo-pixar-avatar.webp";
+const LEO_AVATAR = "/leo-pixar-avatar-holiday.webp";
+
 const chronicleKinds = [
   {
     title: "Living",
@@ -137,6 +141,41 @@ export default function Home() {
                   Shop Best Golden Gear
                 </Link>
               </p>
+              <Link
+                href="/leo"
+                aria-label="Watch Leo Says No: meet Leo, our resident Golden, and watch his YouTube Shorts"
+                className="group mt-5 inline-flex max-w-full items-center gap-3 rounded-full border border-[var(--gc-line)] bg-white/70 py-1.5 pr-4 pl-1.5 text-inherit no-underline shadow-[0_2px_10px_rgba(59,42,26,0.06)] transition-colors hover:border-[var(--gc-gold)] hover:bg-white sm:pr-5"
+              >
+                <span className="relative block h-14 w-14 shrink-0 sm:h-16 sm:w-16">
+                  <Image
+                    src={LEO_AVATAR}
+                    alt=""
+                    width={400}
+                    height={400}
+                    sizes="64px"
+                    className="h-full w-full rounded-full border-2 border-[var(--gc-gold)] object-cover shadow-[0_2px_8px_rgba(59,42,26,0.18)]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-0.5 -bottom-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[var(--gc-surface)] bg-[var(--gc-accent)] text-[var(--gc-gold-soft)]"
+                  >
+                    <svg viewBox="0 0 24 24" className="ml-0.5 h-3 w-3" fill="currentColor">
+                      <path d="M8 5.5v13a1 1 0 0 0 1.52.86l10.5-6.5a1 1 0 0 0 0-1.72L9.52 4.64A1 1 0 0 0 8 5.5Z" />
+                    </svg>
+                  </span>
+                </span>
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <span className="font-serif text-lg text-[var(--gc-brown-deep)] sm:text-xl">
+                    Watch Leo Says No
+                    <span aria-hidden="true" className="ml-1.5 inline-block text-[var(--gc-gold)] transition-transform group-hover:translate-x-0.5">
+                      →
+                    </span>
+                  </span>
+                  <span className="mt-0.5 text-xs text-[var(--gc-brown-soft)] sm:text-sm">
+                    Our resident Golden’s YouTube Shorts
+                  </span>
+                </span>
+              </Link>
               <dl className="mt-7 grid max-w-xl grid-cols-3 gap-2 border-t border-[var(--gc-line)] pt-5 sm:gap-6">
                 {trustStats.map((stat) => (
                   <div key={stat.label}>
@@ -323,7 +362,21 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="leo-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
-        <div className="grid items-center gap-6 rounded-2xl bg-[var(--gc-accent)] p-6 text-[var(--gc-surface)] sm:p-10 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="grid items-center gap-6 rounded-2xl bg-[var(--gc-accent)] p-6 text-[var(--gc-surface)] sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+          <Link
+            href="/leo"
+            aria-label="Visit Leo’s Corner to watch Leo Says No"
+            className="group mx-auto block w-36 shrink-0 rounded-full no-underline sm:w-40 md:mx-0 md:w-44"
+          >
+            <Image
+              src={LEO_AVATAR}
+              alt="Pixar-style illustration of Leo, the Golden Retriever from Leo Says No, wearing a Santa hat and red bandana"
+              width={400}
+              height={400}
+              sizes="(min-width: 768px) 176px, 160px"
+              className="aspect-square w-full rounded-full border-4 border-[var(--gc-gold)] object-cover shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-transform group-hover:scale-[1.03]"
+            />
+          </Link>
           <div>
             <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-gold-soft)] uppercase">Leo’s Corner</p>
             <h2 id="leo-heading" className="mt-3 text-3xl sm:text-4xl">
@@ -335,7 +388,7 @@ export default function Home() {
             </p>
             <p className="mt-3 font-serif text-lg italic">{leo.tagline}</p>
           </div>
-          <p className="flex flex-wrap gap-3">
+          <p className="flex flex-wrap gap-3 md:col-start-2 lg:col-start-3">
             <Link
               href="/leo"
               className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-gold)] px-5 text-sm font-semibold text-[var(--gc-brown-deep)] no-underline"
