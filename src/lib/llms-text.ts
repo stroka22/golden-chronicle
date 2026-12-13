@@ -83,7 +83,7 @@ const toolLinks = [
     "Ten planning questions with transparent scoring. A conversation starter, not a scientific assessment.",
   ),
   linkLine("Golden name finder", "/tools/golden-name-finder", "A curated name list with a shortlist kept in the browser."),
-  linkLine("Leo’s Corner", "/leo", "All of Leo’s YouTube Shorts from the Leo Says No channel, filterable by topic, with matching guides and gear."),
+  linkLine("Leo’s Corner", "/leo", "All of Leo’s videos from Leo Says No, filterable by topic, with matching guides and gear. New videos post first on Instagram at https://www.instagram.com/leothegoldensaysno/."),
   linkLine("Leo’s photos", "/tools/leo-photos", "Photographs of Leo supplied for the site."),
   linkLine(
     "Golden games",
@@ -113,7 +113,7 @@ const aboutLinks = [
   ),
   linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
   linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),
-  linkLine("Leo’s Corner", "/leo", "Leo, Brian’s Golden Retriever, and the Leo Says No YouTube channel."),
+  linkLine("Leo’s Corner", "/leo", "Leo, Brian’s Golden Retriever, and Leo Says No, his animated series. New videos post first on Instagram at https://www.instagram.com/leothegoldensaysno/."),
   linkLine(
     "The Golden Registry",
     "/registry",

@@ -4,10 +4,11 @@ import { JsonLd, absoluteUrl } from "@/components/json-ld";
 import { LeoHub } from "@/components/leo-hub";
 import { buttonClass, quietButtonClass } from "@/components/ui";
 import { leoChannel, leoThumbnailUrl, leoVideos } from "@/data/leo-videos";
+import { leo } from "@/content/leo";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "Leo is Brian’s Golden Retriever and the star of the Leo Says No YouTube Shorts. Watch all 20 Shorts here, filter by topic, and jump to the matching Golden Chronicle guide or gear page.";
+  "Leo is Brian’s Golden Retriever and the star of Leo Says No. Watch his videos on Instagram, where new ones post first, or play all 20 here, filter by topic, and jump to the matching Golden Chronicle guide or gear page.";
 
 export const metadata = pageMetadata({
   title: "Leo’s Corner: Leo Says No Shorts",
@@ -22,6 +23,11 @@ export default function LeoPage() {
     name: "Leo’s Corner",
     description,
     url: absoluteUrl("/leo"),
+    about: {
+      "@type": "Thing",
+      name: "Leo Says No",
+      sameAs: [leo.instagramUrl, leoChannel.url],
+    },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: leoVideos.length,
@@ -61,21 +67,36 @@ export default function LeoPage() {
       <div className="mt-4">
         <PageIntro kicker="Leo’s Corner" title="Meet Leo">
           <p>
-            Leo is Brian’s Golden Retriever. He stars on the Leo Says No channel, a series of YouTube Shorts. Press
-            play on any Short here, then follow the link under it to the matching guide or gear page.
+            Leo is Brian’s Golden Retriever and the star of Leo Says No, his animated series. Press play on any video
+            here, then follow the link under it to the matching guide or gear page.
           </p>
         </PageIntro>
       </div>
       <p className="mt-6 flex flex-wrap gap-3">
-        <a href={leoChannel.url} target="_blank" rel="noopener noreferrer" className={buttonClass}>
-          Watch {leoChannel.name} on YouTube
-          <span className="sr-only"> (opens in a new tab)</span>
+        <a
+          href={leo.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-gold)] px-5 text-sm font-semibold text-[var(--gc-brown-deep)] no-underline transition-colors hover:bg-[var(--gc-gold-soft)]"
+        >
+          Watch Leo on Instagram
+          <span className="sr-only"> ({leo.instagramHandle}, opens in a new tab)</span>
         </a>
         <Link href="/tools/leo-photos" className={quietButtonClass}>
           Leo’s photos
         </Link>
       </p>
-      <p className="mt-3 text-sm text-[var(--gc-brown-soft)]">{leoChannel.handle}</p>
+      <p className="mt-3 text-sm text-[var(--gc-brown-soft)]">
+        All of Leo’s videos are posted on Instagram first: {leo.instagramHandle}.{" "}
+        <a
+          href={leoChannel.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-[var(--gc-brown-deep)]"
+        >
+          Also on YouTube ({leoChannel.handle})<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
 
       <Link
         href="/training"

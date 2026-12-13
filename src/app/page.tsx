@@ -69,7 +69,7 @@ const explore = [
     href: "/leo",
     title: "Leo’s Corner",
     eyebrow: "Watch",
-    text: "All of Leo’s YouTube Shorts from Leo Says No, filterable by topic, with matching guides and gear.",
+    text: "All of Leo’s videos from Leo Says No, filterable by topic, with matching guides and gear. New videos post on Instagram.",
   },
   {
     href: "/gear",
@@ -143,7 +143,7 @@ export default function Home() {
               </p>
               <Link
                 href="/leo"
-                aria-label="Watch Leo Says No: meet Leo, our resident Golden, and watch his YouTube Shorts"
+                aria-label="Watch Leo Says No: meet Leo, our resident Golden, and find his new videos on Instagram"
                 className="group mt-5 inline-flex max-w-full items-center gap-3 rounded-full border border-[var(--gc-line)] bg-white/70 py-1.5 pr-4 pl-1.5 text-inherit no-underline shadow-[0_2px_10px_rgba(59,42,26,0.06)] transition-colors hover:border-[var(--gc-gold)] hover:bg-white sm:pr-5"
               >
                 <span className="relative block h-14 w-14 shrink-0 sm:h-16 sm:w-16">
@@ -172,7 +172,7 @@ export default function Home() {
                     </span>
                   </span>
                   <span className="mt-0.5 text-xs text-[var(--gc-brown-soft)] sm:text-sm">
-                    Our resident Golden’s YouTube Shorts
+                    New videos on Instagram
                   </span>
                 </span>
               </Link>
@@ -384,7 +384,7 @@ export default function Home() {
             </h2>
             <p className="mt-3 max-w-xl leading-7 text-[rgba(252,247,238,0.85)]">
               Leo is a real Golden Retriever who has traveled across America with his family, and the star of Leo Says No, an
-              animated series of YouTube Shorts.
+              animated series with new videos on Instagram.
             </p>
             <p className="mt-3 font-serif text-lg italic">{leo.tagline}</p>
           </div>
@@ -395,6 +395,15 @@ export default function Home() {
             >
               Visit Leo’s Corner
             </Link>
+            <a
+              href={leo.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[rgba(252,247,238,0.4)] px-5 text-sm font-semibold text-[var(--gc-surface)] no-underline"
+            >
+              Follow on Instagram
+              <span className="sr-only"> ({leo.instagramHandle}, opens in a new tab)</span>
+            </a>
             <Link
               href="/tools/leo-photos"
               className="inline-flex min-h-11 items-center justify-center rounded-full border border-[rgba(252,247,238,0.4)] px-5 text-sm font-semibold text-[var(--gc-surface)] no-underline"
