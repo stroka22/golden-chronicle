@@ -78,12 +78,21 @@ export function ReviewedLine({ reviewed, minutes }: { reviewed: string; minutes:
   );
 }
 
-export function EntryBody({ sections }: { sections: Section[] }) {
+export function EntryBody({
+  sections,
+  afterSection,
+  afterHeading,
+}: {
+  sections: Section[];
+  afterSection?: Readonly<Record<string, ReactNode>>;
+  afterHeading?: Readonly<Record<string, ReactNode>>;
+}) {
   return (
     <div className="mt-10 space-y-10">
       {sections.map((section) => (
         <section key={section.heading}>
           <h2 className="text-2xl text-[var(--gc-brown-deep)] sm:text-3xl">{section.heading}</h2>
+          {afterHeading?.[section.heading] ?? null}
           {section.paragraphs.map((paragraph, index) => (
             <p key={index} className="mt-4 text-lg leading-8 text-[var(--gc-brown-deep)]">
               {paragraph}
@@ -106,6 +115,7 @@ export function EntryBody({ sections }: { sections: Section[] }) {
               </Link>
             </p>
           ))}
+          {afterSection?.[section.heading]}
         </section>
       ))}
     </div>

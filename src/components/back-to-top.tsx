@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const SHOW_AFTER = 480;
+const SHOW_AFTER = 1400;
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -52,7 +52,7 @@ export function BackToTop() {
         lifted ? "xl:bottom-28" : "xl:bottom-[max(1rem,env(safe-area-inset-bottom))]"
       } ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 sm:size-5">
         <path
           d="M6 14.5 12 8.5l6 6"
           fill="none"

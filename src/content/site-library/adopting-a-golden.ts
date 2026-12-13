@@ -132,6 +132,10 @@ export const adoptingAGolden: LibraryArticle = {
           label: "Golden Gear",
         },
         {
+          href: "/gear/christmas-gifts",
+          label: "Best Christmas gifts for Golden Retrievers",
+        },
+        {
           href: "/library/golden-retriever-lifespan",
           label: "How long do Golden Retrievers live?",
         },

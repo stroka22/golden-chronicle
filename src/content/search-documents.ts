@@ -1,3 +1,5 @@
+import { buyingGuides } from "@/data/buying-guides";
+import { ownerConsensusGuides } from "@/data/owner-consensus-guides";
 import { historyPages, historyPath } from "@/content/history";
 import { articlePath, articles } from "@/content/library";
 import { guides } from "@/content/guides";
@@ -40,7 +42,7 @@ export function searchRecords() {
   for (const chapter of puppyChapters) remember(bodies, puppyChapterPath(chapter.slug), chapter.sections);
   for (const page of historyPages) remember(bodies, historyPath(page.slug), page.sections);
 
-  return guides
+  const guideRecords = guides
     .filter((guide) => guide.inSearch)
     .map((guide) => {
       const section = sectionById(guide.section)?.label ?? guide.section;
@@ -52,6 +54,55 @@ export function searchRecords() {
         ignoredLabel: section,
       };
     });
+  return [...guideRecords, ...gearRecords()];
+}
+
+/** Gear pages are not guides in the taxonomy, so they are indexed here from their own data. New consensus guides appear automatically. */
+function gearRecords() {
+  const consensus = ownerConsensusGuides.map((guide) => ({
+    url: guide.path,
+    title: guide.title,
+    summary: guide.description,
+    body: [
+      guide.blurb,
+      ...guide.picks.flatMap((pick) => [pick.displayName + ".", pick.verdict, pick.loves.join(" "), pick.complaints.join(" ")]),
+      ...guide.faqs.flatMap((faq) => [faq.question, faq.answer]),
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+    ignoredLabel: "Gear",
+  }));
+  const buying = buyingGuides.map((guide) => ({
+    url: guide.path,
+    title: guide.title,
+    summary: guide.description,
+    body: [...guide.intro, ...guide.faqs.flatMap((faq) => [faq.question, faq.answer])].join("\n\n"),
+    ignoredLabel: "Gear",
+  }));
+  const hubs = [
+    {
+      url: "/gear",
+      title: "Golden Retriever Gear",
+      summary: "Owner Consensus guides, category buying guides, the most popular Amazon picks, and Christmas gifts for Golden Retrievers.",
+      body: "",
+      ignoredLabel: "Gear",
+    },
+    {
+      url: "/gear/amazon-picks",
+      title: "Best Amazon Products for Golden Retrievers",
+      summary: "A checked list of beds, crates, grooming tools, chews, harnesses and more.",
+      body: "",
+      ignoredLabel: "Gear",
+    },
+    {
+      url: "/leo",
+      title: "Leo’s Corner",
+      summary: "Leo’s Instagram reels, with the matching training guide or gear pick under each one.",
+      body: "",
+      ignoredLabel: "Golden World",
+    },
+  ];
+  return [...hubs, ...consensus, ...buying];
 }
 
 function escapeHtml(value: string) {

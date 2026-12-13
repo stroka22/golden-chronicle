@@ -1,3 +1,6 @@
+import { buyingGuides } from "@/data/buying-guides";
+import { ownerConsensusGuides } from "@/data/owner-consensus-guides";
+
 export type NavLink = { href: string; label: string };
 
 export type NavGroup = {
@@ -28,6 +31,57 @@ const link = (href: string, label: string): NavLink => ({ href, label });
 export function allOf(label: string) {
   const rest = /^Leo[’']s\b/.test(label) ? label : `${label.charAt(0).toLowerCase()}${label.slice(1)}`;
   return `All ${rest}`;
+}
+
+/** Short menu label for a consensus guide, derived from its title so new guides appear without edits here. */
+export function consensusNavLabel(title: string) {
+  return title
+    .replace(/\s*\(Owner Consensus\)/i, "")
+    .replace(/:.*$/, "")
+    .replace(/\s+&\s+Large Double-Coated Dogs/i, "")
+    .replace(/Golden Retriever Hair/, "Golden Hair")
+    .replace(/Golden Retrievers/g, "Goldens")
+    .trim();
+}
+
+/** Newest consensus guides first. The routine appends to the end of the list. */
+const MENU_CONSENSUS_LIMIT = 6;
+
+/** Gear section: built from the guide data, so new Owner Consensus guides and Best guides list themselves. */
+export function gearNav(): NavSection {
+  const consensus = [...ownerConsensusGuides].reverse();
+  return {
+    id: "gear",
+    label: "Gear",
+    href: "/gear",
+    hubLabel: "All gear",
+    groups: [
+      {
+        id: "owner-consensus",
+        label: "Owner Consensus guides",
+        href: "/gear",
+        allLabel: `All ${consensus.length} Owner Consensus guides`,
+        links: consensus.slice(0, MENU_CONSENSUS_LIMIT).map((guide) => link(guide.path, consensusNavLabel(guide.title))),
+      },
+      {
+        id: "best-guides",
+        label: "Best buying guides",
+        href: "/gear#buying-guides-heading",
+        allLabel: null,
+        links: buyingGuides.map((guide) => link(guide.path, guide.shortTitle.charAt(0).toUpperCase() + guide.shortTitle.slice(1))),
+      },
+      {
+        id: "picks",
+        label: "Picks & gifts",
+        href: "/gear",
+        allLabel: null,
+        links: [
+          link("/gear/amazon-picks", "Most popular Amazon picks"),
+          link("/gear/christmas-gifts", "Christmas gifts for Goldens"),
+        ],
+      },
+    ],
+  };
 }
 
 /**
@@ -273,6 +327,7 @@ export const primaryNav: NavSection[] = [
       },
     ],
   },
+  gearNav(),
   {
     id: "history",
     label: "History & Heritage",
@@ -350,9 +405,8 @@ export const primaryNav: NavSection[] = [
         id: "leo",
         label: "Leo’s Corner",
         href: "/leo",
+        allLabel: "Watch Leo’s Instagram reels",
         links: [
-          link("/leo", "Meet Leo"),
-          link("/tools/leo-videos", "Leo’s videos"),
           link("/tools/leo-photos", "Leo’s photos"),
         ],
       },

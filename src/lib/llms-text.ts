@@ -7,6 +7,7 @@ import { rescues, rescuesDescription, rescuesPath, rescuesTitle } from "@/conten
 import { memberClubs } from "@/content/member-clubs";
 import { socialAccountsDescription, socialAccountsPath, socialAccountsTitle } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import { ownerConsensusGuides } from "@/data/owner-consensus-guides";
 import {
   trainingDescription,
   trainingPath,
@@ -16,6 +17,7 @@ import {
 } from "@/content/training-hub";
 import type { LibraryFaq } from "@/content/site-library/types";
 import type { Section, Source } from "@/content/types";
+import { buyingGuides } from "@/data/buying-guides";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
 
@@ -81,7 +83,7 @@ const toolLinks = [
     "Ten planning questions with transparent scoring. A conversation starter, not a scientific assessment.",
   ),
   linkLine("Golden name finder", "/tools/golden-name-finder", "A curated name list with a shortlist kept in the browser."),
-  linkLine("Leo’s videos", "/tools/leo-videos", "YouTube Shorts about Leo, the Golden on the Leo Says No channel."),
+  linkLine("Leo’s Corner", "/leo", "All of Leo’s videos from Leo Says No, filterable by topic, with matching guides and gear. New videos post first on Instagram at https://www.instagram.com/leothegoldensaysno/."),
   linkLine("Leo’s photos", "/tools/leo-photos", "Photographs of Leo supplied for the site."),
   linkLine(
     "Golden games",
@@ -107,11 +109,11 @@ const aboutLinks = [
   linkLine(
     "Affiliate disclosure",
     "/affiliate-disclosure",
-    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
+    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Amazon links, tagged goldenchronic-20, appear where a page already recommends that kind of item. Best Amazon Products for Golden Retrievers (/gear/amazon-picks) and Best Christmas Gifts for Golden Retrievers (/gear/christmas-gifts) list products, curated by breed fit, size, safety, and owner demand and checked on December 8, 2026, with no prices. A rating there is the figure from that date. As an Amazon Associate I earn from qualifying purchases. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
   ),
   linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
   linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),
-  linkLine("Leo’s Corner", "/leo", "Leo, Brian’s Golden Retriever, and the Leo Says No YouTube channel."),
+  linkLine("Leo’s Corner", "/leo", "Leo, Brian’s Golden Retriever, and Leo Says No, his animated series. New videos post first on Instagram at https://www.instagram.com/leothegoldensaysno/."),
   linkLine(
     "The Golden Registry",
     "/registry",
@@ -123,13 +125,15 @@ const comingSoonLinks = [
   linkLine(
     "Golden Gear",
     "/gear",
-    "The curated list of products we use is not published yet. The page includes labelled eBay Partner Network searches for used gear.",
+    "The Golden Retriever buying hub. The page links to the best Amazon products for Golden Retrievers, checked for size and safety, at /gear/amazon-picks, and the best Christmas gifts at /gear/christmas-gifts, five category buying guides (best brushes, crates and gates, orthopedic dog beds, vacuums and hair cleanup tools, and harnesses, leashes and car restraints), plus labelled eBay searches for used gear. A curated list of products we use ourselves is not published yet.",
   ),
+  ...buyingGuides.map((guide) => linkLine(guide.title, guide.path, `${guide.description} Products come from the checked Amazon list; no prices.`)),
+  ...ownerConsensusGuides.map((guide) => linkLine(guide.title, guide.path, guide.description)),
   linkLine("Events", "/events", "Coming soon. No event calendar is published yet."),
   linkLine(
     "Memory Book",
     "/memory-book",
-    "Coming soon. Highlights from a Chronicle are not exportable yet. The page includes labelled eBay searches for frames, albums, and keepsakes.",
+    "Coming soon. Highlights from a Chronicle are not exportable yet. The page includes labelled eBay and Amazon searches for frames, albums, and keepsakes.",
   ),
 ];
 
@@ -145,7 +149,7 @@ export function llmsText() {
     "",
     "Golden Chronicle publishes sourced guides for people who live with Golden Retrievers, free browser tools, a short history of the breed, and the Golden Registry. Health pages are general information and always defer to the reader’s veterinarian. The site is not affiliated with the Golden Retriever Club of America, the American Kennel Club, the Orthopedic Foundation for Animals, or Morris Animal Foundation.",
     "",
-    "Guides are grouped into Get a Golden (/get-a-golden), Life Stages (/knowledge), Health & Care (/health), Training & Activities (/training), and Golden World (/explore). The Library at /library is the A–Z index of every guide, with a section filter. /puppies is Puppy Guide Part 1 (choosing and the first weeks, with a checklist). /puppy-guide is Puppy Guide Part 2 (the first year at home). They are two guides, not duplicates. The Training hub gathers training and behavior guides and does not publish separate article text. /library/grooming-and-shedding is the canonical grooming guide; /knowledge/grooming-and-shedding redirects there.",
+    "Guides are grouped into Get a Golden (/get-a-golden), Life Stages (/knowledge), Health & Care (/health), Training & Activities (/training), History & Heritage (/history), and Golden World (/explore, with Leo’s Corner at /leo). Gear (/gear) holds the Golden Owner Consensus guides and the Best buying guides. The Library at /library is the A–Z index of every guide, with a section filter. /puppies is Puppy Guide Part 1 (choosing and the first weeks, with a checklist). /puppy-guide is Puppy Guide Part 2 (the first year at home). They are two guides, not duplicates. The Training hub gathers training and behavior guides and does not publish separate article text. /library/grooming-and-shedding is the canonical grooming guide; /knowledge/grooming-and-shedding redirects there.",
     "",
     "Do not invent ratings, premiums, prices, authors, or statistics from this summary. Numbers live on the cited pages, next to their sources. The pet insurance guide does not produce a quote. Social follower counts belong only to the most-followed Golden Retrievers page; quote them with the as-of date and any tracker or reported label printed beside the number. Do not add a cross-platform total.",
     "",
@@ -250,7 +254,7 @@ export function llmsText() {
     "",
     "## Optional",
     "",
-    "These pages describe work that is not published yet. Do not cite them as if the curated gear list, the event calendar, or the memory-book export exists. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
+    "These pages describe work that is not published yet. Do not cite them as if the list of products we use ourselves, the event calendar, or the memory-book export exists. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
     "",
     ...comingSoonLinks,
     "",

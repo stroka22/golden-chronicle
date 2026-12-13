@@ -23,7 +23,8 @@ function questionChips() {
     .slice(0, 12);
 }
 
-export function SectionHub({ sectionId, children }: { sectionId: SectionId; children?: ReactNode }) {
+/** "lead" renders right after the Start here block, before the guide groups. */
+export function SectionHub({ sectionId, lead, children }: { sectionId: SectionId; lead?: ReactNode; children?: ReactNode }) {
   const section = sectionById(sectionId);
   if (!section) return null;
   const startGuides = startHereHrefs[sectionId].flatMap((href) => guides.find((guide) => guide.href === href) ?? []);
@@ -66,6 +67,8 @@ export function SectionHub({ sectionId, children }: { sectionId: SectionId; chil
           </ol>
         </section>
       ) : null}
+
+      {lead}
 
       {questions.length > 0 ? (
         <nav aria-label="Quick answers" className="mt-10">

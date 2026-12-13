@@ -44,6 +44,7 @@ export const holidayFoods: LibraryArticle = {
       links: [
         { href: "/library/goldens-and-children", label: "Golden Retrievers and children" },
         { href: "/library/feeding-by-life-stage", label: "Feeding a Golden by life stage" },
+        { href: "/gear/christmas-gifts", label: "Best Christmas gifts for Golden Retrievers" },
       ],
     },
     {

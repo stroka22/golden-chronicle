@@ -207,7 +207,7 @@ export const siteSections: SiteSection[] = [
       {
         id: "leo",
         label: "Leo’s Corner",
-        description: "Leo, and the videos and photographs supplied for the site.",
+        description: "Leo’s Instagram reels, and the photographs supplied for the site.",
         home: "/leo",
       },
       {
@@ -293,5 +293,5 @@ export const startHereHrefs: Record<SectionId, string[]> = {
     "/history/notable-goldens-and-milestones",
     "/most-followed-golden-retrievers",
   ],
-  "golden-world": ["/leo", "/tools/leo-videos", "/tools", "/games", "/tools/golden-name-finder"],
+  "golden-world": ["/leo", "/tools", "/games", "/tools/golden-name-finder"],
 };

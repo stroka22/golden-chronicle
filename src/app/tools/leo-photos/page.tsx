@@ -48,7 +48,7 @@ export default function LeoPhotosPage() {
                 There are no photographs in this collection yet. We will not substitute the logo, stock images, or generated pictures.
                 In the meantime, Leo Says No is the project’s YouTube Shorts channel about a Golden Retriever named Leo.
               </p>
-              <Link href="/tools/leo-videos" className={`${textLinkClass} mt-3`}>Watch Leo’s videos</Link>
+              <Link href="/leo" className={`${textLinkClass} mt-3`}>Watch Leo’s videos</Link>
             </div>
           }
         />

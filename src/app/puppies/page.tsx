@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/article-parts";
+import { AmazonShopBox } from "@/components/amazon-shop";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
+import { amazonFootSearches } from "@/content/amazon-searches";
 import { chapterPath, chapters, checklist } from "@/content/puppy-guide";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -107,6 +109,7 @@ export default function PuppiesPage() {
           ))}
         </div>
       </section>
+      <AmazonShopBox searches={amazonFootSearches("/puppies")} showPicksLink headingLevel={2} />
     </div>
   );
 }

@@ -55,6 +55,7 @@ export const crateSize: LibraryArticle = {
       links: [
         { href: "/library/car-harnesses", label: "Car safety and restraints" },
         { href: "/library/when-full-grown", label: "When is a Golden full grown?" },
+        { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
       ],
     },
     {

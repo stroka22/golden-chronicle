@@ -11,9 +11,13 @@ import {
   SourceList,
   VetNote,
 } from "@/components/article-parts";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import { EbaySearches } from "@/components/ebay-searches";
+import { LeoClip } from "@/components/leo-clip";
 import { faqLd, JsonLd } from "@/components/json-ld";
 import { BreedHistoryLink, HistoryMore } from "@/components/history-links";
+import { TrainingVideoPlayer } from "@/components/training-video";
+import { trainingVideos } from "@/content/training-videos";
 import { TrainingHubLink } from "@/components/training-hub";
 import { guides } from "@/content/guides";
 import { isTrainingHubHref } from "@/content/training-hub";
@@ -27,6 +31,7 @@ import {
 } from "@/content/site-library";
 import { stageLabels } from "@/content/site-library/types";
 import { sectionById, subgroupById } from "@/content/taxonomy";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { libraryEbaySearches } from "@/content/ebay-searches";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -60,6 +65,15 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
   const guide = guides.find((item) => item.href === libraryPath(article.slug));
   const section = guide ? sectionById(guide.section) : undefined;
   const subgroup = guide ? subgroupById(guide.section, guide.subgroup) : undefined;
+  const videos = trainingVideos[article.slug];
+  const sectionVideos = videos?.sections
+    ? Object.fromEntries(
+        Object.entries(videos.sections).map(([heading, video]) => [
+          heading,
+          <TrainingVideoPlayer key={heading} video={video} label="Video" />,
+        ]),
+      )
+    : undefined;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
@@ -76,7 +90,13 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           <ReviewedLine reviewed={article.updated} minutes={libraryReadingMinutes(article)} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={article.sections} />
+        {videos?.top ? <TrainingVideoPlayer video={videos.top} /> : null}
+        <EntryBody
+          sections={article.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(libraryPath(article.slug)))}
+          afterHeading={sectionVideos}
+        />
+        <LeoClip path={libraryPath(article.slug)} />
         {guide?.section === "history" ? null : <VetNote subject="article" />}
         {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         <SourceList sources={article.sources} />

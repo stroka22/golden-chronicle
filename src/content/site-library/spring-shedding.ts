@@ -56,6 +56,7 @@ export const springShedding: LibraryArticle = {
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/fall-shedding", label: "Fall shedding" },
         { href: "/library/choosing-a-brush", label: "Choosing a brush for a Golden" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
     },
     {

@@ -8,11 +8,14 @@ import { rescuesChecked, rescuesPath } from "@/content/rescues";
 import { socialAccountsLastChecked, socialAccountsPath } from "@/content/social-accounts";
 import { subgroupPages } from "@/content/guides";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import { buyingGuides } from "@/data/buying-guides";
+import { ownerConsensusGuides } from "@/data/owner-consensus-guides";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
 
 const editorial = "2026-12-06";
 const copyTouch = "2026-12-08";
+const buyingGuidesTouch = "2026-12-10";
 
 function absolute(path: string) {
   return new URL(path, siteConfig.url).toString();
@@ -62,14 +65,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/tools/pet-insurance", LAST_REVIEWED),
     entry("/tools/is-a-golden-right-for-me", editorial),
     entry("/tools/golden-name-finder", editorial),
-    entry("/tools/leo-videos", editorial),
     entry("/tools/leo-photos", editorial),
     entry("/games", copyTouch),
     entry("/games/daily-trivia", copyTouch),
     entry("/games/memory-match", copyTouch),
     entry("/games/fetch", copyTouch),
     entry("/directory", copyTouch),
-    entry("/gear", copyTouch),
+    entry("/gear", buyingGuidesTouch),
+    entry("/gear/amazon-picks", copyTouch),
+    entry("/gear/christmas-gifts", copyTouch),
+    ...buyingGuides.map((guide) => entry(guide.path, buyingGuidesTouch)),
+    ...ownerConsensusGuides.map((guide) => entry(guide.path, guide.researched)),
     entry("/events", copyTouch),
     entry("/editorial-standards", copyTouch),
     entry("/about", copyTouch),

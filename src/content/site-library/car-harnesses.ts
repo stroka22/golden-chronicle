@@ -43,6 +43,7 @@ export const carHarnesses: LibraryArticle = {
       ],
       links: [
         { href: "/library/traveling-with-a-golden-retriever", label: "Traveling with a Golden Retriever" },
+        { href: "/gear/best-harnesses", label: "Best harnesses, leashes and car restraints for Golden Retrievers" },
       ],
     },
     {

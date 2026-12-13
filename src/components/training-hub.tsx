@@ -64,7 +64,7 @@ export function TrainingHub({ embedded = false }: { embedded?: boolean }) {
     <div className={`mx-auto max-w-6xl px-4 sm:px-8 ${embedded ? "pb-12" : "py-12"}`}>
       {embedded ? null : <Breadcrumbs currentPath="/training" items={[{ label: "Home", href: "/" }, { label: "Training" }]} />}
       {embedded ? (
-        <h2 className="text-3xl text-[var(--gc-brown-deep)]">Browse training by age or problem</h2>
+        <h2 className="mt-12 text-3xl text-[var(--gc-brown-deep)]">Browse training by age or problem</h2>
       ) : (
       <div className="mt-6">
         <PageIntro kicker="Training" title="Training a Golden Retriever" />

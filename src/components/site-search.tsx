@@ -40,6 +40,7 @@ const popularHubs = [
   { href: "/knowledge", label: "Life Stages" },
   { href: "/health", label: "Health & Care" },
   { href: "/training", label: "Training & Activities" },
+  { href: "/gear", label: "Gear" },
   { href: "/explore", label: "Golden World" },
   { href: "/library", label: "All guides" },
 ];

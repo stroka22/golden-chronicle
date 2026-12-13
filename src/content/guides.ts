@@ -1,3 +1,5 @@
+import { buyingGuides } from "@/data/buying-guides";
+import { ownerConsensusGuides } from "@/data/owner-consensus-guides";
 import { historyPages, historyPath } from "@/content/history";
 import { articlePath, articles } from "@/content/library";
 import { libraryPlacement } from "@/content/library-placement";
@@ -234,14 +236,6 @@ const standalone: Guide[] = [
     { inIndex: false },
   ),
   page(
-    "/tools/leo-videos",
-    "Leo’s videos",
-    "Leo’s YouTube Shorts from Leo Says No.",
-    "golden-world",
-    "leo",
-    { inIndex: false },
-  ),
-  page(
     "/tools/leo-photos",
     "Leo’s photos",
     "Photographs of Leo supplied for the site.",
@@ -346,7 +340,6 @@ const staticRoutes = [
   "/tools/pet-insurance",
   "/tools/is-a-golden-right-for-me",
   "/tools/golden-name-finder",
-  "/tools/leo-videos",
   "/tools/leo-photos",
   "/games",
   "/games/daily-trivia",
@@ -354,6 +347,8 @@ const staticRoutes = [
   "/games/fetch",
   "/directory",
   "/gear",
+  "/gear/amazon-picks",
+  "/gear/christmas-gifts",
   "/events",
   "/editorial-standards",
   "/about",
@@ -375,6 +370,8 @@ const staticRoutes = [
 
 export function knownRoutes(): Set<string> {
   const routes = new Set<string>(staticRoutes);
+  for (const guide of buyingGuides) routes.add(guide.path);
+  for (const guide of ownerConsensusGuides) routes.add(guide.path);
   for (const guide of guides) routes.add(guide.href.split("#")[0] ?? guide.href);
   for (const page of subgroupPages()) routes.add(page.href);
   for (const section of siteSections) {
