@@ -67,6 +67,9 @@ export const metadata: Metadata = {
         },
       }
     : {}),
+  other: {
+    "p:domain_verify": "c0ee489741ee6c86db26d0cf5dd4194f",
+  },
 };
 
 export default async function RootLayout({
