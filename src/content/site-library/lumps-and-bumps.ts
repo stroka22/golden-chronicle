@@ -68,6 +68,7 @@ export const lumpsAndBumps: LibraryArticle = {
       links: [
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         { href: "/library/common-health-issues", label: "Common health issues in Golden Retrievers" },
+        { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer in Golden Retrievers: signs and risk" },
       ],
     },
   ],

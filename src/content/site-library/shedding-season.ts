@@ -55,6 +55,8 @@ export const sheddingSeason: LibraryArticle = {
       links: [
         { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
+        { href: "/gear/best-vacuums-for-golden-retriever-hair", label: "Owner Consensus: best vacuums for Golden Retriever hair" },
       ],
     },
     {

@@ -56,6 +56,7 @@ export const faqBathing: LibraryArticle = {
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/mats-and-feathering", label: "Mats behind the ears and in the feathering" },
         { href: "/library/ear-infections", label: "Ear infections in Golden Retrievers" },
+        { href: "/gear/best-high-velocity-dog-dryers", label: "Owner Consensus: high-velocity dog dryers for Golden Retrievers" },
       ],
     },
     {

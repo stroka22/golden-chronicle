@@ -68,6 +68,7 @@ export const whatAParentClubDoes: LibraryArticle = {
         { href: "/library/grca-care", label: "GRCA CARE" },
         { href: "/library/breeder-visit-questions", label: "Questions to ask a Golden breeder" },
         { href: "/library/breeder-contracts", label: "Breeder contracts and health guarantees" },
+        { href: "/history/the-golden-retriever-club-of-america", label: "The Golden Retriever Club of America: history" },
       ],
     },
   ],

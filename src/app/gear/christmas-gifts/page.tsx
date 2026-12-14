@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AmazonPicksNav } from "@/components/amazon-picks-nav";
 import { AmazonDisclosure } from "@/components/amazon-shop";
-import { Breadcrumbs, FaqList } from "@/components/article-parts";
+import { ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
 import { TopPicksBox, type TopPick } from "@/components/amazon-top-picks";
 import { HollySprig, Ornament, PineBough, Snowfall, StarDivider } from "@/components/christmas-art";
 import { faqLd, JsonLd } from "@/components/json-ld";
@@ -28,9 +28,11 @@ import { pageMetadata } from "@/lib/metadata";
 
 const TITLE = CHRISTMAS_GIFTS_TITLE;
 
+const metaDescription = `${allGiftPicks.length} Christmas gift ideas for Golden Retrievers, from big cozy beds to puzzle stocking stuffers, with sizes for a Golden and safety notes. No prices.`;
+
 export const metadata = pageMetadata({
   title: TITLE,
-  description: `The best Christmas gifts for Golden Retrievers: ${allGiftPicks.length} gift ideas, from big cozy beds to puzzle stocking stuffers, curated by breed fit, size, and safety and checked on Amazon on December 8, 2026. Sizes for a Golden and safety notes. No prices.`,
+  description: metaDescription,
   path: CHRISTMAS_GIFTS_PATH,
 });
 
@@ -230,6 +232,12 @@ export default function ChristmasGiftsPage() {
 
       <FaqList faqs={[...christmasGiftsFaqs]} />
 
+      <ArticleJsonLd
+        title={TITLE}
+        description={metaDescription}
+        path={CHRISTMAS_GIFTS_PATH}
+        reviewed={amazonPicksLastChecked}
+      />
       <JsonLd data={{ ...amazonPicksItemList(allGiftPicks), name: TITLE }} />
       <JsonLd data={faqLd([...christmasGiftsFaqs])} />
     </article>

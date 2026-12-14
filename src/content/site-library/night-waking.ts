@@ -55,6 +55,8 @@ export const nightWaking: LibraryArticle = {
       links: [
         { href: "/library/alone-time", label: "Alone time" },
         { href: "/library/settle-and-place", label: "Settle and place" },
+        { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
+        { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
       ],
     },
     {

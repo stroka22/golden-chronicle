@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LeoClip } from "@/components/leo-clip";
-import { Breadcrumbs, FaqList } from "@/components/article-parts";
+import { ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { TopPicksBox } from "@/components/amazon-top-picks";
 import { faqLd, JsonLd } from "@/components/json-ld";
@@ -193,6 +193,12 @@ export function BuyingGuidePage({ guide }: { guide: BuyingGuide }) {
         </ul>
       </section>
 
+      <ArticleJsonLd
+        title={guide.title}
+        description={guide.description}
+        path={guide.path}
+        reviewed={amazonPicksLastChecked}
+      />
       <JsonLd data={amazonPicksItemList(products, guide.title)} />
       <JsonLd data={faqLd([...guide.faqs])} />
     </article>

@@ -1,3 +1,4 @@
+import { librarySources as ls } from "@/content/site-library/sources";
 import { sources } from "@/content/sources";
 import type { Article } from "@/content/types";
 
@@ -6,19 +7,42 @@ export const cancerAwarenessInGoldens: Article = {
   title: "Cancer awareness in Golden Retrievers",
   summary:
     "Goldens are known to be at higher risk of certain cancers, including hemangiosarcoma and lymphoma. What that means day to day, the changes worth a call to your vet, and the research looking for answers.",
+  metaTitle: "Golden Retriever Cancer: Signs and Risk · Golden Chronicle",
+  metaDescription:
+    "Goldens are at higher risk of certain cancers. The changes worth a vet call, what GRCA says about how common cancer is, and the research under way.",
   stage: "adult",
-  reviewed: "2026-12-06",
-  readingMinutes: 3,
+  reviewed: "2026-12-14",
+  readingMinutes: 6,
   sections: [
     {
-      heading: "A hard subject, held gently",
+      heading: "Are Golden Retrievers prone to cancer?",
       paragraphs: [
-        "No one likes to think about cancer, least of all in a dog who seems made of sunshine. But Golden Retrievers are known to be at higher risk of certain cancers, among them hemangiosarcoma, a cancer of the cells that line blood vessels, and lymphoma, a cancer of the lymphatic system. Knowing this is not a reason for fear. It is a reason for attention.",
-        "The breed community talks about it openly. The Golden Retriever Club of America (GRCA) includes articles such as “Understanding Cancer in Golden Retrievers” and a two-part series on hemangiosarcoma on its Health & Research page. GRCA is also clear that Goldens are not routinely screened for cancer, so no health clearance on a puppy’s parents can rule it out.",
+        "Yes. Golden Retrievers are known to be at higher risk of certain cancers, among them hemangiosarcoma, a cancer of the cells that line blood vessels, and lymphoma, a cancer of the lymphatic system. The Golden Retriever Club of America (GRCA) publishes an overview that puts the breed’s cancer rate a little under double the rate for all dogs. Knowing this is not a reason for fear. It is a reason for attention.",
+        "No one likes to think about cancer, least of all in a dog who seems made of sunshine, and the breed community talks about it openly. GRCA includes articles such as “Understanding Cancer in Golden Retrievers” and a two-part series on hemangiosarcoma on its Health & Research page. GRCA is also clear that Goldens are not routinely screened for cancer, so no health clearance on a puppy’s parents can rule it out.",
       ],
     },
     {
-      heading: "Changes worth a call to your vet",
+      heading: "How common is cancer in Golden Retrievers?",
+      paragraphs: [
+        "In her GRCA article “Understanding Cancer in Golden Retrievers,” Rhonda Hovan writes that approximately 60 percent of Goldens will die from cancer, and that the breed’s cancer rate is just slightly less than double the rate in all dogs, which she gives as about one in three. She also writes that the breed’s average lifespan is still in the same 10 to 11 year range as all breeds. The copy of the article reviewed for this page does not name a study year beside those figures, so treat them as the club’s published overview.",
+        "GRCA’s hemangiosarcoma FAQ gives one figure with a date: in the 1998 GRCA/GRF Health Survey, 18.7 percent of Goldens died of hemangiosarcoma, at an average age of 10.3 years. These are numbers about groups of dogs. They are not a forecast for your dog, and most Goldens do not die of hemangiosarcoma.",
+      ],
+    },
+    {
+      heading: "Which cancers are most common in Goldens?",
+      paragraphs: [
+        "Hovan names hemangiosarcoma, affecting about one in five Goldens, and lymphoma, affecting about one in eight, as the breed’s two most common cancers, together about half of all the cancers in the breed. GRCA’s FAQ says hemangiosarcoma can start in many tissues because blood vessels run through nearly all of them, and that the spleen is the most common site, followed by the heart, liver, lungs, brain, and skin.",
+        "Other tumors owners ask about include skin lumps such as mast cell tumors and bone tumors, and each has its own guide on this site.",
+      ],
+      links: [
+        { href: "/library/hemangiosarcoma", label: "Hemangiosarcoma in Golden Retrievers" },
+        { href: "/library/lymphoma", label: "Lymphoma in Golden Retrievers" },
+        { href: "/library/lumps-and-bumps", label: "Lumps and bumps: when to see a vet" },
+        { href: "/library/osteosarcoma", label: "Osteosarcoma and bone tumors" },
+      ],
+    },
+    {
+      heading: "Early signs of cancer in Golden Retrievers: changes worth a call to your vet",
       paragraphs: [
         "Many of these changes have causes other than cancer. They are simply reasons not to wait and see. Tell your veterinarian if you notice:",
       ],
@@ -34,6 +58,16 @@ export const cancerAwarenessInGoldens: Article = {
       heading: "When it is an emergency",
       paragraphs: [
         "Sudden weakness or collapse, pale gums, a swollen belly, or labored breathing need help straight away, whatever the cause. Call your vet or the nearest emergency clinic immediately.",
+      ],
+    },
+    {
+      heading: "Can you prevent cancer in a Golden Retriever?",
+      paragraphs: [
+        "No source cited on this site shows a way to prevent cancer in Goldens. Dr. Jaime Modiano’s 2019 article for GRCA says there is no evidence that hemangiosarcoma is prevented by a special diet, by removing toys, or by other lifestyle changes of the kind owners are often sold, and the Golden Retriever Lifetime Study exists precisely because the risk factors are still being sorted out.",
+        "What owners can do is catch changes early and get them examined. That is the point of regular wellness visits, hands-on checks, and a prompt call when something is new.",
+      ],
+      links: [
+        { href: "/library/why-cancer", label: "Why do Goldens get cancer?" },
       ],
     },
     {
@@ -60,9 +94,39 @@ export const cancerAwarenessInGoldens: Article = {
       paragraphs: [
         "If your Golden is diagnosed with cancer, your vet may refer you to a veterinary oncologist. Ask every question you have, about options, about comfort, and about what each path would mean for your dog’s days. There is no single right choice, only the one that is right for your dog and your family, made with good advice.",
       ],
+      links: [
+        { href: "/library/lifetime-study-guide", label: "The Golden Retriever Lifetime Study, a reader’s guide" },
+      ],
     },
   ],
-  sources: [sources.grcaHealth, sources.grcaParents, sources.morrisFaq, sources.morrisUpdate2026, sources.grfResearch],
+  faqs: [
+    {
+      question: "Do all Golden Retrievers get cancer?",
+      answer:
+        "No. GRCA’s published overview says approximately 60 percent of Goldens will die from cancer, which means a substantial share do not. Those figures describe the breed as a group and are not a prediction for any one dog.",
+    },
+    {
+      question: "What is the most common cancer in Golden Retrievers?",
+      answer:
+        "GRCA’s overview names hemangiosarcoma, affecting about one in five Goldens, and lymphoma, affecting about one in eight, as the two most common, together about half of the breed’s cancers.",
+    },
+    {
+      question: "What are the first signs of cancer in a Golden Retriever?",
+      answer:
+        "A new or changing lump, swelling under the jaw, in front of the shoulders or behind the knees, unexplained weight loss or appetite change, unusual tiredness, a cough or trouble breathing, a sore that does not heal, or lameness that does not settle. Many have other causes, so have your vet look. Sudden weakness, collapse, pale gums, a swollen belly, or labored breathing is an emergency.",
+    },
+    {
+      question: "Can cancer in Golden Retrievers be prevented?",
+      answer:
+        "The sources cited here do not show a proven way to prevent it. Dr. Modiano’s 2019 GRCA article says there is no evidence a special diet or other lifestyle change prevents hemangiosarcoma. Early attention to changes is the practical step.",
+    },
+    {
+      question: "Can I enroll my Golden in the Golden Retriever Lifetime Study?",
+      answer:
+        "No. Morris Animal Foundation enrolled 3,044 Goldens between 2012 and 2015, and the study is closed to new dogs. It follows those dogs to learn about nutritional, environmental, lifestyle, and genetic risk factors.",
+    },
+  ],
+  sources: [sources.grcaHealth, ls.grcaCancerPdf, ls.grcaHemangiosarcoma, ls.grcaHsaModiano, sources.grcaParents, sources.morrisFaq, sources.morrisUpdate2026, sources.grfResearch],
   links: [
     {
       href: "/library/hemangiosarcoma",

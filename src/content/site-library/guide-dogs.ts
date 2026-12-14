@@ -6,6 +6,9 @@ export const guideDogs: LibraryArticle = {
   title: "Guide dogs and Golden Retrievers",
   description:
     "A guide dog is a task-trained service dog. One documented Ford-library puppy, and why a pet Golden is not in that job by reputation.",
+  metaTitle: "Are Golden Retrievers Guide Dogs? · Golden Chronicle",
+  metaDescription:
+    "Some Goldens are trained as guide dogs, but the breed isn’t one by default. See how the ADA defines a service dog and one documented Golden puppy’s path.",
   stage: "all",
   topic: "Planning",
   published: "2026-12-08",
@@ -57,6 +60,7 @@ export const guideDogs: LibraryArticle = {
       links: [
         { href: "/library/canine-good-citizen", label: "Canine Good Citizen" },
         { href: "/library/parent-health-tests", label: "Parent health tests" },
+        { href: "/library/therapy-dogs", label: "Therapy dogs and Golden Retrievers" },
       ],
     },
   ],

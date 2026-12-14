@@ -6,6 +6,9 @@ export const goldenVsGreatPyrenees: LibraryArticle = {
   title: "Golden Retriever vs Great Pyrenees",
   description:
     "A retriever and a different AKC breed. What to read before you treat one as a calmer, larger Golden.",
+  metaTitle: "Great Pyrenees vs Golden Retriever · Golden Chronicle",
+  metaDescription:
+    "Is a Great Pyrenees a big white Golden? No, they are separate AKC breeds. See how they differ in purpose, coat care and health testing before you choose.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
@@ -55,7 +58,11 @@ export const goldenVsGreatPyrenees: LibraryArticle = {
         "Hips, elbows, heart, and eyes are the GRCA list for a Golden litter. Another breed has its own list. “We do the same tests as Goldens” only helps if you can look the results up.",
         "Purpose, coat, and barking are questions for that breed’s standard, not for a Golden temperament article.",
       ],
-      links: [{ href: "/library/parent-health-tests", label: "Parent health tests" }],
+      links: [
+        { href: "/library/parent-health-tests", label: "Parent health tests" },
+        { href: "/library/golden-vs-labrador", label: "Golden Retriever vs Labrador Retriever" },
+        { href: "/library/golden-vs-bernese", label: "Golden Retriever vs Bernese Mountain Dog" },
+      ],
     },
   ],
 };

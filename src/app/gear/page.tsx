@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AmazonShopBox } from "@/components/amazon-shop";
+import { HubBreadcrumbJsonLd } from "@/components/json-ld";
 import { ComingSoon } from "@/components/coming-soon";
 import { EbaySearches } from "@/components/ebay-searches";
 import { amazonFootSearches } from "@/content/amazon-searches";
@@ -127,6 +128,7 @@ export default function GearPage() {
         </Link>
         .
       </p>
+      <HubBreadcrumbJsonLd name="Golden Gear" path="/gear" />
     </ComingSoon>
   );
 }

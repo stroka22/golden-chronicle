@@ -6,13 +6,31 @@ export const cataractsAndNuclearSclerosis: LibraryArticle = {
   title: "Cataracts and nuclear sclerosis",
   description:
     "Why a cloudy eye in an older Golden is not a diagnosis you can make from the couch, and what Merck says a cataract can do that ordinary aging of the lens does not.",
+  metaTitle: "Nuclear Sclerosis vs Cataracts in Dogs · Golden Chronicle",
+  metaDescription:
+    "Nuclear sclerosis is the bluish haze of an aging lens; cataracts block light. Learn how vets tell them apart, what the exam checks and when to call.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-14",
   related: ["senior-eye-exams", "senior-golden-care", "progressive-retinal-atrophy", "reading-an-eye-clearance"],
-  sources: [s.merckLens, s.grcaGrpu],
+  sources: [s.merckLens, s.acvoCataractVsNs, s.vcaLenticularSclerosis, s.grcaGrpu],
   faqs: [
+    {
+      question: "At what age does nuclear sclerosis start in dogs?",
+      answer:
+        "ACVO says nuclear sclerosis is often noticed after 8 to 10 years of age in dogs, and VCA describes it as a change of middle-aged to senior dogs. A cloudy lens in a younger dog is worth an exam sooner, because Merck lists the Golden Retriever among breeds with inherited cataracts that can start at 6 months or older.",
+    },
+    {
+      question: "Does nuclear sclerosis make a dog go blind?",
+      answer:
+        "No. ACVO says nuclear sclerosis is not thought to cause any significant vision impairment. Cataracts are the lens change that can block light, which is why a veterinarian needs to tell them apart.",
+    },
+    {
+      question: "Can eye drops or supplements treat nuclear sclerosis?",
+      answer:
+        "VCA says there is no specific treatment for lenticular sclerosis and that treatment is not necessary. Merck says eye drops may help some dogs with immature, incomplete cataracts, which is a decision for your veterinarian. Do not buy a drop because a comment said it clears the lens.",
+    },
     {
       question: "Is every cloudy eye a cataract?",
       answer:
@@ -35,6 +53,50 @@ export const cataractsAndNuclearSclerosis: LibraryArticle = {
     },
   ],
   sections: [
+    {
+      heading: "Nuclear sclerosis in a Golden, in short",
+      paragraphs: [
+        "Nuclear sclerosis is a normal, age-related change in the center of the lens. The American College of Veterinary Ophthalmologists (ACVO) says it is often noticed after 8 to 10 years of age and is not thought to cause significant vision impairment. VCA Animal Hospitals describes it as a bluish, transparent haze that usually shows up in both eyes of a middle-aged or senior dog, and says it needs no treatment.",
+        "A cataract is a different problem. ACVO defines it as an opacity in the lens, and how much it affects sight depends on how much of the lens is clouded. Because the two can look alike from across a room, a cloudy eye in your Golden is a reason to book an eye exam, not a reason to wait and see.",
+      ],
+    },
+    {
+      heading: "What does nuclear sclerosis look like?",
+      paragraphs: [
+        "VCA describes lenticular sclerosis, another name for nuclear sclerosis, as an evenly gray, rounded cloudiness in the center of the lens that usually appears in both eyes and is easiest to see when the pupil is dilated. It can look dramatic from the side, yet the vet can still see the back of the eye through it with an ophthalmoscope. VCA says cataracts, by contrast, are white and opaque.",
+        "That is a description for orientation, not a way to diagnose your dog at home. Lighting and viewing angle change how a lens looks.",
+      ],
+    },
+    {
+      heading: "Does nuclear sclerosis affect a dog’s vision?",
+      paragraphs: [
+        "ACVO says nuclear sclerosis is not thought to cause any significant vision impairment. A cataract can: ACVO notes an early cataract may affect only 10 to 15 percent of the lens and cause no visual problem, while a mature cataract affects all of it and causes significant vision loss.",
+        "Do not use behavior to sort the two. Merck notes that dogs lean on hearing and smell, so vision loss is easy to miss early. A dog who seems more cautious or stays closer than usual deserves an exam, whichever cloudy lens is behind it.",
+      ],
+    },
+    {
+      heading: "Can nuclear sclerosis turn into a cataract?",
+      paragraphs: [
+        "VCA says many dogs develop age-related cataracts after having lenticular sclerosis, but the two conditions do not appear to cause each other, so not every dog with nuclear sclerosis will develop a cataract. Cataracts are common in older dogs on their own.",
+        "That is why VCA recommends regular exams for a dog diagnosed with nuclear sclerosis, so a cataract is found early if one develops. For a Golden, that fits neatly into the senior wellness visits already on your calendar.",
+      ],
+      links: [
+        { href: "/library/senior-eye-exams", label: "Senior eye exams for Goldens" },
+      ],
+    },
+    {
+      heading: "How a vet tells them apart, and what treatment looks like",
+      paragraphs: [
+        "ACVO says the two are separated with a thorough ophthalmic exam, and that your veterinarian or a veterinary ophthalmologist may dilate the pupils with a medicated drop to see the whole lens. ACVO adds that pets tolerate dilation very well.",
+        "VCA says there is no specific treatment for nuclear sclerosis and that none is necessary. Cataracts are managed differently: Merck says surgery to remove the lens is the general treatment, best done before the cataract is fully mature, and that dogs who do not have surgery still need monitoring because glaucoma can follow.",
+      ],
+    },
+    {
+      heading: "When a cloudy eye should not wait",
+      paragraphs: [
+        "Call your veterinarian promptly if a cloudy eye is also red, painful, or squinting, if the eye looks larger than the other, or if the cloudiness appeared suddenly. Those signs point to problems other than normal aging, including inflammation and glaucoma, and they need an exam rather than a guess.",
+      ],
+    },
     {
       heading: "Two ways a lens can look cloudy",
       paragraphs: [
@@ -65,6 +127,7 @@ export const cataractsAndNuclearSclerosis: LibraryArticle = {
       links: [
         { href: "/library/progressive-retinal-atrophy", label: "Progressive retinal atrophy" },
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
+        { href: "/library/gray-muzzle", label: "The gray muzzle and aging in Goldens" },
       ],
     },
   ],

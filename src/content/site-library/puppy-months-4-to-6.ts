@@ -69,6 +69,7 @@ export const puppyMonths4To6: LibraryArticle = {
         { href: "/knowledge/training-the-teenage-golden", label: "Training the teenage Golden" },
         { href: "/library/resource-guarding", label: "Resource guarding in Golden Retrievers" },
         { href: "/library/recall", label: "Recall for a Golden who loves everyone" },
+        { href: "/gear/best-harnesses", label: "Best harnesses, leashes and car restraints for Golden Retrievers" },
       ],
     },
     {

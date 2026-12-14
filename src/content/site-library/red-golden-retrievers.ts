@@ -6,6 +6,9 @@ export const redGoldenRetrievers: LibraryArticle = {
   title: "Red Golden Retrievers",
   description:
     "Why “red Golden” is a sales phrase, what the Kennel Club excludes, and what the AKC calls extremely dark.",
+  metaTitle: "Red Golden Retrievers: What “Red” Means · Golden Chronicle",
+  metaDescription:
+    "“Red Golden Retriever” is a sales phrase, not a breed. See what the AKC standard says about very dark coats and what the Kennel Club excludes.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",

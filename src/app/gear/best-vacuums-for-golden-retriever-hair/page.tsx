@@ -3,12 +3,12 @@ import {
   vacuumGuideDescription,
   vacuumGuidePath,
   vacuumGuideResearched,
-  vacuumGuideTitle,
 } from "@/data/owner-consensus-vacuums";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: vacuumGuideTitle,
+  title: "Best Vacuums for Golden Retriever Hair · Golden Chronicle",
+  absoluteTitle: true,
   description: vacuumGuideDescription,
   path: vacuumGuidePath,
   modifiedTime: vacuumGuideResearched,

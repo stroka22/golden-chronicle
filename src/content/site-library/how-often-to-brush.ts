@@ -52,6 +52,10 @@ export const howOftenToBrush: LibraryArticle = {
         "Talbott’s method, as the AKC reports it: do not use a bristle brush, because it skates over a thick Golden coat. For tangles, mist with water or a conditioner. A smooth coat can be brushed dry. Comb the feathering behind the ears, chest, legs, and tail. Back-brush the body with the pin brush to lift dead undercoat and to find debris such as twigs or foxtails, then brush in the direction the coat grows.",
         "Line the brush up so you are moving hair, and part the coat enough to see skin in the places that mat: behind the ears, under the collar, the chest, the backs of the thighs, the tail. Five honest minutes on those spots beats a glossy pass over the back. If the dog is new to this, stop while they are still willing and pay them. A battle teaches them to leave the room when they see the brush.",
       ],
+      links: [
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
+        { href: "/library/mats-and-feathering", label: "Mats and feathering in a Golden coat" },
+      ],
     },
     {
       heading: "What the brush is also for",

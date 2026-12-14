@@ -859,6 +859,16 @@ export const librarySources = {
     publisher: akc,
     url: "https://www.akc.org/expert-advice/training/submissive-urination/",
   },
+  acvoCataractVsNs: {
+    title: "Cataracts Versus Nuclear Sclerosis",
+    publisher: "American College of Veterinary Ophthalmologists (ACVO)",
+    url: "https://www.acvo.org/tips-treatments-tricks/cataracts-vs-nuclear-sclerosis",
+  },
+  vcaLenticularSclerosis: {
+    title: "Lenticular Sclerosis in Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/lenticular-sclerosis-in-dogs",
+  },
   grcaOriginYellow: {
     title: "Origin of the Yellow Retriever",
     publisher: "Golden Retriever Club of America",

@@ -6,6 +6,9 @@ export const pyoderma: LibraryArticle = {
   title: "Pyoderma and skin infections",
   description:
     "What a bacterial skin infection is in a dog, why Merck says the trigger underneath matters more than another week of the same medicine, and how hot spots fit.",
+  metaTitle: "Pyoderma in Dogs: Bacterial Skin Infections · Golden Chronicle",
+  metaDescription:
+    "What pyoderma is in a dog, why the trigger underneath matters more than another week of the same medicine, and how hot spots fit in. Sourced to Merck.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",

@@ -56,6 +56,8 @@ export const apartmentDogs: LibraryArticle = {
         { href: "/library/do-goldens-bark", label: "Do Golden Retrievers bark a lot?" },
         { href: "/library/do-goldens-shed", label: "Do Golden Retrievers shed?" },
         { href: "/library/crate-size", label: "Crate size for a full-grown Golden" },
+        { href: "/gear/best-vacuums-for-golden-retriever-hair", label: "Owner Consensus: best vacuums for Golden Retriever hair" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
     },
     {

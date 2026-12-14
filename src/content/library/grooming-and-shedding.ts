@@ -22,6 +22,10 @@ export const groomingAndShedding: Article = {
       paragraphs: [
         "AKC explains that Goldens shed heavily once or twice a year, and more moderately all year round. During a heavy shed the soft undercoat seems to come out in clouds. Between times, expect a steady supply of golden hair on floors, furniture, and dark clothing. It is part of life with the breed, and regular brushing keeps it manageable.",
       ],
+      links: [
+        { href: "/gear/best-vacuums-for-golden-retriever-hair", label: "Owner Consensus: best vacuums for Golden Retriever hair" },
+        { href: "/library/do-goldens-shed", label: "Do Golden Retrievers shed a lot?" },
+      ],
     },
     {
       heading: "A simple brushing routine",
@@ -34,12 +38,18 @@ export const groomingAndShedding: Article = {
         "Keep early sessions short and pleasant, with treats and praise, so brushing becomes a quiet ritual rather than a wrestling match.",
         "If you are unsure about technique or tools, ask a professional groomer or your vet to show you.",
       ],
+      links: [
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
+      ],
     },
     {
       heading: "Baths, nails, ears, and teeth",
       paragraphs: [
         "Goldens need only occasional baths to stay clean. AKC notes that a bath helps loosen dead hair, but that the dog must be completely dry before brushing begins. Rinse thoroughly, because leftover shampoo can irritate the skin.",
         "As with all breeds, nails should be trimmed regularly. AKC also advises checking a Golden’s ears weekly for signs of infection and brushing the teeth often. If nail trimming makes you nervous, your vet or groomer can show you how, or do it for you.",
+      ],
+      links: [
+        { href: "/gear/best-high-velocity-dog-dryers", label: "Owner Consensus: high-velocity dog dryers for Golden Retrievers" },
       ],
     },
     {

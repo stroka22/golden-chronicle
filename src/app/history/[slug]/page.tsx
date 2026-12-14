@@ -30,8 +30,9 @@ export async function generateMetadata({ params }: HistoryEntryProps): Promise<M
   const page = getHistoryPage((await params).slug);
   if (!page) return {};
   return pageMetadata({
-    title: `${page.title} · The History of the Golden Retriever`,
-    description: page.summary,
+    title: page.metaTitle ?? `${page.title} · The History of the Golden Retriever`,
+    absoluteTitle: Boolean(page.metaTitle),
+    description: page.metaDescription ?? page.summary,
     path: historyPath(page.slug),
     modifiedTime: page.reviewed,
   });

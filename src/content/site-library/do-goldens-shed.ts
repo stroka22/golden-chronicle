@@ -55,6 +55,7 @@ export const doGoldensShed: LibraryArticle = {
       links: [
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/mats-and-feathering", label: "Mats behind the ears and in the feathering" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
     },
     {
@@ -67,6 +68,7 @@ export const doGoldensShed: LibraryArticle = {
         { href: "/library/are-goldens-hypoallergenic", label: "Are Golden Retrievers hypoallergenic?" },
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
         { href: "/library/puppy-coat", label: "Puppy coat and the adult coat" },
+        { href: "/gear/best-vacuums-for-golden-retriever-hair", label: "Owner Consensus: best vacuums for Golden Retriever hair" },
       ],
     },
   ],

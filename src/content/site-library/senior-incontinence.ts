@@ -67,6 +67,7 @@ export const seniorIncontinence: LibraryArticle = {
       links: [
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
         { href: "/library/senior-car-and-stairs", label: "Helping a senior into the car" },
+        { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
       ],
     },
   ],

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HubBreadcrumbJsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/article-parts";
 import { buttonClass } from "@/components/ui";
 import { puppyChapterPath, puppyChapters, puppyReadingMinutes } from "@/content/puppy-chapters";
@@ -16,6 +17,7 @@ export default function PuppyGuidePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+      <HubBreadcrumbJsonLd name="Puppy guide" path="/puppy-guide" />
       <PageIntro kicker="Puppy Guide, Part 2" title="The first year at home">
         <p>
           Ten chapters, in the order most families need them. Read straight through or open the one that matches this week.

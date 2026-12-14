@@ -45,6 +45,7 @@ export const arthritis: LibraryArticle = {
         { href: "/library/hip-dysplasia", label: "Hip dysplasia in Golden Retrievers" },
         { href: "/library/elbow-dysplasia", label: "Elbow dysplasia in Golden Retrievers" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },
+        { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
       ],
     },
     {

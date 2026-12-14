@@ -45,6 +45,7 @@ export const seniorCarAndStairs: LibraryArticle = {
         { href: "/library/pain-signs", label: "Pain signs owners miss" },
         { href: "/library/arthritis", label: "Arthritis in dogs" },
         { href: "/library/car-harnesses", label: "Car safety and restraints" },
+        { href: "/gear/best-car-seat-covers-and-harnesses-for-golden-retrievers", label: "Owner Consensus: car seat covers and harnesses for Golden Retrievers" },
       ],
     },
     {
@@ -56,6 +57,7 @@ export const seniorCarAndStairs: LibraryArticle = {
       links: [
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
         { href: "/library/cruciate-ligament", label: "Cruciate ligament tears" },
+        { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
       ],
     },
     {

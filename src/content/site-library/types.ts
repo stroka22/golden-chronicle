@@ -20,6 +20,10 @@ export type LibraryArticle = {
   slug: string;
   title: string;
   description: string;
+  /** Search-result title (<= ~60 chars, brand included). Falls back to the page title. */
+  metaTitle?: string;
+  /** Search-result description (<= ~155 chars). Falls back to the description. */
+  metaDescription?: string;
   stage: LibraryStage;
   topic: LibraryTopic;
   published: IsoDate;

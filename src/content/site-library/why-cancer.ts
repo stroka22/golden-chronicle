@@ -6,13 +6,26 @@ export const whyCancer: LibraryArticle = {
   title: "Why do Goldens get cancer?",
   description:
     "What GRCA and the Morris Animal Foundation actually say, and why a single percentage or a supplement is not an explanation.",
+  metaTitle: "Why Goldens Get Cancer: What Research Says · Golden Chronicle",
+  metaDescription:
+    "Why do Golden Retrievers get cancer? What GRCA and the Morris Animal Foundation say about risk factors, what isn’t proven, and what to do day to day.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-14",
   related: ["hemangiosarcoma", "lymphoma", "common-health-issues", "lifetime-study-guide"],
   sources: [s.grcaCancer, s.morrisFaq, s.grcaHsaModiano],
   faqs: [
+    {
+      question: "Why are Golden Retrievers so prone to cancer?",
+      answer:
+        "The sources cited here do not give one reason. GRCA says Goldens are at higher risk for certain cancers, and Morris Animal Foundation’s Lifetime Study is looking at nutritional, environmental, lifestyle, and genetic risk factors. Researchers have not named a single cause that owners or breeders can control.",
+    },
+    {
+      question: "Is cancer in Golden Retrievers genetic?",
+      answer:
+        "Genetics is one of the risk areas the Lifetime Study is examining, but a 2019 GRCA article by Dr. Jaime Modiano says nothing known then supported a single hemangiosarcoma gene that breeders could manage. Genetics is part of the question, not a finished answer.",
+    },
     {
       question: "Is there one reason?",
       answer:
@@ -35,6 +48,23 @@ export const whyCancer: LibraryArticle = {
     },
   ],
   sections: [
+    {
+      heading: "Why do Golden Retrievers get cancer? The short answer",
+      paragraphs: [
+        "Nobody has named a single cause. Cancer is a leading concern in the breed, and the Golden Retriever Club of America (GRCA) and Morris Animal Foundation both treat the cause as several kinds of risk, nutritional, environmental, lifestyle, and genetic, that are still being studied. The Golden Retriever Lifetime Study was built to sort them out. Until it does, any page that blames one food, one chemical, or one habit is ahead of the evidence.",
+        "What you can act on today is not prevention but attention: knowing your dog’s normal, getting lumps checked, and calling your vet about changes. The cancer awareness guide lists the signs and how common the club says each cancer is.",
+      ],
+      links: [
+        { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer in Golden Retrievers: signs and risk" },
+      ],
+    },
+    {
+      heading: "Is cancer in Goldens genetic?",
+      paragraphs: [
+        "Part of the picture may be inherited, but the sources here stop short of a simple answer. Dr. Jaime Modiano’s 2019 GRCA article says nothing known at that time supported a single hemangiosarcoma gene that breeders could manage. The Lifetime Study lists genetic risk factors as one of the areas it is studying, next to nutrition, environment, and lifestyle.",
+        "That is why GRCA’s breeding clearances, which cover hips, elbows, eyes, and heart, do not extend to cancer. Ask a breeder about the cancer history in a pedigree, and hear the limit of what any answer can promise.",
+      ],
+    },
     {
       heading: "The question is real. The one-line answer is not.",
       paragraphs: [

@@ -55,6 +55,7 @@ export const matsAndFeathering: LibraryArticle = {
       links: [
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
         { href: "/library/puppy-coat", label: "Puppy coat and the adult coat" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
     },
     {
@@ -67,6 +68,7 @@ export const matsAndFeathering: LibraryArticle = {
         { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
         { href: "/library/microchips", label: "Microchips" },
+        { href: "/gear/best-high-velocity-dog-dryers", label: "Owner Consensus: high-velocity dog dryers for Golden Retrievers" },
       ],
     },
   ],

@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Breadcrumbs, FaqList } from "@/components/article-parts";
+import { ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { faqLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import { amazonPicksLastChecked } from "@/data/amazon-picks";
 import { buyingGuides } from "@/data/buying-guides";
 import type { ConsensusGuide, ConsensusPick } from "@/data/owner-consensus-types";
 import { AMAZON_AFFILIATE_REL, amazonPicksItemList, amazonProductUrl } from "@/lib/amazon";
@@ -234,6 +235,12 @@ export function OwnerConsensusGuidePage({ guide }: { guide: ConsensusGuide }) {
         </ul>
       </section>
 
+      <ArticleJsonLd
+        title={guide.title}
+        description={guide.description}
+        path={guide.path}
+        reviewed={amazonPicksLastChecked}
+      />
       <JsonLd data={amazonPicksItemList(jsonLdPicks, guide.title)} />
       <JsonLd data={faqLd([...guide.faqs])} />
     </article>

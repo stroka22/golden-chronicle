@@ -64,6 +64,7 @@ export const osteosarcoma: LibraryArticle = {
         { href: "/library/lumps-and-bumps", label: "Lumps and bumps: when to see a vet" },
         { href: "/library/hemangiosarcoma", label: "Hemangiosarcoma in Golden Retrievers" },
         { href: "/library/common-health-issues", label: "Common health issues in Golden Retrievers" },
+        { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer in Golden Retrievers: signs and risk" },
       ],
     },
   ],

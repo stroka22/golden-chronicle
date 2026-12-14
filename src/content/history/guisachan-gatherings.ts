@@ -6,6 +6,9 @@ export const guisachanGatherings: HistoryPage = {
   title: "Guisachan gatherings",
   summary:
     "The festivals that bring hundreds of Golden Retrievers back to Guisachan, the Scottish estate where the breed was born: an informal visit in 2001, 188 Goldens in 2006, and 222 in 2013.",
+  metaTitle: "Guisachan Gathering: Goldens in Scotland · Golden Chronicle",
+  metaDescription:
+    "Hundreds of Golden Retrievers return to Guisachan, the Scottish estate where the breed began: a first visit in 2001, 188 Goldens in 2006 and 222 in 2013.",
   era: "2001–2013",
   reviewed: "2026-12-06",
   readingMinutes: 2,
