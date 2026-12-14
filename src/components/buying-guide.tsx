@@ -7,6 +7,7 @@ import { faqLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
 import { libraryArticles, libraryPath } from "@/content/site-library";
 import { amazonPicksLastChecked, type AmazonPick } from "@/data/amazon-picks";
+import { bedGuidePath, bedGuideTitle } from "@/data/owner-consensus-beds";
 import { vacuumGuidePath, vacuumGuideTitle } from "@/data/owner-consensus-vacuums";
 import { buyingGuides, guidePick, guideProducts, guideTopPicks, type BuyingGuide } from "@/data/buying-guides";
 import {
@@ -162,6 +163,13 @@ export function BuyingGuidePage({ guide }: { guide: BuyingGuide }) {
             <li>
               <Link href={vacuumGuidePath} className={linkClass}>
                 {vacuumGuideTitle}
+              </Link>
+            </li>
+          ) : null}
+          {guide.slug === "best-dog-beds" ? (
+            <li>
+              <Link href={bedGuidePath} className={linkClass}>
+                {bedGuideTitle}
               </Link>
             </li>
           ) : null}
