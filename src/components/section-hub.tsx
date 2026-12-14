@@ -5,6 +5,9 @@ import { BackToTopLink } from "@/components/back-to-top";
 import { guides, guidesIn, primaryCount, type Guide } from "@/content/guides";
 import { SPLIT_AT, sectionById, startHereHrefs, subgroupById, type SectionId } from "@/content/taxonomy";
 
+/** Guides a section hub previews for a group that has its own page. */
+const HOME_PREVIEW = 3;
+
 export function guideCard(guide: Guide) {
   const group = subgroupById(guide.section, guide.subgroup);
   const section = sectionById(guide.section);
@@ -90,8 +93,11 @@ export function SectionHub({ sectionId, lead, children }: { sectionId: SectionId
 
       {section.subgroups.map((group) => {
         const items = guidesIn(section.id, group.id);
-        const split = !group.home && primaryCount(section.id, group.id) > SPLIT_AT;
-        const shown = split ? items.slice(0, 6) : items;
+        // A group with its own page (a life stage) shows a short preview here, so the stage
+        // page is not a near-copy of this hub. Other groups split once they pass SPLIT_AT.
+        const preview = Boolean(group.home) && items.length > HOME_PREVIEW;
+        const split = preview || (!group.home && primaryCount(section.id, group.id) > SPLIT_AT);
+        const shown = preview ? items.slice(0, HOME_PREVIEW) : split ? items.slice(0, 6) : items;
         const allHref = group.home ?? `${section.href}/${group.id}`;
         return (
           <section key={group.id} id={group.id} aria-labelledby={`${section.id}-${group.id}-heading`} className="mt-14 scroll-mt-24">

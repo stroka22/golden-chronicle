@@ -182,10 +182,10 @@ export const buyingGuides: readonly BuyingGuide[] = [
   {
     slug: "best-dog-beds",
     path: "/gear/best-dog-beds",
-    title: "Best Orthopedic Dog Beds for Golden Retrievers",
-    shortTitle: "Best orthopedic dog beds",
+    title: "Dog Bed Picks for Golden Retrievers: Sizes, Foam & Covers",
+    shortTitle: "Dog bed picks",
     description:
-      "The best orthopedic dog beds for Golden Retrievers: XL sizes, thick support foam, and washable covers for a large breed’s hips and elbows, curated by size, comfort, and owner demand. No prices.",
+      "Our checked Amazon picks for Golden Retriever dog beds: XL sizes, thick support foam, and washable covers, curated by size, comfort, and owner demand. For what owners say about 70+ lb Goldens, see the Owner Consensus guide. No prices.",
     cardBlurb: "XL support-foam beds with washable covers, plus an elevated cot for warm weather.",
     intro: [
       "Goldens are a large breed prone to hip and elbow problems, and a thick, supportive bed helps a big dog lie down and get up. Size matters as much as foam: a Golden stretched out needs real length.",
@@ -244,10 +244,10 @@ export const buyingGuides: readonly BuyingGuide[] = [
   {
     slug: "best-vacuums",
     path: "/gear/best-vacuums",
-    title: "Best Vacuums & Hair Cleanup Tools for Golden Retrievers",
-    shortTitle: "Best vacuums & hair cleanup tools",
+    title: "Hair Cleanup Picks for Golden Retrievers: Tools, Rollers & Handhelds",
+    shortTitle: "Hair cleanup picks",
     description:
-      "The best vacuums and hair cleanup tools for Golden Retrievers: robot and handheld vacuums, a fur roller, and car and furniture brushes, curated by long-hair performance and owner demand. No prices.",
+      "Our checked Amazon picks for Golden hair cleanup: robot and handheld vacuums, a fur roller, and car and furniture brushes, curated by long-hair performance and owner demand. For full-size vacuums, see the Owner Consensus guide. No prices.",
     cardBlurb: "Handheld and robot vacuums, a reusable fur roller, and a rubber brush for car seats and furniture.",
     intro: [
       "Goldens shed all year, with heavier seasonal blowouts. Long hair wraps brush rolls, clings to fabric, and settles in the car. The best setup mixes a daily floor tool with a quick fix for furniture and seats.",
