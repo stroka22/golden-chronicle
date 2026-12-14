@@ -45,6 +45,8 @@ export const roadTripPacking: LibraryArticle = {
         { href: "/library/traveling-with-a-golden-retriever", label: "Traveling with a Golden Retriever" },
         { href: "/library/interstate-travel", label: "Crossing state lines with a dog" },
         { href: "/library/car-harnesses", label: "Car safety and restraints" },
+        { href: "/gear/best-car-seat-covers-and-harnesses-for-golden-retrievers", label: "Owner Consensus: car seat covers and harnesses for Golden Retrievers" },
+        { href: "/gear/best-harnesses", label: "Best harnesses, leashes and car restraints for Golden Retrievers" },
       ],
     },
     {

@@ -73,6 +73,8 @@ export const puppyDiarrhea: LibraryArticle = {
         { href: "/library/socialization-and-vaccines", label: "Socialization during the vaccine series" },
         { href: "/library/puppy-proofing", label: "Puppy-proofing a house for a Golden" },
         { href: "/puppies/the-first-week", label: "The first week" },
+        { href: "/library/switching-dog-food", label: "Switching dog food safely" },
+        { href: "/library/vomiting-and-diarrhea", label: "Vomiting and diarrhea in adult dogs" },
       ],
     },
   ],

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FeaturedChronicle } from "@/components/featured-chronicle";
+import { HubBreadcrumbJsonLd } from "@/components/json-ld";
 import { formatIsoDate, monthName, currentMonth } from "@/lib/dates";
 import { loadBrowse } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
@@ -85,6 +86,7 @@ export default async function RegistryPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+      <HubBreadcrumbJsonLd name="The Golden Registry" path="/registry" />
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Public Chronicles</p>
       <h1 className="mt-3 text-5xl">The Golden Registry</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">

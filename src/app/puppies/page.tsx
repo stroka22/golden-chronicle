@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HubBreadcrumbJsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/article-parts";
 import { AmazonShopBox } from "@/components/amazon-shop";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
@@ -16,6 +17,7 @@ export const metadata = pageMetadata({
 export default function PuppiesPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8 print:max-w-none print:p-0">
+      <HubBreadcrumbJsonLd name="Puppies" path="/puppies" />
       <div className="print:hidden">
         <PageIntro kicker="Puppy Guide, Part 1" title="Choosing and the first weeks">
           <p>

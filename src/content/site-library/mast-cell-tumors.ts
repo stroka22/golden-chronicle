@@ -63,6 +63,7 @@ export const mastCellTumors: LibraryArticle = {
         { href: "/library/common-health-issues", label: "Common health issues in Golden Retrievers" },
         { href: "/library/hemangiosarcoma", label: "Hemangiosarcoma in Golden Retrievers" },
         { href: "/library/lymphoma", label: "Lymphoma in Golden Retrievers" },
+        { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer in Golden Retrievers: signs and risk" },
       ],
     },
   ],

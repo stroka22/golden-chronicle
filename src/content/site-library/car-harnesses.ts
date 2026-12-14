@@ -55,6 +55,7 @@ export const carHarnesses: LibraryArticle = {
       links: [
         { href: "/library/motion-sickness", label: "Motion sickness" },
         { href: "/library/training-basics", label: "Training basics" },
+        { href: "/gear/best-car-seat-covers-and-harnesses-for-golden-retrievers", label: "Owner Consensus: car seat covers and harnesses for Golden Retrievers" },
       ],
     },
     {

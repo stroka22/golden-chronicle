@@ -16,6 +16,9 @@ export const crateAndHouseTraining: Article = {
         "Used well, a crate gives a puppy a safe, quiet place to rest, and gives you a way to prevent accidents and chewing when you cannot watch. It is a bedroom, not a jail. A crate should never be used as punishment, and a puppy should not spend most of the day in one.",
         "The American Kennel Club describes Goldens as eager to please and relatively easy to train. That makes the first weeks at home a good time to build habits that last.",
       ],
+      links: [
+        { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
+      ],
     },
     {
       heading: "Make the crate a good place to be",
@@ -26,6 +29,10 @@ export const crateAndHouseTraining: Article = {
         "Add soft bedding, unless your puppy chews it, and a safe chew toy.",
         "Feed meals in the crate with the door open, and toss treats inside for your puppy to find.",
         "Start with short, calm stays while you are nearby, and build up slowly.",
+      ],
+      links: [
+        { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
+        { href: "/library/crate-size", label: "Choosing the right crate size" },
       ],
     },
     {

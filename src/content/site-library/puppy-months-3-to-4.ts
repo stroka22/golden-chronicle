@@ -68,6 +68,8 @@ export const puppyMonths3To4: LibraryArticle = {
         { href: "/library/training-basics", label: "Training basics for a Golden Retriever" },
         { href: "/library/recall", label: "Recall for a Golden who loves everyone" },
         { href: "/library/puppy-diarrhea", label: "Puppy diarrhea in the first week" },
+        { href: "/gear/best-harnesses", label: "Best harnesses, leashes and car restraints for Golden Retrievers" },
+        { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
       ],
     },
     {

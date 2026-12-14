@@ -6,6 +6,9 @@ export const yellowRetrieverInBritain: LibraryArticle = {
   title: "The yellow retriever in Britain",
   description:
     "How Goldens were shown in 1908 as Flat Coats (Golden), and when a British club asked for a name of their own.",
+  metaTitle: "Yellow Retriever: The Golden in Britain · Golden Chronicle",
+  metaDescription:
+    "From Guisachan to the 1908 Crystal Palace show, where Goldens were listed as Flat Coats (Golden), to the 1911 club and recognition of the Yellow Retriever.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
@@ -39,6 +42,7 @@ export const yellowRetrieverInBritain: LibraryArticle = {
       links: [
         { href: "/history/origins-in-the-scottish-highlands", label: "Guisachan" },
         { href: "/library/golden-vs-flat-coated", label: "Golden vs Flat-Coated Retriever" },
+        { href: "/library/lord-tweedmouth", label: "Lord Tweedmouth and the Golden Retriever" },
       ],
     },
     {

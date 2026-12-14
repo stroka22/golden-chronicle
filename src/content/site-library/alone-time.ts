@@ -63,6 +63,8 @@ export const aloneTime: LibraryArticle = {
           href: "/puppy-guide/crate-and-potty-training",
           label: "Crate training and potty training",
         },
+        { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
+        { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
       ],
     },
     {

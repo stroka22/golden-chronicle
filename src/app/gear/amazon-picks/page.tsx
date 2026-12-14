@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AmazonPicksNav } from "@/components/amazon-picks-nav";
-import { Breadcrumbs, FaqList } from "@/components/article-parts";
+import { ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
 import { TopPicksBox, type TopPick } from "@/components/amazon-top-picks";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { faqLd, JsonLd } from "@/components/json-ld";
@@ -25,10 +25,12 @@ import {
 import { amazonPicksFaqs } from "@/data/gear-faqs";
 import { pageMetadata } from "@/lib/metadata";
 
+const metaDescription =
+  "67 Amazon products for Golden Retrievers, curated by breed fit, size, safety and owner demand, with sizes for a Golden and safety notes. Checked Dec 8, 2026. No prices.";
+
 export const metadata = pageMetadata({
   title: AMAZON_PICKS_TITLE,
-  description:
-    "The best Amazon products for Golden Retrievers, curated by breed fit, size, safety, and owner demand: 67 products checked on December 8, 2026. Sizes for a Golden, why each one suits the breed, and safety notes. No prices. Ratings are the figures from that day.",
+  description: metaDescription,
   path: AMAZON_PICKS_PATH,
 });
 
@@ -158,6 +160,12 @@ export default function AmazonPicksPage() {
 
       <FaqList faqs={[...amazonPicksFaqs]} />
 
+      <ArticleJsonLd
+        title={AMAZON_PICKS_TITLE}
+        description={metaDescription}
+        path={AMAZON_PICKS_PATH}
+        reviewed={amazonPicksLastChecked}
+      />
       <JsonLd data={amazonPicksItemList(amazonPicks)} />
       <JsonLd data={faqLd([...amazonPicksFaqs])} />
     </article>

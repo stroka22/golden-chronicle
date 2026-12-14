@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
+import { faqLd, JsonLd } from "@/components/json-ld";
 import { amazonAfterSections } from "@/components/amazon-shop";
 import {
   ArticleJsonLd,
   ChronicleCta,
   EntryBody,
   EntryCards,
+  FaqList,
   ReviewedLine,
   SiteLinks,
   SourceList,
@@ -40,8 +42,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = getArticle((await params).slug);
   if (!article) return {};
   return pageMetadata({
-    title: article.title,
-    description: article.summary,
+    title: article.metaTitle ?? article.title,
+    absoluteTitle: Boolean(article.metaTitle),
+    description: article.metaDescription ?? article.summary,
     path: articlePath(article.slug),
     modifiedTime: article.reviewed,
   });
@@ -69,6 +72,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           afterSection={amazonAfterSections(amazonPlacementsFor(articlePath(article.slug)))}
         />
         <VetNote subject="article" />
+        {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         {article.links ? <SiteLinks links={article.links} /> : null}
         <SourceList sources={article.sources} />
         {isTrainingHubHref(articlePath(article.slug)) ? <TrainingHubLink /> : null}
@@ -90,6 +94,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         path={articlePath(article.slug)}
         reviewed={article.reviewed}
       />
+      {article.faqs && article.faqs.length > 0 ? <JsonLd data={faqLd(article.faqs)} /> : null}
     </div>
   );
 }

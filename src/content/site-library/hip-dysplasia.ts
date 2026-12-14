@@ -89,6 +89,7 @@ export const hipDysplasia: LibraryArticle = {
           href: "/knowledge/weight-exercise-and-lean-living",
           label: "Lean living: weight and exercise for the adult Golden",
         },
+        { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
       ],
     },
     {

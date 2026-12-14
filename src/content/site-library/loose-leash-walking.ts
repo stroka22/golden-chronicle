@@ -59,6 +59,7 @@ export const looseLeashWalking: LibraryArticle = {
           href: "/knowledge/training-the-teenage-golden",
           label: "Training the teenage Golden",
         },
+        { href: "/gear/best-harnesses", label: "Best harnesses, leashes and car restraints for Golden Retrievers" },
       ],
     },
     {

@@ -49,8 +49,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = getLibraryArticle((await params).slug);
   if (!article) return {};
   return pageMetadata({
-    title: article.title,
-    description: article.description,
+    title: article.metaTitle ?? article.title,
+    absoluteTitle: Boolean(article.metaTitle),
+    description: article.metaDescription ?? article.description,
     path: libraryPath(article.slug),
     modifiedTime: article.updated,
   });

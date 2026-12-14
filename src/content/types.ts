@@ -67,6 +67,10 @@ export type Entry<Slug extends string> = {
   slug: Slug;
   title: string;
   summary: string;
+  /** Search-result title (<= ~60 chars, brand included). Falls back to the page title. */
+  metaTitle?: string;
+  /** Search-result description (<= ~155 chars). Falls back to the summary. */
+  metaDescription?: string;
   reviewed: IsoDate;
   readingMinutes: number;
   sections: Section[];
@@ -74,8 +78,11 @@ export type Entry<Slug extends string> = {
   links?: SiteLink[];
 };
 
+export type ArticleFaq = { question: string; answer: string };
+
 export type Article = Entry<ArticleSlug> & {
   stage: LifeStage;
+  faqs?: ArticleFaq[];
   related?: ArticleSlug[];
 };
 

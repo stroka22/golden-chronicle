@@ -66,6 +66,7 @@ export const motionSickness: LibraryArticle = {
       links: [
         { href: "/library/puppy-diarrhea", label: "Diarrhea in a new Golden puppy" },
         { href: "/library/flying", label: "Flying with a Golden Retriever" },
+        { href: "/gear/best-car-seat-covers-and-harnesses-for-golden-retrievers", label: "Owner Consensus: car seat covers and harnesses for Golden Retrievers" },
       ],
     },
   ],

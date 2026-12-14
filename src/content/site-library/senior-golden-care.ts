@@ -82,6 +82,10 @@ export const seniorGoldenCare: LibraryArticle = {
         "Ask your veterinarian how often this dog should be seen. Many clinics want older dogs in more than once a year so weight, bloodwork, and pain can be tracked. Bring a list: appetite, drinking, accidents, coughing, stiffness, and any new lump. Ask which changes should send you to an emergency clinic the same day. The American Veterinary Medical Association’s pet-owner resources are a reasonable public starting point for general questions, and they are not a substitute for the clinic that knows your dog.",
         "Keep records together: vaccine history, medications, the microchip number, and the name of an emergency hospital. Talk as a family, before a crisis, about what comfort means and what you are able to do medically. The end-of-life article is about that conversation and about memorials. Reading it while your Golden is still stealing socks is not morbid. It is how you avoid making every decision in a parking lot at midnight. For today, the work is simpler. Feel the ribs, watch the stairs, brush the teeth you can reach, and call your vet when the dog in front of you is not the dog you wrote down last season.",
       ],
+      links: [
+        { href: "/library/cataracts-and-nuclear-sclerosis", label: "Nuclear sclerosis vs cataracts in dogs" },
+        { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
+      ],
     },
   ],
 };

@@ -56,6 +56,8 @@ export const puppyNaps: LibraryArticle = {
         { href: "/library/bite-inhibition", label: "Bite inhibition" },
         { href: "/library/night-waking", label: "Night waking in puppies" },
         { href: "/library/exercise-by-age", label: "Daily exercise by age" },
+        { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
+        { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
       ],
     },
     {

@@ -6,13 +6,31 @@ export const insuranceWaitingPeriods: LibraryArticle = {
   title: "Pet insurance waiting periods",
   description:
     "Why the gap between enrollment and coverage is often different for accidents, illness, and cruciate tears, and why this page will not quote a number of days.",
+  metaTitle: "Pet Insurance Waiting Periods Explained · Golden Chronicle",
+  metaDescription:
+    "Accident, illness and orthopedic waiting periods often differ. How to read yours, what a cruciate tear mid-wait can mean, and what to ask before enrolling.",
   stage: "all",
   topic: "Planning",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-14",
   related: ["pet-insurance-basics", "pre-existing-conditions", "cruciate-ligament", "emergency-fund"],
   sources: [s.naicPetInsurance, s.naicConsumer],
   faqs: [
+    {
+      question: "What is a pet insurance waiting period?",
+      answer:
+        "It is the time between enrolling and the date coverage begins. NAIC says many pet insurance companies have waiting periods before benefits begin. A condition that starts during the wait is generally not covered, so keep your emergency fund in place until the policy is active.",
+    },
+    {
+      question: "Do all pet insurance companies have waiting periods?",
+      answer:
+        "NAIC says many do, not all, and that the details differ by company. Ask each one whether there is a waiting period before coverage becomes effective, and how long it is for accidents, illnesses, and orthopedic conditions.",
+    },
+    {
+      question: "Are pre-existing conditions covered after the waiting period ends?",
+      answer:
+        "Usually not. NAIC says most pet insurance companies exclude pre-existing conditions and hereditary or congenital conditions, and that some insurers may apply a waiting period to certain stable, curable pre-existing conditions. Read the policy definitions before you assume anything is covered.",
+    },
     {
       question: "How long is the waiting period?",
       answer:
@@ -35,6 +53,31 @@ export const insuranceWaitingPeriods: LibraryArticle = {
     },
   ],
   sections: [
+    {
+      heading: "What is a pet insurance waiting period?",
+      paragraphs: [
+        "A waiting period is the stretch of time between the day you enroll and the day your coverage starts paying claims. The National Association of Insurance Commissioners (NAIC) says many pet insurance companies have waiting periods before benefits begin, and that most exclude pre-existing conditions and hereditary or congenital conditions as well.",
+        "In plain terms, a policy you bought this morning generally does not cover what happens this afternoon. How long the wait lasts, and whether it differs for accidents, illnesses, and orthopedic problems, is set by each company and written in the policy.",
+      ],
+    },
+    {
+      heading: "How long is a pet insurance waiting period?",
+      paragraphs: [
+        "There is no single number, and this page will not print one that could be wrong for your policy. NAIC says waiting periods vary, and its guidance for shoppers is to ask each company directly whether there is a waiting period before coverage becomes effective. Look for the exact number of days on the declarations page and in the definitions section, then compare it across the quotes you are weighing.",
+        "Also ask whether the wait starts on the day you apply or the day the company accepts you, and whether a veterinary exam is required before coverage can start. Get the answers in writing, because a sales call is not the contract.",
+      ],
+    },
+    {
+      heading: "Checklist: questions to ask about waiting periods",
+      paragraphs: ["Before you enroll your Golden, ask each company:"],
+      bullets: [
+        "How many days is the wait for accidents, for illnesses, and for orthopedic conditions such as cruciate tears?",
+        "Does the clock start when I apply, when I pay, or when you accept me?",
+        "Can the wait be shortened, and what would that require?",
+        "If I switch companies, do the waiting periods start over?",
+        "How are conditions that appear during the wait treated afterward?",
+      ],
+    },
     {
       heading: "Three clocks, not one",
       paragraphs: [
@@ -66,6 +109,8 @@ export const insuranceWaitingPeriods: LibraryArticle = {
       links: [
         { href: "/library/ear-infections", label: "Ear infections in Golden Retrievers" },
         { href: "/tools/pet-insurance", label: "Pet insurance guide" },
+        { href: "/library/wellness-plans-vs-insurance", label: "Wellness plans vs insurance" },
+        { href: "/library/first-year-vet-costs", label: "First-year vet costs" },
       ],
     },
   ],

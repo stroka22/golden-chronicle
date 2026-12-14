@@ -122,6 +122,7 @@ export const hemangiosarcoma: LibraryArticle = {
           href: "/library/pet-insurance-basics",
           label: "Pet insurance basics for Golden owners",
         },
+        { href: "/library/why-cancer", label: "Why do Goldens get cancer?" },
       ],
     },
   ],

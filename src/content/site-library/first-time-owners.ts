@@ -56,6 +56,9 @@ export const firstTimeOwners: LibraryArticle = {
         { href: "/training", label: "Training a Golden Retriever" },
         { href: "/library/adolescent-regression", label: "Adolescent regression" },
         { href: "/library/common-health-issues", label: "Common health issues in Golden Retrievers" },
+        { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
+        { href: "/gear/best-harnesses", label: "Best harnesses, leashes and car restraints for Golden Retrievers" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
     },
     {

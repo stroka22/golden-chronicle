@@ -6,6 +6,9 @@ export const addisonsDisease: LibraryArticle = {
   title: "Addison’s disease",
   description:
     "What Merck says Addison’s disease is, which breeds that page actually names, and why a waxing-and-waning Golden needs a clinic rather than a theory.",
+  metaTitle: "Addison’s Disease in Dogs and Goldens · Golden Chronicle",
+  metaDescription:
+    "What Merck Veterinary Manual says Addison’s disease is, which breeds it names, and why a Golden whose signs come and go needs a vet exam, not a guess.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
@@ -66,6 +69,8 @@ export const addisonsDisease: LibraryArticle = {
       links: [
         { href: "/library/golden-vs-standard-poodle", label: "Golden Retriever vs Standard Poodle" },
         { href: "/library/choosing-a-veterinarian", label: "Choosing a veterinarian" },
+        { href: "/library/cushings-disease", label: "Cushing’s disease in Golden Retrievers" },
+        { href: "/library/hypothyroidism", label: "Hypothyroidism in Golden Retrievers" },
       ],
     },
   ],

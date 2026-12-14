@@ -59,7 +59,10 @@ export const doGoldensSmell: LibraryArticle = {
         "Cologne, essential oils, and “dog perfume” are not grooming. Some of them irritate skin and a few are outright hazards. If you cannot name the product to your veterinarian, do not put it on the dog.",
         "A Golden who rolls in something dead needs a bath, not a diagnosis. A Golden who smells when they have been clean and dry needs the clinic.",
       ],
-      links: [{ href: "/library/deskunking", label: "Skunks and mud" }],
+      links: [
+        { href: "/library/deskunking", label: "Skunks and mud" },
+        { href: "/gear/best-high-velocity-dog-dryers", label: "Owner Consensus: high-velocity dog dryers for Golden Retrievers" },
+      ],
     },
   ],
 };
