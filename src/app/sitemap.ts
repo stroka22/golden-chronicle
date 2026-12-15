@@ -83,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/affiliate-disclosure", copyTouch),
     entry("/contact", editorial),
     entry("/memory-book", editorial),
+    entry("/chronicles", "2026-12-15"),
     entry("/get-a-golden", copyTouch),
     entry("/health", copyTouch),
     entry("/explore", copyTouch),

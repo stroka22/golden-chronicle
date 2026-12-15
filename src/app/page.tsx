@@ -141,6 +141,20 @@ export default function Home() {
                   Shop Best Golden Gear
                 </Link>
               </p>
+              <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Link
+                  href="/signup"
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#8c1c3a] px-4 text-center text-sm font-semibold text-[#fcf7ee] no-underline shadow-[0_6px_18px_rgba(140,28,58,0.25)] transition-colors hover:bg-[#721530] sm:w-auto sm:px-6 sm:text-base"
+                >
+                  Create a free account · Start a Chronicle
+                </Link>
+                <Link
+                  href="/chronicles"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--gc-accent)] underline underline-offset-4"
+                >
+                  What is a Chronicle?
+                </Link>
+              </p>
               <Link
                 href="/leo"
                 aria-label="Watch Leo Says No: meet Leo, our resident Golden, and find his new videos on Instagram"
@@ -231,6 +245,9 @@ export default function Home() {
           <p className="mt-6 flex flex-wrap gap-3">
             <Link href="/signup" className={`${buttonClass} no-underline`}>
               Start a Chronicle
+            </Link>
+            <Link href="/chronicles" className={`${quietButtonClass} no-underline`}>
+              What a Chronicle includes
             </Link>
             <Link href="/registry" className={`${quietButtonClass} no-underline`}>
               Enter the registry
