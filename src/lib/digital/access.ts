@@ -9,7 +9,7 @@ export type EditionAccess = {
   purchased: boolean;
   /** Token for the private web page, once the edition is bought. */
   linkToken: string | null;
-  /** "missing" until supabase/migrations/20261215160000_digital_products.sql is applied. */
+  /** "missing" until supabase/migrations/20261215170000_digital_products.sql is applied. */
   problem: "missing" | "error" | null;
 };
 
