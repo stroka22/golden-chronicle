@@ -13,13 +13,17 @@ export const metadata: Metadata = {
 export default async function SampleBookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ book?: string; add?: string }>;
+  searchParams: Promise<{ book?: string; add?: string; hardcover?: string; lowres?: string }>;
 }) {
   if (process.env.NODE_ENV === "production") notFound();
   const query = await searchParams;
   const books = sampleBooks();
   const current = books.find((book) => book.id === query.book) ?? books[0];
   if (!current) notFound();
+  // ?hardcover=open shows the open order form (the button goes nowhere); ?lowres=1 shrinks two photos to show the print warning.
+  const photos = sampleDeskPhotos().map((photo, index) =>
+    query.lowres === "1" && (index === 2 || index === 5) ? { ...photo, width: 640, height: 427 } : photo,
+  );
   const addPhotoIds = (query.add ?? "").split(",").map((item) => item.trim()).filter(Boolean);
   return (
     <article className="mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-4 py-10 sm:px-8">
@@ -42,13 +46,15 @@ export default async function SampleBookPage({
         <BookStudio
           key={current.id}
           sample
+          chronicleId={query.hardcover === "open" ? "00000000-0000-4000-8000-000000000000" : undefined}
           bookId={current.id}
           chronicleName="Barley"
-          photos={sampleDeskPhotos()}
+          photos={photos}
           initial={current}
           addPhotoIds={addPhotoIds}
           libraryHref="/keepsake/preview#library"
           story={current.story ? sampleStory() : null}
+          hardcover={query.hardcover === "open" ? { open: true, action: "#" } : null}
         />
       </div>
     </article>

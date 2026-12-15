@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import { buttonClass, inputClass, quietButtonClass } from "@/components/ui";
+import { checkPrintQuality, printQuality, type PrintCheck } from "@/lib/hardcover/print-quality";
 import {
   dollars,
   hardcoverPrice,
+  hardcoverQuantity,
   hardcoverSizes,
   hardcoverTerms,
   type HardcoverSizeId,
 } from "@/lib/hardcover/products";
+import type { ChroniclePhoto, KeepsakePageDraft } from "@/lib/keepsake/types";
 
 export type HardcoverOffer = {
   /** Ordering is open: the flag is on and Stripe and the database are set up. Otherwise prices show but nothing can be bought. */
@@ -28,6 +31,8 @@ export function HardcoverSection({
   chronicleId,
   bookId,
   pageCount,
+  pages = [],
+  photos = [],
   squarePages,
   dirty,
   notifyEmail,
@@ -39,6 +44,9 @@ export function HardcoverSection({
   bookId: string | null;
   /** Pages in the book as it is on screen (title page plus photograph pages), or null when there are none. */
   pageCount: number | null;
+  /** The book's photograph pages as on screen, and the library photos, for the print sharpness check. */
+  pages?: KeepsakePageDraft[];
+  photos?: ChroniclePhoto[];
   /** The book's page size is Square, which is the shape a printed square book needs. */
   squarePages: boolean;
   dirty: boolean;
@@ -47,7 +55,9 @@ export function HardcoverSection({
   onNotify: (email: string) => void;
 }) {
   const [size, setSize] = useState<HardcoverSizeId>("8x8");
+  const [quantity, setQuantity] = useState(1);
   const chosen = pageCount ? hardcoverPrice(size, pageCount) : null;
+  const sharpness = checkPrintQuality(pages, photos, size === "10x10" ? 10 : 8);
   const canOrder = offer.open && Boolean(offer.action && chronicleId && bookId) && !dirty && squarePages && pageCount !== null;
   const blocker = !offer.open
     ? null
@@ -100,14 +110,35 @@ export function HardcoverSection({
             ))}
           </fieldset>
           <Terms />
-          {chosen ? <Estimate price={chosen} /> : null}
+          <label className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--gc-line)] bg-white px-4 py-3 text-sm">
+            <span>
+              <span className="block font-semibold">Copies</span>
+              <span className="block text-xs text-[var(--gc-brown-soft)]">Extra copies for family, same book and size</span>
+            </span>
+            <select
+              name="quantity"
+              value={quantity}
+              onChange={(event) => setQuantity(Number(event.target.value))}
+              className="min-h-11 rounded-xl border border-[var(--gc-line)] bg-[#fcf7ee] px-3 text-base"
+            >
+              {Array.from({ length: hardcoverQuantity.max - hardcoverQuantity.min + 1 }, (_, index) => hardcoverQuantity.min + index).map((count) => (
+                <option key={count} value={count}>
+                  {count}
+                </option>
+              ))}
+            </select>
+          </label>
+          {chosen ? <Estimate price={chosen} quantity={quantity} /> : null}
+          <SharpnessNote check={sharpness} sizeLabel={hardcoverSizes.find((item) => item.id === size)?.short ?? ""} photos={photos} />
           {blocker ? (
             <p role="status" className="rounded-2xl border border-[var(--gc-line)] bg-[#fcf7ee] px-4 py-3 text-sm leading-6">
               {blocker}
             </p>
           ) : null}
           <button type="submit" className={`${buttonClass} w-full sm:w-auto`} disabled={!canOrder}>
-            {chosen ? `Order the ${hardcoverSizes.find((item) => item.id === size)?.short} hardcover, ${dollars(chosen.totalCents)}` : "Order the hardcover"}
+            {chosen
+              ? `Order ${quantity > 1 ? quantity + " copies of the" : "the"} ${hardcoverSizes.find((item) => item.id === size)?.short} hardcover, ${dollars(chosen.totalCents * quantity)}`
+              : "Order the hardcover"}
           </button>
           <p className="text-xs leading-5 text-[var(--gc-brown-soft)]">You will enter your US shipping address on the next page, on Stripe.</p>
         </form>
@@ -131,6 +162,7 @@ export function HardcoverSection({
               .
             </p>
           ) : null}
+          <SharpnessNote check={sharpness} sizeLabel="8 × 8" photos={photos} />
         </div>
       )}
 
@@ -188,14 +220,76 @@ function Terms() {
   );
 }
 
-function Estimate({ price }: { price: ReturnType<typeof hardcoverPrice> }) {
+function Estimate({ price, quantity }: { price: ReturnType<typeof hardcoverPrice>; quantity: number }) {
   return (
     <p className="rounded-2xl bg-[#fcf7ee] px-4 py-3 text-sm leading-6">
       Your book is {price.pageCount} {price.pageCount === 1 ? "page" : "pages"}.{" "}
       {price.extraPages > 0
         ? `That is ${price.extraPages} over ${hardcoverTerms.includedPages}, so ${dollars(price.extraCents)} is added to ${dollars(price.basePriceCents)}. `
         : "No extra-page charge. "}
-      <strong>Total {dollars(price.totalCents)}</strong>, shipping included.
+      {quantity > 1 ? (
+        <>
+          {dollars(price.totalCents)} a copy × {quantity} copies. <strong>Total {dollars(price.totalCents * quantity)}</strong>, shipping included.
+        </>
+      ) : (
+        <>
+          <strong>Total {dollars(price.totalCents)}</strong>, shipping included.
+        </>
+      )}
     </p>
+  );
+}
+
+/**
+ * Warns, without blocking, when a photograph in the book is small for its printed frame. Uses the
+ * width and height stored with each photograph at upload.
+ */
+function SharpnessNote({ check, sizeLabel, photos }: { check: PrintCheck; sizeLabel: string; photos: ChroniclePhoto[] }) {
+  if (check.soft.length === 0 && check.unknown === 0) return null;
+  const thumb = (id: string) => {
+    const photo = photos.find((item) => item.id === id);
+    return photo ? (photo.thumbUrl ?? photo.url) : "";
+  };
+  const one = check.soft.length === 1;
+  return (
+    <div role="note" className="rounded-2xl border border-[#E3BD6B] bg-[#fff8e6] px-4 py-3 text-sm leading-6" data-testid="print-sharpness">
+      {check.soft.length > 0 ? (
+        <>
+          <p className="font-semibold">
+            {one ? "1 photo" : check.soft.length + " photos"} may print soft at {sizeLabel}
+          </p>
+          <p className="text-[var(--gc-brown-soft)]">
+            {one ? "It is" : "They are"} small for the printed page, so {one ? "it" : "they"} may look blurry. For a sharp print, swap in a larger
+            copy (the original from your phone or camera) or leave {one ? "it" : "them"} out. You can still order as it is.
+          </p>
+          <ul className="mt-3 grid list-none gap-2 p-0">
+            {check.soft.slice(0, 8).map((item) => (
+              <li key={item.page + "-" + item.photoId} className="flex items-center gap-3">
+                {thumb(item.photoId) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumb(item.photoId)} alt="" width={44} height={44} className="size-11 shrink-0 rounded-lg object-cover" />
+                ) : null}
+                <span className="min-w-0">
+                  <span className="block font-medium">
+                    Page {item.page}
+                    {item.caption ? <span className="font-normal text-[var(--gc-brown-soft)]"> · {item.caption}</span> : null}
+                  </span>
+                  <span className="block text-xs text-[var(--gc-brown-soft)]">
+                    About {item.ppi} pixels per inch ({printQuality.idealPpi} is ideal, under {printQuality.warnBelowPpi} can blur)
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          {check.soft.length > 8 ? <p className="mt-2 text-xs text-[var(--gc-brown-soft)]">And {check.soft.length - 8} more.</p> : null}
+        </>
+      ) : null}
+      {check.unknown > 0 ? (
+        <p className={check.soft.length > 0 ? "mt-3 text-xs text-[var(--gc-brown-soft)]" : "text-[var(--gc-brown-soft)]"}>
+          {check.unknown === 1 ? "1 photo was" : check.unknown + " photos were"} added before sizes were recorded, so {check.unknown === 1 ? "it" : "they"}{" "}
+          could not be checked for print sharpness.
+        </p>
+      ) : null}
+    </div>
   );
 }

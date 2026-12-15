@@ -469,6 +469,8 @@ export function BookStudio({
         chronicleId={chronicleId}
         bookId={bookId}
         pageCount={pages.length > 0 ? keepsakePageCount(pages) : null}
+        pages={pages}
+        photos={ordered}
         squarePages={trimSize === "square_8"}
         dirty={dirty}
         notifyEmail={notifyEmail}
