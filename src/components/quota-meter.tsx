@@ -1,6 +1,6 @@
 import { registryConfig } from "@/lib/config";
 
-/** Room left in the one library: photographs (library plus earlier photos) share 100, films have 10. */
+/** Room left in the one library: photographs (library plus earlier photos) share the photograph limit, and films have their own. */
 export function QuotaMeter({ photos, videos }: { photos: number; videos: number }) {
   const photosLeft = Math.max(0, registryConfig.photoLibraryPerChronicle - photos);
   const videosLeft = Math.max(0, registryConfig.videosPerChronicle - videos);

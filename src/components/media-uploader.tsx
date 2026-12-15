@@ -65,7 +65,7 @@ export function MediaUploader({
         return;
       }
       if (videosLeft <= 0) {
-        setMessage("This Chronicle already holds 10 films.");
+        setMessage(`This Chronicle already holds ${registryConfig.videosPerChronicle} films.`);
         return;
       }
 

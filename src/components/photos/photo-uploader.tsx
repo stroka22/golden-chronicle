@@ -8,6 +8,7 @@ import { preparePhotograph } from "@/lib/keepsake/compress";
 import { readJpegTakenOn } from "@/lib/keepsake/exif";
 import { isHeicFile, PHOTO_UPLOAD_CONCURRENCY, runWithConcurrency, uploadSummary } from "@/lib/keepsake/upload-queue";
 import { storagePath } from "@/lib/media-path";
+import { thumbnailPath } from "@/lib/keepsake/thumbnail";
 import { createClient } from "@/lib/supabase/client";
 import { registerChroniclePhoto } from "@/server/photo-actions";
 
@@ -97,6 +98,17 @@ export const PhotoUploader = forwardRef<
         patch(id, { phase: "error", detail: "Upload stopped. Check the connection." });
         return false;
       }
+      // The small copy for grids sits next to the photograph. If it fails the photo is still kept,
+      // and the dashboard makes the missing thumbnail the next time it opens.
+      const thumbPath = thumbnailPath(path);
+      let thumbStored = false;
+      if (prepared.thumb && thumbPath) {
+        const thumbUploaded = await supabase.storage.from(registryConfig.photoBucket).upload(thumbPath, prepared.thumb, {
+          contentType: "image/jpeg",
+          upsert: false,
+        });
+        thumbStored = !thumbUploaded.error;
+      }
       patch(id, { progress: 88 });
       const result = await registerChroniclePhoto({
         chronicleId,
@@ -109,7 +121,7 @@ export const PhotoUploader = forwardRef<
         height: prepared.height,
       });
       if (!result.ok) {
-        await supabase.storage.from(registryConfig.photoBucket).remove([path]);
+        await supabase.storage.from(registryConfig.photoBucket).remove(thumbStored && thumbPath ? [path, thumbPath] : [path]);
         patch(id, { phase: "error", detail: result.message });
         return false;
       }

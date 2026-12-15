@@ -17,6 +17,7 @@ import { CSS } from "@dnd-kit/utilities";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { PhotoThumb } from "@/components/photos/photo-thumb";
 import { buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { formatIsoDate } from "@/lib/dates";
 import { milestoneLabel, photoMilestones, type PhotoMilestone } from "@/lib/keepsake/milestones";
@@ -112,7 +113,7 @@ function Tile({
       aria-pressed={selecting ? selected : undefined}
       aria-label={photo.caption || milestoneLabel(photo.milestone) || "Photograph"}
     >
-      <Image src={photo.url} alt="" fill unoptimized sizes="(max-width: 640px) 33vw, 16vw" className="pointer-events-none object-cover" />
+      <PhotoThumb photo={photo} alt="" fill sizes="(max-width: 640px) 33vw, 16vw" className="pointer-events-none object-cover" />
       {photo.isCover && showMain ? <MainBadge /> : null}
       {selecting ? (
         <span className={`absolute top-1 right-1 grid size-5 place-items-center rounded-full border ${selected ? "border-[var(--gc-accent)] bg-[var(--gc-accent)] text-[#fcf7ee]" : "border-white bg-white/80"}`}>
@@ -416,7 +417,7 @@ export function PhotoGrid({
           <DragOverlay>
             {dragPhoto ? (
               <div className="relative aspect-square w-28 overflow-hidden rounded-xl shadow-lg ring-2 ring-[var(--gc-gold)]">
-                <Image src={dragPhoto.url} alt="" fill unoptimized className="object-cover" />
+                <PhotoThumb photo={dragPhoto} alt="" fill sizes="112px" className="object-cover" />
               </div>
             ) : null}
           </DragOverlay>

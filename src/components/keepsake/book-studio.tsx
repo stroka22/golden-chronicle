@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookPageView, type PreviewSheet } from "@/components/keepsake/book-page-view";
+import { PhotoThumb } from "@/components/photos/photo-thumb";
 import { buttonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { formatIsoDate } from "@/lib/dates";
 import { applyPageLayout, arrangeKeepsakePages, orderForBook } from "@/lib/keepsake/arrange";
@@ -445,7 +445,7 @@ export function BookStudio({
                     checked={included.includes(photo.id)}
                     onChange={() => togglePhoto(photo.id)}
                   />
-                  <Image src={photo.url} alt="" width={64} height={64} unoptimized className="size-12 rounded-lg object-cover" />
+                  <PhotoThumb photo={photo} alt="" width={64} height={64} className="size-12 rounded-lg object-cover" />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">{photo.caption || milestoneLabel(photo.milestone) || "Untitled plate"}</span>
                     <span className="block text-xs text-[var(--gc-brown-soft)]">
@@ -511,7 +511,7 @@ export function BookStudio({
               {ordered.map((photo) => (
                 <li key={photo.id}>
                   <button type="button" className="relative block aspect-square w-full overflow-hidden rounded-xl" onClick={() => replacePhoto(swapSlot, photo.id)}>
-                    <Image src={photo.url} alt={photo.caption || "Photograph"} fill unoptimized className="object-cover" />
+                    <PhotoThumb photo={photo} alt={photo.caption || "Photograph"} fill sizes="25vw" className="object-cover" />
                   </button>
                 </li>
               ))}

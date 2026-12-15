@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { useRouter } from "next/navigation";
 import { PhotoGrid } from "@/components/photos/photo-grid";
+import { ThumbnailBackfill } from "@/components/photos/thumbnail-backfill";
 import { MediaUploader } from "@/components/media-uploader";
 import { PhotoUploader, type PhotoUploaderHandle } from "@/components/photos/photo-uploader";
 import { buttonClass, quietButtonClass } from "@/components/ui";
@@ -138,6 +139,7 @@ export function PhotoDesk({
         initialItems={initialUploads}
         onBusy={setBusy}
       />
+      <ThumbnailBackfill photos={photos} sample={sample} />
       <MediaUploader
         chronicleId={chronicleId}
         ownerId={ownerId}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoDesk } from "@/components/photos/photo-desk";
+import { QuotaMeter } from "@/components/quota-meter";
 import { quietButtonClass } from "@/components/ui";
 import { registryConfig } from "@/lib/config";
 import { sampleBooks, sampleDeskPhotos, sampleExtras, sampleNote, sampleUploadProgress } from "@/lib/keepsake/sample";
@@ -27,6 +28,9 @@ export default function SampleDeskPage() {
         </Link>
       </div>
       <div className="mt-8">
+        <QuotaMeter photos={sampleDeskPhotos().length + 1} videos={1} />
+      </div>
+      <div className="mt-6">
         <PhotoDesk
           sample
           chronicleId="sample"

@@ -52,6 +52,11 @@ export function samplePhotoUrl(file: string) {
   return `/sample/keepsake/${file}`;
 }
 
+/** The sample photographs have 640px thumbnails, like a real library after the thumbnail update. */
+export function sampleThumbUrl(file: string) {
+  return `/sample/keepsake/thumbs/${file}`;
+}
+
 export function sampleCredits() {
   return plates.map((plate) => ({
     file: plate.file,
@@ -64,6 +69,7 @@ export function sampleDeskPhotos(): ChroniclePhoto[] {
   return plates.map((plate, position) => ({
     id: plate.id,
     url: samplePhotoUrl(plate.file),
+    thumbUrl: sampleThumbUrl(plate.file),
     caption: plate.caption,
     takenOn: plate.takenOn,
     milestone: plate.milestone,

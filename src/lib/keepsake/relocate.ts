@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { registryConfig, type ChroniclePrivacy } from "@/lib/config";
 import { storagePath } from "@/lib/media-path";
+import { thumbnailPath } from "@/lib/keepsake/thumbnail";
 
 function missingTable(error: { code?: string; message?: string } | null) {
   if (!error) return false;
@@ -49,6 +50,10 @@ export async function relocateChroniclePhotos(
     if (nextPath === item.storage_path) continue;
     const moved = await supabase.storage.from(registryConfig.photoBucket).move(item.storage_path, nextPath);
     if (moved.error) return "The photographs could not be moved for the new privacy setting. Try again.";
+    // The thumbnail follows its photograph. One that was never made is simply skipped.
+    const thumbFrom = thumbnailPath(item.storage_path);
+    const thumbTo = thumbnailPath(nextPath);
+    if (thumbFrom && thumbTo) await supabase.storage.from(registryConfig.photoBucket).move(thumbFrom, thumbTo);
     const updated = await supabase.from("chronicle_photos").update({ storage_path: nextPath }).eq("id", item.id);
     if (updated.error) return "A photograph moved, but its record could not be updated. Try again.";
   }

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { PhotoLightbox } from "@/components/photos/photo-lightbox";
+import { PhotoThumb } from "@/components/photos/photo-thumb";
 import { formatIsoDate } from "@/lib/dates";
 import { groupPhotosByYear } from "@/lib/keepsake/group";
 import { milestoneLabel } from "@/lib/keepsake/milestones";
@@ -40,12 +40,12 @@ export function PhotoTimeline({ name, photos }: { name: string; photos: Chronicl
                         <p className="mb-3 text-xs font-semibold tracking-[0.22em] text-[var(--gc-accent)] uppercase">{label}</p>
                       ) : null}
                       <button type="button" className="block w-full text-left" onClick={() => setOpen(index)}>
-                        <Image
-                          src={photo.url}
+                        <PhotoThumb
+                          photo={photo}
                           alt={photo.caption || `${name} photograph`}
                           width={photo.width ?? 1600}
                           height={photo.height ?? 1066}
-                          unoptimized
+                          sizes="(max-width: 640px) 100vw, 50vw"
                           className="aspect-[4/3] w-full rounded-2xl object-cover"
                         />
                       </button>

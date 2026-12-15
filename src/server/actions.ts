@@ -8,6 +8,7 @@ import { parseChronicleForm, parseTitledBody } from "@/lib/chronicle-form";
 import { requestOrigin } from "@/lib/http";
 import { checkMediaMetadata, type MediaRegistration } from "@/lib/media-file";
 import { relocateChroniclePhotos } from "@/lib/keepsake/relocate";
+import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
 import { storagePath } from "@/lib/media-path";
 import { isValidSlug, randomSlugSuffix, slugify } from "@/lib/slug";
 import { getVerifiedUser } from "@/lib/data";
@@ -20,8 +21,8 @@ function noticePath(path: string, message: string) {
 
 function friendlyMessage(error: { code?: string; message?: string } | null, fallback: string) {
   const message = error?.message ?? "";
-  if (message.includes("photo cap")) return "This Chronicle already holds 100 photographs.";
-  if (message.includes("video cap")) return "This Chronicle already holds 10 films.";
+  if (message.includes("photo cap")) return `This Chronicle already holds ${registryConfig.photoLibraryPerChronicle} photographs.`;
+  if (message.includes("video cap")) return `This Chronicle already holds ${registryConfig.videosPerChronicle} films.`;
   if (message.includes("section cap")) return "This Chronicle already holds 40 chapters.";
   if (message.includes("event cap")) return "This Chronicle already holds 300 milestones.";
   if (message.includes("health cap")) return "This health history already holds 300 records.";
@@ -237,7 +238,9 @@ export async function deleteChronicle(formData: FormData) {
   if (!libraryError) {
     const photoPaths = (library ?? []).map((item) => item.storage_path as string);
     if (photoPaths.length > 0) {
-      await context.supabase.storage.from(registryConfig.photoBucket).remove(photoPaths);
+      for (const group of chunk(withThumbnails(photoPaths), 200)) {
+        await context.supabase.storage.from(registryConfig.photoBucket).remove(group);
+      }
     }
   }
   const { error } = await context.supabase.from("chronicles").delete().eq("id", id);

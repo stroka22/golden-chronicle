@@ -13,7 +13,12 @@ export type KeepsakePageDraft = {
 
 export type ChroniclePhoto = {
   id: string;
+  /** The full photograph (signed). Use it when a photograph is opened large, in the PDF, and for the portrait. */
   url: string;
+  /** Small copy for grids and cards (signed), or null when none exists yet. Show `thumbUrl ?? url` in grids. */
+  thumbUrl?: string | null;
+  /** Owner dashboard only: a thumbnail still to be made, and where it goes. */
+  missingThumb?: { from: string; to: string } | null;
   caption: string | null;
   takenOn: string | null;
   milestone: PhotoMilestone | null;
