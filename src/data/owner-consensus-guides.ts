@@ -1,7 +1,10 @@
 import { bedGuide, bedGuideDescription, bedGuidePath, bedGuideTitle } from "./owner-consensus-beds";
 import { carGuide, carGuideDescription, carGuidePath, carGuideTitle } from "./owner-consensus-car";
 import { dryerGuide, dryerGuideDescription, dryerGuidePath, dryerGuideTitle } from "./owner-consensus-dryers";
+import { feederGuide, feederGuideDescription, feederGuidePath, feederGuideResearched, feederGuideTitle } from "./owner-consensus-feeders";
 import { fenceGuide, fenceGuideDescription, fenceGuidePath, fenceGuideResearched, fenceGuideTitle } from "./owner-consensus-fences";
+import { purifierGuide, purifierGuideDescription, purifierGuidePath, purifierGuideResearched, purifierGuideTitle } from "./owner-consensus-purifiers";
+import { rampGuide, rampGuideDescription, rampGuidePath, rampGuideResearched, rampGuideTitle } from "./owner-consensus-ramps";
 import { researchedIso } from "./owner-consensus-shared";
 import { vacuumFaqs, vacuumGuidePath, vacuumGuideResearched, vacuumGuideTitle, vacuumGuideDescription, vacuumPicks } from "./owner-consensus-vacuums";
 
@@ -56,5 +59,35 @@ export const ownerConsensusGuides = [
     blurb: "A CPS-certified harness plus a hammock, a hard-bottom extender, and a cargo liner for muddy, shedding Goldens.",
     picks: carGuide.picks,
     faqs: carGuide.faqs,
+  },
+  {
+    path: rampGuidePath,
+    title: rampGuideTitle,
+    description: rampGuideDescription,
+    researched: rampGuideResearched,
+    pickCount: rampGuide.picks.length,
+    blurb: "Telescoping and folding car and SUV ramps, with notes on length, grip, wobble, and Goldens who refuse to climb.",
+    picks: rampGuide.picks,
+    faqs: rampGuide.faqs,
+  },
+  {
+    path: purifierGuidePath,
+    title: purifierGuideTitle,
+    description: purifierGuideDescription,
+    researched: purifierGuideResearched,
+    pickCount: purifierGuide.picks.length,
+    blurb: "Coway, Levoit, Winix, and Blueair purifiers, with notes on clogged pre-filters, dog smell, filter costs, and what a purifier cannot catch.",
+    picks: purifierGuide.picks,
+    faqs: purifierGuide.faqs,
+  },
+  {
+    path: feederGuidePath,
+    title: feederGuideTitle,
+    description: feederGuideDescription,
+    researched: feederGuideResearched,
+    pickCount: feederGuide.picks.length,
+    blurb: "Two floor-level slow bowls and two food toys, with notes on maze depth, frustration, drool, and why the bowl stays on the floor.",
+    picks: feederGuide.picks,
+    faqs: feederGuide.faqs,
   },
 ] as const;
