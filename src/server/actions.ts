@@ -8,6 +8,7 @@ import { parseChronicleForm, parseTitledBody } from "@/lib/chronicle-form";
 import { requestOrigin } from "@/lib/http";
 import { checkMediaMetadata, type MediaRegistration } from "@/lib/media-file";
 import { relocateChroniclePhotos } from "@/lib/keepsake/relocate";
+import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
 import { storagePath } from "@/lib/media-path";
 import { isValidSlug, randomSlugSuffix, slugify } from "@/lib/slug";
 import { getVerifiedUser } from "@/lib/data";
@@ -20,8 +21,8 @@ function noticePath(path: string, message: string) {
 
 function friendlyMessage(error: { code?: string; message?: string } | null, fallback: string) {
   const message = error?.message ?? "";
-  if (message.includes("photo cap")) return "This Chronicle already holds 100 photographs.";
-  if (message.includes("video cap")) return "This Chronicle already holds 10 films.";
+  if (message.includes("photo cap")) return `This Chronicle already holds ${registryConfig.photoLibraryPerChronicle} photographs.`;
+  if (message.includes("video cap")) return `This Chronicle already holds ${registryConfig.videosPerChronicle} films.`;
   if (message.includes("section cap")) return "This Chronicle already holds 40 chapters.";
   if (message.includes("event cap")) return "This Chronicle already holds 300 milestones.";
   if (message.includes("health cap")) return "This health history already holds 300 records.";
@@ -237,7 +238,9 @@ export async function deleteChronicle(formData: FormData) {
   if (!libraryError) {
     const photoPaths = (library ?? []).map((item) => item.storage_path as string);
     if (photoPaths.length > 0) {
-      await context.supabase.storage.from(registryConfig.photoBucket).remove(photoPaths);
+      for (const group of chunk(withThumbnails(photoPaths), 200)) {
+        await context.supabase.storage.from(registryConfig.photoBucket).remove(group);
+      }
     }
   }
   const { error } = await context.supabase.from("chronicles").delete().eq("id", id);
@@ -494,66 +497,6 @@ export async function registerMedia(input: MediaRegistration) {
   revalidatePath(`/dashboard/chronicles/${input.chronicleId}`);
   revalidatePath(`/registry/${context.chronicle.slug}`);
   return { ok: true as const };
-}
-
-export async function updateMedia(formData: FormData) {
-  const chronicleId = String(formData.get("chronicle_id") ?? "");
-  const mediaId = String(formData.get("media_id") ?? "");
-  const back = `/dashboard/chronicles/${chronicleId}#plates`;
-  const context = await editorContext(chronicleId);
-  if (!context.ok) redirect(noticePath("/dashboard", context.message));
-  const captionRaw = String(formData.get("caption") ?? "").trim().replace(/\s+/g, " ");
-  if (captionRaw.length > registryConfig.maxCaptionChars) redirect(noticePath(back, "That caption is too long."));
-  const eventId = String(formData.get("event_id") ?? "");
-  const { error } = await context.supabase
-    .from("media")
-    .update({ caption: captionRaw || null, event_id: eventId || null })
-    .eq("id", mediaId)
-    .eq("chronicle_id", chronicleId);
-  if (error) redirect(noticePath(back, "The plate could not be saved."));
-  revalidatePath(`/registry/${context.chronicle.slug}`);
-  redirect(noticePath(back, "Plate saved."));
-}
-
-export async function deleteMedia(formData: FormData) {
-  const chronicleId = String(formData.get("chronicle_id") ?? "");
-  const mediaId = String(formData.get("media_id") ?? "");
-  const back = `/dashboard/chronicles/${chronicleId}#plates`;
-  const context = await editorContext(chronicleId);
-  if (!context.ok) redirect(noticePath("/dashboard", context.message));
-  const { data } = await context.supabase
-    .from("media")
-    .select("storage_path")
-    .eq("id", mediaId)
-    .eq("chronicle_id", chronicleId)
-    .maybeSingle();
-  if (!data) redirect(noticePath(back, "That plate is already gone."));
-  await context.supabase.storage.from(registryConfig.bucket).remove([data.storage_path]);
-  await context.supabase.from("media").delete().eq("id", mediaId).eq("chronicle_id", chronicleId);
-  revalidatePath(`/registry/${context.chronicle.slug}`);
-  redirect(noticePath(back, "Plate removed."));
-}
-
-export async function setPortrait(formData: FormData) {
-  const chronicleId = String(formData.get("chronicle_id") ?? "");
-  const mediaId = String(formData.get("media_id") ?? "");
-  const back = `/dashboard/chronicles/${chronicleId}#plates`;
-  const context = await editorContext(chronicleId);
-  if (!context.ok) redirect(noticePath("/dashboard", context.message));
-  if (!mediaId) {
-    await context.supabase.from("chronicles").update({ portrait_path: null }).eq("id", chronicleId);
-    redirect(noticePath(back, "Portrait cleared."));
-  }
-  const { data } = await context.supabase
-    .from("media")
-    .select("storage_path, kind")
-    .eq("id", mediaId)
-    .eq("chronicle_id", chronicleId)
-    .maybeSingle();
-  if (!data || data.kind !== "photo") redirect(noticePath(back, "Choose a photograph for the portrait."));
-  await context.supabase.from("chronicles").update({ portrait_path: data.storage_path }).eq("id", chronicleId);
-  revalidatePath(`/registry/${context.chronicle.slug}`);
-  redirect(noticePath(back, "Portrait set."));
 }
 
 export async function sendMagicLink(formData: FormData) {

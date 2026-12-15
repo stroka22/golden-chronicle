@@ -2,7 +2,7 @@ import { arrangeKeepsakePages } from "@/lib/keepsake/arrange";
 import type { PreviewSheet } from "@/components/keepsake/book-page-view";
 import type { PhotoMilestone } from "@/lib/keepsake/milestones";
 import type { PdfSheet } from "@/lib/keepsake/pdf-document";
-import type { ChroniclePhoto, KeepsakePageDraft, TrimSize } from "@/lib/keepsake/types";
+import type { ChroniclePhoto, KeepsakePageDraft, LibraryExtra, TrimSize } from "@/lib/keepsake/types";
 import type { ChronicleViewModel } from "@/lib/view-model";
 
 export const sampleNote =
@@ -52,6 +52,11 @@ export function samplePhotoUrl(file: string) {
   return `/sample/keepsake/${file}`;
 }
 
+/** The sample photographs have 640px thumbnails, like a real library after the thumbnail update. */
+export function sampleThumbUrl(file: string) {
+  return `/sample/keepsake/thumbs/${file}`;
+}
+
 export function sampleCredits() {
   return plates.map((plate) => ({
     file: plate.file,
@@ -64,6 +69,7 @@ export function sampleDeskPhotos(): ChroniclePhoto[] {
   return plates.map((plate, position) => ({
     id: plate.id,
     url: samplePhotoUrl(plate.file),
+    thumbUrl: sampleThumbUrl(plate.file),
     caption: plate.caption,
     takenOn: plate.takenOn,
     milestone: plate.milestone,
@@ -133,6 +139,14 @@ export function sampleStory(): PreviewSheet[] {
       line: "They were the ones he kept. A sample keepsake for Barley, who is not a registered dog.",
       note: "Sample photos: Pexels",
     },
+  ];
+}
+
+/** A film and an earlier photograph, to show the one library with both kinds of tile. */
+export function sampleExtras(): LibraryExtra[] {
+  return [
+    { id: "sample-film", kind: "film", url: "", caption: "Barley at the lake", eventId: null, durationSeconds: 14, isMain: false, movable: false },
+    { id: "sample-earlier", kind: "photo", url: samplePhotoUrl(plates[9]?.file ?? plates[0].file), caption: null, eventId: null, durationSeconds: null, isMain: false, movable: false },
   ];
 }
 

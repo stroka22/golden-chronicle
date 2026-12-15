@@ -6,6 +6,8 @@ import { registryConfig } from "@/lib/config";
 import { isKeepsakeLayout, type KeepsakePageDraft } from "@/lib/keepsake/types";
 import { parseBookText, parseCaption, parseMilestone, parseNotifyEmail, parseTakenOn } from "@/lib/keepsake/validate";
 import { storagePath } from "@/lib/media-path";
+import { photoMoveEligibility } from "@/lib/keepsake/library";
+import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
 import { getVerifiedUser } from "@/lib/data";
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -18,7 +20,7 @@ function noticePath(path: string, message: string) {
 
 function libraryMessage(error: { code?: string; message?: string } | null, fallback: string) {
   const message = error?.message ?? "";
-  if (message.includes("photo library cap")) return "This Chronicle already holds 100 photographs.";
+  if (message.includes("photo library cap")) return `This Chronicle already holds ${registryConfig.photoLibraryPerChronicle} photographs.`;
   if (message.includes("not owner") || message.includes("owner mismatch")) return "That Chronicle could not be opened.";
   if (message.includes("page cap")) return "This book already holds 100 pages.";
   if (message.includes("book cap")) return "This Chronicle already holds 12 books.";
@@ -49,7 +51,7 @@ async function editor(chronicleId: string) {
   if (!supabase || !user) return { ok: false as const, message: "Sign in to continue." };
   const { data, error } = await supabase
     .from("chronicles")
-    .select("id, owner_id, slug, privacy")
+    .select("id, owner_id, slug, privacy, portrait_path")
     .eq("id", chronicleId)
     .maybeSingle();
   if (error || !data || data.owner_id !== user.id) {
@@ -119,12 +121,25 @@ export async function registerChroniclePhoto(input: {
 
   const folder = path.split("/").slice(0, -1).join("/");
   const filename = path.split("/").pop() ?? "";
-  const listed = await context.supabase.storage.from(registryConfig.photoBucket).list(folder, { limit: 200 });
+  // Search by file name: a folder can now hold hundreds of photographs and their thumbnails.
+  const listed = await context.supabase.storage.from(registryConfig.photoBucket).list(folder, { limit: 20, search: filename });
   const found = listed.data?.find((file) => file.name === filename);
   const listedSize = Number(found?.metadata?.size ?? found?.metadata?.contentLength ?? 0);
   const byteSize = Number.isFinite(listedSize) && listedSize > 0 ? listedSize : input.byteSize;
   if (listed.error || !found || byteSize <= 0 || byteSize > registryConfig.maxLibraryPhotoBytes) {
     return { ok: false as const, message: "The photograph did not finish uploading. Try again." };
+  }
+
+  // One library: photographs stored by the older Plates uploader count toward the same cap.
+  const [{ data: libraryIds }, { data: earlierPhotos }] = await Promise.all([
+    context.supabase.from("chronicle_photos").select("id").eq("chronicle_id", input.chronicleId),
+    context.supabase.from("media").select("id").eq("chronicle_id", input.chronicleId).eq("kind", "photo"),
+  ]);
+  const inLibrary = new Set((libraryIds ?? []).map((row) => row.id as string));
+  const unmovedEarlier = (earlierPhotos ?? []).filter((row) => !inLibrary.has(row.id as string)).length;
+  if (inLibrary.size + unmovedEarlier >= registryConfig.photoLibraryPerChronicle) {
+    await context.supabase.storage.from(registryConfig.photoBucket).remove(withThumbnails([path]));
+    return { ok: false as const, message: `This Chronicle already holds ${registryConfig.photoLibraryPerChronicle} photographs.` };
   }
 
   const [{ count: covers }, { count: existing }] = await Promise.all([
@@ -155,7 +170,7 @@ export async function registerChroniclePhoto(input: {
     content_type: "image/jpeg",
   });
   if (error) {
-    await context.supabase.storage.from(registryConfig.photoBucket).remove([path]);
+    await context.supabase.storage.from(registryConfig.photoBucket).remove(withThumbnails([path]));
     return { ok: false as const, message: libraryMessage(error, "The photograph could not be saved.") };
   }
 
@@ -202,7 +217,7 @@ export async function deleteChroniclePhoto(formData: FormData) {
     .eq("chronicle_id", chronicleId)
     .maybeSingle();
   if (!data) redirect(noticePath(back, "That photograph is already gone."));
-  const removed = await context.supabase.storage.from(registryConfig.photoBucket).remove([data.storage_path]);
+  const removed = await context.supabase.storage.from(registryConfig.photoBucket).remove(withThumbnails([data.storage_path as string]));
   if (removed.error) redirect(noticePath(back, "The photograph could not be removed. Try again."));
   const { error } = await context.supabase.from("chronicle_photos").delete().eq("id", photoId).eq("chronicle_id", chronicleId);
   if (error) redirect(noticePath(back, "The photograph could not be removed."));
@@ -277,15 +292,13 @@ export async function moveChroniclePhoto(formData: FormData) {
   if (!current || !neighbor) redirect(noticePath(back, "That photograph could not be moved."));
   next[index] = neighbor;
   next[swapWith] = current;
-  for (let position = 0; position < next.length; position += 1) {
-    const id = next[position];
-    if (!id) continue;
-    const updated = await context.supabase
-      .from("chronicle_photos")
-      .update({ position })
-      .eq("id", id)
-      .eq("chronicle_id", chronicleId);
-    if (updated.error) redirect(noticePath(back, "The photographs could not be reordered."));
+  for (const group of chunk(next.map((id, position) => ({ id, position })), 10)) {
+    const results = await Promise.all(
+      group.map((item) =>
+        context.supabase.from("chronicle_photos").update({ position: item.position }).eq("id", item.id).eq("chronicle_id", chronicleId),
+      ),
+    );
+    if (results.some((result) => result.error)) redirect(noticePath(back, "The photographs could not be reordered."));
   }
   refresh(chronicleId, context.chronicle.slug);
   redirect(noticePath(back, "Order saved."));
@@ -325,8 +338,159 @@ export async function setChronicleCoverPhoto(input: { chronicleId: string; photo
     .eq("id", input.photoId)
     .eq("chronicle_id", input.chronicleId);
   if (error) return { ok: false as const, message: libraryMessage(error, "The cover could not be set.") };
+  // The main photo is one choice. A library photo wins over an earlier portrait.
+  await context.supabase.from("chronicles").update({ portrait_path: null }).eq("id", input.chronicleId);
   refresh(input.chronicleId, context.chronicle.slug);
   return { ok: true as const };
+}
+
+/** Makes a photograph stored by the older Plates uploader the Chronicle's main photo. */
+export async function setEarlierPhotoAsMain(input: { chronicleId: string; mediaId: string }) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message };
+  if (!uuidPattern.test(input.mediaId)) return { ok: false as const, message: "That photograph could not be found." };
+  const { data } = await context.supabase
+    .from("media")
+    .select("storage_path, kind")
+    .eq("id", input.mediaId)
+    .eq("chronicle_id", input.chronicleId)
+    .maybeSingle();
+  if (!data || data.kind !== "photo") return { ok: false as const, message: "Choose a photograph." };
+  const { error } = await context.supabase
+    .from("chronicles")
+    .update({ portrait_path: data.storage_path })
+    .eq("id", input.chronicleId);
+  if (error) return { ok: false as const, message: "The main photo could not be set." };
+  refresh(input.chronicleId, context.chronicle.slug);
+  return { ok: true as const };
+}
+
+/** Caption and milestone for a film or an earlier photograph. */
+export async function updateLibraryMedia(input: { chronicleId: string; mediaId: string; caption: string; eventId: string }) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message };
+  if (!uuidPattern.test(input.mediaId)) return { ok: false as const, message: "That item could not be found." };
+  const caption = parseCaption(input.caption);
+  if (!caption.ok) return caption;
+  const eventId = uuidPattern.test(input.eventId) ? input.eventId : null;
+  const { error } = await context.supabase
+    .from("media")
+    .update({ caption: caption.value, event_id: eventId })
+    .eq("id", input.mediaId)
+    .eq("chronicle_id", input.chronicleId);
+  if (error) return { ok: false as const, message: "That could not be saved." };
+  refresh(input.chronicleId, context.chronicle.slug);
+  return { ok: true as const };
+}
+
+/** Removes a film or an earlier photograph, after the owner confirms in the sheet. */
+export async function deleteLibraryMedia(input: { chronicleId: string; mediaId: string }) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message };
+  if (!uuidPattern.test(input.mediaId)) return { ok: false as const, message: "That item could not be found." };
+  const { data } = await context.supabase
+    .from("media")
+    .select("storage_path")
+    .eq("id", input.mediaId)
+    .eq("chronicle_id", input.chronicleId)
+    .maybeSingle();
+  if (!data) return { ok: false as const, message: "That item is already gone." };
+  const removed = await context.supabase.storage.from(registryConfig.bucket).remove([data.storage_path as string]);
+  if (removed.error) return { ok: false as const, message: "That could not be removed. Try again." };
+  const { error } = await context.supabase.from("media").delete().eq("id", input.mediaId).eq("chronicle_id", input.chronicleId);
+  if (error) return { ok: false as const, message: "That could not be removed." };
+  refresh(input.chronicleId, context.chronicle.slug);
+  return { ok: true as const };
+}
+
+/**
+ * Copies photographs stored by the older Plates uploader into the library so they can be the
+ * cover, sit in the timeline, and go in a keepsake book. The library row reuses the plate's id.
+ * Nothing is deleted: the original file and record stay, and every screen hides the original
+ * once a library photograph with the same id exists.
+ */
+export async function moveEarlierPhotosIntoLibrary(input: { chronicleId: string }) {
+  const context = await editor(input.chronicleId);
+  if (!context.ok) return { ok: false as const, message: context.message, moved: 0, skipped: 0 };
+  const [{ data: earlier }, { data: library }] = await Promise.all([
+    context.supabase
+      .from("media")
+      .select("id, storage_path, caption, byte_size, event_id, created_at")
+      .eq("chronicle_id", input.chronicleId)
+      .eq("kind", "photo")
+      .order("created_at", { ascending: true }),
+    context.supabase.from("chronicle_photos").select("id, is_cover").eq("chronicle_id", input.chronicleId),
+  ]);
+  const have = new Set((library ?? []).map((row) => row.id as string));
+  let hasCover = (library ?? []).some((row) => row.is_cover);
+  let position = (library ?? []).length;
+  let moved = 0;
+  let skipped = 0;
+  let portrait = context.chronicle.portrait_path as string | null;
+  for (const row of earlier ?? []) {
+    if (have.has(row.id as string)) continue;
+    const fit = photoMoveEligibility({
+      storagePath: row.storage_path as string,
+      byteSize: Number(row.byte_size),
+      eventId: (row.event_id as string | null) ?? null,
+    });
+    if (!fit.ok) {
+      skipped += 1;
+      continue;
+    }
+    let nextPath: string;
+    try {
+      nextPath = storagePath({
+        ownerId: context.user.id,
+        chronicleId: input.chronicleId,
+        privacy: context.chronicle.privacy,
+        shareToken: context.shareToken,
+        mediaId: row.id as string,
+        ext: fit.ext,
+      });
+    } catch {
+      skipped += 1;
+      continue;
+    }
+    const copied = await context.supabase.storage
+      .from(registryConfig.bucket)
+      .copy(row.storage_path as string, nextPath, { destinationBucket: registryConfig.photoBucket });
+    if (copied.error) {
+      skipped += 1;
+      continue;
+    }
+    const wasPortrait = portrait === row.storage_path;
+    const { error } = await context.supabase.from("chronicle_photos").insert({
+      id: row.id,
+      chronicle_id: input.chronicleId,
+      owner_id: context.user.id,
+      storage_path: nextPath,
+      caption: (row.caption as string | null) || null,
+      position,
+      is_cover: !hasCover || wasPortrait,
+      byte_size: Number(row.byte_size),
+      content_type: fit.contentType,
+    });
+    if (error) {
+      // Undo only the copy this run made. The original stays untouched.
+      await context.supabase.storage.from(registryConfig.photoBucket).remove([nextPath]);
+      skipped += 1;
+      continue;
+    }
+    hasCover = true;
+    position += 1;
+    moved += 1;
+    if (wasPortrait) {
+      await context.supabase.from("chronicles").update({ portrait_path: null }).eq("id", input.chronicleId);
+      portrait = null;
+    }
+  }
+  refresh(input.chronicleId, context.chronicle.slug);
+  const message =
+    moved === 0 && skipped === 0
+      ? "Nothing to move."
+      : `${moved} moved into the library.${skipped > 0 ? ` ${skipped} stay where they are (a PNG or GIF, over 8 MB, or tied to a milestone).` : ""}`;
+  return { ok: true as const, message, moved, skipped };
 }
 
 export async function reorderChroniclePhotos(input: { chronicleId: string; orderedIds: string[] }) {
@@ -335,15 +499,15 @@ export async function reorderChroniclePhotos(input: { chronicleId: string; order
   if (!input.orderedIds.every((id) => uuidPattern.test(id))) {
     return { ok: false as const, message: "The photographs could not be reordered." };
   }
-  for (let position = 0; position < input.orderedIds.length; position += 1) {
-    const id = input.orderedIds[position];
-    if (!id) continue;
-    const updated = await context.supabase
-      .from("chronicle_photos")
-      .update({ position })
-      .eq("id", id)
-      .eq("chronicle_id", input.chronicleId);
-    if (updated.error) return { ok: false as const, message: "The photographs could not be reordered." };
+  // Up to 500 photographs: write positions ten at a time instead of one by one.
+  const writes = input.orderedIds.map((id, position) => ({ id, position }));
+  for (const group of chunk(writes, 10)) {
+    const results = await Promise.all(
+      group.map((item) =>
+        context.supabase.from("chronicle_photos").update({ position: item.position }).eq("id", item.id).eq("chronicle_id", input.chronicleId),
+      ),
+    );
+    if (results.some((result) => result.error)) return { ok: false as const, message: "The photographs could not be reordered." };
   }
   refresh(input.chronicleId, context.chronicle.slug);
   return { ok: true as const };
@@ -354,17 +518,38 @@ export async function deleteChroniclePhotos(input: { chronicleId: string; photoI
   if (!context.ok) return { ok: false as const, message: context.message };
   const ids = input.photoIds.filter((id) => uuidPattern.test(id));
   if (ids.length === 0) return { ok: false as const, message: "Choose a photograph to remove." };
-  const { data } = await context.supabase
-    .from("chronicle_photos")
-    .select("id, storage_path, is_cover")
-    .eq("chronicle_id", input.chronicleId)
-    .in("id", ids);
-  const rows = data ?? [];
+  const rows: { id: string; storage_path: string; is_cover: boolean }[] = [];
+  for (const group of chunk(ids, 100)) {
+    const { data } = await context.supabase
+      .from("chronicle_photos")
+      .select("id, storage_path, is_cover")
+      .eq("chronicle_id", input.chronicleId)
+      .in("id", group);
+    rows.push(...((data ?? []) as typeof rows));
+  }
   if (rows.length === 0) return { ok: false as const, message: "Those photographs are already gone." };
-  const removed = await context.supabase.storage.from(registryConfig.photoBucket).remove(rows.map((row) => row.storage_path as string));
-  if (removed.error) return { ok: false as const, message: "The photographs could not be removed. Try again." };
-  const { error } = await context.supabase.from("chronicle_photos").delete().eq("chronicle_id", input.chronicleId).in("id", ids);
-  if (error) return { ok: false as const, message: "The photographs could not be removed." };
+  // Each photograph's thumbnail goes with it.
+  for (const group of chunk(withThumbnails(rows.map((row) => row.storage_path)), 200)) {
+    const removed = await context.supabase.storage.from(registryConfig.photoBucket).remove(group);
+    if (removed.error) return { ok: false as const, message: "The photographs could not be removed. Try again." };
+  }
+  for (const group of chunk(rows.map((row) => row.id), 100)) {
+    const { error } = await context.supabase.from("chronicle_photos").delete().eq("chronicle_id", input.chronicleId).in("id", group);
+    if (error) return { ok: false as const, message: "The photographs could not be removed." };
+  }
+  // A photograph moved up from the older Plates keeps its original file. Removing it here removes that copy too.
+  for (const group of chunk(ids, 100)) {
+    const { data: originals } = await context.supabase
+      .from("media")
+      .select("id, storage_path")
+      .eq("chronicle_id", input.chronicleId)
+      .eq("kind", "photo")
+      .in("id", group);
+    if (originals && originals.length > 0) {
+      await context.supabase.storage.from(registryConfig.bucket).remove(originals.map((row) => row.storage_path as string));
+      await context.supabase.from("media").delete().eq("chronicle_id", input.chronicleId).in("id", originals.map((row) => row.id as string));
+    }
+  }
   if (rows.some((row) => row.is_cover)) {
     const { data: next } = await context.supabase
       .from("chronicle_photos")

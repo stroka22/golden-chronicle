@@ -15,16 +15,23 @@ import {
 import { SortableContext, arrayMove, rectSortingStrategy, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { PhotoThumb } from "@/components/photos/photo-thumb";
 import { buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { formatIsoDate } from "@/lib/dates";
 import { milestoneLabel, photoMilestones, type PhotoMilestone } from "@/lib/keepsake/milestones";
-import type { ChroniclePhoto } from "@/lib/keepsake/types";
+import { filmDuration } from "@/lib/keepsake/library";
+import type { ChroniclePhoto, LibraryExtra, MilestoneOption } from "@/lib/keepsake/types";
 import {
   deleteChroniclePhotos,
+  deleteLibraryMedia,
+  moveEarlierPhotosIntoLibrary,
   reorderChroniclePhotos,
   setChronicleCoverPhoto,
+  setEarlierPhotoAsMain,
   updateChroniclePhotoDetails,
+  updateLibraryMedia,
 } from "@/server/photo-actions";
 
 function byDate(photos: ChroniclePhoto[]) {
@@ -36,14 +43,54 @@ function byDate(photos: ChroniclePhoto[]) {
   });
 }
 
+function MainBadge() {
+  return (
+    <span className="absolute top-1 left-1 rounded-full bg-[#fcf7ee]/90 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wide text-[var(--gc-accent)] uppercase">
+      Main
+    </span>
+  );
+}
+
+function ExtraTile({ item, dimmed, onOpen }: { item: LibraryExtra; dimmed: boolean; onOpen: (id: string) => void }) {
+  const film = item.kind === "film";
+  return (
+    <button
+      type="button"
+      data-extra-id={item.id}
+      onClick={() => onOpen(item.id)}
+      disabled={dimmed}
+      className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-[#143047] ${dimmed ? "opacity-40" : ""}`}
+      aria-label={item.caption || (film ? "Film" : "Photograph")}
+    >
+      {item.url && !film ? <Image src={item.url} alt="" fill unoptimized sizes="(max-width: 640px) 33vw, 16vw" className="pointer-events-none object-cover" /> : null}
+      {item.url && film ? (
+        <video src={`${item.url}#t=0.1`} preload="metadata" muted playsInline className="pointer-events-none absolute inset-0 size-full object-cover" />
+      ) : null}
+      {film ? (
+        <>
+          <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
+            <span className="grid size-10 place-items-center rounded-full bg-[#fcf7ee]/90 pl-0.5 text-[var(--gc-accent)]">▶</span>
+          </span>
+          <span className="absolute bottom-1 left-1 rounded-full bg-[#143047]/80 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wide text-[#fcf7ee] uppercase">
+            Film{item.durationSeconds ? ` ${filmDuration(item.durationSeconds)}` : ""}
+          </span>
+        </>
+      ) : null}
+      {item.isMain ? <MainBadge /> : null}
+    </button>
+  );
+}
+
 function Tile({
   photo,
   selecting,
   selected,
+  showMain,
   onOpen,
   onToggle,
 }: {
   photo: ChroniclePhoto;
+  showMain: boolean;
   selecting: boolean;
   selected: boolean;
   onOpen: (id: string) => void;
@@ -66,12 +113,8 @@ function Tile({
       aria-pressed={selecting ? selected : undefined}
       aria-label={photo.caption || milestoneLabel(photo.milestone) || "Photograph"}
     >
-      <Image src={photo.url} alt="" fill unoptimized sizes="(max-width: 640px) 33vw, 16vw" className="pointer-events-none object-cover" />
-      {photo.isCover ? (
-        <span className="absolute top-1 left-1 rounded-full bg-[#fcf7ee]/90 px-1.5 py-0.5 text-[0.6rem] font-semibold tracking-wide text-[var(--gc-accent)] uppercase">
-          Cover
-        </span>
-      ) : null}
+      <PhotoThumb photo={photo} alt="" fill sizes="(max-width: 640px) 33vw, 16vw" className="pointer-events-none object-cover" />
+      {photo.isCover && showMain ? <MainBadge /> : null}
       {selecting ? (
         <span className={`absolute top-1 right-1 grid size-5 place-items-center rounded-full border ${selected ? "border-[var(--gc-accent)] bg-[var(--gc-accent)] text-[#fcf7ee]" : "border-white bg-white/80"}`}>
           {selected ? "✓" : ""}
@@ -86,14 +129,27 @@ export function PhotoGrid({
   chronicleId,
   sample = false,
   books = [],
+  extras = [],
+  milestones = [],
   onAddToBook,
 }: {
   photos: ChroniclePhoto[];
   chronicleId: string;
   sample?: boolean;
   books?: { id: string; title: string }[];
+  /** Films and earlier photographs, shown in the same grid after the library photographs. */
+  extras?: LibraryExtra[];
+  milestones?: MilestoneOption[];
   onAddToBook?: (photoIds: string[], bookId: string | null) => void;
 }) {
+  const router = useRouter();
+  const [items, setItems] = useState(extras);
+  const [extraId, setExtraId] = useState<string | null>(null);
+  const [confirmExtraDelete, setConfirmExtraDelete] = useState(false);
+  const [moving, setMoving] = useState(false);
+  const activeExtra = items.find((item) => item.id === extraId) ?? null;
+  const movableCount = items.filter((item) => item.movable).length;
+  const mainExtra = items.some((item) => item.isMain);
   const [order, setOrder] = useState(photos);
   const [sheetId, setSheetId] = useState<string | null>(null);
   const [selecting, setSelecting] = useState(false);
@@ -191,7 +247,8 @@ export function PhotoGrid({
     if (!active) return;
     if (sample) {
       setOrder((current) => current.map((photo) => ({ ...photo, isCover: photo.id === active.id })));
-      setNote("Sample cover set.");
+      setItems((current) => current.map((item) => ({ ...item, isMain: false })));
+      setNote("Sample main photo set.");
       return;
     }
     const result = await setChronicleCoverPhoto({ chronicleId, photoId: active.id });
@@ -200,6 +257,63 @@ export function PhotoGrid({
       return;
     }
     setOrder((current) => current.map((photo) => ({ ...photo, isCover: photo.id === active.id })));
+    setItems((current) => current.map((item) => ({ ...item, isMain: false })));
+  }
+
+  async function saveExtra(formData: FormData) {
+    if (!activeExtra) return;
+    const caption = String(formData.get("caption") ?? "").trim();
+    const eventId = String(formData.get("event_id") ?? "");
+    if (!sample) {
+      setPending(true);
+      const result = await updateLibraryMedia({ chronicleId, mediaId: activeExtra.id, caption, eventId });
+      setPending(false);
+      if (!result.ok) {
+        setNote(result.message);
+        return;
+      }
+    } else {
+      setNote("Sample edit. Nothing was stored.");
+    }
+    setItems((current) => current.map((item) => (item.id === activeExtra.id ? { ...item, caption: caption || null, eventId: eventId || null } : item)));
+    setExtraId(null);
+  }
+
+  async function makeExtraMain() {
+    if (!activeExtra || activeExtra.kind !== "photo") return;
+    if (!sample) {
+      const result = await setEarlierPhotoAsMain({ chronicleId, mediaId: activeExtra.id });
+      if (!result.ok) {
+        setNote(result.message);
+        return;
+      }
+    }
+    setItems((current) => current.map((item) => ({ ...item, isMain: item.id === activeExtra.id })));
+    setOrder((current) => current.map((photo) => ({ ...photo })));
+  }
+
+  async function removeExtra() {
+    if (!activeExtra) return;
+    if (!sample) {
+      setPending(true);
+      const result = await deleteLibraryMedia({ chronicleId, mediaId: activeExtra.id });
+      setPending(false);
+      if (!result.ok) {
+        setNote(result.message);
+        return;
+      }
+    }
+    setItems((current) => current.filter((item) => item.id !== activeExtra.id));
+    setExtraId(null);
+    setConfirmExtraDelete(false);
+  }
+
+  async function moveEarlier() {
+    setMoving(true);
+    const result = await moveEarlierPhotosIntoLibrary({ chronicleId });
+    setMoving(false);
+    setNote(result.message);
+    if (result.ok && result.moved > 0) router.refresh();
   }
 
   async function removeIds(ids: string[]) {
@@ -252,18 +366,30 @@ export function PhotoGrid({
         </div>
       </div>
       <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-        Tap a photo to add a caption. Press and hold to rearrange.
+        Photos and short films live here together. Tap one to add a caption or make it the main photo. Press and hold a photo to rearrange.
       </p>
-      {shown.length === 0 ? (
-        <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">No photographs yet.</p>
+      {movableCount > 0 && !sample ? (
+        <div className="mt-3 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-4">
+          <p className="text-sm leading-6 text-[var(--gc-brown-deep)]">
+            {movableCount === 1 ? "1 earlier photo is" : `${movableCount} earlier photos are`} still outside the book library. Move {movableCount === 1 ? "it" : "them"} in
+            so {movableCount === 1 ? "it" : "they"} can go in a keepsake book. The original files stay safe.
+          </p>
+          <button type="button" className={`${quietButtonClass} mt-3`} disabled={moving} onClick={() => void moveEarlier()}>
+            {moving ? "Moving…" : "Move earlier photos in"}
+          </button>
+        </div>
+      ) : null}
+      {shown.length === 0 && items.length === 0 ? (
+        <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">No photographs or films yet.</p>
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDraggingId(null)}>
+        <DndContext id="chronicle-photo-grid" sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDraggingId(null)}>
           <SortableContext items={shown.map((photo) => photo.id)} strategy={rectSortingStrategy}>
             <ul className="mt-4 grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
               {shown.map((photo) => (
                 <li key={photo.id}>
                   <Tile
                     photo={photo}
+                    showMain={!mainExtra}
                     selecting={selecting}
                     selected={selected.includes(photo.id)}
                     onOpen={(id) => {
@@ -274,12 +400,24 @@ export function PhotoGrid({
                   />
                 </li>
               ))}
+              {items.map((item) => (
+                <li key={item.id}>
+                  <ExtraTile
+                    item={item}
+                    dimmed={selecting}
+                    onOpen={(id) => {
+                      setConfirmExtraDelete(false);
+                      setExtraId(id);
+                    }}
+                  />
+                </li>
+              ))}
             </ul>
           </SortableContext>
           <DragOverlay>
             {dragPhoto ? (
               <div className="relative aspect-square w-28 overflow-hidden rounded-xl shadow-lg ring-2 ring-[var(--gc-gold)]">
-                <Image src={dragPhoto.url} alt="" fill unoptimized className="object-cover" />
+                <PhotoThumb photo={dragPhoto} alt="" fill sizes="112px" className="object-cover" />
               </div>
             ) : null}
           </DragOverlay>
@@ -370,10 +508,88 @@ export function PhotoGrid({
                     Save
                   </button>
                   <div className="flex flex-wrap gap-2 pb-6 pl-12">
-                    <button type="button" className={quietButtonClass} onClick={() => void makeCover()} disabled={active.isCover}>
-                      {active.isCover ? "Cover photo" : "Set as cover"}
+                    <button type="button" className={quietButtonClass} onClick={() => void makeCover()} disabled={active.isCover && !mainExtra}>
+                      {active.isCover && !mainExtra ? "Main photo" : "Use as main photo"}
                     </button>
                     <button type="button" className={dangerButtonClass} onClick={() => setConfirmDelete(true)}>
+                      Delete
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {activeExtra ? (
+        <div className="fixed inset-0 z-50 flex items-end bg-[#143047]/40" role="presentation" onClick={() => setExtraId(null)}>
+          <div
+            role="dialog"
+            aria-label={activeExtra.kind === "film" ? "Edit film" : "Edit photograph"}
+            className="max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl bg-[#fcf7ee] px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#e4d3b0]" />
+            <div className="mx-auto grid max-w-lg gap-4">
+              {activeExtra.kind === "film" ? (
+                activeExtra.url ? (
+                  <video controls playsInline preload="metadata" src={activeExtra.url} className="w-full rounded-2xl bg-[#143047]" aria-label={activeExtra.caption ?? "Film"} />
+                ) : (
+                  <p className="grid aspect-video w-full place-items-center rounded-2xl bg-[#143047] text-sm text-[#fcf7ee]">Sample film</p>
+                )
+              ) : (
+                <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-2xl">
+                  <Image src={activeExtra.url} alt={activeExtra.caption ?? ""} fill unoptimized className="object-cover" />
+                </div>
+              )}
+              {confirmExtraDelete ? (
+                <div className="grid gap-3">
+                  <p className="font-serif text-2xl">Remove this {activeExtra.kind === "film" ? "film" : "photograph"}?</p>
+                  <div className="flex gap-2">
+                    <button type="button" className={quietButtonClass} onClick={() => setConfirmExtraDelete(false)}>
+                      Cancel
+                    </button>
+                    <button type="button" className={dangerButtonClass} disabled={pending} onClick={() => void removeExtra()}>
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form
+                  className="grid gap-3"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void saveExtra(new FormData(event.currentTarget));
+                  }}
+                >
+                  <label className={labelClass}>
+                    Caption
+                    <input className={inputClass} name="caption" maxLength={280} defaultValue={activeExtra.caption ?? ""} />
+                  </label>
+                  {milestones.length > 0 ? (
+                    <label className={labelClass}>
+                      Milestone
+                      <select className={inputClass} name="event_id" defaultValue={activeExtra.eventId ?? ""}>
+                        <option value="">None</option>
+                        {milestones.map((event) => (
+                          <option key={event.id} value={event.id}>
+                            {event.title}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+                  <button type="submit" className={buttonClass} disabled={pending}>
+                    Save
+                  </button>
+                  <div className="flex flex-wrap gap-2 pb-6 pl-12">
+                    {activeExtra.kind === "photo" ? (
+                      <button type="button" className={quietButtonClass} onClick={() => void makeExtraMain()} disabled={activeExtra.isMain}>
+                        {activeExtra.isMain ? "Main photo" : "Use as main photo"}
+                      </button>
+                    ) : null}
+                    <button type="button" className={dangerButtonClass} onClick={() => setConfirmExtraDelete(true)}>
                       Delete
                     </button>
                   </div>

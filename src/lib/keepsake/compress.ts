@@ -1,10 +1,14 @@
 import { registryConfig } from "@/lib/config";
+import { thumbnailSize } from "@/lib/keepsake/thumbnail";
+import { isHeicFile, isPhotoFile } from "@/lib/keepsake/upload-queue";
 
 export type PreparedPhotograph = {
   blob: Blob;
   width: number;
   height: number;
   type: "image/jpeg";
+  /** Small JPEG for grids, about 640px on the long edge. Null if it could not be made; the photograph is still stored. */
+  thumb: Blob | null;
 };
 
 function canvasBlob(canvas: HTMLCanvasElement, quality: number) {
@@ -17,16 +21,67 @@ function canvasBlob(canvas: HTMLCanvasElement, quality: number) {
   });
 }
 
+/** A small JPEG copy of a decoded photograph for grids and cards. Never throws: a missing thumbnail only means the grid shows the full photograph. */
+export async function makeThumbnail(bitmap: ImageBitmap): Promise<Blob | null> {
+  try {
+    const size = thumbnailSize(bitmap.width, bitmap.height, registryConfig.thumbLongEdge);
+    const canvas = document.createElement("canvas");
+    canvas.width = size.width;
+    canvas.height = size.height;
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+    context.imageSmoothingQuality = "high";
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, size.width, size.height);
+    context.drawImage(bitmap, 0, 0, size.width, size.height);
+    return await canvasBlob(canvas, registryConfig.thumbQuality);
+  } catch {
+    return null;
+  }
+}
+
+/** A thumbnail made from an already stored JPEG or WebP, for photographs stored before thumbnails existed. */
+export async function thumbnailFromBlob(source: Blob): Promise<Blob | null> {
+  try {
+    const bitmap = await createImageBitmap(source);
+    try {
+      return await makeThumbnail(bitmap);
+    } finally {
+      bitmap.close();
+    }
+  } catch {
+    return null;
+  }
+}
+
+async function decodeHeic(file: File): Promise<ImageBitmap> {
+  // Only Safari decodes HEIC natively. Load the converter on demand so other visitors never download it.
+  const { heicTo } = await import("heic-to");
+  return heicTo({ blob: file, type: "bitmap" });
+}
+
+/** Turns any camera-roll photo, including iPhone HEIC/HEIF, into an ImageBitmap in every browser. */
+export async function decodePhotograph(file: File): Promise<ImageBitmap> {
+  const heic = isHeicFile(file);
+  try {
+    return await createImageBitmap(file);
+  } catch {
+    if (!heic) {
+      throw new Error("Couldn't read this photo. Try a JPEG, PNG, or HEIC.");
+    }
+  }
+  try {
+    return await decodeHeic(file);
+  } catch {
+    throw new Error("Couldn't convert this iPhone photo. Try it as a JPEG.");
+  }
+}
+
 export async function preparePhotograph(file: File): Promise<PreparedPhotograph> {
-  if (!file.type.startsWith("image/") && !/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name)) {
+  if (!isPhotoFile(file)) {
     throw new Error("Choose a photograph from your camera roll.");
   }
-  let bitmap: ImageBitmap;
-  try {
-    bitmap = await createImageBitmap(file);
-  } catch {
-    throw new Error("This photograph could not be prepared. Choose a JPEG, PNG, or WebP.");
-  }
+  const bitmap = await decodePhotograph(file);
   try {
     let edge: number = registryConfig.photoLongEdge;
     let quality = 0.82;
@@ -44,7 +99,7 @@ export async function preparePhotograph(file: File): Promise<PreparedPhotograph>
       context.drawImage(bitmap, 0, 0, width, height);
       const blob = await canvasBlob(canvas, quality);
       if (blob.size <= registryConfig.maxLibraryPhotoBytes) {
-        return { blob, width, height, type: "image/jpeg" };
+        return { blob, width, height, type: "image/jpeg", thumb: await makeThumbnail(bitmap) };
       }
       quality -= 0.12;
       if (quality < 0.5) {

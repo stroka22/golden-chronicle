@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChronicleFields } from "@/components/chronicle-fields";
 import { CopyLink } from "@/components/copy-link";
-import { MediaUploader } from "@/components/media-uploader";
 import { PhotoDesk } from "@/components/photos/photo-desk";
 import { QuotaMeter } from "@/components/quota-meter";
 import { Notice, buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { registryConfig } from "@/lib/config";
 import { formatIsoDate } from "@/lib/dates";
 import { getSession, loadKeepsakeBooks, loadOwnedChronicle, toViewModel } from "@/lib/data";
+import { earlierPhotosToShow, photoMoveEligibility } from "@/lib/keepsake/library";
+import type { LibraryExtra } from "@/lib/keepsake/types";
 import { requestOrigin } from "@/lib/http";
 import {
   addEvent,
@@ -19,14 +19,11 @@ import {
   deleteChronicle,
   deleteEvent,
   deleteHealth,
-  deleteMedia,
   deleteSection,
   moveSection,
   rotateShareToken,
-  setPortrait,
   updateChronicle,
   updateEvent,
-  updateMedia,
   updateSection,
 } from "@/server/actions";
 
@@ -47,13 +44,37 @@ export default async function EditChroniclePage({
   if (!owned || owned.chronicle.owner_id !== session.userId) notFound();
   if (!owned.shareToken) notFound();
 
-  const view = await toViewModel(session.supabase, owned.chronicle, owned.sections, owned.events, owned.media);
+  // One library: library photographs, plus films and any photographs the older Plates uploader stored.
+  const libraryIds = owned.photos.map((photo) => photo.id);
+  const earlierPhotos = earlierPhotosToShow(
+    owned.media.filter((item) => item.kind === "photo"),
+    libraryIds,
+  );
+  const films = owned.media.filter((item) => item.kind === "video");
+  const shownMedia = owned.media.filter((item) => item.kind === "video" || earlierPhotos.some((photo) => photo.id === item.id));
+  const view = await toViewModel(session.supabase, owned.chronicle, owned.sections, owned.events, shownMedia);
   const keepsakes = await loadKeepsakeBooks(session.supabase, owned.chronicle.id);
-  const photos = owned.media.filter((item) => item.kind === "photo").length;
-  const videos = owned.media.filter((item) => item.kind === "video").length;
+  const photoCount = libraryIds.length + earlierPhotos.length;
   const origin = await requestOrigin();
   const shareUrl = `${origin}/registry/${owned.chronicle.slug}?token=${owned.shareToken}`;
   const galleryById = new Map(view.gallery.map((item) => [item.id, item]));
+  const extras: LibraryExtra[] = shownMedia.flatMap((item) => {
+    const shown = galleryById.get(item.id);
+    if (!shown) return [];
+    const photo = item.kind === "photo";
+    return [
+      {
+        id: item.id,
+        kind: photo ? ("photo" as const) : ("film" as const),
+        url: shown.url,
+        caption: item.caption,
+        eventId: item.event_id,
+        durationSeconds: item.duration_seconds,
+        isMain: photo && owned.chronicle.portrait_path === item.storage_path,
+        movable: photo && photoMoveEligibility({ storagePath: item.storage_path, byteSize: item.byte_size, eventId: item.event_id }).ok,
+      },
+    ];
+  });
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
@@ -242,9 +263,9 @@ export default async function EditChroniclePage({
       </section>
 
       <section id="photographs" className="mt-14">
-        <h2 className="text-3xl">Photographs</h2>
+        <h2 className="text-3xl">Photos and films</h2>
         <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          These make the timeline and the keepsake book. Captions, dates, and milestone tags stay with the photograph. Plates below remain with the written life.
+          One library for everything. Photos make the timeline and the keepsake book. Short films play on the Chronicle page. Pick one photo as the main photo and it becomes the portrait at the top.
         </p>
         {owned.photoProblem ? (
           <p className="mt-4 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6">
@@ -253,95 +274,26 @@ export default async function EditChroniclePage({
               : "The photographs could not be loaded."}
           </p>
         ) : (
-          <div className="mt-6">
-            <PhotoDesk
-              chronicleId={owned.chronicle.id}
-              ownerId={session.userId}
-              privacy={owned.chronicle.privacy}
-              shareToken={owned.shareToken}
-              photos={owned.photos}
-              photosLeft={registryConfig.photoLibraryPerChronicle - owned.photos.length}
-              books={keepsakes.books.map((book) => ({ id: book.id, title: book.title }))}
-            />
-          </div>
+          <>
+            <div className="mt-4">
+              <QuotaMeter photos={photoCount} videos={films.length} />
+            </div>
+            <div className="mt-6">
+              <PhotoDesk
+                chronicleId={owned.chronicle.id}
+                ownerId={session.userId}
+                privacy={owned.chronicle.privacy}
+                shareToken={owned.shareToken}
+                photos={owned.photos}
+                photosLeft={registryConfig.photoLibraryPerChronicle - photoCount}
+                videosLeft={registryConfig.videosPerChronicle - films.length}
+                extras={extras}
+                milestones={owned.events.map((event) => ({ id: event.id, title: `${formatIsoDate(event.event_date)} — ${event.title}` }))}
+                books={keepsakes.books.map((book) => ({ id: book.id, title: book.title }))}
+              />
+            </div>
+          </>
         )}
-      </section>
-
-      <section id="plates" className="mt-14">
-        <h2 className="text-3xl">Plates</h2>
-        <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          Photographs and short films. A film may be 60 seconds and 50 MB. The portrait is chosen from the photographs.
-        </p>
-        <div className="mt-4">
-          <QuotaMeter photos={photos} videos={videos} />
-        </div>
-        <div className="mt-6">
-          <MediaUploader
-            chronicleId={owned.chronicle.id}
-            ownerId={session.userId}
-            privacy={owned.chronicle.privacy}
-            shareToken={owned.shareToken}
-            photosLeft={registryConfig.photosPerChronicle - photos}
-            videosLeft={registryConfig.videosPerChronicle - videos}
-            events={owned.events.map((event) => ({ id: event.id, title: `${formatIsoDate(event.event_date)} — ${event.title}` }))}
-          />
-        </div>
-        <ul className="mt-6 grid gap-6">
-          {owned.media.map((item) => {
-            const plate = galleryById.get(item.id);
-            const isPortrait = owned.chronicle.portrait_path === item.storage_path;
-            return (
-              <li key={item.id} className="rounded-2xl border border-[var(--gc-line)] bg-white/75 p-4">
-                {plate?.kind === "photo" ? (
-                  <Image src={plate.url} alt={item.caption ?? ""} width={960} height={640} unoptimized className="max-h-80 w-full rounded-xl object-cover" />
-                ) : null}
-                {plate?.kind === "video" ? (
-                  <video controls playsInline preload="metadata" src={plate.url} className="w-full rounded-xl" aria-label={item.caption ?? "Film"} />
-                ) : null}
-                <form action={updateMedia} className="mt-4 grid gap-3">
-                  <input type="hidden" name="chronicle_id" value={owned.chronicle.id} />
-                  <input type="hidden" name="media_id" value={item.id} />
-                  <label className={labelClass}>
-                    Caption
-                    <input className={inputClass} name="caption" maxLength={registryConfig.maxCaptionChars} defaultValue={item.caption ?? ""} />
-                  </label>
-                  <label className={labelClass}>
-                    Milestone
-                    <select className={inputClass} name="event_id" defaultValue={item.event_id ?? ""}>
-                      <option value="">None</option>
-                      {owned.events.map((event) => (
-                        <option key={event.id} value={event.id}>
-                          {formatIsoDate(event.event_date)} — {event.title}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <button type="submit" className={buttonClass}>
-                    Save plate
-                  </button>
-                </form>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {item.kind === "photo" ? (
-                    <form action={setPortrait}>
-                      <input type="hidden" name="chronicle_id" value={owned.chronicle.id} />
-                      <input type="hidden" name="media_id" value={isPortrait ? "" : item.id} />
-                      <button type="submit" className={quietButtonClass}>
-                        {isPortrait ? "Clear portrait" : "Use as portrait"}
-                      </button>
-                    </form>
-                  ) : null}
-                  <form action={deleteMedia}>
-                    <input type="hidden" name="chronicle_id" value={owned.chronicle.id} />
-                    <input type="hidden" name="media_id" value={item.id} />
-                    <button type="submit" className={dangerButtonClass}>
-                      Remove plate
-                    </button>
-                  </form>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
       </section>
 
       <section id="health" className="mt-14 rounded-2xl border border-[var(--gc-accent)] bg-white/60 p-5">
@@ -394,7 +346,7 @@ export default async function EditChroniclePage({
       <section className="mt-14 border-t border-[var(--gc-line)] pt-8">
         <h2 className="text-2xl">Remove this Chronicle</h2>
         <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          This deletes the page, the narrative, the plates, and the private health notes.
+          This deletes the page, the narrative, the photos and films, and the private health notes.
         </p>
         <form action={deleteChronicle} className="mt-4 grid gap-3">
           <input type="hidden" name="chronicle_id" value={owned.chronicle.id} />
