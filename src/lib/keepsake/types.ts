@@ -23,6 +23,26 @@ export type ChroniclePhoto = {
   height: number | null;
 };
 
+/**
+ * Something in the one library that is not a library photograph: a short film, or a photograph
+ * stored by the older Plates uploader (the `media` table). Both show in the same grid.
+ */
+export type LibraryExtra = {
+  id: string;
+  kind: "photo" | "film";
+  /** Signed URL: the photograph, or the film itself. Empty when there is none (sample desk). */
+  url: string;
+  caption: string | null;
+  eventId: string | null;
+  durationSeconds: number | null;
+  /** An earlier photograph that is the Chronicle's main photo. */
+  isMain: boolean;
+  /** An earlier photograph that can be moved into the library so it can go in a book. */
+  movable: boolean;
+};
+
+export type MilestoneOption = { id: string; title: string };
+
 export function isTrimSize(value: string): value is TrimSize {
   return value === "square_8" || value === "letter";
 }

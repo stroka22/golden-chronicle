@@ -17,7 +17,7 @@ export default async function NewChroniclePage({
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">A new sheet</p>
       <h1 className="mt-3 text-4xl">Begin a Chronicle</h1>
       <p className="mt-4 text-[var(--gc-brown-soft)]">
-        Start with the name and the facts you want on the title page. Chapters, milestones, plates, and private health notes come next.
+        Start with the name and the facts you want on the title page. Chapters, milestones, photos and films, and private health notes come next.
       </p>
       <div className="mt-6">
         <Notice notice={params.notice} />

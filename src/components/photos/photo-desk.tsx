@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { useRouter } from "next/navigation";
 import { PhotoGrid } from "@/components/photos/photo-grid";
+import { MediaUploader } from "@/components/media-uploader";
 import { PhotoUploader, type PhotoUploaderHandle } from "@/components/photos/photo-uploader";
 import { buttonClass, quietButtonClass } from "@/components/ui";
 import type { ChroniclePrivacy } from "@/lib/config";
-import type { ChroniclePhoto } from "@/lib/keepsake/types";
+import type { ChroniclePhoto, LibraryExtra, MilestoneOption } from "@/lib/keepsake/types";
 import type { UploadItem } from "@/components/photos/photo-uploader";
 import { sortDropped } from "@/lib/keepsake/upload-queue";
 
@@ -24,6 +25,9 @@ export function PhotoDesk({
   sample = false,
   initialUploads = [],
   books = [],
+  extras = [],
+  milestones = [],
+  videosLeft,
 }: {
   chronicleId: string;
   ownerId?: string;
@@ -34,6 +38,10 @@ export function PhotoDesk({
   sample?: boolean;
   initialUploads?: UploadItem[];
   books?: { id: string; title: string }[];
+  /** Films and earlier photographs, shown in the same library grid. */
+  extras?: LibraryExtra[];
+  milestones?: MilestoneOption[];
+  videosLeft: number;
 }) {
   const router = useRouter();
   const uploader = useRef<PhotoUploaderHandle>(null);
@@ -75,7 +83,7 @@ export function PhotoDesk({
     setDragging(false);
     const { photos, films, other } = sortDropped([...event.dataTransfer.files]);
     const notes: string[] = [];
-    if (films.length > 0) notes.push("Films go in Plates below. Use Add a short film there.");
+    if (films.length > 0) notes.push("Films are added with Add a short film, just below.");
     if (other.length > 0) notes.push(other.length === 1 ? "1 file wasn't a photo, so it was skipped." : `${other.length} files weren't photos, so they were skipped.`);
     setDropNote(notes.join(" "));
     uploader.current?.addFiles(photos);
@@ -130,7 +138,24 @@ export function PhotoDesk({
         initialItems={initialUploads}
         onBusy={setBusy}
       />
-      <PhotoGrid photos={photos} chronicleId={chronicleId} sample={sample} books={books} onAddToBook={addToBook} />
+      <MediaUploader
+        chronicleId={chronicleId}
+        ownerId={ownerId}
+        privacy={privacy}
+        shareToken={shareToken}
+        videosLeft={videosLeft}
+        sample={sample}
+      />
+      <PhotoGrid
+        key={`${photos.map((photo) => `${photo.id}${photo.isCover ? "*" : ""}`).join(",")}|${extras.map((item) => `${item.id}${item.isMain ? "*" : ""}`).join(",")}`}
+        photos={photos}
+        chronicleId={chronicleId}
+        sample={sample}
+        books={books}
+        extras={extras}
+        milestones={milestones}
+        onAddToBook={addToBook}
+      />
       <div data-sticky-actions className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--gc-line)] bg-[#fcf7ee]/95 px-14 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
           <button type="button" className={buttonClass} onClick={() => uploader.current?.open()}>

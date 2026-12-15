@@ -168,7 +168,7 @@ export function ChronicleView({
       {model.gallery.length > 0 ? (
         <section className="mt-16" aria-labelledby="plates-heading">
           <h2 id="plates-heading" className="text-3xl">
-            Plates
+            {model.gallery.every((item) => item.kind === "video") ? "Films" : "Photographs and films"}
           </h2>
           <ul className="mt-8 grid gap-8 sm:grid-cols-2">
             {model.gallery.map((item) => (

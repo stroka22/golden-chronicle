@@ -1,4 +1,4 @@
-import { signPaths } from "@/lib/data";
+import { mainPhotoUrls } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 
 export type FeaturedChronicleCard = {
@@ -15,7 +15,7 @@ export async function getFeaturedChronicle(): Promise<FeaturedChronicleCard | nu
 
     const { data, error } = await supabase
       .from("chronicles")
-      .select("slug, name, dedication, portrait_path")
+      .select("id, slug, name, dedication, portrait_path")
       .eq("privacy", "public")
       .not("featured_at", "is", null)
       .order("featured_at", { ascending: false, nullsFirst: false })
@@ -27,11 +27,10 @@ export async function getFeaturedChronicle(): Promise<FeaturedChronicleCard | nu
     // as are no selection and other temporarily unavailable query results.
     if (error || !data) return null;
 
-    let portraitUrl: string | null = null;
-    if (data.portrait_path) {
-      const signed = await signPaths(supabase, [data.portrait_path]).catch(() => null);
-      portraitUrl = signed?.get(data.portrait_path) ?? null;
-    }
+    const portraitUrl =
+      (await mainPhotoUrls(supabase, [{ id: data.id as string, portrait_path: data.portrait_path as string | null }]).catch(() => null))?.get(
+        data.id as string,
+      ) ?? null;
 
     return {
       slug: data.slug,

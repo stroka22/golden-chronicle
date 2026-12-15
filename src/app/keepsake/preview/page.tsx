@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PhotoDesk } from "@/components/photos/photo-desk";
 import { quietButtonClass } from "@/components/ui";
 import { registryConfig } from "@/lib/config";
-import { sampleBooks, sampleDeskPhotos, sampleNote, sampleUploadProgress } from "@/lib/keepsake/sample";
+import { sampleBooks, sampleDeskPhotos, sampleExtras, sampleNote, sampleUploadProgress } from "@/lib/keepsake/sample";
 
 export const metadata: Metadata = {
   title: "Sample photograph desk",
@@ -32,6 +32,8 @@ export default function SampleDeskPage() {
           chronicleId="sample"
           photos={sampleDeskPhotos()}
           photosLeft={registryConfig.photoLibraryPerChronicle}
+          videosLeft={registryConfig.videosPerChronicle - 1}
+          extras={sampleExtras()}
           initialUploads={sampleUploadProgress()}
           books={sampleBooks().map((book) => ({ id: book.id, title: book.title }))}
         />

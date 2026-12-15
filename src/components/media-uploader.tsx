@@ -10,8 +10,8 @@ import { registerMedia } from "@/server/actions";
 import { quietButtonClass } from "@/components/ui";
 
 /**
- * Adds a short film to the Plates. Photos have one path, the sticky Add photos button in the
- * photo library, so this uploader only takes films. Caption and milestone are set on the plate afterward.
+ * Adds a short film to the one library. Photos have their own path, the sticky Add photos button,
+ * so this uploader only takes films. The caption and milestone are set afterward by tapping the film.
  */
 export function MediaUploader({
   chronicleId,
@@ -19,12 +19,14 @@ export function MediaUploader({
   privacy,
   shareToken,
   videosLeft,
+  sample = false,
 }: {
   chronicleId: string;
-  ownerId: string;
-  privacy: ChroniclePrivacy;
-  shareToken: string;
+  ownerId?: string;
+  privacy?: ChroniclePrivacy;
+  shareToken?: string;
   videosLeft: number;
+  sample?: boolean;
 }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -37,6 +39,10 @@ export function MediaUploader({
     event.target.value = "";
     if (!file) return;
 
+    if (!ownerId || !privacy || !shareToken) {
+      setMessage("The registry is not connected yet.");
+      return;
+    }
     setPending(true);
     setMessage("");
     let uploadedPath: string | null = null;
@@ -104,7 +110,7 @@ export function MediaUploader({
         setMessage(result.message);
         return;
       }
-      setMessage("Film added. Give it a caption below.");
+      setMessage("Film added to the library. Tap it to add a caption.");
       router.refresh();
     } catch (error) {
       if (uploadedPath) {
@@ -121,7 +127,7 @@ export function MediaUploader({
     <div className="grid gap-2">
       <input
         ref={inputRef}
-        id="plate-file"
+        id="film-file"
         type="file"
         accept="video/mp4,video/webm,video/quicktime,.mov,.mp4,.m4v,.webm"
         className="sr-only"
@@ -130,9 +136,23 @@ export function MediaUploader({
         disabled={disabled || pending}
         onChange={onFile}
       />
-      <button type="button" className={quietButtonClass} disabled={disabled || pending} onClick={() => inputRef.current?.click()}>
+      <button
+        type="button"
+        className={quietButtonClass}
+        disabled={(disabled && !sample) || pending}
+        onClick={() => {
+          if (sample) {
+            setMessage("Sample only. Films aren't stored on this page.");
+            return;
+          }
+          inputRef.current?.click();
+        }}
+      >
         {pending ? "Adding film…" : disabled ? "Film limit reached" : "Add a short film"}
       </button>
+      <p className="text-xs leading-5 text-[var(--gc-brown-soft)]">
+        MP4, WebM or MOV, up to 60 seconds and 50 MB. {Math.max(0, videosLeft)} of {registryConfig.videosPerChronicle} left.
+      </p>
       <p className="text-sm leading-6 text-[var(--gc-brown-deep)]" role="status" aria-live="polite">
         {message}
       </p>
