@@ -76,7 +76,7 @@ export function verifyStripeSignature(payload: string, header: string | null, se
   });
 }
 
-async function stripeRequest<T>(path: string, init: { method: "GET" | "POST"; body?: URLSearchParams }): Promise<T> {
+export async function stripeRequest<T>(path: string, init: { method: "GET" | "POST"; body?: URLSearchParams }): Promise<T> {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (!key) throw new Error("Stripe is not configured.");
   const response = await fetch("https://api.stripe.com/v1/" + path, {

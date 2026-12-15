@@ -3,10 +3,12 @@
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookPageView, type PreviewSheet } from "@/components/keepsake/book-page-view";
+import { HardcoverSection, type HardcoverOffer } from "@/components/keepsake/hardcover-section";
 import { PhotoThumb } from "@/components/photos/photo-thumb";
 import { buttonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { formatIsoDate } from "@/lib/dates";
 import { applyPageLayout, arrangeKeepsakePages, orderForBook } from "@/lib/keepsake/arrange";
+import { keepsakePageCount } from "@/lib/hardcover/products";
 import { milestoneLabel } from "@/lib/keepsake/milestones";
 import { layoutLabels, trimLabels, type KeepsakeLayout, type KeepsakePageDraft, type TrimSize } from "@/lib/keepsake/types";
 import type { ChroniclePhoto } from "@/lib/keepsake/types";
@@ -53,6 +55,7 @@ export function BookStudio({
   libraryHref,
   sample = false,
   story = null,
+  hardcover = null,
 }: {
   chronicleId?: string;
   bookId?: string | null;
@@ -64,6 +67,8 @@ export function BookStudio({
   libraryHref: string;
   sample?: boolean;
   story?: PreviewSheet[] | null;
+  /** Hardcover ordering state from the server. Left out on the sample page, where it stays closed. */
+  hardcover?: HardcoverOffer | null;
 }) {
   const router = useRouter();
   const ordered = useMemo(() => orderForBook(photos), [photos]);
@@ -89,7 +94,6 @@ export function BookStudio({
   const [notice, setNotice] = useState(sample ? "Sample book. Nothing is stored." : "");
   const [pending, setPending] = useState(false);
   const [swapSlot, setSwapSlot] = useState<number | null>(null);
-  const [showHardcover, setShowHardcover] = useState(false);
   const [savedStamp, setSavedStamp] = useState(() =>
     initial && addPhotoIds.length === 0
       ? stampOf({
@@ -460,48 +464,17 @@ export function BookStudio({
         </section>
       ) : null}
 
-      <section className="rounded-3xl border border-[var(--gc-line)] bg-white/75 p-5" aria-labelledby="hardcover-heading">
-        <button type="button" className="text-left" onClick={() => setShowHardcover((open) => !open)}>
-          <p className="text-xs font-semibold tracking-[0.22em] text-[var(--gc-accent)] uppercase">Hardcover: coming soon</p>
-          <h2 id="hardcover-heading" className="mt-2 text-2xl">
-            A printed copy, later
-          </h2>
-        </button>
-        {showHardcover ? (
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--gc-brown-soft)]">
-            Leave an email if you want a note when printed books open. Nothing is sent today.
-          </p>
-        ) : null}
-        {showHardcover ? (
-        <form
-          className="mt-4 flex flex-col gap-3 sm:flex-row"
-          onSubmit={(event) => {
-            event.preventDefault();
-            const data = new FormData(event.currentTarget);
-            const email = String(data.get("notify_email") ?? "");
-            void save(email);
-          }}
-        >
-          <label className="sr-only" htmlFor="notify_email">
-            Email for the hardcover note
-          </label>
-          <input
-            id="notify_email"
-            name="notify_email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            value={notifyEmail}
-            onChange={(event) => setNotifyEmail(event.target.value)}
-            className={inputClass}
-          />
-          <button type="submit" className={quietButtonClass}>
-            Note my interest
-          </button>
-        </form>
-        ) : null}
-      </section>
+      <HardcoverSection
+        offer={hardcover ?? { open: false, action: null }}
+        chronicleId={chronicleId}
+        bookId={bookId}
+        pageCount={pages.length > 0 ? keepsakePageCount(pages) : null}
+        squarePages={trimSize === "square_8"}
+        dirty={dirty}
+        notifyEmail={notifyEmail}
+        onNotifyEmail={setNotifyEmail}
+        onNotify={(email) => void save(email)}
+      />
 
       {swapSlot != null && activePage ? (
         <div className="fixed inset-0 z-50 flex items-end bg-[#143047]/40" onClick={() => setSwapSlot(null)}>

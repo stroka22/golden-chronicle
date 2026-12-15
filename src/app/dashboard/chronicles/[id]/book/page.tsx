@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { BookStudio } from "@/components/keepsake/book-studio";
-import { quietButtonClass } from "@/components/ui";
+import { Notice, quietButtonClass } from "@/components/ui";
+import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { yearsLabel } from "@/lib/keepsake/arrange";
 import { getSession, loadKeepsakeBooks, loadOwnedChronicle } from "@/lib/data";
 
@@ -13,7 +14,7 @@ export default async function KeepsakeBookPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ book?: string; new?: string; add?: string }>;
+  searchParams: Promise<{ book?: string; new?: string; add?: string; notice?: string; checkout?: string }>;
 }) {
   const { id } = await params;
   const query = await searchParams;
@@ -25,6 +26,8 @@ export default async function KeepsakeBookPage({
   const creating = query.new === "1";
   const current = creating ? null : keepsake.books.find((book) => book.id === query.book) ?? keepsake.books[0] ?? null;
   const addPhotoIds = (query.add ?? "").split(",").map((item) => item.trim()).filter(Boolean);
+  const hardcover = { open: hardcoverStatus().open, action: "/api/hardcover/checkout" };
+  const notice = query.notice ?? (query.checkout === "cancelled" ? "Checkout was cancelled. Nothing was charged." : undefined);
   const fallback = {
     title: owned.chronicle.name,
     yearsLabel: yearsLabel(owned.chronicle.birth_date, owned.chronicle.passing_date),
@@ -59,6 +62,11 @@ export default async function KeepsakeBookPage({
             : "The book could not be loaded."}
         </p>
       ) : null}
+      {notice ? (
+        <div className="mt-6">
+          <Notice notice={notice} />
+        </div>
+      ) : null}
       <div className="mt-6">
         <BookStudio
           key={current?.id ?? "new"}
@@ -70,6 +78,7 @@ export default async function KeepsakeBookPage({
           defaults={fallback}
           addPhotoIds={addPhotoIds}
           libraryHref={`/dashboard/chronicles/${id}#photographs`}
+          hardcover={hardcover}
         />
       </div>
     </article>
