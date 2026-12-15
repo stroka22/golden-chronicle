@@ -29,6 +29,7 @@ export async function recordHardcoverOrder(order: VerifiedHardcoverOrder) {
       size: order.size,
       page_count: order.pageCount,
       extra_pages: order.extraPages,
+      quantity: order.quantity,
       subtotal_cents: order.subtotalCents,
       total_cents: order.totalCents,
       currency: order.currency,

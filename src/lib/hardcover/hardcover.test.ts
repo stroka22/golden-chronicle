@@ -8,7 +8,8 @@ import {
   verifiedHardcoverOrder,
   type HardcoverSession,
 } from "./checkout";
-import { hardcoverPrice, keepsakePageCount } from "./products";
+import { hardcoverOrderCents, hardcoverPrice, keepsakePageCount, parseHardcoverQuantity } from "./products";
+import { checkPrintQuality, effectivePpi, photoFrameInches, printQuality } from "./print-quality";
 
 const allSettings = {
   STRIPE_SECRET_KEY: "sk_test_x",
@@ -148,3 +149,42 @@ test("anything else is refused", () => {
   assert.equal(verifiedHardcoverOrder(paid({ collected_information: ca })), null);
   assert.equal(verifiedHardcoverOrder(paid({ metadata: { product: "hardcover_book" } })), null);
 });
+
+test("print check: a full-size phone photo is fine on both sizes; a small one is flagged", () => {
+  const pages = [
+    { layout: "full_bleed" as const, photoIds: ["big"] },
+    { layout: "two_up" as const, photoIds: ["small", "nosize"] },
+    { layout: "photo_caption" as const, photoIds: ["mid"] },
+  ];
+  const photos = [
+    { id: "big", width: 2400, height: 1800 },
+    { id: "small", width: 640, height: 480 },
+    { id: "nosize", width: null, height: null },
+    { id: "mid", width: 1200, height: 900 },
+  ];
+  const eight = checkPrintQuality(pages, photos, 8);
+  assert.deepEqual(eight.soft.map((item) => [item.photoId, item.page]), [["small", 3]]);
+  assert.equal(eight.unknown, 1);
+  const ten = checkPrintQuality(pages, photos, 10);
+  assert.deepEqual(ten.soft.map((item) => [item.photoId, item.page]), [["small", 3], ["mid", 4]]);
+  assert.ok(checkPrintQuality([{ layout: "full_bleed", photoIds: ["big"] }], photos, 10).soft.length === 0);
+  assert.ok(effectivePpi(2400, 1800, photoFrameInches("full_bleed", 8)) >= printQuality.warnBelowPpi);
+});
+
+test("copies: each copy is charged the full book price, and the paid amount must match", () => {
+  assert.equal(hardcoverOrderCents(hardcoverPrice("8x8", 30), 3), 14700);
+  assert.equal(hardcoverOrderCents(hardcoverPrice("10x10", 45), 2), 14800);
+  assert.throws(() => hardcoverOrderCents(hardcoverPrice("8x8", 30), 6));
+  assert.throws(() => hardcoverOrderCents(hardcoverPrice("8x8", 30), 0));
+  assert.equal(parseHardcoverQuantity(undefined), 1);
+  assert.equal(parseHardcoverQuantity("5"), 5);
+  assert.equal(parseHardcoverQuantity("6"), null);
+  assert.equal(parseHardcoverQuantity("1.5"), null);
+  const three = verifiedHardcoverOrder(paid({ amount_subtotal: 14700, amount_total: 14700 }, { quantity: "3" }));
+  assert.equal(three?.quantity, 3);
+  assert.equal(three?.subtotalCents, 14700);
+  assert.equal(verifiedHardcoverOrder(paid({}, { quantity: "3" })), null);
+  assert.equal(verifiedHardcoverOrder(paid({ amount_subtotal: 14700, amount_total: 14700 }, { quantity: "9" })), null);
+  assert.equal(verifiedHardcoverOrder(paid())?.quantity, 1);
+});
+

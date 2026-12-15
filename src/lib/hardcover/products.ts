@@ -24,6 +24,20 @@ export const hardcoverTerms = {
   shipping: "Free shipping within the United States",
 } as const;
 
+/** Copies of the same book in one order. Each copy is charged the full book price, extra pages included. */
+export const hardcoverQuantity = { min: 1, max: 5 } as const;
+
+export function isHardcoverQuantity(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= hardcoverQuantity.min && value <= hardcoverQuantity.max;
+}
+
+/** Parses a quantity from a form or Stripe metadata. Missing means one copy (orders made before copies existed). */
+export function parseHardcoverQuantity(value: unknown): number | null {
+  if (value === undefined || value === null || value === "") return 1;
+  const parsed = Number(value);
+  return isHardcoverQuantity(parsed) ? parsed : null;
+}
+
 export function isHardcoverSize(value: unknown): value is HardcoverSizeId {
   return hardcoverSizes.some((size) => size.id === value);
 }
@@ -60,6 +74,12 @@ export function hardcoverPrice(size: HardcoverSizeId, pageCount: number): Hardco
   const extraPages = Math.max(0, pageCount - hardcoverTerms.includedPages);
   const extraCents = extraPages * hardcoverTerms.extraPageCents;
   return { size, pageCount, basePriceCents, extraPages, extraCents, totalCents: basePriceCents + extraCents, currency: hardcoverTerms.currency };
+}
+
+/** Goods total for an order of several copies of the same book. */
+export function hardcoverOrderCents(price: HardcoverPrice, quantity: number) {
+  if (!isHardcoverQuantity(quantity)) throw new Error("Choose between " + hardcoverQuantity.min + " and " + hardcoverQuantity.max + " copies.");
+  return price.totalCents * quantity;
 }
 
 /** "$49" for whole dollars, "$49.50" otherwise. */

@@ -1,5 +1,5 @@
 import { stripeRequest, type CheckoutSession } from "@/lib/digital/checkout";
-import { hardcoverPrice, hardcoverProductId, isHardcoverSize, type HardcoverSizeId } from "@/lib/hardcover/products";
+import { hardcoverOrderCents, hardcoverPrice, hardcoverProductId, isHardcoverSize, parseHardcoverQuantity, type HardcoverSizeId } from "@/lib/hardcover/products";
 
 /**
  * Stripe Checkout for the hardbound book. It is closed unless BOTH are true:
@@ -68,6 +68,8 @@ export type VerifiedHardcoverOrder = {
   size: HardcoverSizeId;
   pageCount: number;
   extraPages: number;
+  /** Copies of the book in this order (1 to 5). */
+  quantity: number;
   subtotalCents: number;
   totalCents: number;
   currency: string;
@@ -95,10 +97,13 @@ export function verifiedHardcoverOrder(session: HardcoverSession, expected?: { u
   if (!chronicleId || !bookId || !userId || !uuid.test(chronicleId) || !uuid.test(bookId) || !uuid.test(userId)) return null;
   if (session.client_reference_id !== bookId) return null;
   if (expected?.userId && expected.userId !== userId) return null;
+  const quantity = parseHardcoverQuantity(meta.quantity);
+  if (quantity === null) return null;
   const price = hardcoverPrice(meta.size, pageCount);
+  const goodsCents = hardcoverOrderCents(price, quantity);
   if ((session.currency ?? "").toLowerCase() !== price.currency) return null;
   const subtotal = session.amount_subtotal ?? session.amount_total;
-  if (subtotal !== price.totalCents) return null;
+  if (subtotal !== goodsCents) return null;
   const to = session.collected_information?.shipping_details ?? session.shipping_details ?? null;
   const address = to?.address;
   const name = text(to?.name);
@@ -117,8 +122,9 @@ export function verifiedHardcoverOrder(session: HardcoverSession, expected?: { u
     size: meta.size,
     pageCount,
     extraPages: price.extraPages,
-    subtotalCents: price.totalCents,
-    totalCents: typeof session.amount_total === "number" ? session.amount_total : price.totalCents,
+    quantity,
+    subtotalCents: goodsCents,
+    totalCents: typeof session.amount_total === "number" ? session.amount_total : goodsCents,
     currency: price.currency,
     paymentIntent: intent,
     email: text(session.customer_details?.email) || null,
@@ -132,7 +138,7 @@ function priceIdFor(size: HardcoverSizeId) {
 }
 
 /**
- * Starts a Checkout Session for one hardbound book. Refuses unless ordering is open. Shipping is
+ * Starts a Checkout Session for one to five copies of a hardbound book (same book, same size). Refuses unless ordering is open. Shipping is
  * free within the US, so no shipping rate is created: Stripe only collects a US address (and phone,
  * for the carrier).
  */
@@ -144,14 +150,17 @@ export async function createHardcoverCheckout(input: {
   origin: string;
   size: HardcoverSizeId;
   pageCount: number;
+  quantity?: number;
 }) {
   if (!hardcoverStatus().open) throw new Error("Hardcover checkout is closed.");
+  const quantity = input.quantity ?? 1;
   const price = hardcoverPrice(input.size, input.pageCount);
+  hardcoverOrderCents(price, quantity); // throws outside 1 to 5
   const back = input.origin + "/dashboard/chronicles/" + input.chronicleId + "/book?book=" + input.bookId;
   const body = new URLSearchParams({
     mode: "payment",
     "line_items[0][price]": priceIdFor(input.size),
-    "line_items[0][quantity]": "1",
+    "line_items[0][quantity]": String(quantity),
     client_reference_id: input.bookId,
     "metadata[product]": hardcoverProductId,
     "metadata[chronicle_id]": input.chronicleId,
@@ -159,6 +168,7 @@ export async function createHardcoverCheckout(input: {
     "metadata[user_id]": input.userId,
     "metadata[size]": input.size,
     "metadata[page_count]": String(input.pageCount),
+    "metadata[quantity]": String(quantity),
     "payment_intent_data[metadata][product]": hardcoverProductId,
     "payment_intent_data[metadata][book_id]": input.bookId,
     "shipping_address_collection[allowed_countries][0]": "US",
@@ -168,7 +178,7 @@ export async function createHardcoverCheckout(input: {
   });
   if (price.extraPages > 0) {
     body.set("line_items[1][price]", process.env.STRIPE_HARDCOVER_EXTRA_PAGE_PRICE_ID?.trim() ?? "");
-    body.set("line_items[1][quantity]", String(price.extraPages));
+    body.set("line_items[1][quantity]", String(price.extraPages * quantity));
   }
   if (input.email) body.set("customer_email", input.email);
   return stripeRequest<CheckoutSession>("checkout/sessions", { method: "POST", body });
