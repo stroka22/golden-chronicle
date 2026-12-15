@@ -228,25 +228,27 @@ export const PhotoUploader = forwardRef<
                 <span className="absolute inset-0 grid place-items-center text-xs font-semibold text-[var(--gc-brown-soft)]">Photo</span>
               ) : null}
               {item.phase === "error" ? (
-                <>
+                <div className="absolute inset-0 flex flex-col bg-[#7a1f2b] text-[#fcf7ee]">
+                  <div className="flex shrink-0 justify-end">
+                    <button
+                      type="button"
+                      onClick={() => dismiss(item.id)}
+                      className="grid h-11 w-11 place-items-center rounded-bl-xl text-xl leading-none font-semibold hover:bg-white/10"
+                      aria-label="Remove this photo from the upload list"
+                    >
+                      <span aria-hidden="true">×</span>
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={() => retry(item.id)}
-                    className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[#7a1f2b] px-2 text-center text-[#fcf7ee]"
+                    className="flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 px-1.5 pb-1.5 text-center"
                     aria-label={`Retry this photo. ${item.detail ?? ""}`}
                   >
-                    <span className="text-sm font-semibold underline">Tap to retry</span>
-                    {item.detail ? <span className="line-clamp-3 text-[11px] leading-4">{item.detail}</span> : null}
+                    <span className="text-sm leading-tight font-semibold underline">Tap to retry</span>
+                    {item.detail ? <span className="line-clamp-3 text-[11px] leading-[14px]">{item.detail}</span> : null}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => dismiss(item.id)}
-                    className="absolute right-0 top-0 grid h-11 w-11 place-items-center text-lg font-semibold text-[#fcf7ee]"
-                    aria-label="Remove this photo from the upload list"
-                  >
-                    ×
-                  </button>
-                </>
+                </div>
               ) : item.phase !== "done" ? (
                 <div className="absolute inset-0 grid place-items-center bg-[#143047]/45 text-[#fcf7ee]">
                   <span className="text-sm font-semibold">{item.phase === "waiting" ? "Waiting" : `${item.progress}%`}</span>
