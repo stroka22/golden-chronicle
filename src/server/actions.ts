@@ -12,6 +12,8 @@ import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
 import { storagePath } from "@/lib/media-path";
 import { isValidSlug, randomSlugSuffix, slugify } from "@/lib/slug";
 import { getVerifiedUser } from "@/lib/data";
+import { parseCarePlanForm, parseProfileForm, parseVetVisitForm, parseWeightForm } from "@/lib/chronicle-extras";
+import type { ChroniclePrivacy } from "@/lib/config";
 
 function noticePath(path: string, message: string) {
   const [pathname, hash] = path.split("#");
@@ -26,6 +28,9 @@ function friendlyMessage(error: { code?: string; message?: string } | null, fall
   if (message.includes("section cap")) return "This Chronicle already holds 40 chapters.";
   if (message.includes("event cap")) return "This Chronicle already holds 300 milestones.";
   if (message.includes("health cap")) return "This health history already holds 300 records.";
+  if (message.includes("vet visit cap")) return "This vet schedule already holds 500 visits.";
+  if (message.includes("weight log cap")) return "This weight log already holds 1,000 entries.";
+  if (error?.code === "23505" && message.includes("chronicle_weights_date_key")) return "There is already a weight for that date. Remove it first to replace it.";
   if (error?.code === "23505" || message.includes("chronicles_slug")) {
     return "That web address is already in use.";
   }
@@ -157,16 +162,11 @@ export async function updateChronicle(formData: FormData) {
   const context = await editorContext(id);
   if (!context.ok || !context.shareToken) redirect(noticePath("/dashboard", context.ok ? "The share link is missing." : context.message));
 
-  if (parsed.value.privacy !== context.chronicle.privacy) {
-    const relocation = await relocateMedia(context, parsed.value.privacy, context.shareToken);
-    if (relocation) redirect(noticePath(back, relocation));
-    const photoMove = await relocateChroniclePhotos(context.supabase, {
-      ownerId: context.user.id,
-      chronicleId: context.chronicle.id,
-      privacy: parsed.value.privacy,
-      shareToken: context.shareToken,
-    });
-    if (photoMove) redirect(noticePath(back, photoMove));
+  // The dashboard sets privacy with its own switch; the title page form only sends it when creating.
+  const privacy: ChroniclePrivacy = formData.has("privacy") ? parsed.value.privacy : context.chronicle.privacy;
+  if (privacy !== context.chronicle.privacy) {
+    const moved = await movePrivacyFiles(context, privacy, context.shareToken);
+    if (moved) redirect(noticePath(back, moved));
   }
 
   const { error } = await context.supabase
@@ -180,7 +180,7 @@ export async function updateChronicle(formData: FormData) {
       passing_date: parsed.value.passingDate,
       location: parsed.value.location,
       dedication: parsed.value.dedication,
-      privacy: parsed.value.privacy,
+      privacy,
     })
     .eq("id", id);
 
@@ -190,6 +190,54 @@ export async function updateChronicle(formData: FormData) {
   revalidatePath(`/registry/${context.chronicle.slug}`);
   revalidatePath(`/registry/${parsed.value.slug}`);
   redirect(noticePath(back, "Saved."));
+}
+
+/** Moves films, earlier photos and library photos into the folder for the new privacy. Returns a message on failure. */
+async function movePrivacyFiles(
+  context: Extract<Awaited<ReturnType<typeof editorContext>>, { ok: true }>,
+  privacy: ChroniclePrivacy,
+  shareToken: string,
+) {
+  const relocation = await relocateMedia(context, privacy, shareToken);
+  if (relocation) return relocation;
+  return relocateChroniclePhotos(context.supabase, {
+    ownerId: context.user.id,
+    chronicleId: context.chronicle.id,
+    privacy,
+    shareToken,
+  });
+}
+
+/** The privacy switch on the dashboard: Public on, or Private / Secret link when off. Saves at once. */
+export async function setChroniclePrivacy(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = `/dashboard/chronicles/${id}#privacy`;
+  const value = formData.get("privacy");
+  if (value !== "public" && value !== "link" && value !== "private") redirect(noticePath(back, "Choose who can see this Chronicle."));
+  const privacy: ChroniclePrivacy = value;
+  const context = await editorContext(id);
+  if (!context.ok || !context.shareToken) redirect(noticePath("/dashboard", context.ok ? "The share link is missing." : context.message));
+  if (privacy === context.chronicle.privacy) redirect(back);
+
+  const moved = await movePrivacyFiles(context, privacy, context.shareToken);
+  if (moved) redirect(noticePath(back, moved));
+  const { error } = await context.supabase.from("chronicles").update({ privacy }).eq("id", id);
+  if (error) {
+    // Put the files back where the saved setting expects them, so the page keeps working.
+    const fresh = await editorContext(id);
+    if (fresh.ok) await movePrivacyFiles(fresh, context.chronicle.privacy, context.shareToken);
+    redirect(noticePath(back, friendlyMessage(error, "The privacy setting could not be saved. Try again.")));
+  }
+  revalidatePath("/dashboard");
+  revalidatePath("/registry");
+  revalidatePath(`/registry/${context.chronicle.slug}`);
+  const message =
+    privacy === "public"
+      ? "Public. The Chronicle is listed in the registry and anyone can read it."
+      : privacy === "link"
+        ? "Not public. Only people with the secret link can open it."
+        : "Not public. Private, so only you can open it.";
+  redirect(noticePath(back, message));
 }
 
 export async function rotateShareToken(formData: FormData) {
@@ -523,4 +571,84 @@ export async function sendMagicLink(formData: FormData) {
     redirect(noticePath(back, "The sign-in link could not be sent. Wait a moment and try again."));
   }
   redirect(noticePath("/login", "Check your email for a sign-in link. It opens your desk and, if you are new, begins your place in the registry."));
+}
+
+
+// ---------------------------------------------------------------------------
+// Personality (public story) and private care: plan, vet schedule, weights.
+// ---------------------------------------------------------------------------
+
+export async function saveProfile(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#personality";
+  const parsed = parseProfileForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase
+    .from("chronicle_profiles")
+    .upsert({ chronicle_id: id, ...parsed.value }, { onConflict: "chronicle_id" });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The personality profile could not be saved.")));
+  revalidatePath("/registry/" + context.chronicle.slug);
+  redirect(noticePath(back, "Personality saved. It shows on the Chronicle page for anyone who can open it."));
+}
+
+export async function saveCarePlan(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#care-plan";
+  const parsed = parseCarePlanForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase
+    .from("chronicle_care_plans")
+    .upsert({ chronicle_id: id, ...parsed.value }, { onConflict: "chronicle_id" });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The health and eating plan could not be saved.")));
+  redirect(noticePath(back, "Health and eating plan saved. It is visible only to you."));
+}
+
+export async function addVetVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#vet-schedule";
+  const parsed = parseVetVisitForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("vet_visits").insert({ chronicle_id: id, ...parsed.value });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The vet visit could not be added.")));
+  redirect(noticePath(back, "Vet visit saved. It is visible only to you."));
+}
+
+export async function deleteVetVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const visitId = String(formData.get("visit_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#vet-schedule";
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("vet_visits").delete().eq("id", visitId).eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, "The vet visit could not be removed."));
+  redirect(noticePath(back, "Vet visit removed."));
+}
+
+export async function addWeight(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#weights";
+  const parsed = parseWeightForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("chronicle_weights").insert({ chronicle_id: id, ...parsed.value });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The weight could not be saved.")));
+  redirect(noticePath(back, "Weight saved. It is visible only to you."));
+}
+
+export async function deleteWeight(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const weightId = String(formData.get("weight_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#weights";
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("chronicle_weights").delete().eq("id", weightId).eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, "The weight could not be removed."));
+  redirect(noticePath(back, "Weight removed."));
 }

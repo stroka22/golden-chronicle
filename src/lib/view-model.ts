@@ -1,4 +1,5 @@
 import type { ChronicleStatus, DateKind, MediaKind } from "@/lib/config";
+import type { ChronicleProfile } from "@/lib/chronicle-extras";
 import type { ChroniclePhoto } from "@/lib/keepsake/types";
 
 export type ViewMedia = {
@@ -29,6 +30,8 @@ export type ChronicleViewModel = {
   }[];
   gallery: ViewMedia[];
   photos: ChroniclePhoto[];
+  /** Personality profile (public story). Never holds health, care plan, vet, or weight data. */
+  profile?: ChronicleProfile | null;
   specimen?: boolean;
 };
 

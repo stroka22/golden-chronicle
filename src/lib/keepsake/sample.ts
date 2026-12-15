@@ -4,6 +4,7 @@ import type { PhotoMilestone } from "@/lib/keepsake/milestones";
 import type { PdfSheet } from "@/lib/keepsake/pdf-document";
 import type { ChroniclePhoto, KeepsakePageDraft, LibraryExtra, TrimSize } from "@/lib/keepsake/types";
 import type { ChronicleViewModel } from "@/lib/view-model";
+import type { ChronicleProfile } from "@/lib/chronicle-extras";
 
 export const sampleNote =
   "Sample. Barley is not a registered dog. Sample photos: Pexels.";
@@ -226,6 +227,23 @@ export function sampleChronicle(memorial = false): ChronicleViewModel {
     ],
     gallery: [],
     photos,
+    profile: sampleProfile(),
+  };
+}
+
+/** Sample personality for the specimen page and the sample desk. Not a real dog. */
+export function sampleProfile(): ChronicleProfile {
+  return {
+    nicknames: "Barley Bean, Mr. Tail, the Mayor of the Porch",
+    favoriteToy: "A squeaky duck with one leg left",
+    favoriteSpot: "The top porch step, where the sun lands at four",
+    favoriteSnack: "Carrot ends, crunched slowly",
+    bestFriend: "Maggie, the beagle next door",
+    quirks: "Brings a shoe to the door but never chews it\nSneezes when he is happy\nLeans his whole weight on your legs to say hello",
+    dailyRoutine: "6:30 Wakes the house with one polite huff\n7:00 Breakfast, then the long loop past the pond\nNoon Supervises the mail carrier\n4:00 Porch step, sun on his neck\n9:30 Last lap of the yard, then the blue bed",
+    trainingWins: "Sat at the curb on his own\nLeft the dropped toast alone\nCame back from the far side of the lake on one whistle",
+    groomingNotes: "Brushed Sundays and Wednesdays. Tolerates baths with great dignity and a little sighing. Loves the groomer, Tess.",
+    peopleAndDogs: "Grandma Jo, who keeps cookies in her pocket\nMaggie the beagle\nSam and Ellie\nTess the groomer",
   };
 }
 

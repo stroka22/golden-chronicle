@@ -2,6 +2,16 @@ import { registryConfig, type ChroniclePrivacy, type ChronicleStatus, type DateK
 import { isPhotoMilestone } from "@/lib/keepsake/milestones";
 import { chunk, thumbnailPath } from "@/lib/keepsake/thumbnail";
 import { isKeepsakeLayout, isTrimSize, type ChroniclePhoto, type KeepsakePageDraft, type TrimSize } from "@/lib/keepsake/types";
+import {
+  emptyCarePlan,
+  isShareToken,
+  profileFields,
+  profileFromRow,
+  type CarePlan,
+  type ChronicleProfile,
+  type VetVisit,
+  type WeightEntry,
+} from "@/lib/chronicle-extras";
 import type { BrowseCard, ChronicleViewModel, ViewMedia } from "@/lib/view-model";
 import { createClient } from "@/lib/supabase/server";
 
@@ -202,6 +212,7 @@ export async function toViewModel(
   events: EventRow[],
   media: MediaRow[],
   photos: PhotoRow[] = [],
+  profile: ChronicleProfile | null = null,
 ): Promise<ChronicleViewModel> {
   // A photograph moved up from the older Plates keeps its original record. Show it once, from the library.
   const libraryIds = new Set(photos.map((photo) => photo.id));
@@ -257,6 +268,7 @@ export async function toViewModel(
     })),
     gallery,
     photos: viewPhotos,
+    profile,
   };
 }
 
@@ -596,3 +608,174 @@ export async function loadBrowse(supabase: SupabaseServer, month: number) {
 }
 
 export { signPaths, sortEvents, sortMedia, sortSections };
+
+
+const profileColumns = profileFields.map((spec) => spec.column).join(", ");
+
+/** The personality profile, readable by the owner and, for public Chronicles, by anyone (RLS). */
+export async function loadChronicleProfile(supabase: SupabaseServer, chronicleId: string): Promise<ChronicleProfile | null> {
+  const { data, error } = await supabase
+    .from("chronicle_profiles")
+    .select(profileColumns)
+    .eq("chronicle_id", chronicleId)
+    .maybeSingle();
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return null;
+  }
+  return profileFromRow(data as Record<string, unknown> | null);
+}
+
+/** The personality profile on a secret link. The function checks the token; it returns no health data. */
+export async function loadSharedProfile(supabase: SupabaseServer, slug: string, token: string): Promise<ChronicleProfile | null> {
+  if (!isShareToken(token)) return null;
+  const { data, error } = await supabase.rpc("get_shared_chronicle_profile", { p_slug: slug, p_token: token });
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return null;
+  }
+  return profileFromRow(data as Record<string, unknown> | null);
+}
+
+/** Owner-only profile row for the editor (all fields, even when empty). */
+export async function loadProfileForEditor(supabase: SupabaseServer, chronicleId: string) {
+  const { data, error } = await supabase
+    .from("chronicle_profiles")
+    .select(profileColumns)
+    .eq("chronicle_id", chronicleId)
+    .maybeSingle();
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return { profile: null, problem: missingSchema(error) ? ("missing" as const) : ("error" as const) };
+  }
+  return { profile: profileFromRow(data as Record<string, unknown> | null), problem: null };
+}
+
+type CareLoad<T> = { value: T; problem: "missing" | "error" | null };
+
+function careProblem(error: { code?: string; message?: string } | null) {
+  if (!error) return null;
+  if (!missingSchema(error)) console.error(error.message);
+  return missingSchema(error) ? ("missing" as const) : ("error" as const);
+}
+
+/** Private care records for the owner dashboard. RLS limits every table to the owner. */
+export async function loadOwnerCare(supabase: SupabaseServer, chronicleId: string): Promise<{
+  carePlan: CareLoad<CarePlan>;
+  visits: CareLoad<VetVisit[]>;
+  weights: CareLoad<WeightEntry[]>;
+}> {
+  const [plan, visits, weights] = await Promise.all([
+    supabase
+      .from("chronicle_care_plans")
+      .select("food, amount, meals_per_day, treats, avoid, notes")
+      .eq("chronicle_id", chronicleId)
+      .maybeSingle(),
+    supabase
+      .from("vet_visits")
+      .select("id, visit_date, reason, clinic, notes")
+      .eq("chronicle_id", chronicleId)
+      .order("visit_date", { ascending: true }),
+    supabase
+      .from("chronicle_weights")
+      .select("id, weigh_date, weight_kg, note")
+      .eq("chronicle_id", chronicleId)
+      .order("weigh_date", { ascending: false }),
+  ]);
+  const planRow = plan.data as Record<string, unknown> | null;
+  const text = (value: unknown) => (typeof value === "string" && value ? value : null);
+  return {
+    carePlan: {
+      value: planRow
+        ? {
+            food: text(planRow.food),
+            amount: text(planRow.amount),
+            mealsPerDay: typeof planRow.meals_per_day === "number" ? planRow.meals_per_day : null,
+            treats: text(planRow.treats),
+            avoid: text(planRow.avoid),
+            notes: text(planRow.notes),
+          }
+        : { ...emptyCarePlan },
+      problem: careProblem(plan.error),
+    },
+    visits: {
+      value: ((visits.data ?? []) as { id: string; visit_date: string; reason: string; clinic: string | null; notes: string | null }[]).map((row) => ({
+        id: row.id,
+        visitDate: row.visit_date,
+        reason: row.reason,
+        clinic: row.clinic,
+        notes: row.notes,
+      })),
+      problem: careProblem(visits.error),
+    },
+    weights: {
+      value: ((weights.data ?? []) as { id: string; weigh_date: string; weight_kg: number | string; note: string | null }[]).map((row) => ({
+        id: row.id,
+        weighDate: row.weigh_date,
+        weightKg: Number(row.weight_kg),
+        note: row.note,
+      })),
+      problem: careProblem(weights.error),
+    },
+  };
+}
+
+export type ChroniclePreview = {
+  name: string;
+  status: ChronicleStatus;
+  dateKind: DateKind;
+  birthDate: string | null;
+  passingDate: string | null;
+  /** Signed URL of the main photo, or null for the text card. */
+  photoUrl: string | null;
+};
+
+/**
+ * What a link preview may show: name, dates, and the main photo. Public Chronicles load for
+ * anyone; secret-link Chronicles only with a matching token. Never health or care data.
+ */
+export async function loadChroniclePreview(
+  supabase: SupabaseServer,
+  slug: string,
+  token?: string | null,
+): Promise<ChroniclePreview | null> {
+  const { data } = await supabase
+    .from("chronicles")
+    .select("id, name, status, date_kind, birth_date, passing_date, portrait_path")
+    .eq("slug", slug)
+    .eq("privacy", "public")
+    .maybeSingle();
+  if (data) {
+    const row = data as Pick<ChronicleRow, "id" | "name" | "status" | "date_kind" | "birth_date" | "passing_date" | "portrait_path">;
+    const urls = await mainPhotoUrls(supabase, [{ id: row.id, portrait_path: row.portrait_path }]);
+    return {
+      name: row.name,
+      status: row.status,
+      dateKind: row.date_kind,
+      birthDate: row.birth_date,
+      passingDate: row.passing_date,
+      photoUrl: urls.get(row.id) ?? null,
+    };
+  }
+  if (!isShareToken(token)) return null;
+  const shared = await loadSharedChronicle(supabase, slug, token);
+  if (!shared) return null;
+  let photoUrl: string | null = null;
+  if (shared.chronicle.portrait_path) {
+    photoUrl = (await signPaths(supabase, [shared.chronicle.portrait_path])).get(shared.chronicle.portrait_path) ?? null;
+  }
+  if (!photoUrl) {
+    const cover = shared.photos.find((photo) => photo.is_cover);
+    if (cover) {
+      photoUrl = (await signPaths(supabase, [cover.storage_path], registryConfig.photoBucket)).get(cover.storage_path) ?? null;
+    }
+  }
+  return {
+    name: shared.chronicle.name,
+    status: shared.chronicle.status,
+    dateKind: shared.chronicle.date_kind,
+    birthDate: shared.chronicle.birth_date,
+    passingDate: shared.chronicle.passing_date,
+    photoUrl,
+  };
+}
