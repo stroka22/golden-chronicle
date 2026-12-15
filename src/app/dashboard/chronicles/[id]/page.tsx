@@ -104,6 +104,9 @@ export default async function EditChroniclePage({
           <Link href={`/registry/${owned.chronicle.slug}`} className={`${quietButtonClass} no-underline`}>
             Open the page
           </Link>
+          <Link href={`/dashboard/chronicles/${owned.chronicle.id}/digital`} className={`${quietButtonClass} no-underline`}>
+            Digital keepsakes
+          </Link>
           <Link href={`/dashboard/chronicles/${owned.chronicle.id}/book`} className={`${buttonClass} no-underline`}>
             Keepsake book
           </Link>

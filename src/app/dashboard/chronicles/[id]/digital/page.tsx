@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { DigitalShelf } from "@/components/digital/digital-shelf";
+import { Notice, quietButtonClass } from "@/components/ui";
+import { siteConfig } from "@/lib/config";
+import { getSession, loadOwnedChronicle } from "@/lib/data";
+import { loadEditionAccess } from "@/lib/digital/access";
+import { checkoutReadiness } from "@/lib/digital/checkout";
+import { suggestedWallpapers } from "@/lib/digital/picks";
+import { phoneWallpapers } from "@/lib/digital/products";
+import { yearsLine } from "@/lib/digital/stages";
+
+export const metadata: Metadata = { title: "Digital keepsakes", robots: { index: false, follow: false } };
+
+export default async function DigitalKeepsakesPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ notice?: string; checkout?: string }>;
+}) {
+  const { id } = await params;
+  const query = await searchParams;
+  const session = await getSession();
+  if (!session.supabase || !session.userId) redirect("/login");
+  const owned = await loadOwnedChronicle(session.supabase, id);
+  if (!owned || owned.chronicle.owner_id !== session.userId) notFound();
+  const access = await loadEditionAccess(session.supabase, id);
+  const photos = owned.photos;
+  const toPick = (photo: (typeof photos)[number]) => ({ id: photo.id, thumb: photo.thumbUrl ?? photo.url, caption: photo.caption });
+  const cover = photos.find((photo) => photo.isCover) ?? photos[0] ?? null;
+  const base = "/api/digital/" + id;
+  const notice = query.notice ?? (query.checkout === "cancelled" ? "Checkout was cancelled. Nothing was charged." : undefined);
+
+  return (
+    <article className="mx-auto w-full min-w-0 max-w-3xl px-4 py-10 sm:px-8 sm:py-12">
+      <Link href={"/dashboard/chronicles/" + id} className={quietButtonClass + " no-underline"}>
+        Back to {owned.chronicle.name}
+      </Link>
+      <p className="mt-8 text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Digital keepsakes</p>
+      <h1 className="mt-2 text-4xl">Made from {owned.chronicle.name}&apos;s Chronicle</h1>
+      <p className="mt-3 text-lg leading-8 text-[var(--gc-brown-soft)]">
+        Keepsakes made from the photographs and milestones you have added. Add more and they appear the next time you download.
+      </p>
+      {notice ? (
+        <div className="mt-6">
+          <Notice notice={notice} />
+        </div>
+      ) : null}
+      <div className="mt-8">
+        <DigitalShelf
+          state={{
+            name: owned.chronicle.name,
+            years: yearsLine({ birthDate: owned.chronicle.birth_date, passingDate: owned.chronicle.passing_date, status: owned.chronicle.status }),
+            photoCount: photos.length,
+            coverUrl: cover ? (cover.thumbUrl ?? cover.url) : null,
+            purchased: access.purchased,
+            checkoutReady: checkoutReadiness().ready && access.problem === null,
+            editionLink: access.linkToken ? siteConfig.url + "/edition/" + access.linkToken : null,
+            freeBookHref: "/dashboard/chronicles/" + id + "/book",
+            editionHref: (format) => base + "/edition?format=" + format,
+            posterHref: (size) => base + "/poster?size=" + size,
+            wallpaperHref: base + "/wallpaper",
+            wallpapers: { suggested: suggestedWallpapers(photos, phoneWallpapers.suggested).map(toPick), all: photos.map(toPick) },
+            checkout: { action: "/api/digital/checkout", chronicleId: id },
+          }}
+        />
+      </div>
+    </article>
+  );
+}
