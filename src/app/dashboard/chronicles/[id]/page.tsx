@@ -270,7 +270,7 @@ export default async function EditChroniclePage({
       <section id="plates" className="mt-14">
         <h2 className="text-3xl">Plates</h2>
         <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          Photographs and short films. A film may be 60 seconds and 50 MB. The portrait is chosen from the photographs.
+          Short films, plus photographs added before the photo library. A film may be 60 seconds and 50 MB. New photos go in Photographs above. The portrait is chosen from the photographs listed here.
         </p>
         <div className="mt-4">
           <QuotaMeter photos={photos} videos={videos} />
@@ -281,9 +281,7 @@ export default async function EditChroniclePage({
             ownerId={session.userId}
             privacy={owned.chronicle.privacy}
             shareToken={owned.shareToken}
-            photosLeft={registryConfig.photosPerChronicle - photos}
             videosLeft={registryConfig.videosPerChronicle - videos}
-            events={owned.events.map((event) => ({ id: event.id, title: `${formatIsoDate(event.event_date)} — ${event.title}` }))}
           />
         </div>
         <ul className="mt-6 grid gap-6">

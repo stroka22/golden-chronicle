@@ -1,34 +1,36 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import { registryConfig, type ChroniclePrivacy } from "@/lib/config";
 import { checkMediaMetadata, readVideoDuration } from "@/lib/media-file";
 import { storagePath } from "@/lib/media-path";
 import { createClient } from "@/lib/supabase/client";
 import { registerMedia } from "@/server/actions";
+import { quietButtonClass } from "@/components/ui";
 
+/**
+ * Adds a short film to the Plates. Photos have one path, the sticky Add photos button in the
+ * photo library, so this uploader only takes films. Caption and milestone are set on the plate afterward.
+ */
 export function MediaUploader({
   chronicleId,
   ownerId,
   privacy,
   shareToken,
-  photosLeft,
   videosLeft,
-  events,
 }: {
   chronicleId: string;
   ownerId: string;
   privacy: ChroniclePrivacy;
   shareToken: string;
-  photosLeft: number;
   videosLeft: number;
-  events: { id: string; title: string }[];
 }) {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
-  const disabled = photosLeft <= 0 && videosLeft <= 0;
+  const disabled = videosLeft <= 0;
 
   async function onFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -52,11 +54,11 @@ export function MediaUploader({
         setMessage(checked.message);
         return;
       }
-      if (checked.kind === "photo" && photosLeft <= 0) {
-        setMessage("This Chronicle already holds 100 photographs.");
+      if (checked.kind !== "video") {
+        setMessage("Add photos with the Add photos button in Photographs above. This button is for films.");
         return;
       }
-      if (checked.kind === "video" && videosLeft <= 0) {
+      if (videosLeft <= 0) {
         setMessage("This Chronicle already holds 10 films.");
         return;
       }
@@ -87,25 +89,22 @@ export function MediaUploader({
         return;
       }
 
-      const captionInput = document.getElementById("new-caption") as HTMLInputElement | null;
-      const eventInput = document.getElementById("new-event") as HTMLSelectElement | null;
       const result = await registerMedia({
         chronicleId,
         mediaId,
         kind: checked.kind,
         ext: checked.ext,
-        caption: captionInput?.value ?? "",
+        caption: "",
         byteSize: checked.byteSize,
         durationSeconds: checked.durationSeconds,
-        eventId: eventInput?.value || null,
+        eventId: null,
       });
       if (!result.ok) {
         await supabase.storage.from(registryConfig.bucket).remove([path]);
         setMessage(result.message);
         return;
       }
-      if (captionInput) captionInput.value = "";
-      setMessage(checked.kind === "photo" ? "Photograph added." : "Film added.");
+      setMessage("Film added. Give it a caption below.");
       router.refresh();
     } catch (error) {
       if (uploadedPath) {
@@ -119,42 +118,23 @@ export function MediaUploader({
   }
 
   return (
-    <div className="rounded-2xl border border-[var(--gc-line)] bg-white/70 p-4">
-      <div className="grid gap-4">
-        <label className="grid gap-1 text-sm font-semibold" htmlFor="new-caption">
-          Caption
-          <input
-            id="new-caption"
-            maxLength={registryConfig.maxCaptionChars}
-            className="min-h-11 rounded-lg border border-[#e4d3b0] bg-white px-3 font-normal"
-            placeholder="A short line for the plate"
-          />
-        </label>
-        <label className="grid gap-1 text-sm font-semibold" htmlFor="new-event">
-          Attach to a milestone
-          <select id="new-event" className="min-h-11 rounded-lg border border-[#e4d3b0] bg-white px-3 font-normal" defaultValue="">
-            <option value="">None</option>
-            {events.map((event) => (
-              <option key={event.id} value={event.id}>
-                {event.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm font-semibold" htmlFor="plate-file">
-          Photograph or short film
-          <input
-            id="plate-file"
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
-            disabled={disabled || pending}
-            onChange={onFile}
-            className="font-normal text-[var(--gc-brown-soft)] file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-[var(--gc-accent)] file:px-4 file:text-sm file:font-semibold file:text-[var(--gc-surface)]"
-          />
-        </label>
-      </div>
-      <p className="mt-3 text-sm text-[var(--gc-brown-soft)]" role="status">
-        {pending ? "Placing the plate…" : message}
+    <div className="grid gap-2">
+      <input
+        ref={inputRef}
+        id="plate-file"
+        type="file"
+        accept="video/mp4,video/webm,video/quicktime,.mov,.mp4,.m4v,.webm"
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden="true"
+        disabled={disabled || pending}
+        onChange={onFile}
+      />
+      <button type="button" className={quietButtonClass} disabled={disabled || pending} onClick={() => inputRef.current?.click()}>
+        {pending ? "Adding film…" : disabled ? "Film limit reached" : "Add a short film"}
+      </button>
+      <p className="text-sm leading-6 text-[var(--gc-brown-deep)]" role="status" aria-live="polite">
+        {message}
       </p>
     </div>
   );
