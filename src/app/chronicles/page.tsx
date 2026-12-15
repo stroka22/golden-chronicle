@@ -238,7 +238,11 @@ export default function ChroniclesPage() {
               Start a Chronicle
             </Link>
             <p className="mt-2 text-xs leading-5 text-[var(--gc-brown-soft)]">
-              You buy it from your own Chronicle once it is started.
+              You buy it from your own Chronicle once it is started.{" "}
+              <Link href="/gift" className="font-semibold text-[var(--gc-accent)]">
+                Or give it as a gift
+              </Link>
+              .
             </p>
           </article>
 
@@ -277,7 +281,7 @@ export default function ChroniclesPage() {
           </article>
         </div>
         <p className="mt-6 max-w-2xl text-sm leading-7 text-[var(--gc-brown-soft)]">
-          The hardbound page count includes the title page. Only square books can be ordered, and one order is one copy.
+          The hardbound page count includes the title page. Only square books can be ordered. You can order up to five copies of the same book at once, each at the same price.
         </p>
       </section>
 
