@@ -2,13 +2,14 @@ import { recordEditionPurchase } from "@/lib/digital/access";
 import { verifiedHardcoverOrder, type HardcoverSession } from "@/lib/hardcover/checkout";
 import { recordHardcoverOrder } from "@/lib/hardcover/orders";
 import { hardcoverProductId } from "@/lib/hardcover/products";
+import { giftProductId, recordGift, verifiedGift } from "@/lib/digital/gift";
 import { checkoutReadiness, verifiedPurchase, verifyStripeSignature, type CheckoutSession } from "@/lib/digital/checkout";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * Stripe webhook: records a Digital Edition purchase or a hardbound book order from a signed
+ * Stripe webhook: records a Digital Edition purchase, a Digital Edition gift, or a hardbound book order from a signed
  * checkout.session.completed event. Hardcover orders are always recorded when Stripe says they are
  * paid, even if ordering has been closed since.
  */
@@ -37,6 +38,17 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error(error instanceof Error ? error.message : error);
       return new Response("Could not record the order.", { status: 500 });
+    }
+    return Response.json({ received: true, recorded: true });
+  }
+  if (session?.metadata?.product === giftProductId) {
+    const gift = verifiedGift(session);
+    if (!gift) return Response.json({ received: true, recorded: false });
+    try {
+      await recordGift(gift);
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : error);
+      return new Response("Could not record the gift.", { status: 500 });
     }
     return Response.json({ received: true, recorded: true });
   }

@@ -64,6 +64,7 @@ export default async function DigitalKeepsakesPage({
             wallpaperHref: base + "/wallpaper",
             wallpapers: { suggested: suggestedWallpapers(photos, phoneWallpapers.suggested).map(toPick), all: photos.map(toPick) },
             checkout: { action: "/api/digital/checkout", chronicleId: id },
+            redeemAction: access.problem === null ? "/api/digital/gift/redeem" : null,
           }}
         />
       </div>

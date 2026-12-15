@@ -24,6 +24,8 @@ export type ShelfState = {
   wallpapers: { suggested: WallpaperPhoto[]; all: WallpaperPhoto[] };
   /** POST target and hidden field for checkout; null on the sample page. */
   checkout: { action: string; chronicleId: string } | null;
+  /** POST target for redeeming a gift code; null on the sample page. */
+  redeemAction?: string | null;
 };
 
 const price = formatPrice(digitalEdition.priceCents, digitalEdition.currency);
@@ -119,6 +121,40 @@ export function DigitalShelf({ state }: { state: ShelfState }) {
               <p className="text-sm text-[#F8F2E7]/80">Payments are not connected yet, so the edition cannot be bought today. Nothing will be charged.</p>
             </div>
           )}
+          {!state.purchased && state.redeemAction && state.checkout ? (
+            <details className="mt-4 rounded-2xl border border-[#E3BD6B]/30 px-4 py-3">
+              <summary className="cursor-pointer text-sm font-semibold text-[#E3BD6B]">Have a gift code?</summary>
+              <form action={state.redeemAction} method="post" className="mt-3 flex flex-col gap-3 sm:flex-row">
+                <input type="hidden" name="chronicleId" value={state.checkout.chronicleId} />
+                <label className="sr-only" htmlFor="gift_code">
+                  Gift code
+                </label>
+                <input
+                  id="gift_code"
+                  name="code"
+                  required
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  placeholder="ABCD-EFGH-JKMN"
+                  className="min-h-11 w-full rounded-full border border-[#E3BD6B]/50 bg-[#F8F2E7] px-4 text-base tracking-[0.12em] text-[var(--gc-brown-deep)] uppercase"
+                />
+                <button type="submit" className={outlineOnDark + " shrink-0"}>
+                  Redeem for {state.name}
+                </button>
+              </form>
+              <p className="mt-2 text-xs text-[#F8F2E7]/70">A gift code unlocks the Digital Edition for one Chronicle.</p>
+            </details>
+          ) : null}
+          {state.checkout ? (
+            <p className="mt-4 text-sm text-[#F8F2E7]/80">
+              Know another Golden owner?{" "}
+              <a href="/gift" className="font-semibold text-[#E3BD6B] underline underline-offset-4">
+                Give the Digital Edition as a gift
+              </a>
+              .
+            </p>
+          ) : null}
         </div>
       </section>
 
