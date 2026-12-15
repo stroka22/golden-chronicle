@@ -1,6 +1,7 @@
 import type { ChroniclePrivacy, ChronicleStatus, DateKind } from "@/lib/config";
 import { registryConfig } from "@/lib/config";
 import { inputClass, labelClass } from "@/components/ui";
+import { PrivacyField } from "@/components/privacy-switch";
 
 export type ChronicleFieldValues = {
   name: string;
@@ -17,9 +18,12 @@ export type ChronicleFieldValues = {
 export function ChronicleFields({
   values,
   includeSlug,
+  includePrivacy = true,
 }: {
   values?: Partial<ChronicleFieldValues>;
   includeSlug: boolean;
+  /** The dashboard sets privacy with its own switch, which saves at once. */
+  includePrivacy?: boolean;
 }) {
   const status = values?.status ?? "living";
   const privacy = values?.privacy ?? "private";
@@ -92,21 +96,7 @@ export function ChronicleFields({
           defaultValue={values?.dedication ?? ""}
         />
       </label>
-      <fieldset className="grid gap-2">
-        <legend className="text-sm font-semibold">Who may read this Chronicle</legend>
-        <label className="flex min-h-11 items-start gap-2 text-sm leading-6">
-          <input className="mt-1" type="radio" name="privacy" value="private" defaultChecked={privacy === "private"} />
-          <span>Private. Only you.</span>
-        </label>
-        <label className="flex min-h-11 items-start gap-2 text-sm leading-6">
-          <input className="mt-1" type="radio" name="privacy" value="link" defaultChecked={privacy === "link"} />
-          <span>Secret link. Anyone with the link, and no one else.</span>
-        </label>
-        <label className="flex min-h-11 items-start gap-2 text-sm leading-6">
-          <input className="mt-1" type="radio" name="privacy" value="public" defaultChecked={privacy === "public"} />
-          <span>Public. Listed in the registry.</span>
-        </label>
-      </fieldset>
+      {includePrivacy ? <PrivacyField initial={privacy} /> : null}
     </div>
   );
 }

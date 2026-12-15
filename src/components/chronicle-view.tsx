@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MeetProfile, TheirDays } from "@/components/chronicle-personality";
 import { PhotoTimeline } from "@/components/photos/photo-timeline";
 import { formatIsoDate, yearsBetween } from "@/lib/dates";
 import type { ChronicleViewModel } from "@/lib/view-model";
@@ -100,6 +101,8 @@ export function ChronicleView({
         ) : null}
       </div>
 
+      {model.profile ? <MeetProfile name={model.name} profile={model.profile} /> : null}
+
       {model.sections.length > 0 ? (
         <section className="mt-16" aria-labelledby="narrative-heading">
           <h2 id="narrative-heading" className="text-3xl">
@@ -115,6 +118,8 @@ export function ChronicleView({
           </div>
         </section>
       ) : null}
+
+      {model.profile ? <TheirDays name={model.name} profile={model.profile} /> : null}
 
       <PhotoTimeline name={model.name} photos={model.photos} />
 

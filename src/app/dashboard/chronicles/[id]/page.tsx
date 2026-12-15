@@ -2,13 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChronicleFields } from "@/components/chronicle-fields";
-import { CopyLink } from "@/components/copy-link";
+import {
+  CarePlanEditor,
+  PersonalityEditor,
+  PrivacyCard,
+  PrivateCareIntro,
+  VetScheduleEditor,
+  WeightLogEditor,
+} from "@/components/chronicle-editors";
 import { PhotoDesk } from "@/components/photos/photo-desk";
 import { QuotaMeter } from "@/components/quota-meter";
 import { Notice, buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { registryConfig } from "@/lib/config";
 import { formatIsoDate } from "@/lib/dates";
-import { getSession, loadKeepsakeBooks, loadOwnedChronicle, toViewModel } from "@/lib/data";
+import { getSession, loadKeepsakeBooks, loadOwnedChronicle, loadOwnerCare, loadProfileForEditor, toViewModel } from "@/lib/data";
 import { earlierPhotosToShow, photoMoveEligibility } from "@/lib/keepsake/library";
 import type { LibraryExtra } from "@/lib/keepsake/types";
 import { requestOrigin } from "@/lib/http";
@@ -16,6 +23,13 @@ import {
   addEvent,
   addHealth,
   addSection,
+  addVetVisit,
+  addWeight,
+  deleteVetVisit,
+  deleteWeight,
+  saveCarePlan,
+  saveProfile,
+  setChroniclePrivacy,
   deleteChronicle,
   deleteEvent,
   deleteHealth,
@@ -53,7 +67,12 @@ export default async function EditChroniclePage({
   const films = owned.media.filter((item) => item.kind === "video");
   const shownMedia = owned.media.filter((item) => item.kind === "video" || earlierPhotos.some((photo) => photo.id === item.id));
   const view = await toViewModel(session.supabase, owned.chronicle, owned.sections, owned.events, shownMedia);
-  const keepsakes = await loadKeepsakeBooks(session.supabase, owned.chronicle.id);
+  const [keepsakes, profileLoad, care] = await Promise.all([
+    loadKeepsakeBooks(session.supabase, owned.chronicle.id),
+    loadProfileForEditor(session.supabase, owned.chronicle.id),
+    loadOwnerCare(session.supabase, owned.chronicle.id),
+  ]);
+  const todayIso = new Date().toISOString().slice(0, 10);
   const photoCount = libraryIds.length + earlierPhotos.length;
   const origin = await requestOrigin();
   const shareUrl = `${origin}/registry/${owned.chronicle.slug}?token=${owned.shareToken}`;
@@ -102,6 +121,7 @@ export default async function EditChroniclePage({
           <input type="hidden" name="chronicle_id" value={owned.chronicle.id} />
           <ChronicleFields
             includeSlug
+            includePrivacy={false}
             values={{
               name: owned.chronicle.name,
               slug: owned.chronicle.slug,
@@ -118,22 +138,24 @@ export default async function EditChroniclePage({
             Save the title page
           </button>
         </form>
-        <div className="mt-6 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-4">
-          <h3 className="text-xl">Secret link</h3>
-          <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-            {owned.chronicle.privacy === "link"
-              ? "This link opens the Chronicle. It is not listed in the registry."
-              : "The link works only while privacy is set to Secret link. Save that setting before you share it."}
-          </p>
-          <CopyLink url={shareUrl} />
-          <form action={rotateShareToken} className="mt-3">
-            <input type="hidden" name="chronicle_id" value={owned.chronicle.id} />
-            <button type="submit" className={quietButtonClass}>
-              Retire this link
-            </button>
-          </form>
-        </div>
       </section>
+
+      <PrivacyCard
+        chronicleId={owned.chronicle.id}
+        privacy={owned.chronicle.privacy}
+        shareUrl={shareUrl}
+        action={setChroniclePrivacy}
+        rotateAction={rotateShareToken}
+        resetKey={query.notice}
+      />
+
+      <PersonalityEditor
+        chronicleId={owned.chronicle.id}
+        name={owned.chronicle.name}
+        profile={profileLoad.profile}
+        problem={profileLoad.problem}
+        action={saveProfile}
+      />
 
       <section id="chapters" className="mt-14">
         <h2 className="text-3xl">Chapters</h2>
@@ -296,7 +318,27 @@ export default async function EditChroniclePage({
         )}
       </section>
 
-      <section id="health" className="mt-14 rounded-2xl border border-[var(--gc-accent)] bg-white/60 p-5">
+      <div className="mt-14 grid gap-5">
+        <PrivateCareIntro />
+        <CarePlanEditor chronicleId={owned.chronicle.id} plan={care.carePlan.value} problem={care.carePlan.problem} action={saveCarePlan} />
+        <VetScheduleEditor
+          chronicleId={owned.chronicle.id}
+          visits={care.visits.value}
+          problem={care.visits.problem}
+          todayIso={todayIso}
+          addAction={addVetVisit}
+          deleteAction={deleteVetVisit}
+        />
+        <WeightLogEditor
+          chronicleId={owned.chronicle.id}
+          weights={care.weights.value}
+          problem={care.weights.problem}
+          addAction={addWeight}
+          deleteAction={deleteWeight}
+        />
+      </div>
+
+      <section id="health" className="mt-5 rounded-2xl border border-[var(--gc-accent)] bg-white/60 p-5">
         <h2 className="text-3xl">Health history</h2>
         <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
           These notes stay with you. They are never published, never included on a secret link, and never visible to anyone else.
@@ -346,7 +388,7 @@ export default async function EditChroniclePage({
       <section className="mt-14 border-t border-[var(--gc-line)] pt-8">
         <h2 className="text-2xl">Remove this Chronicle</h2>
         <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          This deletes the page, the narrative, the photos and films, and the private health notes.
+          This deletes the page, the narrative, the photos and films, the personality profile, and the private care records and health notes.
         </p>
         <form action={deleteChronicle} className="mt-4 grid gap-3">
           <input type="hidden" name="chronicle_id" value={owned.chronicle.id} />

@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import {
+  CarePlanEditor,
+  PersonalityEditor,
+  PrivacyCard,
+  PrivateCareIntro,
+  VetScheduleEditor,
+  WeightLogEditor,
+} from "@/components/chronicle-editors";
+import { poundsToKg } from "@/lib/chronicle-extras";
+import { sampleNote, sampleProfile } from "@/lib/keepsake/sample";
+import {
+  addVetVisit,
+  addWeight,
+  deleteVetVisit,
+  deleteWeight,
+  rotateShareToken,
+  saveCarePlan,
+  saveProfile,
+  setChroniclePrivacy,
+} from "@/server/actions";
+
+export const metadata: Metadata = { title: "Sample desk: personality and care", robots: { index: false, follow: false } };
+
+// Development only: the dashboard's personality, privacy, and private care editors on sample data,
+// for checking layouts without signing in. Nothing here saves; the forms need a signed-in owner.
+export default async function SampleDeskPage({ searchParams }: { searchParams: Promise<{ privacy?: string }> }) {
+  if (process.env.NODE_ENV === "production") notFound();
+  const query = await searchParams;
+  const privacy = query.privacy === "public" ? "public" : query.privacy === "private" ? "private" : "link";
+  const id = "00000000-0000-4000-8000-000000000000";
+  const today = new Date().toISOString().slice(0, 10);
+  const shift = (days: number) => new Date(Date.parse(today + "T00:00:00Z") + days * 86_400_000).toISOString().slice(0, 10);
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
+      <p className="mb-6 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{sampleNote}</p>
+      <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Editing</p>
+      <h1 className="mt-3 text-4xl">Barley</h1>
+      <PrivacyCard
+        chronicleId={id}
+        privacy={privacy}
+        shareUrl={"https://www.goldenchronicle.com/registry/barley?token=" + "0".repeat(64)}
+        action={setChroniclePrivacy}
+        rotateAction={rotateShareToken}
+      />
+      <PersonalityEditor chronicleId={id} name="Barley" profile={sampleProfile()} problem={null} action={saveProfile} />
+      <div className="mt-14 grid gap-5">
+        <PrivateCareIntro />
+        <CarePlanEditor
+          chronicleId={id}
+          plan={{
+            food: "Sample salmon and rice kibble",
+            amount: "Sample amount from the vet",
+            mealsPerDay: 2,
+            treats: "Carrot ends\nFrozen green beans",
+            avoid: "Sample: chicken (itchy ears)\nGrapes and raisins",
+            notes: "A sample plan. Not advice.",
+          }}
+          problem={null}
+          action={saveCarePlan}
+        />
+        <VetScheduleEditor
+          chronicleId={id}
+          todayIso={today}
+          visits={[
+            { id: "v1", visitDate: shift(9), reason: "Annual checkup", clinic: "Sample Animal Hospital", notes: "Bring the weight log." },
+            { id: "v2", visitDate: shift(40), reason: "Dental cleaning", clinic: "Sample Animal Hospital", notes: null },
+            { id: "v3", visitDate: shift(-120), reason: "Ear check", clinic: "Sample Animal Hospital", notes: null },
+          ]}
+          problem={null}
+          addAction={addVetVisit}
+          deleteAction={deleteVetVisit}
+        />
+        <WeightLogEditor
+          chronicleId={id}
+          weights={[72, 71.5, 70.4, 70, 69.2].map((lb, index) => ({
+            id: "w" + index,
+            weighDate: shift(-index * 30),
+            weightKg: poundsToKg(lb),
+            note: index === 0 ? "Sample entry" : null,
+          }))}
+          problem={null}
+          addAction={addWeight}
+          deleteAction={deleteWeight}
+        />
+      </div>
+    </article>
+  );
+}
