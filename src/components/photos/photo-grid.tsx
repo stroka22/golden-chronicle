@@ -257,7 +257,7 @@ export function PhotoGrid({
       {shown.length === 0 ? (
         <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">No photographs yet.</p>
       ) : (
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDraggingId(null)}>
+        <DndContext id="chronicle-photo-grid" sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDraggingId(null)}>
           <SortableContext items={shown.map((photo) => photo.id)} strategy={rectSortingStrategy}>
             <ul className="mt-4 grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
               {shown.map((photo) => (

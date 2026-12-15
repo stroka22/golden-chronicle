@@ -1,4 +1,5 @@
 import { registryConfig } from "@/lib/config";
+import { isHeicFile, isPhotoFile } from "@/lib/keepsake/upload-queue";
 
 export type PreparedPhotograph = {
   blob: Blob;
@@ -17,16 +18,34 @@ function canvasBlob(canvas: HTMLCanvasElement, quality: number) {
   });
 }
 
+async function decodeHeic(file: File): Promise<ImageBitmap> {
+  // Only Safari decodes HEIC natively. Load the converter on demand so other visitors never download it.
+  const { heicTo } = await import("heic-to");
+  return heicTo({ blob: file, type: "bitmap" });
+}
+
+/** Turns any camera-roll photo, including iPhone HEIC/HEIF, into an ImageBitmap in every browser. */
+export async function decodePhotograph(file: File): Promise<ImageBitmap> {
+  const heic = isHeicFile(file);
+  try {
+    return await createImageBitmap(file);
+  } catch {
+    if (!heic) {
+      throw new Error("Couldn't read this photo. Try a JPEG, PNG, or HEIC.");
+    }
+  }
+  try {
+    return await decodeHeic(file);
+  } catch {
+    throw new Error("Couldn't convert this iPhone photo. Try it as a JPEG.");
+  }
+}
+
 export async function preparePhotograph(file: File): Promise<PreparedPhotograph> {
-  if (!file.type.startsWith("image/") && !/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name)) {
+  if (!isPhotoFile(file)) {
     throw new Error("Choose a photograph from your camera roll.");
   }
-  let bitmap: ImageBitmap;
-  try {
-    bitmap = await createImageBitmap(file);
-  } catch {
-    throw new Error("This photograph could not be prepared. Choose a JPEG, PNG, or WebP.");
-  }
+  const bitmap = await decodePhotograph(file);
   try {
     let edge: number = registryConfig.photoLongEdge;
     let quality = 0.82;
