@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { buttonClass, inputClass, quietButtonClass } from "@/components/ui";
 import { checkPrintQuality, printQuality, type PrintCheck } from "@/lib/hardcover/print-quality";
 import {
@@ -89,12 +90,13 @@ export function HardcoverSection({
         <form method="post" action={offer.action ?? undefined} className="mt-4 grid gap-4">
           <input type="hidden" name="chronicleId" value={chronicleId ?? ""} />
           <input type="hidden" name="bookId" value={bookId ?? ""} />
+          <SizeComparison />
           <fieldset className="grid grid-cols-2 gap-3">
             <legend className="sr-only">Hardcover size</legend>
             {hardcoverSizes.map((option) => (
               <label
                 key={option.id}
-                className={`grid min-h-24 cursor-pointer content-center gap-1 rounded-2xl border-2 px-4 py-3 text-center ${size === option.id ? "border-[#143047] bg-[#fcf7ee]" : "border-[var(--gc-line)] bg-white"}`}
+                className={`grid cursor-pointer content-start gap-1 overflow-hidden rounded-2xl border-2 bg-[#fcf7ee] pb-3 text-center has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#143047] ${size === option.id ? "border-[#143047]" : "border-[var(--gc-line)]"}`}
               >
                 <input
                   type="radio"
@@ -104,8 +106,15 @@ export function HardcoverSection({
                   onChange={() => setSize(option.id)}
                   className="sr-only"
                 />
+                <SizePicture size={option.id} />
                 <span className="font-serif text-2xl">{option.short}</span>
                 <span className="text-lg font-semibold">{dollars(option.priceCents)}</span>
+                <span
+                  aria-hidden="true"
+                  className={`mx-auto mt-1 inline-flex min-h-6 items-center rounded-full px-3 text-xs font-semibold ${size === option.id ? "bg-[#143047] text-[#fcf7ee]" : "text-[var(--gc-brown-soft)]"}`}
+                >
+                  {size === option.id ? "✓ Selected" : "Tap to choose"}
+                </span>
               </label>
             ))}
           </fieldset>
@@ -144,9 +153,11 @@ export function HardcoverSection({
         </form>
       ) : (
         <div className="mt-4 grid gap-4">
+          <SizeComparison />
           <ul className="grid list-none grid-cols-2 gap-3 p-0" aria-label="Hardcover sizes and prices">
             {hardcoverSizes.map((option) => (
-              <li key={option.id} className="grid min-h-24 content-center gap-1 rounded-2xl border border-[var(--gc-line)] bg-[#fcf7ee] px-4 py-3 text-center">
+              <li key={option.id} className="grid content-start gap-1 overflow-hidden rounded-2xl border border-[var(--gc-line)] bg-[#fcf7ee] pb-3 text-center">
+                <SizePicture size={option.id} />
                 <span className="font-serif text-2xl">{option.short}</span>
                 <span className="text-lg font-semibold">{dollars(option.priceCents)}</span>
               </li>
@@ -200,6 +211,36 @@ export function HardcoverSection({
         </>
       ) : null}
     </section>
+  );
+}
+
+/** Side-by-side drawing of both hardbound sizes next to a phone for scale (sample cover: Barley). */
+function SizeComparison() {
+  return (
+    <figure className="m-0 overflow-hidden rounded-2xl border border-[var(--gc-line)] bg-[#fcf7ee]">
+      <Image
+        src="/images/hardcover/size-comparison.webp"
+        width={1178}
+        height={864}
+        sizes="(min-width: 768px) 640px, 100vw"
+        alt="Two square sizes, shown next to a phone so you can see the difference: the 8 × 8 inch hardbound book, $49, and the 10 × 10 inch hardbound book, $69, both with the sample cover Barley."
+        className="mx-auto block h-auto w-full sm:max-w-xl"
+      />
+    </figure>
+  );
+}
+
+/** One size beside a phone at the same scale. Decorative: the size and price are written under it. */
+function SizePicture({ size }: { size: HardcoverSizeId }) {
+  return (
+    <Image
+      src={size === "10x10" ? "/images/hardcover/size-10x10.webp" : "/images/hardcover/size-8x8.webp"}
+      width={623}
+      height={453}
+      sizes="(min-width: 640px) 480px, 45vw"
+      alt=""
+      className="block h-auto w-full"
+    />
   );
 }
 
