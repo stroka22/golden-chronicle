@@ -18,7 +18,8 @@ const notices: Record<RedeemResult, string> = {
 
 /** Redeems a Digital Edition gift code on a Chronicle the signed-in user owns. */
 export async function POST(request: Request) {
-  const form = await request.formData();
+  const form = await request.formData().catch(() => null);
+  if (!form) return new Response("Bad request.", { status: 400 });
   const chronicleId = String(form.get("chronicleId") ?? "");
   if (!uuid.test(chronicleId)) return new Response("Unknown Chronicle.", { status: 400 });
   const back = (notice: string) => {
