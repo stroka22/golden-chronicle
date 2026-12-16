@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   CarePlanEditor,
+  GroomingEditor,
   PersonalityEditor,
   PrivacyCard,
   PrivateCareIntro,
@@ -19,6 +20,7 @@ import {
   deleteWeight,
   rotateShareToken,
   saveCarePlan,
+  saveGrooming,
   saveProfile,
   setChroniclePrivacy,
 } from "@/server/actions";
@@ -27,9 +29,11 @@ export const metadata: Metadata = { title: "Sample Chronicles: personality and c
 
 // Development only: the dashboard's personality, privacy, and private care editors on sample data,
 // for checking layouts without signing in. Nothing here saves; the forms need a signed-in owner.
-export default async function SampleDeskPage({ searchParams }: { searchParams: Promise<{ privacy?: string }> }) {
+export default async function SampleDeskPage({ searchParams }: { searchParams: Promise<{ privacy?: string; grooming?: string; sections?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
   const query = await searchParams;
+  // ?grooming=before shows the Grooming section as it looks before the grooming details migration.
+  const detailsAvailable = query.grooming !== "before";
   const privacy = query.privacy === "public" ? "public" : query.privacy === "private" ? "private" : "link";
   const id = "00000000-0000-4000-8000-000000000000";
   const today = new Date().toISOString().slice(0, 10);
@@ -39,7 +43,7 @@ export default async function SampleDeskPage({ searchParams }: { searchParams: P
       <p className="mb-6 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{sampleNote}</p>
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Editing</p>
       <h1 className="mt-3 text-4xl">Barley</h1>
-      <ChronicleSectionMenu items={chronicleJumps.filter((item) => ["privacy", "personality", "grooming", "care-plan", "vet-schedule", "weights"].includes(item.id))} />
+      <ChronicleSectionMenu items={query.sections === "all" ? chronicleJumps : chronicleJumps.filter((item) => ["privacy", "personality", "grooming", "care-plan", "vet-schedule", "weights"].includes(item.id))} />
       <PrivacyCard
         chronicleId={id}
         privacy={privacy}
@@ -48,6 +52,18 @@ export default async function SampleDeskPage({ searchParams }: { searchParams: P
         rotateAction={rotateShareToken}
       />
       <PersonalityEditor chronicleId={id} name="Barley" profile={sampleProfile()} problem={null} action={saveProfile} />
+      <GroomingEditor
+        chronicleId={id}
+        name="Barley"
+        detailsAvailable={detailsAvailable}
+        profile={
+          detailsAvailable
+            ? { ...sampleProfile(), groomingGroomer: "Sample salon: Paws & Polish", groomingLocation: "Sample town, at the groomer's studio", groomingNotes: "Full bath and brush-out, nail trim, ears cleaned, feathering trimmed. Sample entry." }
+            : sampleProfile()
+        }
+        problem={null}
+        action={saveGrooming}
+      />
       <div className="mt-14 grid gap-5">
         <PrivateCareIntro />
         <CarePlanEditor

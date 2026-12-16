@@ -9,6 +9,9 @@ import {
   offChoiceFor,
   parseCarePlanForm,
   parseProfileForm,
+  parseGroomingForm,
+  groomingFormHasDetails,
+  hasGrooming,
   parseVetVisitForm,
   parseWeightForm,
   poundsToKg,
@@ -106,4 +109,51 @@ test("preview image path carries only a well-formed token", () => {
   assert.equal(chronicleImagePath("leo"), "/registry/leo/og");
   assert.equal(chronicleImagePath("leo", token), "/registry/leo/og?token=" + token);
   assert.equal(chronicleImagePath("leo", "abc<script>"), "/registry/leo/og");
+});
+
+test("personality form no longer writes the grooming notes", () => {
+  const parsed = parseProfileForm(form({ nicknames: "Goose", grooming_notes: "Old text" }));
+  assert.ok(parsed.ok);
+  assert.equal("grooming_notes" in parsed.value, false);
+  assert.equal(parsed.value.nicknames, "Goose");
+});
+
+test("grooming form saves groomer, location and what was done", () => {
+  const parsed = parseGroomingForm(
+    form({ grooming_groomer: "  Tess   at Paws  ", grooming_location: " Main Street ", grooming_notes: " Bath and brush-out \r\n Nails trimmed " }),
+    true,
+  );
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.value, {
+    grooming_notes: "Bath and brush-out\nNails trimmed",
+    grooming_groomer: "Tess at Paws",
+    grooming_location: "Main Street",
+  });
+  const cleared = parseGroomingForm(form({ grooming_groomer: "", grooming_location: "", grooming_notes: "" }), true);
+  assert.ok(cleared.ok);
+  assert.deepEqual(cleared.value, { grooming_notes: null, grooming_groomer: null, grooming_location: null });
+});
+
+test("grooming form before the migration saves the notes only", () => {
+  const parsed = parseGroomingForm(form({ grooming_notes: "Brushed Sundays" }), false);
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.value, { grooming_notes: "Brushed Sundays" });
+  assert.equal(groomingFormHasDetails(form({ grooming_notes: "x" })), false);
+  assert.equal(groomingFormHasDetails(form({ grooming_groomer: "" })), true);
+});
+
+test("grooming form rejects overlong groomer", () => {
+  const parsed = parseGroomingForm(form({ grooming_groomer: "x".repeat(161) }), true);
+  assert.equal(parsed.ok, false);
+});
+
+test("profile rows read grooming details only when the columns are present", () => {
+  const before = profileFromRow({ grooming_notes: "Brushed Sundays" });
+  assert.equal(before?.groomingNotes, "Brushed Sundays");
+  assert.equal(before?.groomingGroomer, undefined);
+  const after = profileFromRow({ grooming_notes: null, grooming_groomer: "Tess", grooming_location: null });
+  assert.equal(after?.groomingGroomer, "Tess");
+  assert.equal(after?.groomingLocation, null);
+  assert.equal(hasGrooming(after), true);
+  assert.equal(profileFromRow({ grooming_groomer: null, grooming_location: null }), null);
 });

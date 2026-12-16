@@ -22,7 +22,7 @@ import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
 import { storagePath } from "@/lib/media-path";
 import { isValidSlug, randomSlugSuffix, slugify } from "@/lib/slug";
 import { getVerifiedUser } from "@/lib/data";
-import { parseCarePlanForm, parseProfileForm, parseVetVisitForm, parseWeightForm } from "@/lib/chronicle-extras";
+import { groomingFormHasDetails, parseCarePlanForm, parseGroomingForm, parseProfileForm, parseVetVisitForm, parseWeightForm } from "@/lib/chronicle-extras";
 import type { ChroniclePrivacy } from "@/lib/config";
 
 function noticePath(path: string, message: string) {
@@ -770,6 +770,36 @@ export async function saveProfile(formData: FormData) {
   if (error) redirect(noticePath(back, friendlyMessage(error, "The personality profile could not be saved.")));
   revalidatePath("/registry/" + context.chronicle.slug);
   redirect(noticePath(back, "Personality saved. It shows on the Chronicle page for anyone who can open it."));
+}
+
+export async function saveGrooming(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#grooming";
+  // The groomer and location inputs are only rendered once their columns exist.
+  const withDetails = groomingFormHasDetails(formData);
+  const parsed = parseGroomingForm(formData, withDetails);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const supabase = context.supabase;
+  // Update the existing profile row so the other personality fields are never touched; insert if there is none yet.
+  const { data: updated, error: updateError } = await supabase
+    .from("chronicle_profiles")
+    .update(parsed.value)
+    .eq("chronicle_id", id)
+    .select("chronicle_id");
+  let error = updateError;
+  if (!error && (updated ?? []).length === 0) {
+    const inserted = await supabase.from("chronicle_profiles").insert({ chronicle_id: id, ...parsed.value });
+    error = inserted.error;
+    if (error?.code === "23505") {
+      // Another save created the row a moment ago.
+      error = (await supabase.from("chronicle_profiles").update(parsed.value).eq("chronicle_id", id)).error;
+    }
+  }
+  if (error) redirect(noticePath(back, friendlyMessage(error, "Grooming could not be saved.")));
+  revalidatePath("/registry/" + context.chronicle.slug);
+  redirect(noticePath(back, "Grooming saved. It shows on the Chronicle page for anyone who can open it."));
 }
 
 export async function saveCarePlan(formData: FormData) {

@@ -77,7 +77,10 @@ export function TheirDays({ name, profile }: { name: string; profile: ChronicleP
   const wins = lines(profile.trainingWins);
   const people = lines(profile.peopleAndDogs);
   const grooming = profile.groomingNotes?.trim() ?? "";
-  if (routine.length === 0 && wins.length === 0 && people.length === 0 && !grooming) return null;
+  const groomer = profile.groomingGroomer?.trim() ?? "";
+  const location = profile.groomingLocation?.trim() ?? "";
+  const hasGrooming = Boolean(grooming || groomer || location);
+  if (routine.length === 0 && wins.length === 0 && people.length === 0 && !hasGrooming) return null;
   return (
     <section className="mt-16" aria-labelledby="days-heading">
       <h2 id="days-heading" className="text-3xl">
@@ -112,10 +115,26 @@ export function TheirDays({ name, profile }: { name: string; profile: ChronicleP
             </ul>
           </div>
         ) : null}
-        {grooming ? (
+        {hasGrooming ? (
           <div className="rounded-2xl border border-[var(--gc-line)] bg-white/75 p-5">
             <h3 className="text-xl text-[#1f4d3a]">Grooming</h3>
-            <p className="chronicle-prose mt-4 text-base">{grooming}</p>
+            {grooming ? <p className="chronicle-prose mt-4 text-base whitespace-pre-line">{grooming}</p> : null}
+            {groomer || location ? (
+              <dl className={"grid gap-2 text-sm leading-6 " + (grooming ? "mt-4" : "mt-4")}>
+                {groomer ? (
+                  <div className="flex flex-wrap gap-x-2">
+                    <dt className="font-semibold text-[#1f4d3a]">Groomer</dt>
+                    <dd>{groomer}</dd>
+                  </div>
+                ) : null}
+                {location ? (
+                  <div className="flex flex-wrap gap-x-2">
+                    <dt className="font-semibold text-[#1f4d3a]">Location</dt>
+                    <dd>{location}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            ) : null}
           </div>
         ) : null}
         {people.length > 0 ? (

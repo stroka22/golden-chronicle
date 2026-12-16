@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { ChronicleFields } from "@/components/chronicle-fields";
 import {
   CarePlanEditor,
+  GroomingEditor,
   PersonalityEditor,
   PrivacyCard,
   PrivateCareIntro,
@@ -31,6 +32,7 @@ import {
   deleteVetVisit,
   deleteWeight,
   saveCarePlan,
+  saveGrooming,
   saveProfile,
   setChroniclePrivacy,
   deleteChronicle,
@@ -164,6 +166,15 @@ export default async function EditChroniclePage({
         profile={profileLoad.profile}
         problem={profileLoad.problem}
         action={saveProfile}
+      />
+
+      <GroomingEditor
+        chronicleId={owned.chronicle.id}
+        name={owned.chronicle.name}
+        profile={profileLoad.profile}
+        problem={profileLoad.problem}
+        detailsAvailable={profileLoad.groomingDetails}
+        action={saveGrooming}
       />
 
       <section id="chapters" className="mt-14 scroll-mt-36">

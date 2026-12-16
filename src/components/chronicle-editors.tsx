@@ -5,7 +5,7 @@ import {
   daysUntil,
   extrasLimits,
   kgToPounds,
-  profileFields,
+  personalityFields,
   splitVisits,
   whenLabel,
   type CarePlan,
@@ -106,7 +106,7 @@ export function PersonalityEditor({
         <form action={action} className="mt-6 grid gap-5 rounded-3xl border border-[#1f4d3a]/20 bg-[#fcf7ee] p-4 sm:p-6">
           <input type="hidden" name="chronicle_id" value={chronicleId} />
           <div className="grid gap-4 sm:grid-cols-2">
-            {profileFields
+            {personalityFields
               .filter((spec) => !spec.long)
               .map((spec) => (
                 <label key={spec.column} className={labelClass + (spec.column === "nicknames" ? " sm:col-span-2" : "")}>
@@ -121,14 +121,10 @@ export function PersonalityEditor({
                 </label>
               ))}
           </div>
-          {profileFields
+          {personalityFields
             .filter((spec) => spec.long)
             .map((spec) => (
-              <label
-                key={spec.column}
-                id={spec.column === "grooming_notes" ? "grooming" : undefined}
-                className={labelClass + (spec.column === "grooming_notes" ? " scroll-mt-36" : "")}
-              >
+              <label key={spec.column} className={labelClass}>
                 {spec.label}
                 <textarea
                   className={inputClass + " min-h-28"}
@@ -143,6 +139,114 @@ export function PersonalityEditor({
             Save personality
           </button>
         </form>
+      )}
+    </section>
+  );
+}
+
+const storyBadge = (
+  <span className="inline-flex items-center rounded-full bg-[#1f4d3a]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#1f4d3a] uppercase">
+    On the Chronicle page
+  </span>
+);
+
+/**
+ * Grooming: groomer, location, and what was done, laid out like a saved vet visit.
+ * Part of the Chronicle story, like the old Grooming notes box, so it shows on the Chronicle page.
+ * Before the grooming details migration, detailsAvailable is false and only the notes are edited.
+ */
+export function GroomingEditor({
+  chronicleId,
+  name,
+  profile,
+  problem,
+  detailsAvailable,
+  action,
+}: {
+  chronicleId: string;
+  name: string;
+  profile: ChronicleProfile | null;
+  problem: "missing" | "error" | null;
+  detailsAvailable: boolean;
+  action: Action;
+}) {
+  const groomer = profile?.groomingGroomer?.trim() ?? "";
+  const location = profile?.groomingLocation?.trim() ?? "";
+  const done = profile?.groomingNotes?.trim() ?? "";
+  const saved = Boolean(groomer || location || done);
+  return (
+    <section id="grooming" className="mt-14 scroll-mt-36 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="grooming-heading">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="grooming-heading" className="text-2xl">
+          Grooming
+        </h2>
+        {storyBadge}
+      </div>
+      <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+        Who grooms {name}, where, and what was done: baths, brush-outs, nail trims, and the groomer&rsquo;s notes. This shows on the Chronicle page for anyone who can open it.
+      </p>
+      {problem === "missing" ? (
+        <Missing what="Grooming" />
+      ) : (
+        <>
+          {saved ? (
+            <div className="mt-4 rounded-xl border border-[#1f4d3a]/40 bg-[#1f4d3a]/5 p-4">
+              <p className="text-xs font-semibold tracking-[0.2em] text-[#1f4d3a] uppercase">Saved grooming</p>
+              {done ? <p className="mt-1 text-lg font-semibold whitespace-pre-line text-[#3b2a1a]">{done}</p> : null}
+              {groomer ? (
+                <p className="text-sm text-[var(--gc-brown-soft)]">
+                  <span className="font-semibold">Groomer:</span> {groomer}
+                </p>
+              ) : null}
+              {location ? (
+                <p className="text-sm text-[var(--gc-brown-soft)]">
+                  <span className="font-semibold">Location:</span> {location}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          <form action={action} className="mt-5 grid gap-3 rounded-2xl border border-dashed border-[var(--gc-line)] p-4">
+            <h3 className="text-lg">{saved ? "Update grooming" : "Add grooming details"}</h3>
+            <input type="hidden" name="chronicle_id" value={chronicleId} />
+            {detailsAvailable ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className={labelClass}>
+                  Groomer
+                  <input
+                    className={inputClass}
+                    name="grooming_groomer"
+                    maxLength={extrasLimits.shortText}
+                    placeholder="Groomer or salon name"
+                    defaultValue={groomer}
+                  />
+                </label>
+                <label className={labelClass}>
+                  Location
+                  <input
+                    className={inputClass}
+                    name="grooming_location"
+                    maxLength={extrasLimits.shortText}
+                    placeholder="Salon address, town, or at home"
+                    defaultValue={location}
+                  />
+                </label>
+              </div>
+            ) : null}
+            <label className={labelClass}>
+              What was done
+              <textarea
+                className={inputClass + " min-h-24"}
+                name="grooming_notes"
+                maxLength={extrasLimits.longText}
+                placeholder="Brushing days, the bath face, the groomer he loves"
+                defaultValue={done}
+              />
+            </label>
+            <button type="submit" className={buttonClass}>
+              Save grooming
+            </button>
+          </form>
+        </>
       )}
     </section>
   );
