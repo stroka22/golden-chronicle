@@ -2,10 +2,12 @@
 
 import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { registryConfig } from "@/lib/config";
 import { parseChronicleForm, parseTitledBody } from "@/lib/chronicle-form";
-import { requestOrigin } from "@/lib/http";
+import { requestOrigin, safeNextPath } from "@/lib/http";
+import { SIGN_IN_EMAIL_COOKIE, normalizeSignInCode, normalizeSignInEmail } from "@/lib/sign-in";
 import { checkMediaMetadata, type MediaRegistration } from "@/lib/media-file";
 import { relocateChroniclePhotos } from "@/lib/keepsake/relocate";
 import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
@@ -568,9 +570,51 @@ export async function sendMagicLink(formData: FormData) {
     console.error(error.message);
     redirect(noticePath(back, "The sign-in link could not be sent. Wait a moment and try again."));
   }
+  try {
+    // Lets the code form on /login fill in the email. It stays in this browser only.
+    (await cookies()).set(SIGN_IN_EMAIL_COOKIE, email, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60,
+    });
+  } catch {
+    // Remembering the email is only a convenience.
+  }
   redirect(noticePath("/login", "Check your email for a sign-in link. It opens your Chronicles and, if you are new, begins your place in the registry. If you don't see our email, check your spam folder."));
 }
 
+
+// One-time code sign-in. The email link opens inside the email app on iPhone, and that
+// in-app browser does not share its sign-in with Safari. Typing the code from the same
+// email on this page signs the person in, in whichever browser they use.
+export async function verifySignInCode(formData: FormData) {
+  const rawNext = String(formData.get("next") ?? "/dashboard");
+  const next = safeNextPath(rawNext.startsWith("/") ? rawNext : "/dashboard");
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  const token = normalizeSignInCode(String(formData.get("code") ?? ""));
+  const back = (message: string) => {
+    const params = new URLSearchParams({ notice: message, next, code: "1" });
+    return "/login?" + params.toString();
+  };
+  if (!email) redirect(back("Enter the email address the code was sent to."));
+  if (!token) redirect(back("Enter the 6-digit code from the sign-in email."));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
+  // type "email" checks both the sign-up token (new accounts) and the magic-link token (existing accounts).
+  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error) {
+    console.error(error.message);
+    redirect(back("That code did not work. It may be mistyped, expired, or already used by the link. Request a new email and try again."));
+  }
+  try {
+    (await cookies()).delete(SIGN_IN_EMAIL_COOKIE);
+  } catch {
+    // The remembered email is only a convenience.
+  }
+  redirect(next);
+}
 
 // ---------------------------------------------------------------------------
 // Personality (public story) and private care: plan, vet schedule, weights.

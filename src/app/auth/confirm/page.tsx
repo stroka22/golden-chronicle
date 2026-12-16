@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { type EmailOtpType } from "@supabase/supabase-js";
 import { buttonClass } from "@/components/ui";
+import { CopySignInLink } from "@/components/copy-sign-in-link";
+import { confirmPathFromFields } from "@/lib/sign-in";
 import { safeNextPath } from "@/lib/http";
 import { createClient } from "@/lib/supabase/server";
 
@@ -59,6 +61,8 @@ export default async function ConfirmSignInPage({
 
   if (params.error || (!hasToken && !hasCode)) redirect(invalidLogin(next));
 
+  const confirmPath = confirmPathFromFields({ token_hash: tokenHash, type, code, next });
+
   return (
     <article className="mx-auto max-w-lg px-4 py-16 sm:px-8">
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Golden Chronicle</p>
@@ -80,6 +84,7 @@ export default async function ConfirmSignInPage({
           Continue to my Chronicles
         </button>
       </form>
+      {confirmPath ? <CopySignInLink path={confirmPath} /> : null}
     </article>
   );
 }

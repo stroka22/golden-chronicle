@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { MagicLinkForm } from "@/components/magic-link-form";
 import { getSession } from "@/lib/data";
+import { SIGN_IN_EMAIL_COOKIE, normalizeSignInEmail } from "@/lib/sign-in";
+import { cookies } from "next/headers";
 import { safeNextPath } from "@/lib/http";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -18,12 +20,13 @@ export const metadata: Metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ notice?: string; next?: string }>;
+  searchParams: Promise<{ notice?: string; next?: string; code?: string }>;
 }) {
   const params = await searchParams;
   const next = safeNextPath(params.next);
   const session = await getSession();
   if (session.userId) redirect(next);
+  const sentEmail = normalizeSignInEmail((await cookies()).get(SIGN_IN_EMAIL_COOKIE)?.value) ?? undefined;
 
   return (
     <article className="mx-auto max-w-lg px-4 py-16 sm:px-8">
@@ -32,7 +35,13 @@ export default async function LoginPage({
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
         Enter your email. We will send one link. If you are new, that link begins your place in the registry. There is no password.
       </p>
-      <MagicLinkForm next={next} notice={params.notice} submitLabel="Send the link" />
+      <MagicLinkForm
+        next={next}
+        notice={params.notice}
+        submitLabel="Send the link"
+        sentEmail={sentEmail}
+        showCode={params.code === "1"}
+      />
       <p className="mt-8 text-sm leading-6 text-[var(--gc-brown-soft)]">
         Starting a Chronicle?{" "}
         <Link href="/signup" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
