@@ -55,8 +55,13 @@ function CoverView({
           (letter ? "top-[9.8%] bottom-[13.5%]" : "top-[7.4%] bottom-[12%]")
         }
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- small static brand asset */}
-        <img src="/golden-chronicle-seal.png" alt="" className={letter ? "w-[14.1%]" : "w-[12.5%]"} />
+        {/* With no photograph the large seal stands in for it, so the small seal is not repeated. */}
+        {sheet.coverUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- small static brand asset
+          <img src="/golden-chronicle-seal.png" alt="" className={letter ? "w-[14.1%]" : "w-[12.5%]"} />
+        ) : (
+          <div aria-hidden="true" className={letter ? "w-[14.1%]" : "w-[12.5%]"} style={{ aspectRatio: "1 / 1" }} />
+        )}
         <p className="mt-[2.7cqw] shrink-0 text-[1.5cqw] font-semibold tracking-[0.36em] text-[#8E2C3F] uppercase">A Golden&apos;s Chronicle</p>
         <div
           className={

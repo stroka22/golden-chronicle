@@ -227,7 +227,12 @@ export function KeepsakeDocument({ trim, sheets }: { trim: TrimSize; sheets: Pdf
               <View style={{ position: "absolute", top: 20, left: 20, right: 20, bottom: 20, borderWidth: 1.2, borderColor: "#C4922A" }} />
               <View style={{ position: "absolute", top: 27, left: 27, right: 27, bottom: 27, borderWidth: 0.5, borderColor: "#D9AE55" }} />
               <View style={{ flex: 1, alignItems: "center", paddingTop: letter ? 58 : 44, paddingBottom: 62, paddingHorizontal: 56 }}>
-                <PdfSeal size={letter ? 84 : 74} />
+                {sheet.coverSrc ? (
+                  <PdfSeal size={letter ? 84 : 74} />
+                ) : (
+                  // No photograph: the large seal stands in for it, so the small seal is not repeated.
+                  <View style={{ width: letter ? 84 : 74, height: letter ? 84 : 74 }} />
+                )}
                 <Text style={{ fontFamily: "Helvetica", fontSize: 9, letterSpacing: 3.2, color: "#8E2C3F", marginTop: 16 }}>A GOLDEN&apos;S CHRONICLE</Text>
                 <View
                   style={{
