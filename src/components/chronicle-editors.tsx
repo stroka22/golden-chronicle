@@ -268,8 +268,8 @@ export function GroomingVisitsEditor({
                       </p>
                     ) : null}
                     {visit.notes ? <p className="mt-2 text-sm leading-6 whitespace-pre-line text-[#3b2a1a]">{visit.notes}</p> : null}
-                    <div className="mt-3 flex flex-wrap items-start gap-3">
-                      <details className="min-w-0 flex-1 basis-full sm:basis-auto">
+                    <div className="mt-3 flex flex-wrap items-start gap-2 sm:gap-3">
+                      <details className="min-w-0 open:basis-full">
                         <summary className={quietButtonClass + " inline-flex cursor-pointer list-none items-center"}>Edit visit</summary>
                         <form action={updateAction} className="mt-3 grid gap-3 rounded-2xl border border-dashed border-[var(--gc-line)] p-4">
                           <input type="hidden" name="chronicle_id" value={chronicleId} />
