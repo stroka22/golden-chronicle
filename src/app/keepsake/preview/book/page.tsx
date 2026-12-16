@@ -29,7 +29,7 @@ export default async function SampleBookPage({
     <article className="mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-4 py-10 sm:px-8">
       <p className="mb-4 max-w-xl text-sm leading-6 text-[var(--gc-brown-soft)]">{sampleNote}</p>
       <Link href="/keepsake/preview" className={`${quietButtonClass} no-underline`}>
-        Sample desk
+        Sample Chronicles
       </Link>
       <nav className="mt-6 flex gap-2 overflow-x-auto" aria-label="Sample books">
         {books.map((book) => (

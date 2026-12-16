@@ -21,7 +21,7 @@ import {
   setChroniclePrivacy,
 } from "@/server/actions";
 
-export const metadata: Metadata = { title: "Sample desk: personality and care", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Sample Chronicles: personality and care", robots: { index: false, follow: false } };
 
 // Development only: the dashboard's personality, privacy, and private care editors on sample data,
 // for checking layouts without signing in. Nothing here saves; the forms need a signed-in owner.

@@ -28,7 +28,7 @@ export default async function DashboardPage({
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Your desk</p>
+          <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Chronicles</p>
           <h1 className="mt-3 text-5xl">Your Chronicles</h1>
           {session.email ? <p className="mt-2 text-[var(--gc-brown-soft)]">{session.email}</p> : null}
         </div>
@@ -61,7 +61,7 @@ export default async function DashboardPage({
       </form>
 
       <div className="mt-10 flex items-center justify-between gap-4">
-        <h2 className="text-3xl">On the desk</h2>
+        <h2 className="text-3xl">Chronicles</h2>
         <Link href="/dashboard/chronicles/new" className={`${buttonClass} no-underline`}>
           Begin a Chronicle
         </Link>

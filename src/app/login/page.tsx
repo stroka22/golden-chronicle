@@ -27,7 +27,7 @@ export default async function LoginPage({
 
   return (
     <article className="mx-auto max-w-lg px-4 py-16 sm:px-8">
-      <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">The keeper’s desk</p>
+      <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Chronicles</p>
       <h1 className="mt-4 text-4xl">Sign in</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
         Enter your email. We will send one link. If you are new, that link begins your place in the registry. There is no password.
