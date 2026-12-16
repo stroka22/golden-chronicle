@@ -51,7 +51,7 @@ export function PrivacyCard({
   resetKey?: string;
 }) {
   return (
-    <section id="privacy" className="mt-10 scroll-mt-6 rounded-3xl border border-[var(--gc-line)] bg-white/80 p-5 sm:p-6" aria-labelledby="privacy-heading">
+    <section id="privacy" className="mt-10 scroll-mt-36 rounded-3xl border border-[var(--gc-line)] bg-white/80 p-5 sm:p-6" aria-labelledby="privacy-heading">
       <h2 id="privacy-heading" className="text-2xl">
         Who can see this Chronicle
       </h2>
@@ -93,7 +93,7 @@ export function PersonalityEditor({
   action: Action;
 }) {
   return (
-    <section id="personality" className="mt-14 scroll-mt-6" aria-labelledby="personality-heading">
+    <section id="personality" className="mt-14 scroll-mt-36" aria-labelledby="personality-heading">
       <h2 id="personality-heading" className="text-3xl">
         Personality
       </h2>
@@ -124,7 +124,11 @@ export function PersonalityEditor({
           {profileFields
             .filter((spec) => spec.long)
             .map((spec) => (
-              <label key={spec.column} className={labelClass}>
+              <label
+                key={spec.column}
+                id={spec.column === "grooming_notes" ? "grooming" : undefined}
+                className={labelClass + (spec.column === "grooming_notes" ? " scroll-mt-36" : "")}
+              >
                 {spec.label}
                 <textarea
                   className={inputClass + " min-h-28"}
@@ -156,7 +160,7 @@ export function CarePlanEditor({
   action: Action;
 }) {
   return (
-    <section id="care-plan" className="scroll-mt-6 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="care-plan-heading">
+    <section id="care-plan" className="scroll-mt-36 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="care-plan-heading">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id="care-plan-heading" className="text-2xl">
           Health and eating plan
@@ -245,7 +249,7 @@ export function VetScheduleEditor({
     </li>
   );
   return (
-    <section id="vet-schedule" className="scroll-mt-6 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="vet-heading">
+    <section id="vet-schedule" className="scroll-mt-36 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="vet-heading">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id="vet-heading" className="text-2xl">
           Vet schedule
@@ -335,7 +339,7 @@ export function WeightLogEditor({
 }) {
   const latest = weights[0];
   return (
-    <section id="weights" className="scroll-mt-6 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="weights-heading">
+    <section id="weights" className="scroll-mt-36 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="weights-heading">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id="weights-heading" className="text-2xl">
           Weight log

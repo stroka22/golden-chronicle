@@ -8,6 +8,8 @@ import {
   VetScheduleEditor,
   WeightLogEditor,
 } from "@/components/chronicle-editors";
+import { ChronicleSectionMenu } from "@/components/chronicle-section-menu";
+import { chronicleJumps } from "@/lib/chronicle-jumps";
 import { poundsToKg } from "@/lib/chronicle-extras";
 import { sampleNote, sampleProfile } from "@/lib/keepsake/sample";
 import {
@@ -37,6 +39,7 @@ export default async function SampleDeskPage({ searchParams }: { searchParams: P
       <p className="mb-6 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{sampleNote}</p>
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Editing</p>
       <h1 className="mt-3 text-4xl">Barley</h1>
+      <ChronicleSectionMenu items={chronicleJumps.filter((item) => ["privacy", "personality", "grooming", "care-plan", "vet-schedule", "weights"].includes(item.id))} />
       <PrivacyCard
         chronicleId={id}
         privacy={privacy}

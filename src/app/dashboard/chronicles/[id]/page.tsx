@@ -10,6 +10,7 @@ import {
   VetScheduleEditor,
   WeightLogEditor,
 } from "@/components/chronicle-editors";
+import { ChronicleSectionMenu } from "@/components/chronicle-section-menu";
 import { PhotoDesk } from "@/components/photos/photo-desk";
 import { QuotaMeter } from "@/components/quota-meter";
 import { Notice, buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
@@ -116,7 +117,9 @@ export default async function EditChroniclePage({
         <Notice notice={query.notice} />
       </div>
 
-      <section className="mt-10" aria-labelledby="facts-heading">
+      <ChronicleSectionMenu />
+
+      <section id="title-page" className="mt-8 scroll-mt-36" aria-labelledby="facts-heading">
         <h2 id="facts-heading" className="text-3xl">
           Title page
         </h2>
@@ -160,7 +163,7 @@ export default async function EditChroniclePage({
         action={saveProfile}
       />
 
-      <section id="chapters" className="mt-14">
+      <section id="chapters" className="mt-14 scroll-mt-36">
         <h2 className="text-3xl">Chapters</h2>
         <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">
           {owned.sections.length} of {registryConfig.maxSections}. These are the edited narrative.
@@ -229,7 +232,7 @@ export default async function EditChroniclePage({
         </form>
       </section>
 
-      <section id="milestones" className="mt-14">
+      <section id="milestones" className="mt-14 scroll-mt-36">
         <h2 className="text-3xl">Life</h2>
         <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">
           {owned.events.length} of {registryConfig.maxEvents} dated milestones.
@@ -287,7 +290,7 @@ export default async function EditChroniclePage({
         </form>
       </section>
 
-      <section id="photographs" className="mt-14">
+      <section id="photographs" className="mt-14 scroll-mt-36">
         <h2 className="text-3xl">Photos and films</h2>
         <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
           One library for everything. Photos make the timeline and the keepsake book. Short films play on the Chronicle page. Pick one photo as the main photo and it becomes the portrait at the top.
@@ -341,7 +344,7 @@ export default async function EditChroniclePage({
         />
       </div>
 
-      <section id="health" className="mt-5 rounded-2xl border border-[var(--gc-accent)] bg-white/60 p-5">
+      <section id="health" className="mt-5 scroll-mt-36 rounded-2xl border border-[var(--gc-accent)] bg-white/60 p-5">
         <h2 className="text-3xl">Health history</h2>
         <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
           These notes stay with you. They are never published, never included on a secret link, and never visible to anyone else.
