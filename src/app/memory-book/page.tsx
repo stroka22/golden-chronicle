@@ -41,7 +41,7 @@ export default async function MemoryBookPage() {
   const hardcoverOpen = hardcoverStatus().open;
   const start = signedIn
     ? { href: "/dashboard", label: "Open your Chronicles" }
-    : { href: "/signup", label: "Start your Golden's Chronicle free" };
+    : { href: "/signup", label: "Create your Chronicle" };
 
   return (
     <article className="mx-auto w-full min-w-0 max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
@@ -52,6 +52,7 @@ export default async function MemoryBookPage() {
         Your Golden&apos;s Chronicle holds the photographs and dated milestones. Memory Book Press turns them into a book you can keep: a free PDF, a
         finished Digital Edition, or a printed hardbound copy.
       </p>
+      <p className="mt-4 text-base font-semibold text-[var(--gc-brown-deep)]">A free Chronicle to keep all your Golden&apos;s records and memories in one safe place.</p>
       <p className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
         <Link href={start.href} className={cranberryButton}>
           {start.label}
@@ -132,7 +133,7 @@ export default async function MemoryBookPage() {
           How it works
         </h2>
         <ol className="mt-5 grid list-decimal gap-3 pl-5 text-[15px] leading-7 text-[var(--gc-brown-deep)]">
-          <li>Start your Golden&apos;s Chronicle free: create an account and begin.</li>
+          <li>Create your Chronicle: create an account and begin. A free Chronicle to keep all your Golden&apos;s records and memories in one safe place.</li>
           <li>Add photographs, captions, and dated milestones.</li>
           <li>Open the keepsake book in your Chronicle, choose and arrange the pages, and save.</li>
           <li>Download the free PDF, get the Digital Edition, or order the hardbound book.</li>
@@ -143,7 +144,7 @@ export default async function MemoryBookPage() {
         </p>
         <p className="mt-6">
           <Link href={start.href} className={buttonClass + " no-underline"}>
-            {signedIn ? "Open your Chronicles" : "Start your Golden's Chronicle free"}
+            {signedIn ? "Open your Chronicles" : "Create your Chronicle"}
           </Link>
         </p>
       </section>

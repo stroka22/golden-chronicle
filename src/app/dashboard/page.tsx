@@ -88,6 +88,8 @@ export default async function DashboardPage({
         </Link>
       </div>
 
+      <p className="mt-3 text-sm font-semibold text-[var(--gc-brown-deep)]">A free Chronicle to keep all your Golden&apos;s records and memories in one safe place.</p>
+
       {desk.chronicles.length === 0 ? (
         <p className="mt-6 text-lg leading-8 text-[var(--gc-brown-soft)]">You have not begun a Chronicle yet.</p>
       ) : (

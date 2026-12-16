@@ -24,7 +24,7 @@ type PageProps = {
 };
 
 const privateDescription =
-  "This Chronicle is private. Start your Golden's Chronicle free at Golden Chronicle, for every chapter of a Golden's life.";
+  "This Chronicle is private. A free Chronicle to keep all your Golden's records and memories in one safe place. Golden Chronicle, for every chapter of a Golden's life.";
 
 const loadReadable = cache(async function loadReadable(slug: string, token?: string) {
   const supabase = await createClient();
@@ -154,7 +154,7 @@ function PrivateChronicle() {
           href="/signup"
           className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#8c1c3a] px-6 text-base font-semibold text-[#fcf7ee] no-underline"
         >
-          Start your Golden&apos;s Chronicle free
+          Create your Chronicle
         </Link>
         <Link
           href="/chronicles"

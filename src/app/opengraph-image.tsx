@@ -3,7 +3,7 @@ import { sealDataUrl } from "@/lib/seal";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Golden Chronicle seal. Start your Golden's Chronicle free.";
+export const alt = "Golden Chronicle seal. A free Chronicle to keep all your Golden&apos;s records and memories in one safe place.";
 
 export default async function OpenGraphImage() {
   const seal = await sealDataUrl();
@@ -34,14 +34,16 @@ export default async function OpenGraphImage() {
               display: "flex",
               alignSelf: "flex-start",
               marginTop: 30,
-              padding: "12px 28px",
-              borderRadius: 999,
+              maxWidth: 600,
+              padding: "12px 26px",
+              borderRadius: 28,
               background: "#8c1c3a",
               color: "#fcf7ee",
-              fontSize: 30,
+              fontSize: 26,
+              lineHeight: 1.25,
             }}
           >
-            Start your Golden&apos;s Chronicle free
+            A free Chronicle to keep all your Golden&apos;s records and memories in one safe place.
           </div>
         </div>
       </div>

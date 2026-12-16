@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Golden Chronicles: a keepsake for every Golden",
   absoluteTitle: true,
   description:
-    "A Chronicle is the life story of one Golden Retriever: milestones, photos, films, and keepsakes. Free to start. A Digital Edition is $4.97, with a printed hardbound edition too.",
+    "A Chronicle is the life story of one Golden Retriever: milestones, photos, films, and keepsakes. A free Chronicle to keep all your Golden&apos;s records and memories in one safe place. The Digital Edition is $4.97, with a printed hardbound book too.",
   path: "/chronicles",
 });
 
@@ -111,17 +111,17 @@ export default async function ChroniclesPage() {
             <div className="my-5 h-[3px] w-16 bg-gradient-to-r from-[var(--gc-gold)] to-transparent" />
             <p className="max-w-xl text-[1.05rem] leading-7 text-[var(--gc-brown-soft)] sm:text-lg sm:leading-8">
               A Chronicle is the life story of one Golden Retriever: the dated milestones, the photographs and films, and the
-              things that make them who they are. Start it free, then turn it into keepsakes.
+              things that make them who they are. A free Chronicle to keep all your Golden&apos;s records and memories in one safe place. Turn it into keepsakes whenever you like.
             </p>
             <p className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
               <Link href={signedIn ? "/dashboard" : "/signup"} className={cranberryButton}>
-                {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
+                {signedIn ? "Your Chronicles" : "Create your Chronicle"}
               </Link>
               <Link href="#whats-included" className={quietOnCream}>
                 See what’s included
               </Link>
             </p>
-            <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">Your email and a password. The Digital Edition and hardbound book are optional extras.</p>
+            <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">Your email and a password. The Digital Edition and hardbound book are optional keepsakes.</p>
           </div>
           <div className="flex justify-center lg:justify-end">
             <figure className="w-full max-w-sm">
@@ -198,7 +198,7 @@ export default async function ChroniclesPage() {
       <section aria-labelledby="keepsakes-heading" className="mx-auto max-w-5xl px-4 py-10 sm:px-8">
         <p className={kickerClass}>Keepsakes</p>
         <h2 id="keepsakes-heading" className="mt-3 text-3xl sm:text-4xl">
-          Start free. Add a keepsake when you want one.
+          A free Chronicle to keep all your Golden&apos;s records and memories in one safe place. Add a keepsake when you want one.
         </h2>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
@@ -215,7 +215,7 @@ export default async function ChroniclesPage() {
               ))}
             </ul>
             <Link href={signedIn ? "/dashboard" : "/signup"} className={solid}>
-              {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
+              {signedIn ? "Your Chronicles" : "Create your Chronicle"}
             </Link>
           </article>
 
@@ -308,11 +308,11 @@ export default async function ChroniclesPage() {
             Start your Golden’s Chronicle today
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-            It takes a minute, it is free, and every chapter you add is kept.
+            It takes a minute, and every chapter you add is kept. A free Chronicle to keep all your Golden&apos;s records and memories in one safe place.
           </p>
           <p className="mt-6 grid justify-center gap-3 sm:flex">
             <Link href={signedIn ? "/dashboard" : "/signup"} className={cranberryButton}>
-              {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
+              {signedIn ? "Your Chronicles" : "Create your Chronicle"}
             </Link>
             <Link href="/registry" className={quietOnCream}>
               Browse the registry

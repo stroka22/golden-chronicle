@@ -429,7 +429,7 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
                     onClick={closeMobile}
                     className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-3 text-center text-sm font-semibold text-[var(--gc-surface)] no-underline"
                   >
-                    Start free
+                    Create your Chronicle
                   </Link>
                 )}
                 <Link
@@ -440,6 +440,7 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
                   Memory Book
                 </Link>
               </div>
+              {signedIn ? null : <p className="mt-2 text-center text-xs font-semibold text-[var(--gc-brown-deep)]">Free Chronicle</p>}
             </div>
 
             <Link
