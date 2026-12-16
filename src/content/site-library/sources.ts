@@ -984,4 +984,54 @@ export const librarySources = {
     publisher: "Merck Veterinary Manual",
     url: "https://www.merckvetmanual.com/dog-owners/hormonal-disorders-of-dogs/disorders-of-the-adrenal-glands-in-dogs",
   },
+  akcToyShopping: {
+    title: "A Guide to Toy Shopping for Your Pup",
+    publisher: akc,
+    url: "https://www.akc.org/canine-partners/a-guide-to-toy-shopping-for-your-pup/",
+  },
+  akcPuzzleToys: {
+    title: "Brain Games for Dogs: When Can a Puzzle Be the Solution?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/brain-games-dogs-can-puzzle-solution/",
+  },
+  akcShampoo: {
+    title: "How to Choose the Best Dog Shampoo for Your Dog’s Coat and Skin",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/dog-shampoos/",
+  },
+  akcEarCleaning: {
+    title: "How to Clean a Dog’s Ears",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/how-to-clean-dogs-ears/",
+  },
+  merckOtitis: {
+    title: "Ear Infections and Otitis Externa in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/ear-disorders-of-dogs/ear-infections-and-otitis-externa-in-dogs",
+  },
+  petmdPawLicking: {
+    title: "Why Do Dogs Lick and Chew Their Paws?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/why-do-dogs-lick-chew-paws",
+  },
+  merckItching: {
+    title: "Itching (Pruritus) in Dogs",
+    publisher: "Merck Veterinary Manual",
+    url: "https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/itching-pruritus-in-dogs",
+  },
+  akcHairRemoval: {
+    title: "How to Remove Dog Hair From Everything",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/home-living/how-to-remove-dog-hair/",
+  },
+  akcSeniorHome: {
+    title: "How to Make Your Home More Accessible for Your Senior Dog",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/making-home-accessible-for-senior-dog/",
+  },
+  akcCoolingMats: {
+    title: "Everything to Know About Cooling Mats for Dogs",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/cooling-mats-for-dogs/",
+  },
 } as const satisfies Record<string, Source>;

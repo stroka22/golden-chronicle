@@ -69,6 +69,7 @@ export const doGoldensShed: LibraryArticle = {
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
         { href: "/library/puppy-coat", label: "Puppy coat and the adult coat" },
         { href: "/gear/best-vacuums-for-golden-retriever-hair", label: "Owner Consensus: best vacuums for Golden Retriever hair" },
+        { href: "/library/golden-retriever-hair-on-clothes", label: "How to get Golden Retriever hair out of clothes" },
       ],
     },
   ],

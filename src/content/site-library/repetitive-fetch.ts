@@ -74,6 +74,7 @@ export const repetitiveFetch: LibraryArticle = {
       ],
       links: [
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
+        { href: "/library/best-toys-for-golden-retrievers", label: "Best toys for Golden Retrievers" },
       ],
     },
   ],

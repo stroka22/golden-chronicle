@@ -54,6 +54,7 @@ export const mentalExercise: LibraryArticle = {
       ],
       links: [
         { href: "/library/settle-and-place", label: "Settle and place" },
+        { href: "/library/best-puzzle-toys-for-golden-retrievers", label: "Best puzzle toys for Golden Retrievers" },
         { href: "/library/force-free-training", label: "Force-free training, what the words mean" },
       ],
     },

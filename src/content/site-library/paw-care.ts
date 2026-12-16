@@ -67,6 +67,7 @@ export const pawCare: LibraryArticle = {
       links: [
         { href: "/library/foxtails", label: "Foxtails and grass awns" },
         { href: "/library/puppy-limping", label: "Limping in a Golden puppy" },
+        { href: "/library/golden-retriever-licking-paws", label: "Why is my Golden Retriever licking its paws?" },
       ],
     },
   ],

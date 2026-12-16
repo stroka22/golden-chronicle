@@ -60,6 +60,7 @@ export const earInfections: LibraryArticle = {
         },
         { href: "/library/ear-hematomas", label: "Ear hematomas" },
         { href: "/library/chronic-ear-disease", label: "When ear infections keep coming back" },
+        { href: "/library/best-ear-cleaner-for-golden-retrievers", label: "Best ear cleaner for Golden Retrievers" },
       ],
     },
     {

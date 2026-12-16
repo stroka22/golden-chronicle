@@ -54,6 +54,7 @@ export const seniorGoldenCare: LibraryArticle = {
         { href: "/library/senior-incontinence", label: "Leaking in an older Golden" },
         { href: "/library/senior-senses", label: "Blindness and hearing loss" },
         { href: "/library/senior-car-and-stairs", label: "Helping a senior into the car" },
+        { href: "/library/golden-retriever-slipping-on-floors", label: "Golden Retriever slipping on hardwood floors" },
       ],
     },
     {

@@ -55,6 +55,7 @@ export const canGoldensBeLeftAlone: LibraryArticle = {
       links: [
         { href: "/library/night-waking", label: "Night waking in puppies" },
         { href: "/library/boarding-vs-sitter", label: "Boarding versus a sitter" },
+        { href: "/library/best-puzzle-toys-for-golden-retrievers", label: "Best puzzle toys for Golden Retrievers" },
       ],
     },
     {

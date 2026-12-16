@@ -42,6 +42,7 @@ export const faqBathing: LibraryArticle = {
         "A freshwater rinse after a lake, a pool, or the ocean is not a full bath, and it is not optional. Chlorine, salt, and pond debris do not belong in the coat until next month.",
       ],
       links: [
+        { href: "/library/best-shampoo-for-golden-retrievers", label: "Best shampoo for Golden Retrievers" },
         { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
       ],
