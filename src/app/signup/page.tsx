@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { MagicLinkForm } from "@/components/magic-link-form";
+import { SignupForm } from "@/components/auth-forms";
 import { getSession } from "@/lib/data";
 import { SIGN_IN_EMAIL_COOKIE, normalizeSignInEmail } from "@/lib/sign-in";
 import { cookies } from "next/headers";
@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Start a Chronicle",
-    description: "Create your place in the Golden Chronicle registry. One email link, no password.",
+    description: "Create your place in the Golden Chronicle registry with your email and a password.",
     path: "/signup",
   }),
   robots: { index: false, follow: false },
@@ -20,30 +20,31 @@ export const metadata: Metadata = {
 export default async function SignupPage({
   searchParams,
 }: {
-  searchParams: Promise<{ notice?: string; next?: string; code?: string }>;
+  searchParams: Promise<{ notice?: string; next?: string; step?: string }>;
 }) {
   const params = await searchParams;
   const next = safeNextPath(params.next);
   const session = await getSession();
   if (session.userId) redirect(next);
   const sentEmail = normalizeSignInEmail((await cookies()).get(SIGN_IN_EMAIL_COOKIE)?.value) ?? undefined;
+  const showCode = params.step === "code";
 
   return (
-    <article className="mx-auto max-w-lg px-4 py-16 sm:px-8">
+    <article className="mx-auto max-w-lg px-4 py-12 sm:px-8 sm:py-16">
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Chronicles</p>
       <h1 className="mt-4 text-4xl">Start a Chronicle</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
-        Enter your email. We will send a sign-in email with a code. Stay in this browser and enter that code to open your place in the registry. If you already have one, the same code signs you in. There is no password.
+        {showCode
+          ? "Enter the 6-digit code from your email to open your place in the registry."
+          : "Enter your email and choose a password. Your browser can remember them, so signing in later takes one tap."}
       </p>
-      <MagicLinkForm
-        next={next}
-        notice={params.notice}
-        submitLabel="Send the sign-in email"
-        sentEmail={sentEmail}
-      />
+      <SignupForm next={next} notice={params.notice} sentEmail={sentEmail} showCode={showCode} />
       <p className="mt-8 text-sm leading-6 text-[var(--gc-brown-soft)]">
         Already started?{" "}
-        <Link href="/login" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+        <Link
+          href={next === "/dashboard" ? "/login" : `/login?next=${encodeURIComponent(next)}`}
+          className="font-semibold text-[var(--gc-accent)] underline underline-offset-4"
+        >
           Sign in
         </Link>
         .

@@ -15,6 +15,8 @@ Next.js 16 (App Router), TypeScript, Tailwind v4, Supabase. Production: https://
 - Chronicle sales page /chronicles: `src/app/chronicles/page.tsx` (prices come from `lib/digital/products.ts` and `lib/hardcover/products.ts`; the hardbound card says ordering is not open unless `hardcoverStatus().open`). The homepage hero has the cranberry "Create a free account · Start a Chronicle" button to /signup (`src/app/page.tsx`).
 - Page parts and JSON-LD: `src/components/article-parts.tsx`, `src/components/json-ld.tsx`; metadata helper `src/lib/metadata.ts`.
 
+- Sign-in: /login (email + password via signInWithPassword; 'Email me a code' backup via sendSignInCode, shouldCreateUser false), /signup (email + new password via signUpWithPassword; existing-account detection by empty identities), code entry (verifySignInCode, shown with ?step=code), /dashboard/password (set or change password via setPassword; code sign-in lands on ?setup=1 when user_metadata gc_password_set is not true), /auth/confirm (links in emails). Forms in src/components/auth-forms.tsx; helpers and tests in src/lib/sign-in.ts; actions at the Sign-in section of src/server/actions.ts. The remembered-email cookie is gc_signin_email.
+
 ## SEO conventions
 - Optional `metaTitle` (full title, about 60 characters or less, brand included) and `metaDescription` (about 155 characters or less) override the page title and description in search results only. Library, knowledge and history pages honor them.
 - Article JSON-LD: library, knowledge, history and all /gear guides. FAQPage: any page with a visible `faqs` list (library, knowledge, gear). BreadcrumbList comes from `Breadcrumbs`.

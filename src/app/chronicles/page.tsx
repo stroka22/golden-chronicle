@@ -44,7 +44,7 @@ const inside = [
 ];
 
 const steps = [
-  { title: "Create a free account", text: "Enter your email and we send one link. There is no password." },
+  { title: "Create a free account", text: "Enter your email and choose a password. If you forget it, we email you a code." },
   { title: "Start a Chronicle", text: "Add your Golden’s name, a main photo, and the first milestones. Add more whenever you like." },
   { title: "Keep it, share it, or print it", text: "Choose who can see it, then download keepsakes or make a book." },
 ];
@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     question: "Do I need a password?",
-    answer: "No. You enter your email and we send one link that signs you in. The same link signs you back in later.",
+    answer: "Yes, you choose one when you create your account. If you forget it, or have not set one yet, we can email you a 6-digit code that signs you in.",
   },
   {
     question: "Who can see my Chronicle?",
@@ -121,7 +121,7 @@ export default async function ChroniclesPage() {
                 See what’s included
               </Link>
             </p>
-            <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">Free to start. One email link, no password.</p>
+            <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">Free to start. Your email and a password.</p>
           </div>
           <div className="flex justify-center lg:justify-end">
             <figure className="w-full max-w-sm">

@@ -60,6 +60,12 @@ export default async function DashboardPage({
         </button>
       </form>
 
+      <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">
+        <Link href="/dashboard/password" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+          Change password
+        </Link>
+      </p>
+
       <div className="mt-10 flex items-center justify-between gap-4">
         <h2 className="text-3xl">Chronicles</h2>
         <Link href="/dashboard/chronicles/new" className={`${buttonClass} no-underline`}>

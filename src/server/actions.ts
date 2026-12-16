@@ -7,7 +7,15 @@ import { redirect } from "next/navigation";
 import { registryConfig } from "@/lib/config";
 import { parseChronicleForm, parseTitledBody } from "@/lib/chronicle-form";
 import { requestOrigin, safeNextPath } from "@/lib/http";
-import { SIGN_IN_EMAIL_COOKIE, normalizeSignInCode, normalizeSignInEmail } from "@/lib/sign-in";
+import {
+  PASSWORD_SET_KEY,
+  SIGN_IN_EMAIL_COOKIE,
+  afterCodeSignInPath,
+  authErrorMessage,
+  normalizeSignInCode,
+  normalizeSignInEmail,
+  passwordProblem,
+} from "@/lib/sign-in";
 import { checkMediaMetadata, type MediaRegistration } from "@/lib/media-file";
 import { relocateChroniclePhotos } from "@/lib/keepsake/relocate";
 import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
@@ -547,31 +555,13 @@ export async function registerMedia(input: MediaRegistration) {
   return { ok: true as const };
 }
 
-export async function sendMagicLink(formData: FormData) {
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const next = String(formData.get("next") ?? "/dashboard");
-  const back = `/login?next=${encodeURIComponent(next.startsWith("/") ? next : "/dashboard")}`;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
-    redirect(noticePath(back, "Enter the email address you want to use."));
-  }
-  const { supabase } = await getVerifiedUser();
-  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
-  const origin = await requestOrigin();
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
-  const redirectTo = `${origin}/auth/confirm?next=${encodeURIComponent(safeNext)}`;
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      emailRedirectTo: redirectTo,
-      shouldCreateUser: true,
-    },
-  });
-  if (error) {
-    console.error(error.message);
-    redirect(noticePath(back, "The sign-in link could not be sent. Wait a moment and try again."));
-  }
+// ---------------------------------------------------------------------------
+// Sign-in: email and password, with a one-time email code as the backup.
+// ---------------------------------------------------------------------------
+
+async function rememberSignInEmail(email: string) {
   try {
-    // Lets the code form on /login fill in the email. It stays in this browser only.
+    // Lets the code form fill in the email. It stays in this browser only.
     (await cookies()).set(SIGN_IN_EMAIL_COOKIE, email, {
       httpOnly: true,
       sameSite: "lax",
@@ -582,38 +572,185 @@ export async function sendMagicLink(formData: FormData) {
   } catch {
     // Remembering the email is only a convenience.
   }
-  redirect(noticePath("/login", "Check your email for a 6-digit code. Stay in this browser and enter the code below. If you don't see our email, check your spam folder."));
 }
 
-
-// One-time code sign-in. The email link opens inside the email app on iPhone, and that
-// in-app browser does not share its sign-in with Safari. Typing the code from the same
-// email on this page signs the person in, in whichever browser they use.
-export async function verifySignInCode(formData: FormData) {
-  const rawNext = String(formData.get("next") ?? "/dashboard");
-  const next = safeNextPath(rawNext.startsWith("/") ? rawNext : "/dashboard");
-  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
-  const token = normalizeSignInCode(String(formData.get("code") ?? ""));
-  const back = (message: string) => {
-    const params = new URLSearchParams({ notice: message, next, code: "1" });
-    return "/login?" + params.toString();
-  };
-  if (!email) redirect(back("Enter the email address the code was sent to."));
-  if (!token) redirect(back("Enter the 6-digit code from the sign-in email."));
-  const { supabase } = await getVerifiedUser();
-  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
-  // type "email" checks both the sign-up token (new accounts) and the magic-link token (existing accounts).
-  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
-  if (error) {
-    console.error(error.message);
-    redirect(back("That code did not work. It may be mistyped, expired, or already used by the link. Request a new email and try again."));
-  }
+async function forgetSignInEmail() {
   try {
     (await cookies()).delete(SIGN_IN_EMAIL_COOKIE);
   } catch {
     // The remembered email is only a convenience.
   }
+}
+
+function safeNextFrom(formData: FormData) {
+  const rawNext = String(formData.get("next") ?? "/dashboard");
+  return safeNextPath(rawNext.startsWith("/") ? rawNext : "/dashboard");
+}
+
+function pagePath(page: string, params: Record<string, string>) {
+  const query = new URLSearchParams(params);
+  return `${page}?${query.toString()}`;
+}
+
+function logAuthError(where: string, error: { code?: string; status?: number } | null) {
+  // Log only the error code and status, never the email, password, or code.
+  if (error) console.error(`auth ${where}: ${error.code ?? "unknown"} ${error.status ?? ""}`.trim());
+}
+
+export async function signInWithPassword(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  const password = String(formData.get("password") ?? "");
+  const back = (message: string) => pagePath("/login", { notice: message, next });
+  if (!email) redirect(back("Enter the email address you use for Golden Chronicle."));
+  if (!password) redirect(back("Enter your password, or use “Email me a code” below."));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    logAuthError("password sign-in", error);
+    await rememberSignInEmail(email);
+    redirect(back(authErrorMessage(error, "password-signin")));
+  }
+  await forgetSignInEmail();
   redirect(next);
+}
+
+// Backup sign-in: emails a 6-digit code. On the sign-in page it never creates an
+// account; on the sign-up page it may, so someone can start without a password.
+export async function sendSignInCode(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const from = String(formData.get("from") ?? "") === "signup" ? "/signup" : "/login";
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  if (!email) redirect(pagePath(from, { notice: "Enter the email address you want to use.", next }));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
+  const origin = await requestOrigin();
+  const redirectTo = `${origin}/auth/confirm?next=${encodeURIComponent(next)}`;
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: redirectTo, shouldCreateUser: from === "/signup" },
+  });
+  // On sign-in, an unknown email gets "Signups not allowed for otp". Say the same thing
+  // either way, so the page does not reveal which emails have accounts.
+  const unknownEmail = from === "/login" && (error?.code === "otp_disabled" || /signups not allowed/i.test(error?.message ?? ""));
+  if (error && !unknownEmail) {
+    logAuthError("send code", error);
+    redirect(pagePath(from, { notice: authErrorMessage(error, "send-code"), next }));
+  }
+  await rememberSignInEmail(email);
+  redirect(
+    pagePath(from, {
+      step: "code",
+      next,
+      notice: unknownEmail
+        ? "If that email has a Golden Chronicle account, we sent it a 6-digit code. New here? Create your place from the link below."
+        : "Check your email for a 6-digit code. Stay in this browser and enter the code below. If you don’t see our email, check your spam folder.",
+    }),
+  );
+}
+
+/** @deprecated Kept so older forms that still post here keep working. */
+export async function sendMagicLink(formData: FormData) {
+  return sendSignInCode(formData);
+}
+
+// One-time code sign-in. Typing the code from the email on this page signs the
+// person in, in whichever browser they use.
+export async function verifySignInCode(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const from = String(formData.get("from") ?? "") === "signup" ? "/signup" : "/login";
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  const token = normalizeSignInCode(String(formData.get("code") ?? ""));
+  const back = (message: string) => pagePath(from, { notice: message, next, step: "code" });
+  if (!email) redirect(back("Enter the email address the code was sent to."));
+  if (!token) redirect(back("Enter the 6-digit code from the email."));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
+  // type "email" checks both the sign-up token (new accounts) and the magic-link token (existing accounts).
+  let { data, error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error && from === "/signup") {
+    ({ data, error } = await supabase.auth.verifyOtp({ email, token, type: "signup" }));
+  }
+  if (error || !data.user) {
+    logAuthError("verify code", error);
+    redirect(back(authErrorMessage(error ?? { code: "otp_expired" }, "verify-code")));
+  }
+  await forgetSignInEmail();
+  redirect(afterCodeSignInPath(data.user.user_metadata, next));
+}
+
+export async function signUpWithPassword(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("password_confirm") ?? "");
+  const back = (message: string) => pagePath("/signup", { notice: message, next });
+  if (!email) redirect(back("Enter the email address you want to use."));
+  const problem = passwordProblem(password, confirm);
+  if (problem) redirect(back(problem));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/signup", "The registry is not connected yet."));
+  const origin = await requestOrigin();
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
+      data: { [PASSWORD_SET_KEY]: true },
+    },
+  });
+  if (error) {
+    logAuthError("sign-up", error);
+    await rememberSignInEmail(email);
+    redirect(back(authErrorMessage(error, "signup")));
+  }
+  // With email confirmation on, an email that already has a confirmed account comes
+  // back as a placeholder user with no identities, and no email is sent.
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    await rememberSignInEmail(email);
+    redirect(back("There is already an account with that email. Sign in, or use “Email me a code” on the sign-in page."));
+  }
+  if (data.session) {
+    // Email confirmation is off: the account is ready now.
+    await forgetSignInEmail();
+    redirect(next);
+  }
+  await rememberSignInEmail(email);
+  redirect(
+    pagePath("/signup", {
+      step: "code",
+      next,
+      notice: "Check your email for a 6-digit code to confirm your account. Stay in this browser and enter the code below. If you don’t see our email, check your spam folder.",
+    }),
+  );
+}
+
+async function savePassword(formData: FormData, mode: "setup" | "change") {
+  const next = safeNextFrom(formData);
+  const back = (message: string) =>
+    pagePath("/dashboard/password", mode === "setup" ? { setup: "1", next, notice: message } : { next, notice: message });
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("password_confirm") ?? "");
+  const problem = passwordProblem(password, confirm);
+  if (problem) redirect(back(problem));
+  const { supabase, user } = await getVerifiedUser();
+  if (!supabase || !user) redirect(noticePath("/login", "Sign in to continue."));
+  const { error } = await supabase.auth.updateUser({ password, data: { [PASSWORD_SET_KEY]: true } });
+  if (error) {
+    logAuthError("set password", error);
+    redirect(back(authErrorMessage(error, "set-password")));
+  }
+  revalidatePath("/dashboard");
+  redirect(noticePath(next, mode === "setup" ? "Your password is saved. Next time, sign in with your email and password." : "Your password is changed."));
+}
+
+export async function setPassword(formData: FormData) {
+  return savePassword(formData, String(formData.get("setup") ?? "") === "1" ? "setup" : "change");
+}
+
+export async function skipPasswordSetup(formData: FormData) {
+  redirect(safeNextFrom(formData));
 }
 
 // ---------------------------------------------------------------------------
