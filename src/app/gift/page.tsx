@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditionBook } from "@/components/digital/edition-book";
 import { GiftCode } from "@/components/digital/gift-code";
+import { KeepsakeCompare } from "@/components/keepsake-compare";
+import { ChronicleBackBar } from "@/components/chronicle-back-bar";
+import { sampleDigitalSource } from "@/lib/digital/sample";
+import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { Notice, buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import { getSession } from "@/lib/data";
 import { checkoutReadiness } from "@/lib/digital/checkout";
@@ -39,7 +44,8 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
   const notice = query.notice ?? (query.checkout === "cancelled" ? "Checkout was cancelled. Nothing was charged." : undefined);
 
   return (
-    <article className="mx-auto w-full min-w-0 max-w-3xl px-4 py-10 sm:px-8 sm:py-14">
+    <article className="mx-auto w-full min-w-0 max-w-3xl px-4 pb-10 sm:px-8 sm:pb-14">
+      <ChronicleBackBar href={signedIn ? "/dashboard" : "/memory-book"} label={signedIn ? "Your Chronicles" : "Memory Book Press"} />
       <p className={kickerClass}>A gift for a Golden owner</p>
       <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">Give the Digital Edition</h1>
       <div className="my-5 h-[3px] w-16 bg-gradient-to-r from-[var(--gc-gold)] to-transparent" />
@@ -114,6 +120,24 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
         </div>
       </section>
 
+      <section aria-labelledby="gift-preview-heading" className="mt-10 scroll-mt-32">
+        <h2 id="gift-preview-heading" className="text-3xl">
+          Preview the Digital Edition
+        </h2>
+        <p className="mt-2 text-[15px] leading-7 text-[var(--gc-brown-soft)]">
+          A sample book, made from sample photographs. Tap the cover or use the arrows to turn the pages.
+        </p>
+        <div className="mt-5 overflow-hidden rounded-3xl border border-[var(--gc-line)]">
+          <EditionBook source={sampleGiftSource()} downloadHref={null} sample preview />
+        </div>
+      </section>
+
+      <KeepsakeCompare
+        links={{ free: signedIn ? "/dashboard" : "/signup", digital: "#gift-includes-heading", hardcover: "/memory-book" }}
+        hardcoverOpen={hardcoverStatus().open}
+        id="gift-compare"
+      />
+
       <section aria-labelledby="gift-how-heading" className="mt-10">
         <h2 id="gift-how-heading" className="text-3xl">
           How a gift works
@@ -148,4 +172,15 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
       </p>
     </article>
   );
+}
+
+/** The sample Chronicle used for the gift page preview, with two sample films. */
+function sampleGiftSource() {
+  return {
+    ...sampleDigitalSource(),
+    films: [
+      { id: "sample-film-1", url: "/videos/training/settle-v1.mp4", title: "Settling by the fire", date: "2019-12-24", durationSeconds: null },
+      { id: "sample-film-2", url: "/videos/training/jumping-v1.mp4", title: "A very happy greeting", date: "2020-05-02", durationSeconds: null },
+    ],
+  };
 }

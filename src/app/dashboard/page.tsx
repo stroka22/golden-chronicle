@@ -6,6 +6,7 @@ import { Notice, buttonClass, inputClass, labelClass, quietButtonClass } from "@
 import { getSession, loadDashboard } from "@/lib/data";
 import { updateDisplayName } from "@/server/actions";
 import { ChronicleKeepsakes } from "@/components/chronicle-keepsakes";
+import { chronicleKeepsakeLinks, KeepsakeCompare } from "@/components/keepsake-compare";
 import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { digitalEdition } from "@/lib/digital/products";
 
@@ -93,7 +94,7 @@ export default async function DashboardPage({
       {desk.chronicles.length === 0 ? (
         <p className="mt-6 text-lg leading-8 text-[var(--gc-brown-soft)]">You have not begun a Chronicle yet.</p>
       ) : (
-        <ul className="mt-6 grid gap-4">
+        <ul id="your-chronicles" className="mt-6 grid scroll-mt-20 gap-4">
           {desk.chronicles.map((chronicle) => (
             <li key={chronicle.id} className="rounded-2xl border border-[var(--gc-line)] bg-white/75 p-4">
               <div className="flex flex-wrap items-center gap-4">
@@ -133,6 +134,18 @@ export default async function DashboardPage({
           ))}
         </ul>
       )}
+      {desk.chronicles.length > 0 ? (
+        <KeepsakeCompare
+          links={
+            desk.chronicles.length === 1
+              ? chronicleKeepsakeLinks(desk.chronicles[0]!.id)
+              : { free: "#your-chronicles", digital: "#your-chronicles", hardcover: "#your-chronicles" }
+          }
+          hardcoverOpen={hardcoverOpen}
+          heading={desk.chronicles.length === 1 ? "Compare the three keepsakes" : "Compare the three keepsakes, then choose a Chronicle above"}
+          id="dashboard-compare"
+        />
+      ) : null}
     </div>
   );
 }

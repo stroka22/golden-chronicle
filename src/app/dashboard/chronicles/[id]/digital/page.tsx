@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { DigitalShelf } from "@/components/digital/digital-shelf";
 import { ChronicleBackBar } from "@/components/chronicle-back-bar";
+import { chronicleKeepsakeLinks, KeepsakeCompare } from "@/components/keepsake-compare";
+import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { Notice } from "@/components/ui";
 import { siteConfig } from "@/lib/config";
 import { getSession, loadOwnedChronicle } from "@/lib/data";
@@ -98,6 +100,7 @@ export default async function DigitalKeepsakesPage({
           }}
         />
       </div>
+      <KeepsakeCompare links={chronicleKeepsakeLinks(id)} hardcoverOpen={hardcoverStatus().open} id="keepsake-compare" />
     </article>
   );
 }

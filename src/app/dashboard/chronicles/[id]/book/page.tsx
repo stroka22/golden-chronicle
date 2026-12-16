@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { BookStudio } from "@/components/keepsake/book-studio";
 import { ChronicleBackBar } from "@/components/chronicle-back-bar";
+import { chronicleKeepsakeLinks, KeepsakeCompare } from "@/components/keepsake-compare";
 import { Notice, quietButtonClass } from "@/components/ui";
 import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { yearsLabel } from "@/lib/keepsake/arrange";
@@ -88,6 +89,7 @@ export default async function KeepsakeBookPage({
           hardcover={hardcover}
         />
       </div>
+      <KeepsakeCompare links={chronicleKeepsakeLinks(id)} hardcoverOpen={hardcover.open} id="keepsake-compare" />
     </article>
   );
 }

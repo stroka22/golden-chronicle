@@ -20,12 +20,18 @@ export function EditionBook({
   downloadHref,
   sample = false,
   share = null,
+  preview = false,
 }: {
   source: DigitalSource;
   /** PDF download for this edition; null hides the button. */
   downloadHref: string | null;
   share?: { url: string; qrSrc: string; cardHref: string } | null;
   sample?: boolean;
+  /**
+   * Embedded preview (the gift page): fits inside the page instead of filling the screen, and leaves
+   * the arrow keys to the page so scrolling still works.
+   */
+  preview?: boolean;
 }) {
   const pages = useMemo(() => bookPages(source, sample), [source, sample]);
   const [spread, setSpread] = useState(false);
@@ -88,9 +94,10 @@ export function EditionBook({
       if (event.key === "ArrowRight") go(1);
       if (event.key === "ArrowLeft") go(-1);
     };
+    if (preview) return;
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go]);
+  }, [go, preview]);
 
   const visible = spread && index > 0 ? [index, index + 1].filter((i) => i < pages.length) : [index];
   const closed = index === 0;
@@ -102,8 +109,8 @@ export function EditionBook({
       : "Page " + index + " of " + (pages.length - 1);
 
   return (
-    <div className="eb-stage">
-      {sample ? <p className="eb-sample">Sample edition. Barley is not a registered dog. Sample photos: Pexels.</p> : null}
+    <div className={"eb-stage" + (preview ? " eb-preview" : "")}>
+      {sample && !preview ? <p className="eb-sample">Sample edition. Barley is not a registered dog. Sample photos: Pexels.</p> : null}
       <div
         className={"eb-scene" + (spread ? " eb-spread" : "") + (closed ? " eb-closed" : "")}
         onTouchStart={(event) => {

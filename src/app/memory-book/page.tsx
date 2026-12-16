@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AmazonShopBox } from "@/components/amazon-shop";
+import { KeepsakeCompare } from "@/components/keepsake-compare";
 import { EbaySearches } from "@/components/ebay-searches";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import { amazonFootSearches } from "@/content/amazon-searches";
@@ -127,6 +128,12 @@ export default async function MemoryBookPage() {
           </article>
         </div>
       </section>
+
+      <KeepsakeCompare
+        links={{ free: start.href, digital: digitalHref, hardcover: start.href }}
+        hardcoverOpen={hardcoverOpen}
+        id="memory-book-compare"
+      />
 
       <section aria-labelledby="how-book-heading" className="mt-12 rounded-3xl bg-[#fcf7ee] p-5 sm:p-8">
         <h2 id="how-book-heading" className="text-3xl">
