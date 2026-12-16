@@ -11,6 +11,12 @@ export type PreparedPhotograph = {
   thumb: Blob | null;
 };
 
+/** iPhone Safari keeps a canvas's pixels until it is garbage collected and caps total canvas memory, so shrink each one when done. */
+function releaseCanvas(canvas: HTMLCanvasElement) {
+  canvas.width = 0;
+  canvas.height = 0;
+}
+
 function canvasBlob(canvas: HTMLCanvasElement, quality: number) {
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
@@ -34,7 +40,11 @@ export async function makeThumbnail(bitmap: ImageBitmap): Promise<Blob | null> {
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, size.width, size.height);
     context.drawImage(bitmap, 0, 0, size.width, size.height);
-    return await canvasBlob(canvas, registryConfig.thumbQuality);
+    try {
+      return await canvasBlob(canvas, registryConfig.thumbQuality);
+    } finally {
+      releaseCanvas(canvas);
+    }
   } catch {
     return null;
   }
@@ -97,7 +107,12 @@ export async function preparePhotograph(file: File): Promise<PreparedPhotograph>
       context.fillStyle = "#ffffff";
       context.fillRect(0, 0, width, height);
       context.drawImage(bitmap, 0, 0, width, height);
-      const blob = await canvasBlob(canvas, quality);
+      let blob: Blob;
+      try {
+        blob = await canvasBlob(canvas, quality);
+      } finally {
+        releaseCanvas(canvas);
+      }
       if (blob.size <= registryConfig.maxLibraryPhotoBytes) {
         return { blob, width, height, type: "image/jpeg", thumb: await makeThumbnail(bitmap) };
       }

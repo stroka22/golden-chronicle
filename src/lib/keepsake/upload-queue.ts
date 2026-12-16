@@ -37,6 +37,31 @@ export function sortDropped<T extends NamedFile>(files: T[]) {
 export const PHOTO_UPLOAD_CONCURRENCY = 3;
 
 /**
+ * Number of photos decoded and resized at once. A full-size iPhone photo takes about 48 MB once decoded,
+ * and iPhone Safari reloads the tab when a page uses too much memory, so decoding stays one at a time
+ * while finished photos keep uploading in parallel.
+ */
+export const PHOTO_PREPARE_CONCURRENCY = 1;
+
+/** A gate that lets at most limit tasks run at once and queues the rest in order of arrival. */
+export function createGate(limit: number) {
+  let active = 0;
+  const queue: (() => void)[] = [];
+  const max = Math.max(1, limit);
+  return async function run<R>(task: () => Promise<R>): Promise<R> {
+    if (active >= max) await new Promise<void>((resolve) => queue.push(resolve));
+    else active += 1;
+    try {
+      return await task();
+    } finally {
+      const next = queue.shift();
+      if (next) next();
+      else active -= 1;
+    }
+  };
+}
+
+/**
  * Runs worker over items with at most limit in flight, in order of arrival.
  * Resolves with each item's result in input order. A rejected worker counts as undefined.
  */

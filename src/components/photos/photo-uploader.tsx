@@ -6,7 +6,13 @@ import { useRouter } from "next/navigation";
 import { registryConfig, type ChroniclePrivacy } from "@/lib/config";
 import { preparePhotograph } from "@/lib/keepsake/compress";
 import { readJpegTakenOn } from "@/lib/keepsake/exif";
-import { isHeicFile, PHOTO_UPLOAD_CONCURRENCY, runWithConcurrency, uploadSummary } from "@/lib/keepsake/upload-queue";
+import {
+  createGate,
+  PHOTO_PREPARE_CONCURRENCY,
+  PHOTO_UPLOAD_CONCURRENCY,
+  runWithConcurrency,
+  uploadSummary,
+} from "@/lib/keepsake/upload-queue";
 import { storagePath } from "@/lib/media-path";
 import { thumbnailPath } from "@/lib/keepsake/thumbnail";
 import { createClient } from "@/lib/supabase/client";
@@ -52,6 +58,8 @@ export const PhotoUploader = forwardRef<
   const filesRef = useRef(new Map<string, File>());
   // Photos stored or in flight, tracked synchronously so overlapping batches never exceed the limit.
   const claimedRef = useRef(0);
+  // Decoding full-size photos is the memory-heavy step, so it runs one at a time even while uploads overlap.
+  const prepareGateRef = useRef(createGate(PHOTO_PREPARE_CONCURRENCY));
   const [items, setItems] = useState<UploadItem[]>(initialItems);
   const [message, setMessage] = useState("");
   const busy = items.some((item) => ACTIVE.includes(item.phase));
@@ -59,6 +67,17 @@ export const PhotoUploader = forwardRef<
   useEffect(() => {
     onBusy?.(busy);
   }, [busy, onBusy]);
+
+  // Leaving or reloading mid-batch stops the remaining photos, so ask first.
+  useEffect(() => {
+    if (!busy) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [busy]);
 
   function patch(id: string, next: Partial<UploadItem>) {
     setItems((current) => current.map((item) => (item.id === id ? { ...item, ...next } : item)));
@@ -68,10 +87,13 @@ export const PhotoUploader = forwardRef<
   async function processOne(id: string, file: File): Promise<boolean> {
     patch(id, { phase: "preparing", progress: 12, detail: undefined });
     try {
-      const takenOn = await readJpegTakenOn(file);
-      patch(id, { progress: 36 });
-      const prepared = await preparePhotograph(file);
-      const preparedUrl = URL.createObjectURL(prepared.blob);
+      const { takenOn, prepared } = await prepareGateRef.current(async () => {
+        const date = await readJpegTakenOn(file);
+        patch(id, { progress: 36 });
+        return { takenOn: date, prepared: await preparePhotograph(file) };
+      });
+      // The tile shows the small grid copy. Full-size previews of a large batch are what ran iPhone Safari out of memory.
+      const preparedUrl = prepared.thumb ? URL.createObjectURL(prepared.thumb) : "";
       setItems((current) =>
         current.map((item) => {
           if (item.id !== id) return item;
@@ -168,8 +190,9 @@ export const PhotoUploader = forwardRef<
       ...current,
       ...jobs.map((job) => ({
         id: job.id,
-        // Chrome and Firefox can't draw HEIC, so those tiles show a plain card until the JPEG is ready.
-        previewUrl: isHeicFile(job.file) ? "" : URL.createObjectURL(job.file),
+        // No preview of the original file: decoding dozens of full-size camera photos at once makes
+        // iPhone Safari reload the page. The tile shows a plain card until its small copy is ready.
+        previewUrl: "",
         phase: "waiting" as const,
         progress: 4,
       })),

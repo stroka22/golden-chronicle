@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isHeicFile, isPhotoFile, runWithConcurrency, sortDropped, uploadSummary } from "./upload-queue";
+import { createGate, isHeicFile, isPhotoFile, runWithConcurrency, sortDropped, uploadSummary } from "./upload-queue";
 
 describe("photo file detection", () => {
   it("recognizes HEIC by type or by extension when the browser sends no type", () => {
@@ -56,5 +56,45 @@ describe("uploadSummary", () => {
     assert.equal(uploadSummary(1, 0), "1 photo added. Tap it in the library to add a caption.");
     assert.equal(uploadSummary(3, 2), "3 photos added. Tap one to add a caption. 2 photos didn't upload. Tap each one to try again.");
     assert.equal(uploadSummary(0, 1), "1 photo didn't upload. Tap it to try again.");
+  });
+});
+
+describe("createGate", () => {
+  it("runs one task at a time in arrival order and keeps going after a failure", async () => {
+    const gate = createGate(1);
+    let active = 0;
+    let peak = 0;
+    const order: number[] = [];
+    const task = (n: number, ms: number, fail = false) =>
+      gate(async () => {
+        active += 1;
+        peak = Math.max(peak, active);
+        await new Promise((resolve) => setTimeout(resolve, ms));
+        order.push(n);
+        active -= 1;
+        if (fail) throw new Error("boom");
+        return n;
+      });
+    const results = await Promise.allSettled([task(1, 20), task(2, 5, true), task(3, 1), task(4, 1)]);
+    assert.equal(peak, 1);
+    assert.deepEqual(order, [1, 2, 3, 4]);
+    assert.deepEqual(results.map((r) => r.status), ["fulfilled", "rejected", "fulfilled", "fulfilled"]);
+  });
+
+  it("allows up to the limit at once", async () => {
+    const gate = createGate(2);
+    let active = 0;
+    let peak = 0;
+    await Promise.all(
+      Array.from({ length: 6 }, () =>
+        gate(async () => {
+          active += 1;
+          peak = Math.max(peak, active);
+          await new Promise((resolve) => setTimeout(resolve, 5));
+          active -= 1;
+        }),
+      ),
+    );
+    assert.equal(peak, 2);
   });
 });
