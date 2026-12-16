@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Golden Chronicles: a keepsake for every Golden",
   absoluteTitle: true,
   description:
-    "A Chronicle is the life story of one Golden Retriever: milestones, photos, films, and keepsakes. A free Chronicle to keep all your Golden&apos;s records and memories in one safe place. The Digital Edition is $4.97, with a printed hardbound book too.",
+    "A Chronicle is the life story of one Golden Retriever: milestones, photos, films, and keepsakes. A free Chronicle to keep all your Golden's records and memories in one safe place. The Digital Edition is $4.97, with a printed hardbound book too.",
   path: "/chronicles",
 });
 

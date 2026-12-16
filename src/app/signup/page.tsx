@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Create your Chronicle",
-    description: "A free Chronicle to keep all your Golden&apos;s records and memories in one safe place. Create your Chronicle with your email and a password.",
+    description: "A free Chronicle to keep all your Golden's records and memories in one safe place. Create your Chronicle with your email and a password.",
     path: "/signup",
   }),
   robots: { index: false, follow: false },
