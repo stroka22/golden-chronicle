@@ -44,31 +44,53 @@ function CoverView({
   trim: TrimSize;
 }) {
   const letter = trim === "letter";
+  // Sizes are in container-width units so the on-screen cover scales exactly like the printed page.
   return (
-    <div className="relative flex h-full w-full flex-col items-center bg-[#F8F2E7] px-[9%] pt-[7%] pb-[6%] text-center text-[#3b2a1a]">
-      <div className="pointer-events-none absolute inset-[3.2%] border border-[#C4922A]" />
-      <div className="pointer-events-none absolute inset-[4.4%] border border-[#E3BD6B]" />
-      {/* eslint-disable-next-line @next/next/no-img-element -- small static brand asset */}
-      <img src="/golden-chronicle-seal.png" alt="" className={"relative " + (letter ? "w-[15%]" : "w-[14%]")} />
-      <p className="relative mt-[2.5%] text-[0.6rem] font-semibold tracking-[0.34em] text-[#8E2C3F] uppercase sm:text-xs">A Golden&apos;s Chronicle</p>
-      <div className={"relative mt-[3.5%] flex items-center justify-center " + (letter ? "h-[50%] w-[74%]" : "h-[46%] w-[62%]")}>
-        {sheet.coverUrl ? (
-          <div className="relative h-full w-full border-[3px] border-[#C4922A] bg-[#E3BD6B] p-[3px] shadow-[0_10px_24px_rgba(59,42,26,0.18)]">
-            <div className="relative h-full w-full overflow-hidden">
-              <Image src={sheet.coverUrl} alt="" fill unoptimized sizes="(max-width: 768px) 70vw, 320px" className="object-cover" />
+    <div className="@container relative h-full w-full overflow-hidden bg-[#F8F2E7] text-[#3b2a1a]">
+      <div className="pointer-events-none absolute inset-[3.4%] border border-[#C4922A]" />
+      <div className="pointer-events-none absolute inset-[4.5%] border border-[#D9AE55]" />
+      <div
+        className={
+          "absolute inset-x-[9.4%] flex flex-col items-center text-center " +
+          (letter ? "top-[9.8%] bottom-[13.5%]" : "top-[7.4%] bottom-[12%]")
+        }
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static brand asset */}
+        <img src="/golden-chronicle-seal.png" alt="" className={letter ? "w-[14.1%]" : "w-[12.5%]"} />
+        <p className="mt-[2.7cqw] shrink-0 text-[1.5cqw] font-semibold tracking-[0.36em] text-[#8E2C3F] uppercase">A Golden&apos;s Chronicle</p>
+        <div
+          className={
+            "mt-[3.4cqw] flex shrink-0 items-center justify-center " +
+            (letter ? "h-[58cqw] w-[72.5cqw]" : "h-[42cqw] w-[56cqw]")
+          }
+        >
+          {sheet.coverUrl ? (
+            <div className="relative h-full w-full border-[0.5cqw] border-[#C4922A] bg-white p-[0.5cqw] shadow-[0_1.6cqw_4cqw_rgba(59,42,26,0.18)]">
+              <div className="relative h-full w-full overflow-hidden">
+                <Image src={sheet.coverUrl} alt="" fill unoptimized sizes="(max-width: 768px) 70vw, 320px" className="object-cover" />
+              </div>
             </div>
-          </div>
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element -- small static brand asset
-          <img src="/golden-chronicle-seal.png" alt="" className="h-full max-h-full object-contain" />
-        )}
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element -- small static brand asset
+            <img src="/golden-chronicle-seal.png" alt="" className="h-[80%] object-contain" />
+          )}
+        </div>
+        <h3
+          className={
+            "mt-[3.8cqw] shrink-0 font-serif leading-none text-[#1F3D2E] " +
+            (sheet.title.length > 18 ? "text-[5.7cqw]" : sheet.title.length > 10 ? "text-[7cqw]" : "text-[8.4cqw]")
+          }
+        >
+          {sheet.title}
+        </h3>
+        {sheet.years ? <p className="mt-[1.7cqw] shrink-0 text-[1.7cqw] tracking-[0.26em] text-[#6a4b2a] uppercase">{sheet.years}</p> : null}
+        {sheet.dedication ? (
+          <p className="mt-[2cqw] shrink-0 line-clamp-2 max-w-full font-serif text-[2cqw] leading-[1.45] italic text-[#6a4b2a]">{sheet.dedication}</p>
+        ) : null}
       </div>
-      <h3 className="relative mt-[4%] font-serif text-[2.1rem] leading-none text-[#1F3D2E] sm:text-5xl">{sheet.title}</h3>
-      {sheet.years ? <p className="relative mt-[2%] text-[0.65rem] tracking-[0.24em] text-[#6a4b2a] uppercase sm:text-xs">{sheet.years}</p> : null}
-      {sheet.dedication ? (
-        <p className="relative mt-[2%] line-clamp-2 max-w-full px-2 font-serif text-xs leading-5 italic text-[#6a4b2a]">{sheet.dedication}</p>
-      ) : null}
-      <p className="relative mt-auto pt-[2%] text-[0.55rem] font-semibold tracking-[0.3em] text-[#8a6a2a] uppercase">Golden Chronicle</p>
+      <p className="absolute right-[8%] bottom-[6%] left-[8%] text-center text-[1.26cqw] font-semibold tracking-[0.32em] text-[#8a6a2a] uppercase">
+        Golden Chronicle
+      </p>
     </div>
   );
 }
