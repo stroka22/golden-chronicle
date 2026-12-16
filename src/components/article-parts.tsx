@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { articleLd, breadcrumbLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
 import type { HistoryImage, Section, SiteLink, Source, StageInfo } from "@/content/types";
+import { getSession } from "@/lib/data";
 import { formatIsoDate } from "@/lib/dates";
 
 export type Crumb = { label: string; href?: string; visible?: boolean };
@@ -78,7 +79,7 @@ export function ReviewedLine({ reviewed, minutes }: { reviewed: string; minutes:
   );
 }
 
-export function EntryBody({
+export async function EntryBody({
   sections,
   afterSection,
   afterHeading,
@@ -87,6 +88,7 @@ export function EntryBody({
   afterSection?: Readonly<Record<string, ReactNode>>;
   afterHeading?: Readonly<Record<string, ReactNode>>;
 }) {
+  const signedIn = Boolean((await getSession()).userId);
   return (
     <div className="mt-10 space-y-10">
       {sections.map((section) => (
@@ -108,10 +110,10 @@ export function EntryBody({
           {section.links?.map((link) => (
             <p key={link.href} className="mt-4">
               <Link
-                href={link.href}
+                href={signedIn && link.href === "/signup" ? "/dashboard" : link.href}
                 className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
               >
-                {link.label}
+                {signedIn && link.href === "/signup" ? "Your Chronicles" : link.label}
               </Link>
             </p>
           ))}
@@ -263,7 +265,7 @@ export function EntryCards({ items }: { items: CardItem[] }) {
   );
 }
 
-export function ChronicleCta({
+export async function ChronicleCta({
   title = "Start a Chronicle",
   action = "Start a Chronicle",
   children,
@@ -272,6 +274,7 @@ export function ChronicleCta({
   action?: string;
   children: ReactNode;
 }) {
+  const signedIn = Boolean((await getSession()).userId);
   return (
     <aside
       aria-labelledby="chronicle-cta-heading"
@@ -279,12 +282,12 @@ export function ChronicleCta({
     >
       <p className={kickerClass}>The Golden Registry</p>
       <h2 id="chronicle-cta-heading" className="mt-3 text-3xl text-[var(--gc-brown-deep)]">
-        {title}
+        {signedIn ? "Your Chronicles" : title}
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-[var(--gc-brown-soft)]">{children}</p>
       <p className="mt-6">
-        <Link href="/signup" className={`${buttonClass} no-underline`}>
-          {action}
+        <Link href={signedIn ? "/dashboard" : "/signup"} className={`${buttonClass} no-underline`}>
+          {signedIn ? "Your Chronicles" : action}
         </Link>
       </p>
     </aside>

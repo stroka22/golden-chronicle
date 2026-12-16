@@ -8,6 +8,7 @@ import { stagePath, stages } from "@/content/library";
 import { socialAccountsCheckedLabel, socialAccountsPath } from "@/content/social-accounts";
 import { leo } from "@/content/leo";
 import { CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
+import { getSession } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -97,7 +98,8 @@ const lifeStages = stages.filter((stage) => stage.id !== "all");
 const cardClass =
   "flex h-full flex-col rounded-2xl border border-[var(--gc-line)] bg-white/70 p-6 text-inherit no-underline transition-colors hover:border-[var(--gc-gold)]";
 
-export default function Home() {
+export default async function Home() {
+  const signedIn = Boolean((await getSession()).userId);
   return (
     <div>
       <section aria-labelledby="home-hero-heading" className="relative overflow-hidden border-b border-[var(--gc-line)] bg-[radial-gradient(ellipse_at_top_right,rgba(217,164,65,0.16),transparent_60%)]">
@@ -143,10 +145,10 @@ export default function Home() {
               </p>
               <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Link
-                  href="/signup"
+                  href={signedIn ? "/dashboard" : "/signup"}
                   className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#8c1c3a] px-4 text-center text-sm font-semibold text-[#fcf7ee] no-underline shadow-[0_6px_18px_rgba(140,28,58,0.25)] transition-colors hover:bg-[#721530] sm:w-auto sm:px-6 sm:text-base"
                 >
-                  Create a free account · Start a Chronicle
+                  {signedIn ? "Your Chronicles" : "Create a free account · Start a Chronicle"}
                 </Link>
                 <Link
                   href="/chronicles"
@@ -243,8 +245,8 @@ export default function Home() {
             Every Chronicle is yours to keep private, share by secret link, or list in the public registry.
           </p>
           <p className="mt-6 flex flex-wrap gap-3">
-            <Link href="/signup" className={`${buttonClass} no-underline`}>
-              Start a Chronicle
+            <Link href={signedIn ? "/dashboard" : "/signup"} className={`${buttonClass} no-underline`}>
+              {signedIn ? "Your Chronicles" : "Start a Chronicle"}
             </Link>
             <Link href="/chronicles" className={`${quietButtonClass} no-underline`}>
               What a Chronicle includes

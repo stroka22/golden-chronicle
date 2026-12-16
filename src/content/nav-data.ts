@@ -436,7 +436,7 @@ export const primaryNav: NavSection[] = [
 ];
 
 export function chronicleNav(signedIn: boolean): NavSection {
-  const start = signedIn ? "/dashboard/chronicles/new" : "/signup";
+  const start = "/signup";
   const yours = signedIn ? "/dashboard" : "/login";
   return {
     id: "chronicles",
@@ -451,7 +451,7 @@ export function chronicleNav(signedIn: boolean): NavSection {
         allLabel: null,
         links: [
           link("/registry", "Browse Chronicles"),
-          link(start, "Start a Chronicle"),
+          ...(signedIn ? [] : [link(start, "Start a Chronicle")]),
           link(yours, "Your Chronicles"),
         ],
       },

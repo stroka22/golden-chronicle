@@ -7,6 +7,7 @@ import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import { digitalEdition, formatPrice } from "@/lib/digital/products";
 import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { dollars, hardcoverSizes, hardcoverTerms } from "@/lib/hardcover/products";
+import { getSession } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -85,7 +86,8 @@ function Check() {
   );
 }
 
-export default function ChroniclesPage() {
+export default async function ChroniclesPage() {
+  const signedIn = Boolean((await getSession()).userId);
   const hardcoverOpen = hardcoverStatus().open;
 
   return (
@@ -112,8 +114,8 @@ export default function ChroniclesPage() {
               things that make them who they are. Start it free, then turn it into keepsakes.
             </p>
             <p className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
-              <Link href="/signup" className={cranberryButton}>
-                Create a free account
+              <Link href={signedIn ? "/dashboard" : "/signup"} className={cranberryButton}>
+                {signedIn ? "Your Chronicles" : "Create a free account"}
               </Link>
               <Link href="#whats-included" className={quietOnCream}>
                 See what’s included
@@ -212,8 +214,8 @@ export default function ChroniclesPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/signup" className={solid}>
-              Create a free account
+            <Link href={signedIn ? "/dashboard" : "/signup"} className={solid}>
+              {signedIn ? "Your Chronicles" : "Create a free account"}
             </Link>
           </article>
 
@@ -229,8 +231,8 @@ export default function ChroniclesPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/signup" className={solid}>
-              Start a Chronicle
+            <Link href={signedIn ? "/dashboard" : "/signup"} className={solid}>
+              {signedIn ? "Your Chronicles" : "Start a Chronicle"}
             </Link>
             <p className="mt-2 text-xs leading-5 text-[var(--gc-brown-soft)]">
               You buy it from your own Chronicle once it is started.{" "}
@@ -270,8 +272,8 @@ export default function ChroniclesPage() {
                 ? "Design your book in your Chronicle, then order it from the keepsake page."
                 : "This is the printed hardbound edition of your keepsake book. Ordering is not open yet. Start a Chronicle and design your book now."}
             </p>
-            <Link href="/signup" className={outline}>
-              Start a Chronicle
+            <Link href={signedIn ? "/dashboard" : "/signup"} className={outline}>
+              {signedIn ? "Your Chronicles" : "Start a Chronicle"}
             </Link>
           </article>
         </div>
@@ -309,18 +311,26 @@ export default function ChroniclesPage() {
             It takes a minute, it is free, and every chapter you add is kept.
           </p>
           <p className="mt-6 grid justify-center gap-3 sm:flex">
-            <Link href="/signup" className={cranberryButton}>
-              Create a free account
+            <Link href={signedIn ? "/dashboard" : "/signup"} className={cranberryButton}>
+              {signedIn ? "Your Chronicles" : "Create a free account"}
             </Link>
             <Link href="/registry" className={quietOnCream}>
               Browse the registry
             </Link>
           </p>
           <p className="mt-4 text-sm text-[var(--gc-brown-soft)]">
-            Already have one?{" "}
-            <Link href="/login" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
-              Sign in
-            </Link>
+            {signedIn ? (
+              <Link href="/dashboard" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+                Your Chronicles
+              </Link>
+            ) : (
+              <>
+                Already have one?{" "}
+                <Link href="/login" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+                  Sign in
+                </Link>
+              </>
+            )}
           </p>
         </div>
       </section>

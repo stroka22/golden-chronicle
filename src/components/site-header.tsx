@@ -422,14 +422,16 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
                 <GoldDot />
                 Chronicles & Memory Book
               </Link>
-              <div className="grid grid-cols-2 gap-2">
-                <Link
-                  href={startHref}
-                  onClick={closeMobile}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-3 text-center text-sm font-semibold text-[var(--gc-surface)] no-underline"
-                >
-                  Start a Chronicle
-                </Link>
+              <div className={signedIn ? "grid grid-cols-1 gap-2" : "grid grid-cols-2 gap-2"}>
+                {signedIn ? null : (
+                  <Link
+                    href={startHref}
+                    onClick={closeMobile}
+                    className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-3 text-center text-sm font-semibold text-[var(--gc-surface)] no-underline"
+                  >
+                    Start a Chronicle
+                  </Link>
+                )}
                 <Link
                   href="/memory-book"
                   onClick={closeMobile}
