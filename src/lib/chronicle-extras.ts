@@ -252,9 +252,13 @@ const shareTokenPattern = /^[0-9a-f]{64}$/;
  * The preview image URL for a Chronicle. Secret links carry their token, which the shared
  * URL already contains; anything that is not a well-formed token is dropped.
  */
-export function chronicleImagePath(slug: string, token?: string | null) {
+export function chronicleImagePath(slug: string, token?: string | null, version?: string | null) {
   const base = "/registry/" + encodeURIComponent(slug) + "/og";
-  return token && shareTokenPattern.test(token) ? base + "?token=" + token : base;
+  const query = new URLSearchParams();
+  if (token && shareTokenPattern.test(token)) query.set("token", token);
+  if (version) query.set("v", version);
+  const search = query.toString();
+  return search ? base + "?" + search : base;
 }
 
 export function isShareToken(value: string | null | undefined): value is string {

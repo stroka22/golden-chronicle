@@ -16,6 +16,7 @@ import {
   toViewModel,
 } from "@/lib/data";
 import { chronicleImagePath, isShareToken } from "@/lib/chronicle-extras";
+import { previewVersion, storagePathOf } from "@/lib/preview-version";
 import { createClient } from "@/lib/supabase/server";
 
 type PageProps = {
@@ -107,7 +108,23 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const path = `/registry/${slug}`;
   // Relative URLs resolve against metadataBase (the site URL) in the root layout. A secret link's
   // preview needs its token, which the shared URL already carries; public cards never get one.
-  const image = chronicleImagePath(slug, readable.privacy === "link" && isShareToken(readable.shareToken) ? readable.shareToken : null);
+  const cover = readable.model.photos.find((photo) => photo.isCover) ?? null;
+  const version = previewVersion([
+    "card-v2",
+    readable.privacy,
+    readable.model.name,
+    readable.model.status,
+    readable.model.birthDate,
+    readable.model.passingDate,
+    readable.model.portraitUrl ? "photo" : "nophoto",
+    storagePathOf(readable.model.portraitUrl),
+    cover?.id,
+  ]);
+  const image = chronicleImagePath(
+    slug,
+    readable.privacy === "link" && isShareToken(readable.shareToken) ? readable.shareToken : null,
+    version,
+  );
   const imageAlt = readable.model.portraitUrl ? `${title}, a Golden Retriever · Golden Chronicle` : `${title} · Golden Chronicle`;
   return {
     title,

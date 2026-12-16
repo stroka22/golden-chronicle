@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   const photo = withPhoto
     ? "data:image/jpeg;base64," + (await readFile(path.join(process.cwd(), "public/sample/keepsake/01.jpg"))).toString("base64")
     : null;
-  return chronicleCard(
+  return await chronicleCard(
     { name: "Barley", status: "living", dateKind: "birth", birthDate: "2016-06-12", passingDate: null },
     await sealDataUrl(),
     photo,

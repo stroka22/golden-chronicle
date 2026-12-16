@@ -16,10 +16,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const supabase = await createClient();
   const chronicle = supabase && slug.length <= 80 ? await loadChroniclePreview(supabase, slug, token) : null;
   const [seal, photo] = await Promise.all([sealDataUrl(), photoDataUrl(chronicle?.photoUrl ?? null)]);
-  const image = chronicleCard(chronicle, seal, photo);
+  const image = await chronicleCard(chronicle, seal, photo);
   image.headers.set(
     "Cache-Control",
-    token ? "private, max-age=600" : "public, max-age=600, s-maxage=600, stale-while-revalidate=86400",
+    token ? "private, max-age=60" : "public, max-age=60, s-maxage=60, stale-while-revalidate=60",
   );
   image.headers.set("X-Robots-Tag", "noindex");
   return image;

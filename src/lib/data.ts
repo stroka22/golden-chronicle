@@ -14,6 +14,7 @@ import {
 } from "@/lib/chronicle-extras";
 import type { BrowseCard, ChronicleViewModel, ViewMedia } from "@/lib/view-model";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type SupabaseServer = NonNullable<Awaited<ReturnType<typeof createClient>>>;
 
@@ -139,6 +140,25 @@ async function signPaths(supabase: SupabaseServer, paths: string[], bucket: stri
         });
       }),
     );
+  }
+  // Visitors (anon) stopped being able to sign photographs of public Chronicles after a Supabase
+  // Storage update on Dec 16, 2026 (signing answers "Object not found" although the visitor read
+  // policy allows it). Every path passed here comes from a row this request was already allowed to
+  // read (public Chronicle, the owner's own Chronicle, or a valid secret link), so the server signs
+  // the missing ones with its service role. Nothing new becomes readable.
+  const missing = unique.filter((path) => !signed.has(path));
+  if (missing.length > 0) {
+    const admin = createAdminClient();
+    if (admin) {
+      for (const batch of chunk(missing, 100)) {
+        const { data, error } = await admin.storage.from(bucket).createSignedUrls(batch, registryConfig.signedUrlSeconds);
+        if (error || !data) continue;
+        data.forEach((item, itemIndex) => {
+          const path = item.path || batch[itemIndex];
+          if (path && item.signedUrl && !item.error) signed.set(path, item.signedUrl);
+        });
+      }
+    }
   }
   return signed;
 }
