@@ -33,13 +33,12 @@ export default async function SignupPage({
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Chronicles</p>
       <h1 className="mt-4 text-4xl">Start a Chronicle</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
-        Enter your email. We will send one link that opens your place in the registry. If you already have one, the same
-        link signs you in. There is no password.
+        Enter your email. We will send a sign-in email with a code. Stay in this browser and enter that code to open your place in the registry. If you already have one, the same code signs you in. There is no password.
       </p>
       <MagicLinkForm
         next={next}
         notice={params.notice}
-        submitLabel="Send the link"
+        submitLabel="Send the sign-in email"
         sentEmail={sentEmail}
       />
       <p className="mt-8 text-sm leading-6 text-[var(--gc-brown-soft)]">

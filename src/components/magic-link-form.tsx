@@ -14,7 +14,6 @@ export function MagicLinkForm({
   submitLabel: string;
   /** Email remembered from the last link request in this browser, to fill in the code form. */
   sentEmail?: string;
-  /** Open the code section, for example after a code did not work. */
 }) {
   const configured = isSupabaseConfigured();
   return (
