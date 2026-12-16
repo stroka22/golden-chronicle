@@ -83,7 +83,7 @@ export default async function DashboardPage({
               <div className="min-w-0 flex-1">
                 <p className="font-serif text-2xl">{chronicle.name}</p>
                 <p className="text-sm text-[var(--gc-brown-soft)]">
-                  {chronicle.status === "in_loving_memory" ? "In Loving Memory" : "Living"} · {privacyLabel[chronicle.privacy]}
+                  {privacyLabel[chronicle.privacy]}
                   {chronicle.location ? ` · ${chronicle.location}` : ""}
                 </p>
               </div>

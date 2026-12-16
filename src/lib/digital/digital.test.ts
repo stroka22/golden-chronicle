@@ -110,7 +110,7 @@ test("wallpapers suggest the cover first", () => {
   assert.equal(list[0]?.id, "a");
   assert.equal(list.length, 3);
   assert.equal(fileSlug("Leo the Golden!"), "leo-the-golden");
-  assert.equal(yearsLine({ birthDate: "2016-06-12", passingDate: "2026-03-01", status: "in_loving_memory" }), "2016 – 2026");
+  assert.equal(yearsLine({ birthDate: "2016-06-12", passingDate: "2026-03-01", status: "in_loving_memory" }), "Since 2016");
 });
 
 test("checkout is not ready without every setting", () => {

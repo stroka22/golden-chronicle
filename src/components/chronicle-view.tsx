@@ -6,19 +6,11 @@ import type { ChronicleViewModel } from "@/lib/view-model";
 
 function lifeNote(model: ChronicleViewModel) {
   if (model.dateKind !== "birth" || !model.birthDate) return null;
-  if (model.status === "living") {
-    const years = yearsBetween(model.birthDate, new Date());
-    if (years === 0) return "In their first year";
-    if (years === 1) return "1 year old";
-    if (years != null) return `${years} years old`;
-  }
-  if (model.passingDate) {
-    const [year, month, day] = model.passingDate.split("-").map(Number);
-    if (!year || !month || !day) return null;
-    const years = yearsBetween(model.birthDate, new Date(Date.UTC(year, month - 1, day)));
-    if (years === 1) return "A life of 1 year";
-    if (years != null) return `A life of ${years} years`;
-  }
+  if (model.status !== "living") return null;
+  const years = yearsBetween(model.birthDate, new Date());
+  if (years === 0) return "In their first year";
+  if (years === 1) return "1 year old";
+  if (years != null) return `${years} years old`;
   return null;
 }
 
@@ -29,7 +21,6 @@ export function ChronicleView({
   model: ChronicleViewModel;
   preview?: "private" | "link" | null;
 }) {
-  const memorial = model.status === "in_loving_memory";
   const note = lifeNote(model);
 
   return (
@@ -50,7 +41,7 @@ export function ChronicleView({
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">
         The Golden Registry
       </p>
-      <div className={`mt-8 ${memorial ? "border-y border-[var(--gc-accent)] py-8" : ""}`}>
+      <div className="mt-8">
         <figure className="flex flex-col items-center text-center">
           {model.portraitUrl ? (
             <Image
@@ -71,7 +62,7 @@ export function ChronicleView({
           )}
           <figcaption className="mt-8">
             <p className="text-xs font-semibold tracking-[0.22em] text-[var(--gc-accent)] uppercase">
-              {memorial ? "In Loving Memory" : "Living"}
+              A Golden Chronicle
             </p>
             <h1 className="mt-3 text-5xl text-[var(--gc-brown-deep)] sm:text-6xl">{model.name}</h1>
           </figcaption>
@@ -84,11 +75,6 @@ export function ChronicleView({
             <p>
               {model.dateKind === "adoption" ? "Adopted" : "Born"}{" "}
               <time dateTime={model.birthDate}>{formatIsoDate(model.birthDate)}</time>
-            </p>
-          ) : null}
-          {model.passingDate ? (
-            <p>
-              Remembered <time dateTime={model.passingDate}>{formatIsoDate(model.passingDate)}</time>
             </p>
           ) : null}
           {note ? <p>{note}</p> : null}

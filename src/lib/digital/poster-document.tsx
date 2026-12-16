@@ -50,7 +50,7 @@ export function PosterDocument(input: {
           <PdfSeal size={84 * s} onDark />
           <View style={{ marginLeft: 20 * s, flex: 1 }}>
             <Text style={{ fontFamily: "Helvetica", fontSize: 7.5 * s, letterSpacing: 2.4 * s, color: palette.goldSoft }}>
-              {input.memorial ? "IN LOVING MEMORY" : "A GOLDEN CHRONICLE"}
+              {"A GOLDEN CHRONICLE"}
             </Text>
             <Text style={{ fontFamily: "Times-Roman", fontSize: 40 * s, color: palette.cream, marginTop: 4 * s }}>{input.name}</Text>
             {input.years ? <Text style={{ fontFamily: "Helvetica", fontSize: 9 * s, letterSpacing: 2 * s, color: palette.goldSoft, marginTop: 4 * s }}>{input.years}</Text> : null}

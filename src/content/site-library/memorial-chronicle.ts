@@ -31,9 +31,9 @@ export const memorialChronicle: LibraryArticle = {
   ],
   sections: [
     {
-      heading: "Two kinds of Chronicle",
+      heading: "One Chronicle for the memories and the records",
       paragraphs: [
-        "This site keeps two kinds of Chronicle. A living one grows with the dog at your feet: Gotcha Day, the first swim, the birthdays. An “In Loving Memory” Chronicle is for the Golden who has gone ahead: a quiet place for the story, kept for the family or shared with the registry.",
+        "A Chronicle is one place for a Golden’s memories and records: Gotcha Day, the first swim, the birthdays, the photographs, and the stories the family wants to keep. It can be kept for the family or shared with the registry.",
         "You start one the same way you start any Chronicle, from the signup. Nothing on that form is a medical record, and nothing on it is a substitute for the veterinarian who knew the dog.",
       ],
       links: [{ href: "/signup", label: "Start a Chronicle" }],

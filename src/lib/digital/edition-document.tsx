@@ -214,7 +214,7 @@ export function EditionDocument(input: EditionDocumentInput) {
             <View style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: margin }}>
               <PdfSeal size={phone ? 84 : 120} onDark />
               <Text style={{ fontFamily: "Times-Italic", fontSize: phone ? 17 : 22, color: palette.cream, marginTop: phone ? 22 : 32, textAlign: "center" }}>
-                {input.memorial ? "In loving memory of " + input.name + "." : "And the story goes on."}
+                {"And the story goes on."}
               </Text>
               <Text style={{ fontFamily: "Helvetica", fontSize: phone ? 6.5 : 8, letterSpacing: 1.8, color: palette.goldSoft, marginTop: 18, textAlign: "center" }}>
                 MADE WITH GOLDEN CHRONICLE · GOLDENCHRONICLE.COM

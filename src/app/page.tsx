@@ -23,12 +23,12 @@ const LEO_AVATAR = "/leo-pixar-avatar-holiday.webp";
 
 const chronicleKinds = [
   {
-    title: "Living",
-    text: "For the Golden at your feet. Their Chronicle grows with them: Gotcha Day, the first swim, the birthdays, and the long, happy middle of the story.",
+    title: "Memories",
+    text: "Photos, short films, milestones, and the stories you want to keep, from Gotcha Day and the first swim to the birthdays and ordinary days.",
   },
   {
-    title: "In Loving Memory",
-    text: "For the Golden who has gone ahead. A quiet, lasting place for their story, kept for the family or shared with the registry.",
+    title: "Records",
+    text: "Dates, notes, and a private health history, kept with the Chronicle so the details stay in one place.",
   },
 ];
 

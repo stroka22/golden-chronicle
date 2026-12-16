@@ -25,7 +25,6 @@ export function ChronicleFields({
   /** The dashboard sets privacy with its own switch, which saves at once. */
   includePrivacy?: boolean;
 }) {
-  const status = values?.status ?? "living";
   const privacy = values?.privacy ?? "private";
 
   return (
@@ -53,17 +52,6 @@ export function ChronicleFields({
         </label>
       ) : null}
       <fieldset className="grid gap-2">
-        <legend className="text-sm font-semibold">Life</legend>
-        <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="radio" name="status" value="living" defaultChecked={status === "living"} />
-          Living
-        </label>
-        <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input type="radio" name="status" value="in_loving_memory" defaultChecked={status === "in_loving_memory"} />
-          In Loving Memory
-        </label>
-      </fieldset>
-      <fieldset className="grid gap-2">
         <legend className="text-sm font-semibold">The earlier date is</legend>
         <label className="flex min-h-11 items-center gap-2 text-sm">
           <input type="radio" name="date_kind" value="birth" defaultChecked={(values?.dateKind ?? "birth") === "birth"} />
@@ -77,11 +65,6 @@ export function ChronicleFields({
       <label className={labelClass}>
         Birth or adoption date
         <input className={inputClass} type="date" name="birth_date" defaultValue={values?.birthDate ?? ""} />
-      </label>
-      <label className={labelClass}>
-        Passing date
-        <input className={inputClass} type="date" name="passing_date" defaultValue={values?.passingDate ?? ""} />
-        <span className="font-normal text-[var(--gc-brown-soft)]">Leave this empty unless the Chronicle is In Loving Memory.</span>
       </label>
       <label className={labelClass}>
         Home

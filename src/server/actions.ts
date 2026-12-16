@@ -174,10 +174,8 @@ export async function updateChronicle(formData: FormData) {
     .update({
       name: parsed.value.name,
       slug: parsed.value.slug,
-      status: parsed.value.status,
       date_kind: parsed.value.dateKind,
       birth_date: parsed.value.birthDate,
-      passing_date: parsed.value.passingDate,
       location: parsed.value.location,
       dedication: parsed.value.dedication,
       privacy,

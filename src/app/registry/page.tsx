@@ -12,7 +12,7 @@ import type { BrowseCard } from "@/lib/view-model";
 export const metadata = pageMetadata({
   title: "The Golden Registry",
   description:
-    "Public Chronicles of Golden Retrievers: recently registered, birthdays this month, and those held in loving memory.",
+    "Public Chronicles of Golden Retrievers: recently registered, and birthdays this month.",
   path: "/registry",
 });
 
@@ -110,7 +110,7 @@ export default async function RegistryPage() {
         title="Recently registered"
         lede="The latest public Chronicles, newest first. Twelve are shown."
         cards={browse?.recent ?? []}
-        detail={(card) => (card.status === "in_loving_memory" ? "In Loving Memory" : "Living")}
+        detail={() => "A Golden's Chronicle"}
       />
       <Shelf
         id="birthdays"
@@ -122,13 +122,6 @@ export default async function RegistryPage() {
           const kind = card.dateKind === "adoption" ? "Adoption day" : "Birthday";
           return `${kind} · ${date}`;
         }}
-      />
-      <Shelf
-        id="memory"
-        title="In Loving Memory"
-        lede="Public Chronicles kept for Goldens who have gone ahead."
-        cards={browse?.remembered ?? []}
-        detail={(card) => (card.passingDate ? `Remembered ${formatIsoDate(card.passingDate)}` : "In Loving Memory")}
       />
     </div>
   );
