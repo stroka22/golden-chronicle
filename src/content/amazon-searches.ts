@@ -900,6 +900,150 @@ export const amazonPages: readonly AmazonPageLinks[] = [
       ),
     ],
   },
+  {
+    path: libraryPath("best-toys-for-golden-retrievers"),
+    sections: [
+      block(
+        "Fetch: rubber balls, discs, and floating bumpers",
+        [
+          checked("toys-launcher", "B00006IX59", "Chuckit! Classic ball launcher (26 in)", "Checked product. It comes with a medium ball; any ball you use should be too big for your Golden to swallow."),
+          checked("toys-disc", "B008ESY894", "Chuckit! Paraflight flying disc (Large)", "Checked product, a floating disc made for dogs. Throw it low, and do not let the dog chew it apart."),
+          checked("toys-bumper", "B00CI50LSQ", "Chuckit! Amphibious Tumble Bumper (Large)", "Checked product, a floating retrieve for water play. Supervise swimming."),
+        ],
+        ["toys"],
+      ),
+      block(
+        "Tug: a game you play together",
+        [
+          checked("toys-rope", "B0017JDGZO", "Mammoth rope tug (Large)", "Checked product. Play tug together, then put it away. Throw it away when it frays."),
+        ],
+        ["toys"],
+      ),
+      block(
+        "Chew toys: flexible rubber, not the hardest thing on the shelf",
+        [
+          checked("toys-kong", "B0002DHNZA", "KONG Extreme (X-Large)", "Checked product, durable natural rubber. Supervise, and replace it when chunks break off."),
+          checked("toys-hurley", "B004A7X21I", "West Paw Hurley bone (Large)", "Checked product, a flexible rubber bone that floats. Supervise, and retire it when damaged."),
+          checked("toys-goughnuts", "B0996YDBXX", "Goughnuts tug toy (Large)", "Checked product, a heavy-duty rubber tug for strong chewers. Supervise."),
+          checked("toys-bully", "B07NLD18RW", "Natural Farm bully sticks (6 in, 25 count)", "Checked product, an edible chew. Count it in the day’s food, supervise, and take away the last small piece."),
+        ],
+        ["chews", "toys"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-puzzle-toys-for-golden-retrievers"),
+    sections: [
+      block(
+        "The main types, and what each one asks of the dog",
+        [
+          checked("puzzle-toppl", "B00N54E9MI", "West Paw Toppl (Large)", "Checked product, a stuffable rubber toy. Frozen fillings last longer."),
+          checked("puzzle-pupsicle", "B0C15QKM3X", "WOOF Pupsicle (Large)", "Checked product, a refillable treat ball for dogs 25–75 lb. Supervise."),
+          checked("puzzle-lickmat", "B09FPTDBRZ", "LUKITO lick mat (Large)", "Checked product, a lick mat with suction cups. Handy during baths and nail trims."),
+          checked("puzzle-snuffle", "B097DT9C11", "HOPET snuffle mat (Large)", "Checked product, a 28-inch snuffle mat. Supervise so the fabric is not chewed or swallowed."),
+          checked("puzzle-brick", "B0711Y9XTF", "Nina Ottosson Dog Brick puzzle", "Checked product, a sliding-block treat puzzle. Supervise, and remove pieces if your dog chews them."),
+        ],
+        ["food-puzzles"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-shampoo-for-golden-retrievers"),
+    sections: [
+      block(
+        "Shampoo types, and when each one fits",
+        [
+          checked("shampoo-wahl", "B005CUTWDE", "Wahl Dry Skin & Itch Relief shampoo (24 oz)", "Checked product, an itch-relief shampoo for dogs. It is not a medicine. If your Golden itches, ask your vet which shampoo to use."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-ear-cleaner-for-golden-retrievers"),
+    sections: [
+      block(
+        "What to look for in an ear cleaner",
+        [
+          checked("ear-epiotic", "B0056EAKUA", "Virbac Epiotic ear cleanser (4 oz)", "Checked product, a neutral-pH ear cleanser. Ask your vet before cleaning ears that may be infected."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("golden-retriever-licking-paws"),
+    sections: [
+      block(
+        "What you can do at home while you find the cause",
+        [
+          checked("lick-socks", "B0BHKN1G9C", "DOK TigerToes grip socks (Large)", "Checked product, non-slip socks whose listing mentions licking. A sock covers a paw; it does not treat the cause. Use one only as your vet advises."),
+        ],
+        ["senior"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("golden-retriever-hair-on-clothes"),
+    sections: [
+      block(
+        "Tools that help with clothes and fabric",
+        [
+          checked("hair-chomchom", "B00BAGTNAQ", "ChomChom Roller pet hair remover", "Checked product, a reusable roller for pet hair on fabric."),
+          checked("hair-brush", "B0042B4B3U", "Chemical Guys pet hair removal brush", "Checked product, a brush for pet hair on upholstery and carpet."),
+          checked("hair-handvac", "B07CB6RBSP", "Bissell Pet Hair Eraser cordless hand vacuum", "Checked product, a handheld vacuum for furniture, stairs, and the car."),
+        ],
+        ["cleanup"],
+      ),
+      block(
+        "Reduce the hair at the source",
+        [
+          checked("hair-slicker", "B000YIWVA0", "Coastal Pet Safari slicker brush (Large)", "Checked product, a self-cleaning slicker brush for regular brushing."),
+          checked("hair-rake", "B07P2N8HQH", "Maxpower Planet undercoat rake (Large)", "Checked product. Use it gently, on the body only."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("golden-retriever-slipping-on-floors"),
+    sections: [
+      block(
+        "Build a path with traction",
+        [
+          checked("slip-runner", "B0D89V1RX1", "Washable runner rug with non-slip backing (2x6)", "Checked product, a washable 2-by-6-foot runner. It is not sold as a dog product. Make sure it lies flat."),
+        ],
+        ["senior"],
+      ),
+      block(
+        "Grip socks, boots, and toenail grips",
+        [
+          checked("slip-socks", "B0BHKN1G9C", "DOK TigerToes grip socks (Large)", "Checked product, non-slip socks for hardwood floors. Check the fit, and supervise a dog that chews socks."),
+        ],
+        ["senior"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-cooling-mats-for-golden-retrievers"),
+    sections: [
+      block(
+        "The main types of cooling mat",
+        [
+          checked("cool-mat-xl", "B0CR6G4DH2", "Cooling Mat 2.0 (XL, 44 x 32 in)", "Checked product, an extra-large cooling mat. A mat is a comfort, not heatstroke protection."),
+          checked("cool-arf", "B0192CJM6Y", "Arf Pets cooling mat", "Checked product, a gel cooling pad. Supervise chewers."),
+        ],
+        ["cooling"],
+      ),
+      block(
+        "Other ways to cool off",
+        [
+          checked("cool-pool", "B01I3DIWDM", "Jasonwell foldable dog pool (48 in)", "Checked product, a foldable pool. Supervise, and keep it in the shade."),
+        ],
+        ["cooling"],
+      ),
+    ],
+  },
 ];
 
 export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {

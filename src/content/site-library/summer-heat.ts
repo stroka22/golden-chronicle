@@ -71,6 +71,7 @@ export const summerHeat: LibraryArticle = {
       ],
       links: [
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
+        { href: "/library/best-cooling-mats-for-golden-retrievers", label: "Best cooling mats for Golden Retrievers" },
         { href: "/library/harmful-algae", label: "Algae and lakes" },
         { href: "/library/running", label: "Running with a Golden Retriever" },
         { href: "/library/fireworks", label: "Fireworks and the Fourth of July" },

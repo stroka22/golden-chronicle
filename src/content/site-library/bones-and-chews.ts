@@ -55,6 +55,7 @@ export const bonesAndChews: LibraryArticle = {
       links: [
         { href: "/library/treats-and-table-scraps", label: "Treats and table scraps" },
         { href: "/library/raw-diets", label: "Raw diets" },
+        { href: "/library/best-toys-for-golden-retrievers", label: "Best toys for Golden Retrievers" },
       ],
     },
     {

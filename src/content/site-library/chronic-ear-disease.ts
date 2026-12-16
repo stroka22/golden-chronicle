@@ -68,6 +68,7 @@ export const chronicEarDisease: LibraryArticle = {
         { href: "/library/ear-hematomas", label: "Ear hematomas" },
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
         { href: "/library/foxtails", label: "Foxtails and grass awns" },
+        { href: "/library/best-ear-cleaner-for-golden-retrievers", label: "Best ear cleaner for Golden Retrievers" },
       ],
     },
   ],

@@ -65,6 +65,7 @@ export const aloneTime: LibraryArticle = {
         },
         { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
         { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
+        { href: "/library/best-puzzle-toys-for-golden-retrievers", label: "Best puzzle toys for Golden Retrievers" },
       ],
     },
     {

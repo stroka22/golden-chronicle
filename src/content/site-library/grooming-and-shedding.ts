@@ -42,6 +42,7 @@ export const groomingAndShedding: LibraryArticle = {
       links: [
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/shedding-season", label: "Shedding season and blowing coat" },
+        { href: "/library/golden-retriever-hair-on-clothes", label: "How to get Golden Retriever hair out of clothes" },
         { href: "/library/do-goldens-shed", label: "Do Golden Retrievers shed?" },
         { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
@@ -54,6 +55,7 @@ export const groomingAndShedding: LibraryArticle = {
       ],
       links: [
         { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
+        { href: "/library/best-shampoo-for-golden-retrievers", label: "Best shampoo for Golden Retrievers" },
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
       ],
     },

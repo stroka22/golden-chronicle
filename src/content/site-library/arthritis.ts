@@ -57,6 +57,7 @@ export const arthritis: LibraryArticle = {
       links: [
         { href: "/library/obesity", label: "Obesity as a disease" },
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
+        { href: "/library/golden-retriever-slipping-on-floors", label: "Golden Retriever slipping on hardwood floors" },
       ],
     },
     {

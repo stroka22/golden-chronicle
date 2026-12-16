@@ -30,6 +30,7 @@ export const heatSafetyInFlorida: LibraryArticle = {
       links: [
         { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
         { href: "/library/hot-pavement", label: "Hot pavement" },
+        { href: "/library/best-cooling-mats-for-golden-retrievers", label: "Best cooling mats for Golden Retrievers" },
       ],
     },
     {

@@ -56,6 +56,7 @@ export const howOftenToBathe: LibraryArticle = {
       links: [
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/hot-spots", label: "Hot spots" },
+        { href: "/library/best-shampoo-for-golden-retrievers", label: "Best shampoo for Golden Retrievers" },
         { href: "/gear/best-high-velocity-dog-dryers", label: "Owner Consensus: high-velocity dog dryers for Golden Retrievers" },
         { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
       ],
