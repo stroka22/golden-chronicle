@@ -13,7 +13,6 @@ type Option = {
   name: string;
   price: string;
   cta: string;
-  featured?: boolean;
 };
 
 const rows: { label: string; free: string; digital: string; hardcover: string }[] = [
@@ -78,7 +77,7 @@ export function KeepsakeCompare({
 }) {
   const options: Option[] = [
     { key: "free", kicker: "Free", name: "Free PDF memory book", price: "Free", cta: "Make the free PDF" },
-    { key: "digital", kicker: "Digital Edition", name: "Digital Edition", price: digitalPrice, cta: "See the Digital Edition · " + digitalPrice, featured: true },
+    { key: "digital", kicker: "Digital Edition", name: "Digital Edition", price: digitalPrice, cta: "See the Digital Edition · " + digitalPrice },
     {
       key: "hardcover",
       kicker: hardcoverOpen ? "Hardbound" : "Hardbound · not open yet",
@@ -88,9 +87,22 @@ export function KeepsakeCompare({
     },
   ];
   const href = (key: Option["key"]) => links[key];
-  const ctaClass = (featured?: boolean) =>
+  const ctaClass = (key: Option["key"]) =>
     "inline-flex min-h-11 items-center justify-center rounded-full px-4 text-center text-sm font-semibold no-underline " +
-    (featured ? "bg-[#8c1c3a] text-[#fcf7ee] hover:bg-[#721530]" : "border border-[#1F3D2E] text-[#1F3D2E] hover:bg-[#1F3D2E] hover:text-[#fcf7ee]");
+    (key === "digital"
+      ? "bg-[#8c1c3a] text-[#fcf7ee] hover:bg-[#721530]"
+      : key === "hardcover"
+        ? "border-2 border-[#B8862B] bg-[#FBF3E3] text-[#1F3D2E] hover:bg-[#d9a441]"
+        : "border border-[#1F3D2E] text-[#1F3D2E] hover:bg-[#1F3D2E] hover:text-[#fcf7ee]");
+
+  // Column colours: the Digital Edition is pine green, the hardbound book warm gold, the free PDF plain cream.
+  const headBg = (key: Option["key"]) => (key === "digital" ? "bg-[#1F3D2E]" : key === "hardcover" ? "bg-[#d9a441]" : "bg-[#fcf7ee]");
+  const kickerColor = (key: Option["key"]) =>
+    key === "digital" ? "text-[#E3BD6B]" : key === "hardcover" ? "text-[#1F3D2E]" : "text-[var(--gc-accent)]";
+  const nameColor = (key: Option["key"]) => (key === "digital" ? "text-[#F8F2E7]" : "text-[var(--gc-brown-deep)]");
+  const priceColor = (key: Option["key"]) =>
+    key === "digital" ? "text-[#E3BD6B]" : key === "hardcover" ? "text-[#1F3D2E]" : "text-[var(--gc-brown-deep)]";
+  const bodyBg = (key: Option["key"]) => (key === "digital" ? "bg-[#E9ECEA]" : key === "hardcover" ? "bg-[#F8EFDD]" : "");
 
   return (
     <section aria-labelledby={id + "-heading"} className="mt-10 scroll-mt-32">
@@ -114,13 +126,13 @@ export function KeepsakeCompare({
                 <th
                   key={option.key}
                   scope="col"
-                  className={"w-[28%] border-b border-l border-[var(--gc-line)] p-4 align-bottom " + (option.featured ? "bg-[#1F3D2E] text-[#F8F2E7]" : "bg-[#fcf7ee]")}
+                  className={"w-[28%] border-b border-l border-[var(--gc-line)] p-4 align-bottom " + headBg(option.key)}
                 >
-                  <span className={"block text-xs font-semibold tracking-[0.2em] uppercase " + (option.featured ? "text-[#E3BD6B]" : "text-[var(--gc-accent)]")}>
+                  <span className={"block text-xs font-semibold tracking-[0.2em] uppercase " + kickerColor(option.key)}>
                     {option.kicker}
                   </span>
-                  <span className={"mt-1 block font-serif text-2xl " + (option.featured ? "text-[#F8F2E7]" : "text-[var(--gc-brown-deep)]")}>{option.name}</span>
-                  <span className={"mt-1 block font-serif text-xl " + (option.featured ? "text-[#E3BD6B]" : "text-[var(--gc-brown-deep)]")}>{option.price}</span>
+                  <span className={"mt-1 block font-serif text-2xl " + nameColor(option.key)}>{option.name}</span>
+                  <span className={"mt-1 block font-serif text-xl " + priceColor(option.key)}>{option.price}</span>
                 </th>
               ))}
             </tr>
@@ -134,7 +146,7 @@ export function KeepsakeCompare({
                 {options.map((option) => (
                   <td
                     key={option.key}
-                    className={"border-b border-l border-[var(--gc-line)] p-4 text-[var(--gc-brown-deep)] " + (option.featured ? "bg-[#1F3D2E]/[0.04]" : "")}
+                    className={"border-b border-l border-[var(--gc-line)] p-4 text-[var(--gc-brown-deep)] " + bodyBg(option.key)}
                   >
                     {row[option.key]}
                   </td>
@@ -144,8 +156,8 @@ export function KeepsakeCompare({
             <tr>
               <td className="p-4" />
               {options.map((option) => (
-                <td key={option.key} className={"border-l border-[var(--gc-line)] p-4 " + (option.featured ? "bg-[#1F3D2E]/[0.04]" : "")}>
-                  <Link href={href(option.key)} className={ctaClass(option.featured) + " w-full"}>
+                <td key={option.key} className={"border-l border-[var(--gc-line)] p-4 " + bodyBg(option.key)}>
+                  <Link href={href(option.key)} className={ctaClass(option.key) + " w-full"}>
                     {option.cta}
                   </Link>
                 </td>
@@ -160,14 +172,14 @@ export function KeepsakeCompare({
         {options.map((option) => (
           <article
             key={option.key}
-            className={"overflow-hidden rounded-3xl border " + (option.featured ? "border-[#1F3D2E]" : "border-[var(--gc-line)] bg-white/80")}
+            className={"overflow-hidden rounded-3xl border " + (option.key === "digital" ? "border-[#1F3D2E]" : option.key === "hardcover" ? "border-[#d9a441]" : "border-[var(--gc-line)]")}
           >
-            <header className={"p-4 " + (option.featured ? "bg-[#1F3D2E] text-[#F8F2E7]" : "bg-[#fcf7ee]")}>
-              <p className={"text-xs font-semibold tracking-[0.2em] uppercase " + (option.featured ? "text-[#E3BD6B]" : "text-[var(--gc-accent)]")}>{option.kicker}</p>
-              <h3 className={"mt-1 font-serif text-2xl " + (option.featured ? "text-[#F8F2E7]" : "text-[var(--gc-brown-deep)]")}>{option.name}</h3>
-              <p className={"font-serif text-xl " + (option.featured ? "text-[#E3BD6B]" : "text-[var(--gc-brown-deep)]")}>{option.price}</p>
+            <header className={"p-4 " + headBg(option.key)}>
+              <p className={"text-xs font-semibold tracking-[0.2em] uppercase " + kickerColor(option.key)}>{option.kicker}</p>
+              <h3 className={"mt-1 font-serif text-2xl " + nameColor(option.key)}>{option.name}</h3>
+              <p className={"font-serif text-xl " + priceColor(option.key)}>{option.price}</p>
             </header>
-            <dl className={"m-0 grid gap-0 " + (option.featured ? "bg-white" : "")}>
+            <dl className={"m-0 grid gap-0 " + (bodyBg(option.key) || "bg-white/80")}>
               {rows.map((row) => (
                 <div key={row.label} className="grid grid-cols-[6.5rem_1fr] gap-3 border-t border-[var(--gc-line)] px-4 py-2.5 text-[15px] leading-6">
                   <dt className="font-semibold text-[var(--gc-brown-deep)]">{row.label}</dt>
@@ -175,8 +187,8 @@ export function KeepsakeCompare({
                 </div>
               ))}
             </dl>
-            <div className="border-t border-[var(--gc-line)] p-4">
-              <Link href={href(option.key)} className={ctaClass(option.featured) + " w-full"}>
+            <div className={"border-t border-[var(--gc-line)] p-4 " + (bodyBg(option.key) || "bg-white/80")}>
+              <Link href={href(option.key)} className={ctaClass(option.key) + " w-full"}>
                 {option.cta}
               </Link>
             </div>
