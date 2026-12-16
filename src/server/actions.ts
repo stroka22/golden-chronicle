@@ -568,7 +568,7 @@ export async function sendMagicLink(formData: FormData) {
     console.error(error.message);
     redirect(noticePath(back, "The sign-in link could not be sent. Wait a moment and try again."));
   }
-  redirect(noticePath("/login", "Check your email for a sign-in link. It opens your desk and, if you are new, begins your place in the registry. If you don't see our email, check your spam folder."));
+  redirect(noticePath("/login", "Check your email for a sign-in link. It opens your Chronicles and, if you are new, begins your place in the registry. If you don't see our email, check your spam folder."));
 }
 
 
