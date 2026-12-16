@@ -69,6 +69,10 @@ export const matsAndFeathering: LibraryArticle = {
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
         { href: "/library/microchips", label: "Microchips" },
         { href: "/gear/best-high-velocity-dog-dryers", label: "Owner Consensus: high-velocity dog dryers for Golden Retrievers" },
+        {
+          href: "/library/best-dematting-tool-for-golden-retrievers",
+          label: "Best dematting tool for Golden Retrievers",
+        },
       ],
     },
   ],

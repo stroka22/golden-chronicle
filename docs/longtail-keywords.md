@@ -4,7 +4,7 @@ Research date: December 16, 2026. Free sources only: Google Search Console for h
 
 No search-volume numbers are available from these sources. None are estimated here. "Autocomplete" means Google suggested the phrase, which shows people type it. Search Console impressions are small because the site is young (about 1,950 impressions across all queries in the period).
 
-## Batch 1 (published in this change)
+## Batch 1 (published)
 
 | Keyword | Page | Evidence |
 | --- | --- | --- |
@@ -17,19 +17,26 @@ No search-volume numbers are available from these sources. None are estimated he
 | golden retriever slipping on hardwood floors | /library/golden-retriever-slipping-on-floors | Autocomplete: "golden retriever slipping on floor". Results include a forum Q&A and small blogs. |
 | best cooling mat for golden retriever | /library/best-cooling-mats-for-golden-retrievers | Autocomplete: "best cooling mat for golden retriever", "best cooling bed for golden retriever". Results are generic dog cooling-mat roundups, not Golden-specific pages. |
 
+## Batch 2 (published)
+
+| Keyword | Page | Evidence |
+| --- | --- | --- |
+| best boots for golden retrievers / best snow boots / do golden retrievers need snow boots | /library/best-boots-for-golden-retrievers | Autocomplete present. Results are small affiliate sites. Placed under Health & Care, grooming, because seasonal already has 12 guides and a 13th would change the menu. |
+| best travel crate for golden retriever / best car crate | /library/best-travel-crate-for-golden-retriever | Autocomplete present. Small blogs in results. Placed under Training, basics, because travel already has 12 guides. |
+| best water fountain for golden retriever | /library/best-water-fountain-for-golden-retriever | Autocomplete present. Small blogs in results. |
+| best paw balm for golden retrievers | /library/best-paw-balm-for-golden-retrievers | Autocomplete present. |
+| best dematting tool for golden retrievers / how to get mats out of golden retriever hair | /library/best-dematting-tool-for-golden-retrievers | Autocomplete present. |
+| golden retriever eating grass / eating grass and vomiting | /library/golden-retriever-eating-grass | Autocomplete present. Results are small breeder and blog pages. |
+| golden retriever chewing everything / golden retriever destructive chewing | /library/golden-retriever-destructive-chewing | Autocomplete present. |
+
 ## Later batches: new page ideas
 
 Buyer intent:
 
-- best boots for golden retrievers / best dog shoes for golden retriever. Autocomplete present ("best boots for golden retrievers", "best snow boots", "do golden retrievers need snow boots"). Results are small affiliate sites. Needs verified boot ASINs. Related: /library/winter-paws.
-- best travel crate for golden retriever. Autocomplete present ("best travel crate for golden retriever", "best car crate"). Small blogs in results. Related: /library/traveling, /library/flying.
-- best water fountain for golden retriever. Autocomplete present. Small blogs in results. Needs verified fountain ASINs.
 - best dog stairs for golden retriever. Autocomplete: "best dog stairs for golden retriever", "golden retriever stairs for bed". Results include large review sites (Good Housekeeping, Spruce Pets), so harder.
 - best nail grinder for golden retrievers. Autocomplete present. Results are large review sites, so harder. Could instead be a section on /library/nail-trims.
 - best treats for golden retrievers / best training treats for golden retriever puppies. Autocomplete present. Mixed results, including Business Insider. Related: /library/treats-and-table-scraps.
 - best recovery suit for golden retriever / best cone for golden retriever. Autocomplete present. Related: /library/cruciate-ligament, feeding-after-surgery.
-- best paw balm for golden retrievers. Autocomplete present. Related: /library/paw-care.
-- best dematting tool for golden retrievers / how to get mats out of golden retriever hair. Autocomplete present. Related: /library/mats-and-feathering.
 - best collar for golden retriever puppy / best collar for golden retriever that pulls. Autocomplete present.
 - best raincoat for golden retriever. Autocomplete present.
 - best dog pool for golden retrievers. Autocomplete present. Results are large review sites. Could be a section on swimming pages.
@@ -37,9 +44,7 @@ Buyer intent:
 
 Problem and question intent:
 
-- golden retriever eating grass. Autocomplete: "golden retriever eating grass", "keeps eating grass", "eating grass and vomiting". Results are small breeder and blog pages.
 - how to keep golden retriever entertained / golden retriever bored. Autocomplete present. Related: /library/mental-exercise.
-- golden retriever chewing everything / golden retriever destructive chewing. Autocomplete present.
 - golden retriever won't eat dry food. Autocomplete present.
 - golden retriever refuses to get in car. Autocomplete present. Related: /library/motion-sickness.
 - golden retriever afraid of stairs. Autocomplete present.

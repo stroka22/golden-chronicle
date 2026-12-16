@@ -68,6 +68,10 @@ export const crateSize: LibraryArticle = {
         { href: "/library/alone-time", label: "Teaching a Golden puppy to be alone" },
         { href: "/library/night-waking", label: "Night waking in puppies" },
         { href: "/library/separation-anxiety", label: "Separation anxiety" },
+        {
+          href: "/library/best-travel-crate-for-golden-retriever",
+          label: "Best travel crate for a Golden Retriever",
+        },
       ],
     },
   ],

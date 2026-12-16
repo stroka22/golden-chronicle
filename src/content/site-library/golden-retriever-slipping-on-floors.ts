@@ -97,6 +97,10 @@ export const goldenRetrieverSlippingOnFloors: LibraryArticle = {
       links: [
         { href: "/library/nail-trims", label: "Nail trims" },
         { href: "/library/paw-care", label: "Paw care and pad cracks" },
+        {
+          href: "/library/best-boots-for-golden-retrievers",
+          label: "Best boots for Golden Retrievers",
+        },
       ],
     },
     {

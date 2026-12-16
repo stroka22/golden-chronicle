@@ -1044,6 +1044,96 @@ export const amazonPages: readonly AmazonPageLinks[] = [
       ),
     ],
   },
+  {
+    path: libraryPath("best-boots-for-golden-retrievers"),
+    sections: [
+      block(
+        "Boots we checked on Amazon",
+        [
+          checked("boots-ruffwear", "B0H135WS17", "Ruffwear Polar Trex winter boots (pair, 2 boots)", "Checked product, a cold-weather boot. It is sold as a pair, so buy two pairs for four feet, and check the size options."),
+          checked("boots-dcoagt", "B0B82JN4YZ", "DcOaGt dog shoes for large dogs (set of 4)", "Checked product, a set of four anti-slip boots. Measure paw width and use the listing's size chart."),
+          checked("boots-4pc", "B0C9Y2TH9Y", "Dog boots for large dogs (4 pieces)", "Checked product, a set of four. The size shown on the listing was for small dogs, so choose a larger size from the chart for an adult Golden."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-travel-crate-for-golden-retriever"),
+    sections: [
+      block(
+        "Travel crates we checked on Amazon",
+        [
+          checked("travel-midwest-suv", "B000ZM1ENU", "MidWest Solutions Series SUV crate (Large, up to 90 lb)", "Checked product, a folding metal crate for SUVs and vans. It is narrow, so check your Golden can turn around. Secure it in the vehicle."),
+          checked("travel-sky-kennel", "B003E6YYYK", "Petmate Sky Kennel (40 in, 70-90 lb)", "Checked product, a rigid plastic kennel. Check airline rules separately before flying."),
+          checked("travel-basecamp", "B0HLMYT1KK", "Petmate Basecamp kennel (40 in, 70-90 lb)", "Checked product, a hard kennel with tie-down cleats. Measure your dog against it."),
+          checked("travel-soft-xl", "B0722L46DF", "Amazon Basics folding soft crate (XL 42 in)", "Checked product, a light soft-sided crate for trips and hotels. It is less rigid than a hard kennel."),
+        ],
+        ["travel"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-water-fountain-for-golden-retriever"),
+    sections: [
+      block(
+        "Fountains we checked on Amazon",
+        [
+          checked("fountain-18l", "B0GLXY63V6", "Extra large dog water fountain (4.76 gal)", "Checked product, a large-capacity fountain. Clean it daily."),
+          checked("fountain-42gal", "B0H2VFVR9C", "Extra large stainless steel fountain (4.2 gal)", "Checked product, stainless steel. Clean it daily."),
+          checked("fountain-34gal", "B0DHXFJLLK", "Stainless steel dog fountain for large dogs (3.4 gal)", "Checked product, stainless steel with a water level window. Clean it daily."),
+          checked("fountain-petnf", "B0GQGDHNWG", "PETNF stainless steel fountain (2.6 gal)", "Checked product, stainless steel with a wide drinking area. Clean it daily."),
+        ],
+        ["travel"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-paw-balm-for-golden-retrievers"),
+    sections: [
+      block(
+        "Paw balms we checked on Amazon",
+        [
+          checked("balm-ndc", "B07C7Y6CF7", "Natural Dog Company Paw Soother (1 oz)", "Checked product, a paw balm for dry, cracked pads. Not for cuts or infections."),
+          checked("balm-bodhi", "B071GZBRFX", "Bodhi Dog paw balm (2 oz)", "Checked product, described as lick safe. Not for cuts or infections."),
+          checked("balm-stick", "B0BCC95CKK", "Dog paw balm stick (2 oz)", "Checked product, a stick format described as lick safe. Not for cuts or infections."),
+          checked("balm-petpost", "B07FJ77C12", "Petpost paw balm (0.64 oz)", "Checked product, a small paw balm. Not for cuts or infections."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-dematting-tool-for-golden-retrievers"),
+    sections: [
+      block(
+        "Dematting tools we checked on Amazon",
+        [
+          checked("demat-coastal", "B0002ARR2W", "Coastal Pet Safari de-matting comb", "Checked product, a serrated comb for medium to long coats. Use gently, away from the skin."),
+          checked("demat-gopets", "B00OIOB90E", "GoPets dematting comb with 2 sided rake", "Checked product, a two-sided dematting comb. Use gently, away from the skin."),
+          checked("demat-spray", "B079C4719B", "Chris Christensen Ice on Ice dematting spray", "Checked product, a conditioning spray used alongside a comb."),
+          checked("demat-rake", "B07P2N8HQH", "Maxpower Planet undercoat rake (Large)", "Checked product, for loose undercoat on the body. Use it gently, not to tear through tight mats."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("golden-retriever-destructive-chewing"),
+    sections: [
+      block(
+        "Chews and toys we checked on Amazon",
+        [
+          checked("chew-kong", "B0002DHNZA", "KONG Extreme (X-Large)", "Checked product, a durable rubber chew that can be stuffed. Supervise."),
+          checked("chew-toppl", "B00N54E9MI", "West Paw Toppl (Large)", "Checked product, a stuffable rubber toy. Freezing the filling makes it last longer."),
+          checked("chew-goughnuts", "B0996YDBXX", "Goughnuts chew toy (Large)", "Checked product, a tough rubber chew for strong chewers. Supervise."),
+          checked("chew-bully", "B07NLD18RW", "Natural Farm bully sticks (6 in)", "Checked product, an edible chew. Supervise, and take it away when it gets small enough to swallow."),
+          checked("chew-lickmat", "B09FPTDBRZ", "LUKITO lick mat (Large)", "Checked product, a lick mat. Supervise so it is not chewed apart."),
+        ],
+        ["chews", "food-puzzles"],
+      ),
+    ],
+  },
 ];
 
 export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {

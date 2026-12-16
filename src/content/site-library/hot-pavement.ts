@@ -51,6 +51,10 @@ export const hotPavement: LibraryArticle = {
       links: [
         { href: "/library/heat-safety-in-florida", label: "Heat safety for Goldens in Florida" },
         { href: "/library/running", label: "Running with a Golden Retriever" },
+        {
+          href: "/library/best-boots-for-golden-retrievers",
+          label: "Best boots for Golden Retrievers",
+        },
       ],
     },
     {

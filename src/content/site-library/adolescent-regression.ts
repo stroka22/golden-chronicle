@@ -68,6 +68,10 @@ export const adolescentRegression: LibraryArticle = {
       links: [
         { href: "/library/exercise-by-age", label: "Daily exercise by age" },
         { href: "/library/settle-and-place", label: "Place, settle, and an off switch" },
+        {
+          href: "/library/golden-retriever-destructive-chewing",
+          label: "Golden Retriever chewing everything",
+        },
       ],
     },
   ],

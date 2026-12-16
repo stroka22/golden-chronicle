@@ -66,6 +66,10 @@ export const mealSizeAndBowls: LibraryArticle = {
       links: [
         { href: "/library/large-breed-puppy-food", label: "Large-breed puppy food" },
         { href: "/library/collapse-emergencies", label: "Bloat, heatstroke, and collapse" },
+        {
+          href: "/library/best-water-fountain-for-golden-retriever",
+          label: "Best water fountain for a Golden Retriever",
+        },
       ],
     },
   ],

@@ -67,6 +67,10 @@ export const flying: LibraryArticle = {
       links: [
         { href: "/library/motion-sickness", label: "Motion sickness" },
         { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
+        {
+          href: "/library/best-travel-crate-for-golden-retriever",
+          label: "Best travel crate for a Golden Retriever",
+        },
       ],
     },
   ],

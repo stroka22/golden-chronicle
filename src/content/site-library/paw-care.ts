@@ -44,6 +44,14 @@ export const pawCare: LibraryArticle = {
       links: [
         { href: "/library/nail-trims", label: "Nail trims" },
         { href: "/library/winter-paws", label: "Winter paws" },
+        {
+          href: "/library/best-paw-balm-for-golden-retrievers",
+          label: "Best paw balm for Golden Retrievers",
+        },
+        {
+          href: "/library/best-boots-for-golden-retrievers",
+          label: "Best boots for Golden Retrievers",
+        },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
       ],
     },

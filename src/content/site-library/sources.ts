@@ -1034,4 +1034,44 @@ export const librarySources = {
     publisher: akc,
     url: "https://www.akc.org/expert-advice/health/cooling-mats-for-dogs/",
   },
+  akcDogBoots: {
+    title: "Best Dog Boots for Any Weather",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/lifestyle/dog-boots/",
+  },
+  akcPawBalm: {
+    title: "How to Make Your Own Dog Paw Balm",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/lifestyle/how-to-make-your-own-paw-balm-for-winter/",
+  },
+  akcWaterFountain: {
+    title: "Could Your Dog Benefit From Using a Pet Water Fountain?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/lifestyle/dog-water-fountain/",
+  },
+  avmaSafeTransport: {
+    title: "Safe Non-Commercial Transport of Pets in Motor Vehicles",
+    publisher: avma,
+    url: "https://www.avma.org/resources-tools/avma-policies/safe-transport-pets-motor-vehicles",
+  },
+  petmdGrass: {
+    title: "Why Do Dogs Eat Grass?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-do-dogs-eat-grass",
+  },
+  akcChewing: {
+    title: "Why Does My Dog Chew My Furniture and Baseboards?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/why-does-my-dog-chew-my-furniture-and-baseboards/",
+  },
+  aspcaChewing: {
+    title: "Destructive Chewing",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/destructive-chewing",
+  },
+  vcaChewing: {
+    title: "Dogs and Destructive Chewing",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/dogs-and-destructive-chewing",
+  },
 } as const satisfies Record<string, Source>;

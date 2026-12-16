@@ -77,6 +77,10 @@ export const puppyProofing: LibraryArticle = {
         { href: "/library/puppy-months-3-to-4", label: "A Golden puppy at 3 to 4 months" },
         { href: "/library/puppy-diarrhea", label: "Puppy diarrhea in the first week" },
         { href: "/library/resource-guarding", label: "Resource guarding in Golden Retrievers" },
+        {
+          href: "/library/golden-retriever-destructive-chewing",
+          label: "Golden Retriever chewing everything",
+        },
       ],
     },
   ],

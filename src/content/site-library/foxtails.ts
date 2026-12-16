@@ -63,6 +63,10 @@ export const foxtails: LibraryArticle = {
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
+        {
+          href: "/library/golden-retriever-eating-grass",
+          label: "Golden Retriever eating grass",
+        },
       ],
     },
   ],

@@ -67,6 +67,10 @@ export const carHarnesses: LibraryArticle = {
       links: [
         { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
         { href: "/library/heat-safety-in-florida", label: "Heat safety for Goldens in Florida" },
+        {
+          href: "/library/best-travel-crate-for-golden-retriever",
+          label: "Best travel crate for a Golden Retriever",
+        },
       ],
     },
   ],
