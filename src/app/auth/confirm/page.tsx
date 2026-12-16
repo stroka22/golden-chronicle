@@ -64,7 +64,7 @@ export default async function ConfirmSignInPage({
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Golden Chronicle</p>
       <h1 className="mt-4 text-4xl">Finish signing in</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
-        Tap the button to open your desk.
+        Tap the button to open your Chronicles.
       </p>
       <form action={finishSignIn} className="mt-8">
         <input type="hidden" name="next" value={next} />
@@ -77,7 +77,7 @@ export default async function ConfirmSignInPage({
           <input type="hidden" name="code" value={code} />
         )}
         <button type="submit" className={buttonClass}>
-          Continue to my desk
+          Continue to my Chronicles
         </button>
       </form>
     </article>
