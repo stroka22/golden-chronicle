@@ -22,7 +22,7 @@ import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
 import { storagePath } from "@/lib/media-path";
 import { isValidSlug, randomSlugSuffix, slugify } from "@/lib/slug";
 import { getVerifiedUser } from "@/lib/data";
-import { groomingFormHasDetails, parseCarePlanForm, parseGroomingForm, parseProfileForm, parseVetVisitForm, parseWeightForm } from "@/lib/chronicle-extras";
+import { parseCarePlanForm, parseProfileForm, parseGroomingVisitForm, parseVetVisitForm, parseWeightForm } from "@/lib/chronicle-extras";
 import type { ChroniclePrivacy } from "@/lib/config";
 
 function noticePath(path: string, message: string) {
@@ -39,6 +39,7 @@ function friendlyMessage(error: { code?: string; message?: string } | null, fall
   if (message.includes("event cap")) return "This Chronicle already holds 300 milestones.";
   if (message.includes("health cap")) return "This health history already holds 300 records.";
   if (message.includes("vet visit cap")) return "This vet schedule already holds 500 visits.";
+  if (message.includes("grooming visit cap")) return "This grooming log already holds 500 visits.";
   if (message.includes("weight log cap")) return "This weight log already holds 1,000 entries.";
   if (error?.code === "23505" && message.includes("chronicle_weights_date_key")) return "There is already a weight for that date. Remove it first to replace it.";
   if (error?.code === "23505" || message.includes("chronicles_slug")) {
@@ -772,36 +773,6 @@ export async function saveProfile(formData: FormData) {
   redirect(noticePath(back, "Personality saved. It shows on the Chronicle page for anyone who can open it."));
 }
 
-export async function saveGrooming(formData: FormData) {
-  const id = String(formData.get("chronicle_id") ?? "");
-  const back = "/dashboard/chronicles/" + id + "#grooming";
-  // The groomer and location inputs are only rendered once their columns exist.
-  const withDetails = groomingFormHasDetails(formData);
-  const parsed = parseGroomingForm(formData, withDetails);
-  if (!parsed.ok) redirect(noticePath(back, parsed.message));
-  const context = await editorContext(id);
-  if (!context.ok) redirect(noticePath("/dashboard", context.message));
-  const supabase = context.supabase;
-  // Update the existing profile row so the other personality fields are never touched; insert if there is none yet.
-  const { data: updated, error: updateError } = await supabase
-    .from("chronicle_profiles")
-    .update(parsed.value)
-    .eq("chronicle_id", id)
-    .select("chronicle_id");
-  let error = updateError;
-  if (!error && (updated ?? []).length === 0) {
-    const inserted = await supabase.from("chronicle_profiles").insert({ chronicle_id: id, ...parsed.value });
-    error = inserted.error;
-    if (error?.code === "23505") {
-      // Another save created the row a moment ago.
-      error = (await supabase.from("chronicle_profiles").update(parsed.value).eq("chronicle_id", id)).error;
-    }
-  }
-  if (error) redirect(noticePath(back, friendlyMessage(error, "Grooming could not be saved.")));
-  revalidatePath("/registry/" + context.chronicle.slug);
-  redirect(noticePath(back, "Grooming saved. It shows on the Chronicle page for anyone who can open it."));
-}
-
 export async function saveCarePlan(formData: FormData) {
   const id = String(formData.get("chronicle_id") ?? "");
   const back = "/dashboard/chronicles/" + id + "#care-plan";
@@ -837,6 +808,46 @@ export async function deleteVetVisit(formData: FormData) {
   const { error } = await context.supabase.from("vet_visits").delete().eq("id", visitId).eq("chronicle_id", id);
   if (error) redirect(noticePath(back, "The vet visit could not be removed."));
   redirect(noticePath(back, "Vet visit removed."));
+}
+
+export async function addGroomingVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#grooming";
+  const parsed = parseGroomingVisitForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("grooming_visits").insert({ chronicle_id: id, ...parsed.value });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The grooming visit could not be added.")));
+  redirect(noticePath(back, "Grooming visit saved. It is visible only to you."));
+}
+
+export async function updateGroomingVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const visitId = String(formData.get("visit_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#grooming";
+  const parsed = parseGroomingVisitForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase
+    .from("grooming_visits")
+    .update(parsed.value)
+    .eq("id", visitId)
+    .eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The grooming visit could not be saved.")));
+  redirect(noticePath(back, "Grooming visit updated. It is visible only to you."));
+}
+
+export async function deleteGroomingVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const visitId = String(formData.get("visit_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#grooming";
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("grooming_visits").delete().eq("id", visitId).eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, "The grooming visit could not be removed."));
+  redirect(noticePath(back, "Grooming visit removed."));
 }
 
 export async function addWeight(formData: FormData) {

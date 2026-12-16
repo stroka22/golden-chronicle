@@ -4,11 +4,11 @@ import { chunk, thumbnailPath } from "@/lib/keepsake/thumbnail";
 import { isKeepsakeLayout, isTrimSize, type ChroniclePhoto, type KeepsakePageDraft, type TrimSize } from "@/lib/keepsake/types";
 import {
   emptyCarePlan,
-  groomingColumns,
   isShareToken,
   profileFields,
   profileFromRow,
   type CarePlan,
+  type GroomingVisit,
   type ChronicleProfile,
   type VetVisit,
   type WeightEntry,
@@ -633,34 +633,13 @@ export { signPaths, sortEvents, sortMedia, sortSections };
 
 const profileColumns = profileFields.map((spec) => spec.column).join(", ");
 
-
-/**
- * Profile columns, with the grooming details when the migration has added them. If PostgREST
- * reports grooming_groomer or grooming_location missing (migration not applied yet), the plain
- * columns are used, so the personality keeps loading and grooming shows its notes only.
- */
-async function selectProfileRow(supabase: SupabaseServer, chronicleId: string) {
-  const full = await supabase
-    .from("chronicle_profiles")
-    .select(profileColumns + ", " + groomingColumns.groomer + ", " + groomingColumns.location)
-    .eq("chronicle_id", chronicleId)
-    .maybeSingle();
-  if (!full.error || !missingGroomingColumns(full.error)) return { ...full, groomingDetails: !full.error };
-  const plain = await supabase
+/** The personality profile, readable by the owner and, for public Chronicles, by anyone (RLS). */
+export async function loadChronicleProfile(supabase: SupabaseServer, chronicleId: string): Promise<ChronicleProfile | null> {
+  const { data, error } = await supabase
     .from("chronicle_profiles")
     .select(profileColumns)
     .eq("chronicle_id", chronicleId)
     .maybeSingle();
-  return { ...plain, groomingDetails: false };
-}
-
-function missingGroomingColumns(error: { code?: string; message?: string }) {
-  const message = error.message ?? "";
-  return (error.code === "42703" || error.code === "PGRST204" || missingSchema(error)) && /grooming_(groomer|location)/.test(message);
-}
-
-export async function loadChronicleProfile(supabase: SupabaseServer, chronicleId: string): Promise<ChronicleProfile | null> {
-  const { data, error } = await selectProfileRow(supabase, chronicleId);
   if (error) {
     if (!missingSchema(error)) console.error(error.message);
     return null;
@@ -681,12 +660,16 @@ export async function loadSharedProfile(supabase: SupabaseServer, slug: string, 
 
 /** Owner-only profile row for the editor (all fields, even when empty). */
 export async function loadProfileForEditor(supabase: SupabaseServer, chronicleId: string) {
-  const { data, error, groomingDetails } = await selectProfileRow(supabase, chronicleId);
+  const { data, error } = await supabase
+    .from("chronicle_profiles")
+    .select(profileColumns)
+    .eq("chronicle_id", chronicleId)
+    .maybeSingle();
   if (error) {
     if (!missingSchema(error)) console.error(error.message);
-    return { profile: null, problem: missingSchema(error) ? ("missing" as const) : ("error" as const), groomingDetails: false };
+    return { profile: null, problem: missingSchema(error) ? ("missing" as const) : ("error" as const) };
   }
-  return { profile: profileFromRow(data as Record<string, unknown> | null), problem: null, groomingDetails };
+  return { profile: profileFromRow(data as Record<string, unknown> | null), problem: null };
 }
 
 type CareLoad<T> = { value: T; problem: "missing" | "error" | null };
@@ -702,8 +685,9 @@ export async function loadOwnerCare(supabase: SupabaseServer, chronicleId: strin
   carePlan: CareLoad<CarePlan>;
   visits: CareLoad<VetVisit[]>;
   weights: CareLoad<WeightEntry[]>;
+  grooming: CareLoad<GroomingVisit[]>;
 }> {
-  const [plan, visits, weights] = await Promise.all([
+  const [plan, visits, weights, grooming] = await Promise.all([
     supabase
       .from("chronicle_care_plans")
       .select("food, amount, meals_per_day, treats, avoid, notes")
@@ -719,6 +703,11 @@ export async function loadOwnerCare(supabase: SupabaseServer, chronicleId: strin
       .select("id, weigh_date, weight_kg, note")
       .eq("chronicle_id", chronicleId)
       .order("weigh_date", { ascending: false }),
+    supabase
+      .from("grooming_visits")
+      .select("id, visit_date, groomer, location, services, notes")
+      .eq("chronicle_id", chronicleId)
+      .order("visit_date", { ascending: false }),
   ]);
   const planRow = plan.data as Record<string, unknown> | null;
   const text = (value: unknown) => (typeof value === "string" && value ? value : null);
@@ -754,6 +743,26 @@ export async function loadOwnerCare(supabase: SupabaseServer, chronicleId: strin
         note: row.note,
       })),
       problem: careProblem(weights.error),
+    },
+    grooming: {
+      value: (
+        (grooming.data ?? []) as {
+          id: string;
+          visit_date: string;
+          groomer: string | null;
+          location: string | null;
+          services: string;
+          notes: string | null;
+        }[]
+      ).map((row) => ({
+        id: row.id,
+        visitDate: row.visit_date,
+        groomer: row.groomer,
+        location: row.location,
+        services: row.services,
+        notes: row.notes,
+      })),
+      problem: careProblem(grooming.error),
     },
   };
 }

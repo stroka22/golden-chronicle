@@ -12,10 +12,6 @@ export type ChronicleProfile = {
   trainingWins: string | null;
   groomingNotes: string | null;
   peopleAndDogs: string | null;
-  /** Groomer name or business. Undefined until the grooming details migration is applied. */
-  groomingGroomer?: string | null;
-  /** Where the grooming happens. Undefined until the grooming details migration is applied. */
-  groomingLocation?: string | null;
 };
 
 /** Private health and eating plan. Owner dashboard only. */
@@ -30,6 +26,15 @@ export type CarePlan = {
 
 export type VetVisit = { id: string; visitDate: string; reason: string; clinic: string | null; notes: string | null };
 export type WeightEntry = { id: string; weighDate: string; weightKg: number; note: string | null };
+/** Private grooming visit. Owner dashboard only, like a vet visit. */
+export type GroomingVisit = {
+  id: string;
+  visitDate: string;
+  groomer: string | null;
+  location: string | null;
+  services: string;
+  notes: string | null;
+};
 
 export const extrasLimits = {
   shortText: 160,
@@ -40,6 +45,8 @@ export const extrasLimits = {
   vetNotes: 2000,
   weightNote: 280,
   vetVisitsPerChronicle: 500,
+  groomingServices: 2000,
+  groomingVisitsPerChronicle: 500,
   weightsPerChronicle: 1000,
 } as const;
 
@@ -58,16 +65,6 @@ export const profileFields = [
 ] as const satisfies readonly { key: keyof ChronicleProfile; column: string; label: string; long: boolean; placeholder: string }[];
 
 export type ProfileColumn = (typeof profileFields)[number]["column"];
-
-/**
- * Grooming details, set up like a vet visit's clinic: who groomed, where, and what was done
- * (the existing grooming_notes). groomer and location are columns added by
- * supabase/migrations/20261216190000_grooming_details.sql.
- */
-export const groomingColumns = { groomer: "grooming_groomer", location: "grooming_location", done: "grooming_notes" } as const;
-
-/** The profile fields edited in the Personality form. Grooming has its own section and form. */
-export const personalityFields = profileFields.filter((spec) => spec.key !== "groomingNotes");
 
 export const emptyProfile: ChronicleProfile = {
   nicknames: null,
@@ -113,9 +110,9 @@ function longText(value: string, max: number, label: string): Result<string | nu
   return { ok: true, value: cleaned };
 }
 
-export function parseProfileForm(formData: FormData): Result<Partial<Record<ProfileColumn, string | null>>> {
-  const out: Partial<Record<ProfileColumn, string | null>> = {};
-  for (const spec of personalityFields) {
+export function parseProfileForm(formData: FormData): Result<Record<ProfileColumn, string | null>> {
+  const out = {} as Record<ProfileColumn, string | null>;
+  for (const spec of profileFields) {
     const parsed = spec.long
       ? longText(field(formData, spec.column), extrasLimits.longText, spec.label)
       : shortText(field(formData, spec.column), extrasLimits.shortText, spec.label);
@@ -123,39 +120,6 @@ export function parseProfileForm(formData: FormData): Result<Partial<Record<Prof
     out[spec.column] = parsed.value;
   }
   return { ok: true, value: out };
-}
-
-/**
- * The Grooming form. withDetails is false before the migration adds grooming_groomer and
- * grooming_location; then only the notes are saved, as before.
- */
-export function parseGroomingForm(
-  formData: FormData,
-  withDetails: boolean,
-): Result<{ grooming_notes: string | null; grooming_groomer?: string | null; grooming_location?: string | null }> {
-  const done = longText(field(formData, groomingColumns.done), extrasLimits.longText, "What was done");
-  if (!done.ok) return done;
-  if (!withDetails) return { ok: true, value: { grooming_notes: done.value } };
-  const groomer = shortText(field(formData, groomingColumns.groomer), extrasLimits.shortText, "The groomer");
-  if (!groomer.ok) return groomer;
-  const location = shortText(field(formData, groomingColumns.location), extrasLimits.shortText, "The location");
-  if (!location.ok) return location;
-  return {
-    ok: true,
-    value: { grooming_notes: done.value, grooming_groomer: groomer.value, grooming_location: location.value },
-  };
-}
-
-/** True when a Grooming form carried the groomer or location inputs (they render only once the columns exist). */
-export function groomingFormHasDetails(formData: FormData) {
-  return formData.has(groomingColumns.groomer) || formData.has(groomingColumns.location);
-}
-
-export function hasGrooming(profile: ChronicleProfile | null | undefined) {
-  if (!profile) return false;
-  return [profile.groomingNotes, profile.groomingGroomer, profile.groomingLocation].some(
-    (value) => typeof value === "string" && value.trim().length > 0,
-  );
 }
 
 export function parseCarePlanForm(formData: FormData): Result<{
@@ -208,6 +172,35 @@ export function parseVetVisitForm(formData: FormData): Result<{ visit_date: stri
   const notes = longText(field(formData, "notes"), extrasLimits.vetNotes, "The notes");
   if (!notes.ok) return notes;
   return { ok: true, value: { visit_date: date, reason: reason.value, clinic: clinic.value, notes: notes.value } };
+}
+
+export function parseGroomingVisitForm(formData: FormData): Result<{
+  visit_date: string;
+  groomer: string | null;
+  location: string | null;
+  services: string;
+  notes: string | null;
+}> {
+  const date = field(formData, "visit_date").trim();
+  if (!isIsoDate(date)) return { ok: false, message: "A grooming visit needs a date." };
+  const groomer = shortText(field(formData, "groomer"), extrasLimits.shortText, "The groomer");
+  if (!groomer.ok) return groomer;
+  const location = shortText(field(formData, "location"), extrasLimits.shortText, "The location");
+  if (!location.ok) return location;
+  const services = longText(field(formData, "services"), extrasLimits.groomingServices, "What was done");
+  if (!services.ok) return services;
+  if (!services.value) return { ok: false, message: "Add what was done at the grooming visit." };
+  const notes = longText(field(formData, "notes"), extrasLimits.vetNotes, "The notes");
+  if (!notes.ok) return notes;
+  return {
+    ok: true,
+    value: { visit_date: date, groomer: groomer.value, location: location.value, services: services.value, notes: notes.value },
+  };
+}
+
+/** Grooming visits newest first. */
+export function sortGroomingVisits(visits: GroomingVisit[]) {
+  return [...visits].sort((a, b) => b.visitDate.localeCompare(a.visitDate) || b.id.localeCompare(a.id));
 }
 
 const kgPerLb = 0.45359237;
@@ -271,18 +264,14 @@ export function hasProfile(profile: ChronicleProfile | null | undefined) {
   return Object.values(profile).some((value) => typeof value === "string" && value.trim().length > 0);
 }
 
-export function profileFromRow(row: (Partial<Record<ProfileColumn, unknown>> & Record<string, unknown>) | null | undefined): ChronicleProfile | null {
+export function profileFromRow(row: Partial<Record<ProfileColumn, unknown>> | null | undefined): ChronicleProfile | null {
   if (!row || typeof row !== "object") return null;
   const out: ChronicleProfile = { ...emptyProfile };
   for (const spec of profileFields) {
     const value = row[spec.column];
     out[spec.key] = typeof value === "string" && value.trim() ? value : null;
   }
-  const groomer = row[groomingColumns.groomer];
-  const location = row[groomingColumns.location];
-  if (groomingColumns.groomer in row) out.groomingGroomer = typeof groomer === "string" && groomer.trim() ? groomer : null;
-  if (groomingColumns.location in row) out.groomingLocation = typeof location === "string" && location.trim() ? location : null;
-  return hasProfile(out) || hasGrooming(out) ? out : null;
+  return hasProfile(out) ? out : null;
 }
 
 /**

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   CarePlanEditor,
-  GroomingEditor,
+  GroomingVisitsEditor,
   PersonalityEditor,
   PrivacyCard,
   PrivateCareIntro,
@@ -14,14 +14,16 @@ import { chronicleJumps } from "@/lib/chronicle-jumps";
 import { poundsToKg } from "@/lib/chronicle-extras";
 import { sampleNote, sampleProfile } from "@/lib/keepsake/sample";
 import {
+  addGroomingVisit,
   addVetVisit,
   addWeight,
+  deleteGroomingVisit,
   deleteVetVisit,
   deleteWeight,
   rotateShareToken,
   saveCarePlan,
-  saveGrooming,
   saveProfile,
+  updateGroomingVisit,
   setChroniclePrivacy,
 } from "@/server/actions";
 
@@ -32,8 +34,8 @@ export const metadata: Metadata = { title: "Sample Chronicles: personality and c
 export default async function SampleDeskPage({ searchParams }: { searchParams: Promise<{ privacy?: string; grooming?: string; sections?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
   const query = await searchParams;
-  // ?grooming=before shows the Grooming section as it looks before the grooming details migration.
-  const detailsAvailable = query.grooming !== "before";
+  // ?grooming=missing shows the Grooming section as it looks before the grooming_visits migration.
+  const groomingMissing = query.grooming === "missing";
   const privacy = query.privacy === "public" ? "public" : query.privacy === "private" ? "private" : "link";
   const id = "00000000-0000-4000-8000-000000000000";
   const today = new Date().toISOString().slice(0, 10);
@@ -52,17 +54,22 @@ export default async function SampleDeskPage({ searchParams }: { searchParams: P
         rotateAction={rotateShareToken}
       />
       <PersonalityEditor chronicleId={id} name="Barley" profile={sampleProfile()} problem={null} action={saveProfile} />
-      <GroomingEditor
+      <GroomingVisitsEditor
         chronicleId={id}
-        name="Barley"
-        detailsAvailable={detailsAvailable}
-        profile={
-          detailsAvailable
-            ? { ...sampleProfile(), groomingGroomer: "Sample salon: Paws & Polish", groomingLocation: "Sample town, at the groomer's studio", groomingNotes: "Full bath and brush-out, nail trim, ears cleaned, feathering trimmed. Sample entry." }
-            : sampleProfile()
+        todayIso={today}
+        visits={
+          groomingMissing
+            ? []
+            : [
+                { id: "g1", visitDate: shift(12), groomer: "Sample salon: Paws & Polish", location: "Sample town, at the salon", services: "Booked: bath, brush-out, and nail trim", notes: null },
+                { id: "g2", visitDate: shift(-20), groomer: "Sample salon: Paws & Polish", location: "Sample town, at the salon", services: "Full bath and brush-out, nail trim, ears cleaned, feathering trimmed", notes: "Sample note: mats behind the ears brushed out." },
+                { id: "g3", visitDate: shift(-75), groomer: "Tess (sample groomer)", location: "At home", services: "Brush-out and nail trim", notes: null },
+              ]
         }
-        problem={null}
-        action={saveGrooming}
+        problem={groomingMissing ? "missing" : null}
+        addAction={addGroomingVisit}
+        updateAction={updateGroomingVisit}
+        deleteAction={deleteGroomingVisit}
       />
       <div className="mt-14 grid gap-5">
         <PrivateCareIntro />

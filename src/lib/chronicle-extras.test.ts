@@ -9,9 +9,8 @@ import {
   offChoiceFor,
   parseCarePlanForm,
   parseProfileForm,
-  parseGroomingForm,
-  groomingFormHasDetails,
-  hasGrooming,
+  parseGroomingVisitForm,
+  sortGroomingVisits,
   parseVetVisitForm,
   parseWeightForm,
   poundsToKg,
@@ -111,49 +110,25 @@ test("preview image path carries only a well-formed token", () => {
   assert.equal(chronicleImagePath("leo", "abc<script>"), "/registry/leo/og");
 });
 
-test("personality form no longer writes the grooming notes", () => {
-  const parsed = parseProfileForm(form({ nicknames: "Goose", grooming_notes: "Old text" }));
-  assert.ok(parsed.ok);
-  assert.equal("grooming_notes" in parsed.value, false);
-  assert.equal(parsed.value.nicknames, "Goose");
-});
-
-test("grooming form saves groomer, location and what was done", () => {
-  const parsed = parseGroomingForm(
-    form({ grooming_groomer: "  Tess   at Paws  ", grooming_location: " Main Street ", grooming_notes: " Bath and brush-out \r\n Nails trimmed " }),
-    true,
+test("grooming visit form needs a date and what was done, and cleans the rest", () => {
+  const parsed = parseGroomingVisitForm(
+    form({ visit_date: "2026-11-20", groomer: "  Tess   at Paws ", location: " Main Street ", services: " Bath \r\n Nails trimmed ", notes: "  " }),
   );
   assert.ok(parsed.ok);
   assert.deepEqual(parsed.value, {
-    grooming_notes: "Bath and brush-out\nNails trimmed",
-    grooming_groomer: "Tess at Paws",
-    grooming_location: "Main Street",
+    visit_date: "2026-11-20",
+    groomer: "Tess at Paws",
+    location: "Main Street",
+    services: "Bath\nNails trimmed",
+    notes: null,
   });
-  const cleared = parseGroomingForm(form({ grooming_groomer: "", grooming_location: "", grooming_notes: "" }), true);
-  assert.ok(cleared.ok);
-  assert.deepEqual(cleared.value, { grooming_notes: null, grooming_groomer: null, grooming_location: null });
+  assert.equal(parseGroomingVisitForm(form({ visit_date: "2026-02-30", services: "Bath" })).ok, false);
+  assert.equal(parseGroomingVisitForm(form({ visit_date: "2026-11-20", services: "   " })).ok, false);
+  assert.equal(parseGroomingVisitForm(form({ visit_date: "2026-11-20", services: "Bath", groomer: "x".repeat(161) })).ok, false);
 });
 
-test("grooming form before the migration saves the notes only", () => {
-  const parsed = parseGroomingForm(form({ grooming_notes: "Brushed Sundays" }), false);
-  assert.ok(parsed.ok);
-  assert.deepEqual(parsed.value, { grooming_notes: "Brushed Sundays" });
-  assert.equal(groomingFormHasDetails(form({ grooming_notes: "x" })), false);
-  assert.equal(groomingFormHasDetails(form({ grooming_groomer: "" })), true);
-});
-
-test("grooming form rejects overlong groomer", () => {
-  const parsed = parseGroomingForm(form({ grooming_groomer: "x".repeat(161) }), true);
-  assert.equal(parsed.ok, false);
-});
-
-test("profile rows read grooming details only when the columns are present", () => {
-  const before = profileFromRow({ grooming_notes: "Brushed Sundays" });
-  assert.equal(before?.groomingNotes, "Brushed Sundays");
-  assert.equal(before?.groomingGroomer, undefined);
-  const after = profileFromRow({ grooming_notes: null, grooming_groomer: "Tess", grooming_location: null });
-  assert.equal(after?.groomingGroomer, "Tess");
-  assert.equal(after?.groomingLocation, null);
-  assert.equal(hasGrooming(after), true);
-  assert.equal(profileFromRow({ grooming_groomer: null, grooming_location: null }), null);
+test("grooming visits list newest first", () => {
+  const visit = (id: string, visitDate: string) => ({ id, visitDate, groomer: null, location: null, services: "Bath", notes: null });
+  const sorted = sortGroomingVisits([visit("a", "2026-01-05"), visit("b", "2026-12-28"), visit("c", "2026-06-01")]);
+  assert.deepEqual(sorted.map((v) => v.id), ["b", "c", "a"]);
 });

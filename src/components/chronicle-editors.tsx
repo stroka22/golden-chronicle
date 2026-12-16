@@ -5,11 +5,13 @@ import {
   daysUntil,
   extrasLimits,
   kgToPounds,
-  personalityFields,
+  profileFields,
+  sortGroomingVisits,
   splitVisits,
   whenLabel,
   type CarePlan,
   type ChronicleProfile,
+  type GroomingVisit,
   type VetVisit,
   type WeightEntry,
 } from "@/lib/chronicle-extras";
@@ -106,7 +108,7 @@ export function PersonalityEditor({
         <form action={action} className="mt-6 grid gap-5 rounded-3xl border border-[#1f4d3a]/20 bg-[#fcf7ee] p-4 sm:p-6">
           <input type="hidden" name="chronicle_id" value={chronicleId} />
           <div className="grid gap-4 sm:grid-cols-2">
-            {personalityFields
+            {profileFields
               .filter((spec) => !spec.long)
               .map((spec) => (
                 <label key={spec.column} className={labelClass + (spec.column === "nicknames" ? " sm:col-span-2" : "")}>
@@ -121,7 +123,7 @@ export function PersonalityEditor({
                 </label>
               ))}
           </div>
-          {personalityFields
+          {profileFields
             .filter((spec) => spec.long)
             .map((spec) => (
               <label key={spec.column} className={labelClass}>
@@ -144,106 +146,161 @@ export function PersonalityEditor({
   );
 }
 
-const storyBadge = (
-  <span className="inline-flex items-center rounded-full bg-[#1f4d3a]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#1f4d3a] uppercase">
-    On the Chronicle page
-  </span>
-);
+function GroomingFields({ visit }: { visit?: GroomingVisit }) {
+  return (
+    <>
+      <div className="grid gap-3 sm:grid-cols-[11rem_1fr]">
+        <label className={labelClass}>
+          Date
+          <input className={inputClass} type="date" name="visit_date" required defaultValue={visit?.visitDate ?? ""} />
+        </label>
+        <label className={labelClass}>
+          Groomer
+          <input
+            className={inputClass}
+            name="groomer"
+            maxLength={extrasLimits.shortText}
+            placeholder="Groomer or salon name"
+            defaultValue={visit?.groomer ?? ""}
+          />
+        </label>
+      </div>
+      <label className={labelClass}>
+        Location
+        <input
+          className={inputClass}
+          name="location"
+          maxLength={extrasLimits.shortText}
+          placeholder="Salon address, town, or at home"
+          defaultValue={visit?.location ?? ""}
+        />
+      </label>
+      <label className={labelClass}>
+        What was done
+        <textarea
+          className={inputClass + " min-h-20"}
+          name="services"
+          required
+          maxLength={extrasLimits.groomingServices}
+          placeholder="e.g. Bath and brush-out, nail trim, ears cleaned"
+          defaultValue={visit?.services ?? ""}
+        />
+      </label>
+      <label className={labelClass}>
+        Notes
+        <textarea className={inputClass + " min-h-16"} name="notes" maxLength={extrasLimits.vetNotes} defaultValue={visit?.notes ?? ""} />
+      </label>
+    </>
+  );
+}
 
 /**
- * Grooming: groomer, location, and what was done, laid out like a saved vet visit.
- * Part of the Chronicle story, like the old Grooming notes box, so it shows on the Chronicle page.
- * Before the grooming details migration, detailsAvailable is false and only the notes are edited.
+ * Grooming visits: a private dated list, laid out like the vet schedule, newest first.
+ * Owner only; never on the public page, secret links, or link previews.
  */
-export function GroomingEditor({
+export function GroomingVisitsEditor({
   chronicleId,
-  name,
-  profile,
+  visits,
   problem,
-  detailsAvailable,
-  action,
+  todayIso,
+  addAction,
+  updateAction,
+  deleteAction,
 }: {
   chronicleId: string;
-  name: string;
-  profile: ChronicleProfile | null;
+  visits: GroomingVisit[];
   problem: "missing" | "error" | null;
-  detailsAvailable: boolean;
-  action: Action;
+  todayIso: string;
+  addAction: Action;
+  updateAction: Action;
+  deleteAction: Action;
 }) {
-  const groomer = profile?.groomingGroomer?.trim() ?? "";
-  const location = profile?.groomingLocation?.trim() ?? "";
-  const done = profile?.groomingNotes?.trim() ?? "";
-  const saved = Boolean(groomer || location || done);
+  const sorted = sortGroomingVisits(visits);
   return (
     <section id="grooming" className="mt-14 scroll-mt-36 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="grooming-heading">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="grooming-heading" className="text-2xl">
           Grooming
         </h2>
-        {storyBadge}
+        {privateBadge}
       </div>
       <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-        Who grooms {name}, where, and what was done: baths, brush-outs, nail trims, and the groomer&rsquo;s notes. This shows on the Chronicle page for anyone who can open it.
+        Each grooming visit: the date, the groomer, where, and what was done. Newest first, and visible only to you.
       </p>
       {problem === "missing" ? (
-        <Missing what="Grooming" />
+        <p className="mt-4 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6">
+          Grooming visits are not switched on yet. Nothing you have saved is affected.
+        </p>
+      ) : problem === "error" ? (
+        <p className="mt-4 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6">
+          The grooming visits could not be loaded. Reload the page to try again.
+        </p>
       ) : (
         <>
-          {saved ? (
-            <div className="mt-4 rounded-xl border border-[#1f4d3a]/40 bg-[#1f4d3a]/5 p-4">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#1f4d3a] uppercase">Saved grooming</p>
-              {done ? <p className="mt-1 text-lg font-semibold whitespace-pre-line text-[#3b2a1a]">{done}</p> : null}
-              {groomer ? (
-                <p className="text-sm text-[var(--gc-brown-soft)]">
-                  <span className="font-semibold">Groomer:</span> {groomer}
-                </p>
-              ) : null}
-              {location ? (
-                <p className="text-sm text-[var(--gc-brown-soft)]">
-                  <span className="font-semibold">Location:</span> {location}
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-          <form action={action} className="mt-5 grid gap-3 rounded-2xl border border-dashed border-[var(--gc-line)] p-4">
-            <h3 className="text-lg">{saved ? "Update grooming" : "Add grooming details"}</h3>
+          <h3 className="mt-4 text-xs font-semibold tracking-[0.2em] text-[#1f4d3a] uppercase">
+            Visits{sorted.length > 0 ? " (" + sorted.length + ")" : ""}
+          </h3>
+          {sorted.length > 0 ? (
+            <ul className="mt-2 grid gap-3">
+              {sorted.map((visit) => {
+                const soon = visit.visitDate >= todayIso;
+                return (
+                  <li key={visit.id} className={"rounded-xl border p-4 " + (soon ? "border-[#1f4d3a]/40 bg-[#1f4d3a]/5" : "border-[var(--gc-line)] bg-white")}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="text-sm font-semibold text-[var(--gc-brown-soft)]">
+                        <time dateTime={visit.visitDate}>{formatIsoDate(visit.visitDate)}</time>
+                      </p>
+                      {soon ? (
+                        <span className="rounded-full bg-[#1f4d3a] px-3 py-0.5 text-xs font-semibold text-[#f8f2e7]">
+                          {whenLabel(daysUntil(visit.visitDate, todayIso))}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="mt-1 text-lg font-semibold whitespace-pre-line text-[#3b2a1a]">{visit.services}</p>
+                    {visit.groomer ? (
+                      <p className="text-sm text-[var(--gc-brown-soft)]">
+                        <span className="font-semibold">Groomer:</span> {visit.groomer}
+                      </p>
+                    ) : null}
+                    {visit.location ? (
+                      <p className="text-sm text-[var(--gc-brown-soft)]">
+                        <span className="font-semibold">Location:</span> {visit.location}
+                      </p>
+                    ) : null}
+                    {visit.notes ? <p className="mt-2 text-sm leading-6 whitespace-pre-line text-[#3b2a1a]">{visit.notes}</p> : null}
+                    <div className="mt-3 flex flex-wrap items-start gap-3">
+                      <details className="min-w-0 flex-1 basis-full sm:basis-auto">
+                        <summary className={quietButtonClass + " inline-flex cursor-pointer list-none items-center"}>Edit visit</summary>
+                        <form action={updateAction} className="mt-3 grid gap-3 rounded-2xl border border-dashed border-[var(--gc-line)] p-4">
+                          <input type="hidden" name="chronicle_id" value={chronicleId} />
+                          <input type="hidden" name="visit_id" value={visit.id} />
+                          <GroomingFields visit={visit} />
+                          <button type="submit" className={buttonClass}>
+                            Save changes
+                          </button>
+                        </form>
+                      </details>
+                      <form action={deleteAction}>
+                        <input type="hidden" name="chronicle_id" value={chronicleId} />
+                        <input type="hidden" name="visit_id" value={visit.id} />
+                        <button type="submit" className={dangerButtonClass}>
+                          Remove visit
+                        </button>
+                      </form>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-2 text-sm text-[var(--gc-brown-soft)]">No grooming visits yet. Add the first one below.</p>
+          )}
+          <form action={addAction} className="mt-5 grid gap-3 rounded-2xl border border-dashed border-[var(--gc-line)] p-4">
+            <h3 className="text-lg">Add a grooming visit</h3>
             <input type="hidden" name="chronicle_id" value={chronicleId} />
-            {detailsAvailable ? (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className={labelClass}>
-                  Groomer
-                  <input
-                    className={inputClass}
-                    name="grooming_groomer"
-                    maxLength={extrasLimits.shortText}
-                    placeholder="Groomer or salon name"
-                    defaultValue={groomer}
-                  />
-                </label>
-                <label className={labelClass}>
-                  Location
-                  <input
-                    className={inputClass}
-                    name="grooming_location"
-                    maxLength={extrasLimits.shortText}
-                    placeholder="Salon address, town, or at home"
-                    defaultValue={location}
-                  />
-                </label>
-              </div>
-            ) : null}
-            <label className={labelClass}>
-              What was done
-              <textarea
-                className={inputClass + " min-h-24"}
-                name="grooming_notes"
-                maxLength={extrasLimits.longText}
-                placeholder="Brushing days, the bath face, the groomer he loves"
-                defaultValue={done}
-              />
-            </label>
+            <GroomingFields />
             <button type="submit" className={buttonClass}>
-              Save grooming
+              Save grooming visit
             </button>
           </form>
         </>
