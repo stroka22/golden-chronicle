@@ -252,7 +252,7 @@ export function VetScheduleEditor({
     <section id="vet-schedule" className="scroll-mt-36 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-5" aria-labelledby="vet-heading">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id="vet-heading" className="text-2xl">
-          Vet Records
+          Vet
         </h3>
         {privateBadge}
       </div>
