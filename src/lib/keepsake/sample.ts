@@ -254,7 +254,8 @@ export function sampleFileFor(id: string) {
 export function samplePdfSheets(srcFor: (id: string) => string | null): PdfSheet[] {
   return sampleStory().flatMap((sheet): PdfSheet[] => {
     if (sheet.kind === "title") {
-      return [{ kind: "title", title: sheet.title, years: sheet.years, dedication: sheet.dedication }];
+      const cover = sampleDeskPhotos().find((photo) => photo.isCover) ?? sampleDeskPhotos()[0];
+      return [{ kind: "title", title: sheet.title, years: sheet.years, dedication: sheet.dedication, coverSrc: cover ? srcFor(cover.id) : null }];
     }
     if (sheet.kind === "chapter") {
       return [{ kind: "chapter", kicker: sheet.kicker, title: sheet.title, line: sheet.line }];

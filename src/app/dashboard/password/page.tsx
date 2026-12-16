@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChronicleBackBar } from "@/components/chronicle-back-bar";
 import { redirect } from "next/navigation";
 import { Notice, buttonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { getVerifiedUser } from "@/lib/data";
@@ -23,7 +24,8 @@ export default async function PasswordPage({
   const title = setup ? "Set your password" : chosen ? "Change password" : "Set your password";
 
   return (
-    <article className="mx-auto max-w-lg px-4 py-12 sm:px-8">
+    <article className="mx-auto max-w-lg px-4 pb-12 sm:px-8">
+      <ChronicleBackBar href="/dashboard" label="Your Chronicles" />
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Chronicles</p>
       <h1 className="mt-4 text-4xl">{title}</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">

@@ -1,8 +1,20 @@
+import path from "node:path";
 import * as ReactPDF from "@react-pdf/renderer";
+import { PdfSeal } from "@/lib/digital/pdf-seal";
 import { milestoneLabel } from "@/lib/keepsake/milestones";
 import type { KeepsakeLayout, TrimSize } from "@/lib/keepsake/types";
 
-const { Document, Page, Text, View, Image, StyleSheet } = ReactPDF;
+const { Document, Page, Text, View, Image, StyleSheet, Font } = ReactPDF;
+
+// Fraunces, the site's serif, for the cover name. Falls back to Times if the file cannot be read.
+let coverSerif = "Times-Roman";
+try {
+  Font.register({ family: "Fraunces", src: path.join(process.cwd(), "src/assets/fonts/Fraunces-SemiBold.ttf") });
+  Font.registerHyphenationCallback((word) => [word]);
+  coverSerif = "Fraunces";
+} catch {
+  coverSerif = "Times-Roman";
+}
 
 const cream = "#F8F2E7";
 const navy = "#143047";
@@ -22,7 +34,7 @@ export type PdfPhoto = {
 };
 
 export type PdfSheet =
-  | { kind: "title"; title: string; years: string | null; dedication: string | null }
+  | { kind: "title"; title: string; years: string | null; dedication: string | null; coverSrc?: string | null }
   | { kind: "chapter"; kicker: string; title: string; line: string }
   | { kind: "closing"; title: string; line: string; note: string }
   | { kind: "photos"; layout: KeepsakeLayout; photos: PdfPhoto[] };
@@ -206,16 +218,49 @@ export function KeepsakeDocument({ trim, sheets }: { trim: TrimSize; sheets: Pdf
       {sheets.map((sheet, index) => {
         const number = index + 1;
         if (sheet.kind === "title") {
+          const letter = trim === "letter";
+          const nameSize = sheet.title.length > 18 ? 34 : sheet.title.length > 10 ? 42 : 50;
+          const photoW = box.width * (letter ? 0.66 : 0.56);
+          const photoH = box.height * (letter ? 0.46 : 0.42);
           return (
-            <Page key={`title-${number}`} size={[box.width, box.height]} style={fixedPage(box)} wrap={false}>
-              <View style={styles.titleWrap}>
-                <Text style={styles.kicker}>Golden Chronicle</Text>
-                <View style={styles.rule} />
-                <Text style={styles.title}>{sheet.title}</Text>
-                {sheet.years ? <Text style={styles.years}>{sheet.years}</Text> : null}
-                {sheet.dedication ? <Text style={styles.dedication}>{sheet.dedication}</Text> : null}
+            <Page key={"title-" + number} size={[box.width, box.height]} style={[...fixedPage(box), { backgroundColor: "#F8F2E7" }]} wrap={false}>
+              <View style={{ position: "absolute", top: 20, left: 20, right: 20, bottom: 20, borderWidth: 1.2, borderColor: "#C4922A" }} />
+              <View style={{ position: "absolute", top: 27, left: 27, right: 27, bottom: 27, borderWidth: 0.5, borderColor: "#D9AE55" }} />
+              <View style={{ flex: 1, alignItems: "center", paddingTop: letter ? 58 : 44, paddingBottom: 62, paddingHorizontal: 56 }}>
+                <PdfSeal size={letter ? 84 : 74} />
+                <Text style={{ fontFamily: "Helvetica", fontSize: 9, letterSpacing: 3.2, color: "#8E2C3F", marginTop: 16 }}>A GOLDEN&apos;S CHRONICLE</Text>
+                <View
+                  style={{
+                    marginTop: letter ? 26 : 20,
+                    width: photoW,
+                    height: photoH,
+                    borderWidth: sheet.coverSrc ? 3 : 0,
+                    borderColor: "#C4922A",
+                    padding: sheet.coverSrc ? 3 : 0,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {sheet.coverSrc ? (
+                    // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image is not an HTML img
+                    <Image src={sheet.coverSrc} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  ) : (
+                    <PdfSeal size={Math.min(photoW, photoH) * 0.8} />
+                  )}
+                </View>
+                <Text style={{ fontFamily: coverSerif, fontSize: nameSize, color: "#1F3D2E", marginTop: letter ? 28 : 22, textAlign: "center" }}>{sheet.title}</Text>
+                {sheet.years ? (
+                  <Text style={{ fontFamily: "Helvetica", fontSize: 10, letterSpacing: 2.6, color: "#6A4B2A", marginTop: 10 }}>{sheet.years.toUpperCase()}</Text>
+                ) : null}
+                {sheet.dedication ? (
+                  <Text style={{ fontFamily: "Times-Italic", fontSize: 12, lineHeight: 1.45, color: "#6A4B2A", marginTop: 12, textAlign: "center", maxWidth: 380 }}>
+                    {sheet.dedication}
+                  </Text>
+                ) : null}
               </View>
-              <Text style={styles.colophon}>A free digital keepsake</Text>
+              <Text style={{ position: "absolute", bottom: 36, left: 48, right: 48, textAlign: "center", fontFamily: "Helvetica", fontSize: 7.5, letterSpacing: 2.4, color: "#8A6A2A" }}>
+                GOLDEN CHRONICLE
+              </Text>
             </Page>
           );
         }

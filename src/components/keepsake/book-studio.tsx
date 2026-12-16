@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookPageView, type PreviewSheet } from "@/components/keepsake/book-page-view";
+import { coverPreviewUrl } from "@/lib/keepsake/cover";
 import { HardcoverSection, type HardcoverOffer } from "@/components/keepsake/hardcover-section";
 import { PhotoThumb } from "@/components/photos/photo-thumb";
 import { PhotoPicker } from "@/components/keepsake/photo-picker";
@@ -122,11 +123,11 @@ export function BookStudio({
     usingStory && story
       ? story.map((sheet) =>
           sheet.kind === "title"
-            ? { ...sheet, title: title || chronicleName, years: yearsLabel, dedication }
+            ? { ...sheet, title: title || chronicleName, years: yearsLabel, dedication, coverUrl: coverPreviewUrl(photos) }
             : sheet,
         )
       : [
-          { kind: "title", title: title || chronicleName, years: yearsLabel, dedication },
+          { kind: "title", title: title || chronicleName, years: yearsLabel, dedication, coverUrl: coverPreviewUrl(photos) },
           ...pages.map((page) => ({
             kind: "photos" as const,
             layout: page.layout,

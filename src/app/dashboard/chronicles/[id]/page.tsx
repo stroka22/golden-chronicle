@@ -10,6 +10,7 @@ import {
   VetScheduleEditor,
   WeightLogEditor,
 } from "@/components/chronicle-editors";
+import { ChronicleBackBar } from "@/components/chronicle-back-bar";
 import { ChronicleSectionMenu } from "@/components/chronicle-section-menu";
 import { PhotoDesk } from "@/components/photos/photo-desk";
 import { QuotaMeter } from "@/components/quota-meter";
@@ -98,8 +99,9 @@ export default async function EditChroniclePage({
   });
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Editing</p>
+    <article className="mx-auto max-w-3xl px-4 pb-12 sm:px-8">
+      <ChronicleBackBar href="/dashboard" label="Your Chronicles" />
+      <p className="mt-6 text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Editing</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-4xl">{owned.chronicle.name}</h1>
         <div className="flex flex-wrap gap-2">

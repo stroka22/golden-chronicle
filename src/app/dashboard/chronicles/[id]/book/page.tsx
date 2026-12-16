@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { BookStudio } from "@/components/keepsake/book-studio";
+import { ChronicleBackBar } from "@/components/chronicle-back-bar";
 import { Notice, quietButtonClass } from "@/components/ui";
 import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { yearsLabel } from "@/lib/keepsake/arrange";
@@ -35,10 +36,16 @@ export default async function KeepsakeBookPage({
   };
 
   return (
-    <article className="mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-4 py-10 sm:px-8 sm:py-12">
-      <Link href={`/dashboard/chronicles/${id}#photographs`} className={`${quietButtonClass} no-underline`}>
-        Back to photographs
-      </Link>
+    <article className="mx-auto w-full min-w-0 max-w-5xl px-4 pb-10 sm:px-8 sm:pb-12">
+      <ChronicleBackBar
+        href={`/dashboard/chronicles/${id}`}
+        label={owned.chronicle.name + "'s Chronicle"}
+        trail={[
+          { href: "/dashboard", label: "Your Chronicles" },
+          { href: `/dashboard/chronicles/${id}`, label: owned.chronicle.name + "'s Chronicle" },
+        ]}
+        current="Keepsake book"
+      />
       {keepsake.books.length > 0 ? (
         <nav className="mt-6 flex gap-2 overflow-x-auto pb-1" aria-label="Books">
           {keepsake.books.map((book) => (

@@ -7,6 +7,8 @@ export function buildKeepsakeSheets(input: {
   dedication: string;
   pages: KeepsakePageDraft[];
   photo: (id: string) => { src: string | null; caption: string | null; milestone: string | null } | null;
+  /** Main photograph for the cover, as a data URI. */
+  coverSrc?: string | null;
 }): PdfSheet[] {
   const sheets: PdfSheet[] = [
     {
@@ -14,6 +16,7 @@ export function buildKeepsakeSheets(input: {
       title: input.title,
       years: input.yearsLabel || null,
       dedication: input.dedication || null,
+      coverSrc: input.coverSrc ?? null,
     },
   ];
   for (const page of input.pages) {

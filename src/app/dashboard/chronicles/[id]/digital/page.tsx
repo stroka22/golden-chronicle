@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { DigitalShelf } from "@/components/digital/digital-shelf";
-import { Notice, quietButtonClass } from "@/components/ui";
+import { ChronicleBackBar } from "@/components/chronicle-back-bar";
+import { Notice } from "@/components/ui";
 import { siteConfig } from "@/lib/config";
 import { getSession, loadOwnedChronicle } from "@/lib/data";
 import { loadEditionAccess } from "@/lib/digital/access";
@@ -38,10 +38,16 @@ export default async function DigitalKeepsakesPage({
   const notice = query.notice ?? (query.checkout === "cancelled" ? "Checkout was cancelled. Nothing was charged." : undefined);
 
   return (
-    <article className="mx-auto w-full min-w-0 max-w-3xl px-4 py-10 sm:px-8 sm:py-12">
-      <Link href={"/dashboard/chronicles/" + id} className={quietButtonClass + " no-underline"}>
-        Back to {owned.chronicle.name}
-      </Link>
+    <article className="mx-auto w-full min-w-0 max-w-3xl px-4 pb-10 sm:px-8 sm:pb-12">
+      <ChronicleBackBar
+        href={"/dashboard/chronicles/" + id}
+        label={owned.chronicle.name + "'s Chronicle"}
+        trail={[
+          { href: "/dashboard", label: "Your Chronicles" },
+          { href: "/dashboard/chronicles/" + id, label: owned.chronicle.name + "'s Chronicle" },
+        ]}
+        current="Digital Edition"
+      />
       <p className="mt-8 text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Digital keepsakes</p>
       <h1 className="mt-2 text-4xl">Made from {owned.chronicle.name}&apos;s Chronicle</h1>
       <p className="mt-3 text-lg leading-8 text-[var(--gc-brown-soft)]">

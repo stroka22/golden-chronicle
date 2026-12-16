@@ -1,4 +1,5 @@
 import { mapPool, photoDataUri as dataUri } from "@/lib/keepsake/photo-source";
+import { coverPhotoOf } from "@/lib/keepsake/cover";
 import { buildKeepsakeSheets } from "@/lib/keepsake/pdf-sheets";
 import { pdfFilename, pdfResponse, renderKeepsakePdf } from "@/lib/keepsake/render-pdf";
 import { getVerifiedUser, loadKeepsakeBooks, loadOwnedChronicle } from "@/lib/data";
@@ -36,6 +37,11 @@ export async function GET(request: Request, context: { params: Promise<{ chronic
     dedication: book.dedication,
     pages: book.pages,
     photo: (id) => byId.get(id) ?? null,
+    // The owner's own request, so the owner's signed photograph URLs load normally.
+    coverSrc: (() => {
+      const cover = coverPhotoOf(owned.photos);
+      return cover ? (byId.get(cover.id)?.src ?? null) : null;
+    })(),
   });
   const buffer = await renderKeepsakePdf(book.trimSize, sheets);
   return pdfResponse(buffer, pdfFilename(book.title));
