@@ -30,7 +30,7 @@ export default async function KeepsakeBookPage({
   const notice = query.notice ?? (query.checkout === "cancelled" ? "Checkout was cancelled. Nothing was charged." : undefined);
   const fallback = {
     title: owned.chronicle.name,
-    yearsLabel: yearsLabel(owned.chronicle.birth_date, owned.chronicle.passing_date),
+    yearsLabel: yearsLabel(owned.chronicle.birth_date, null),
     dedication: owned.chronicle.dedication ?? "",
   };
 

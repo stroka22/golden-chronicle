@@ -9,7 +9,6 @@ export function EditionWeb({ source, sample = false }: { source: DigitalSource; 
   const byId = new Map(source.photos.map((photo) => [photo.id, photo]));
   const cover = source.photos.find((photo) => photo.isCover) ?? source.photos[0] ?? null;
   const years = yearsLine(source);
-  const memorial = source.status === "in_loving_memory";
   return (
     <article className="bg-[#F8F2E7]">
       <header className="bg-[#1F3D2E] px-4 pt-10 pb-12 text-center text-[#F8F2E7] sm:pt-14 sm:pb-16">
@@ -105,7 +104,7 @@ export function EditionWeb({ source, sample = false }: { source: DigitalSource; 
         <div className="flex justify-center">
           <EditionSeal size={72} onDark />
         </div>
-        <p className="mt-5 font-serif text-xl italic">{memorial ? "In loving memory of " + source.name + "." : "And the story goes on."}</p>
+        <p className="mt-5 font-serif text-xl italic">And the story goes on.</p>
         <p className="mt-3 text-xs tracking-[0.24em] text-[#E3BD6B] uppercase">Made with Golden Chronicle</p>
       </footer>
     </article>

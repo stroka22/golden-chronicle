@@ -54,7 +54,7 @@ export const qualityOfLifeAndSayingGoodbye: Article = {
     {
       heading: "Keeping their story",
       paragraphs: [
-        "When you are ready, and only then, a Chronicle can be a quiet place to gather those memories: the first day home, the favorite walks, the photographs, the small habits only your family knew. Golden Chronicle keeps In Loving Memory Chronicles for Goldens who have gone ahead. Each one can stay private, be shared by link, or take its place in the public registry. There is no hurry.",
+        "When you are ready, and only then, a Chronicle can be a quiet place to gather those memories: the first day home, the favorite walks, the photographs, the small habits only your family knew. A Chronicle is a place to keep those memories and records together. It can stay private, be shared by link, or take its place in the public registry. There is no hurry.",
       ],
     },
   ],
@@ -66,9 +66,9 @@ export const qualityOfLifeAndSayingGoodbye: Article = {
       description: "Questions to ask a veterinarian when comfort, a crisis plan, and the manner of death need to be written down.",
     },
     {
-      href: "/registry#memory",
-      label: "In Loving Memory",
-      description: "Chronicles kept in the Golden Registry for Goldens who have gone ahead.",
+      href: "/registry",
+      label: "The Golden Registry",
+      description: "Public Chronicles of Golden Retrievers, kept as memories and records.",
     },
   ],
   related: ["senior-comfort-and-mobility", "cancer-awareness-in-goldens"],

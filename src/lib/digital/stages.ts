@@ -158,8 +158,6 @@ export function buildTimeline(source: TimelineSource, photoCap: number): { chapt
 
 export function yearsLine(source: Pick<TimelineSource, "birthDate" | "passingDate" | "status">) {
   const from = validDate(source.birthDate)?.slice(0, 4);
-  const to = validDate(source.passingDate)?.slice(0, 4);
-  if (from && to) return from + " – " + to;
   if (from) return "Since " + from;
   return null;
 }

@@ -32,9 +32,7 @@ export async function photoDataUrl(url: string | null) {
 export function chronicleCard(chronicle: Omit<ChroniclePreview, "photoUrl"> | null, seal: string, photo: string | null) {
   const name = chronicle?.name ?? "Golden Chronicle";
   const line = chronicle
-    ? chronicle.status === "in_loving_memory"
-      ? "In Loving Memory"
-      : "A Golden's Chronicle"
+    ? "A Golden's Chronicle"
     : "The Golden Chronicle registry";
   const dates = chronicle?.birthDate
     ? (chronicle.dateKind === "adoption" ? "Adopted " : "Born ") + formatIsoDate(chronicle.birthDate)

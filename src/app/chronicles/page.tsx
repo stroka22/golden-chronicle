@@ -75,11 +75,6 @@ const faqs = [
     question: "Can I make more than one Chronicle?",
     answer: "Yes. One account can hold several Chronicles, one dog each.",
   },
-  {
-    question: "Can I make a Chronicle for a Golden who has passed?",
-    answer:
-      "Yes. A Chronicle can be kept In Loving Memory, as a quiet, lasting record for the family or shared with the registry.",
-  },
 ];
 
 function Check() {
@@ -162,7 +157,7 @@ export default function ChroniclesPage() {
           A life story, not a profile
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
-          One Golden, one Chronicle. It grows as they do, whether your Golden is at your feet or held in loving memory.
+          One Golden, one Chronicle. A place to keep the photos, stories, milestones, and records.
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {inside.map((item) => (

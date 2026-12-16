@@ -398,7 +398,7 @@ export function BookStudio({
           </label>
           <label className={labelClass}>
             Years
-            <input className={inputClass} maxLength={40} value={yearsLabel} onChange={(event) => setYearsLabel(event.target.value)} placeholder="2016 – 2024" />
+            <input className={inputClass} maxLength={40} value={yearsLabel} onChange={(event) => setYearsLabel(event.target.value)} placeholder="Since 2016" />
           </label>
           <label className={labelClass}>
             Dedication

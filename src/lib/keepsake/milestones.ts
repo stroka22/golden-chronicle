@@ -4,7 +4,7 @@ export const photoMilestones = [
   { id: "graduation", label: "Graduation" },
   { id: "adventure", label: "Adventure" },
   { id: "senior_years", label: "Senior Years" },
-  { id: "in_loving_memory", label: "In Loving Memory" },
+  { id: "in_loving_memory", label: "Special memory" },
 ] as const;
 
 export type PhotoMilestone = (typeof photoMilestones)[number]["id"];
