@@ -41,7 +41,6 @@ export default async function SignupPage({
         notice={params.notice}
         submitLabel="Send the link"
         sentEmail={sentEmail}
-        showCode={params.code === "1"}
       />
       <p className="mt-8 text-sm leading-6 text-[var(--gc-brown-soft)]">
         Already started?{" "}

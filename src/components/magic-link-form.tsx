@@ -8,7 +8,6 @@ export function MagicLinkForm({
   notice,
   submitLabel,
   sentEmail,
-  showCode = false,
 }: {
   next: string;
   notice?: string;
@@ -16,11 +15,8 @@ export function MagicLinkForm({
   /** Email remembered from the last link request in this browser, to fill in the code form. */
   sentEmail?: string;
   /** Open the code section, for example after a code did not work. */
-  showCode?: boolean;
 }) {
   const configured = isSupabaseConfigured();
-  const codeOpen = showCode || Boolean(sentEmail);
-
   return (
     <>
       <div className="mt-6">
@@ -47,14 +43,10 @@ export function MagicLinkForm({
             </button>
           </form>
 
-          <details open={codeOpen} className="mt-8 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3">
-            <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">
-              On a phone? Sign in with the code from the email
-            </summary>
+          <section className="mt-8 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-4">
+            <h2 className="text-xl">Enter the code from the email</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-              On an iPhone, the sign-in link can open inside your email app, and that keeps you signed in only there.
-              To sign in here in your browser, type the code from the same email instead of tapping the link. Each code
-              works once.
+              Stay in this browser. Open the email only to read the 6-digit code, then type it here. You do not need to tap the link, and you do not need to copy it. Each code works once.
             </p>
             <form action={verifySignInCode} className="mt-4 grid gap-4 pb-2">
               <input type="hidden" name="next" value={next} />
@@ -89,7 +81,7 @@ export function MagicLinkForm({
                 Sign in with the code
               </button>
             </form>
-          </details>
+          </section>
         </>
       ) : (
         <p className="mt-8 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6">

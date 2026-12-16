@@ -582,7 +582,7 @@ export async function sendMagicLink(formData: FormData) {
   } catch {
     // Remembering the email is only a convenience.
   }
-  redirect(noticePath("/login", "Check your email for a sign-in link. It opens your Chronicles and, if you are new, begins your place in the registry. If you don't see our email, check your spam folder."));
+  redirect(noticePath("/login", "Check your email for a 6-digit code. Stay in this browser and enter the code below. If you don't see our email, check your spam folder."));
 }
 
 
