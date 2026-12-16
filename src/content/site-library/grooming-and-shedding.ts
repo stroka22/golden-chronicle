@@ -68,6 +68,10 @@ export const groomingAndShedding: LibraryArticle = {
       links: [
         { href: "/library/nail-trims", label: "Nail trims" },
         { href: "/library/mats-and-feathering", label: "Mats behind the ears and in the feathering" },
+        {
+          href: "/library/best-dematting-tool-for-golden-retrievers",
+          label: "Best dematting tool for Golden Retrievers",
+        },
       ],
     },
     {

@@ -43,6 +43,10 @@ export const antifreezeAndIceMelt: LibraryArticle = {
       ],
       links: [
         { href: "/library/winter-paws", label: "Winter paws, salt, and ice melt" },
+        {
+          href: "/library/best-boots-for-golden-retrievers",
+          label: "Best boots for Golden Retrievers",
+        },
         { href: "/library/common-poisons", label: "Chocolate, xylitol, and other poisons" },
       ],
     },

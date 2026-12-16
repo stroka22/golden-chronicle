@@ -239,7 +239,7 @@ export const trainingProblems: TrainingProblem[] = [
     id: "mouthing",
     title: "Mouthing and biting",
     description: "Teething in the puppy months, and mouthing that continues after the adult teeth are in.",
-    guides: [teethingKnowledge, teethingChapter, biteInhibition],
+    guides: [teethingKnowledge, teethingChapter, biteInhibition, fromLibrary("golden-retriever-destructive-chewing")],
   },
   {
     id: "pulling",

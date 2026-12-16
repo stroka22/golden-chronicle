@@ -64,6 +64,10 @@ export const vomitingAndDiarrhea: LibraryArticle = {
       links: [
         { href: "/library/common-poisons", label: "Chocolate, xylitol, and other poisons" },
         { href: "/library/holiday-foods", label: "Holiday foods" },
+        {
+          href: "/library/golden-retriever-eating-grass",
+          label: "Golden Retriever eating grass",
+        },
       ],
     },
   ],

@@ -43,6 +43,14 @@ export const winterPaws: LibraryArticle = {
       ],
       links: [
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
+        {
+          href: "/library/best-boots-for-golden-retrievers",
+          label: "Best boots for Golden Retrievers",
+        },
+        {
+          href: "/library/best-paw-balm-for-golden-retrievers",
+          label: "Best paw balm for Golden Retrievers",
+        },
         { href: "/library/antifreeze-and-ice-melt", label: "Antifreeze and ice melt" },
       ],
     },

@@ -8,10 +8,15 @@ import { aloneTime } from "@/content/site-library/alone-time";
 import { allergiesAndItchySkin } from "@/content/site-library/allergies-and-itchy-skin";
 import { analGlands } from "@/content/site-library/anal-glands";
 import { arthritis } from "@/content/site-library/arthritis";
+import { bestBootsForGoldenRetrievers } from "@/content/site-library/best-boots-for-golden-retrievers";
+import { bestDemattingToolForGoldenRetrievers } from "@/content/site-library/best-dematting-tool-for-golden-retrievers";
 import { bestCoolingMatsForGoldenRetrievers } from "@/content/site-library/best-cooling-mats-for-golden-retrievers";
 import { bestEarCleanerForGoldenRetrievers } from "@/content/site-library/best-ear-cleaner-for-golden-retrievers";
+import { bestPawBalmForGoldenRetrievers } from "@/content/site-library/best-paw-balm-for-golden-retrievers";
 import { bestPuzzleToysForGoldenRetrievers } from "@/content/site-library/best-puzzle-toys-for-golden-retrievers";
 import { bestShampooForGoldenRetrievers } from "@/content/site-library/best-shampoo-for-golden-retrievers";
+import { bestTravelCrateForGoldenRetriever } from "@/content/site-library/best-travel-crate-for-golden-retriever";
+import { bestWaterFountainForGoldenRetriever } from "@/content/site-library/best-water-fountain-for-golden-retriever";
 import { bestToysForGoldenRetrievers } from "@/content/site-library/best-toys-for-golden-retrievers";
 import { biteInhibition } from "@/content/site-library/bite-inhibition";
 import { breederVisitQuestions } from "@/content/site-library/breeder-visit-questions";
@@ -60,6 +65,8 @@ import { flying } from "@/content/site-library/flying";
 import { foodAllergyVsEnvironmental } from "@/content/site-library/food-allergy-vs-environmental";
 import { foxtails } from "@/content/site-library/foxtails";
 import { fleaAndTickPrevention } from "@/content/site-library/flea-and-tick-prevention";
+import { goldenRetrieverDestructiveChewing } from "@/content/site-library/golden-retriever-destructive-chewing";
+import { goldenRetrieverEatingGrass } from "@/content/site-library/golden-retriever-eating-grass";
 import { goldenRetrieverHairOnClothes } from "@/content/site-library/golden-retriever-hair-on-clothes";
 import { goldenRetrieverLickingPaws } from "@/content/site-library/golden-retriever-licking-paws";
 import { goldenRetrieverSlippingOnFloors } from "@/content/site-library/golden-retriever-slipping-on-floors";
@@ -624,6 +631,13 @@ const libraryArticleRecords: LibraryArticle[] = [
   firstYearVetCosts,
   emergencyFund,
   bestCoolingMatsForGoldenRetrievers,
+  bestBootsForGoldenRetrievers,
+  bestDemattingToolForGoldenRetrievers,
+  bestPawBalmForGoldenRetrievers,
+  bestTravelCrateForGoldenRetriever,
+  bestWaterFountainForGoldenRetriever,
+  goldenRetrieverDestructiveChewing,
+  goldenRetrieverEatingGrass,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

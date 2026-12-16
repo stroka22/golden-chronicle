@@ -115,6 +115,10 @@ export const bestToysForGoldenRetrievers: LibraryArticle = {
       links: [
         { href: "/library/best-puzzle-toys-for-golden-retrievers", label: "Best puzzle toys for Golden Retrievers" },
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
+        {
+          href: "/library/golden-retriever-destructive-chewing",
+          label: "Golden Retriever chewing everything",
+        },
       ],
     },
     {

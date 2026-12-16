@@ -108,6 +108,10 @@ export const separationAnxiety: LibraryArticle = {
           href: "/library/adopting-a-golden-retriever",
           label: "Adopting a Golden Retriever",
         },
+        {
+          href: "/library/golden-retriever-destructive-chewing",
+          label: "Golden Retriever chewing everything",
+        },
       ],
     },
     {

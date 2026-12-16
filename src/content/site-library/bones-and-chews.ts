@@ -67,6 +67,10 @@ export const bonesAndChews: LibraryArticle = {
       links: [
         { href: "/library/vomiting-and-diarrhea", label: "Vomiting and diarrhea: when it is urgent" },
         { href: "/library/puppy-naps", label: "Sleep and overtired puppies" },
+        {
+          href: "/library/golden-retriever-destructive-chewing",
+          label: "Golden Retriever chewing everything",
+        },
       ],
     },
   ],
