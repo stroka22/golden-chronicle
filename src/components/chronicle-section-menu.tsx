@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { chronicleJumps, type ChronicleJump } from "@/lib/chronicle-jumps";
 
 // Sticky "Jump to" row of section chips for the owner's Chronicle editor, so the owner can reach
-// Vet schedule, Grooming notes, and the other sections without scrolling through the whole page.
+// Vet, Grooming, and the other sections without scrolling through the whole page.
 // Plain anchor links, so it works before hydration; script adds the current-section highlight.
 
 export function ChronicleSectionMenu({ items = chronicleJumps }: { items?: readonly ChronicleJump[] }) {
