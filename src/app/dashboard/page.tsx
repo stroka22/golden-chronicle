@@ -45,7 +45,7 @@ export default async function DashboardPage({
 
       <form action={updateDisplayName} className="mt-8 max-w-xl rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5">
         <label className={labelClass} htmlFor="display_name">
-          Name in your private colophon
+          Your name
           <input
             id="display_name"
             name="display_name"
