@@ -10,10 +10,14 @@ import {
   passwordProblem,
 } from "./sign-in";
 
-test("sign-in code keeps 6 to 10 digits and drops spaces", () => {
+test("sign-in code keeps 6 to 8 digits and drops spaces", () => {
   assert.equal(normalizeSignInCode("123456"), "123456");
   assert.equal(normalizeSignInCode(" 123 456 "), "123456");
   assert.equal(normalizeSignInCode("123-456"), "123456");
+  assert.equal(normalizeSignInCode("1234567"), "1234567");
+  assert.equal(normalizeSignInCode("12345678"), "12345678");
+  assert.equal(normalizeSignInCode("1234 5678"), "12345678");
+  assert.equal(normalizeSignInCode("123456789"), null);
   assert.equal(normalizeSignInCode("12345"), null);
   assert.equal(normalizeSignInCode("12345a"), null);
   assert.equal(normalizeSignInCode(""), null);

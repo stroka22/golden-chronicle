@@ -12,10 +12,10 @@ export const PASSWORD_SET_KEY = "gc_password_set";
 export const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 72;
 
-/** The one-time code from the email: 6 digits by default, up to 10 if the project setting is raised. */
+/** The one-time code from the email: 6 digits now; 7 or 8 are accepted too, in case an older email still carries an 8-digit code. */
 export function normalizeSignInCode(value: string | null | undefined) {
   const digits = String(value ?? "").replace(/[\s-]+/g, "");
-  return /^\d{6,10}$/.test(digits) ? digits : null;
+  return /^\d{6,8}$/.test(digits) ? digits : null;
 }
 
 export function normalizeSignInEmail(value: string | null | undefined) {

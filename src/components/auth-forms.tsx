@@ -69,7 +69,7 @@ export function CodeForm({
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"
-            pattern="[0-9 \-]{6,12}"
+            pattern="[0-9 \-]{6,11}"
             required
             maxLength={12}
             className={inputClass + " text-lg tracking-[0.3em]"}
