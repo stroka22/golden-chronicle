@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EditionBook } from "@/components/digital/edition-book";
+import { OwnerPublicBar } from "@/components/owner-public-bar";
 import { loadOwnedChronicle } from "@/lib/data";
 import { chronicleIdForEditionToken } from "@/lib/digital/access";
 import { editionUrl, loadEditionByToken } from "@/lib/digital/edition-link";
@@ -42,10 +43,13 @@ export default async function EditionPage({ params }: { params: Promise<{ token:
     loadSavedPicksAdmin(found.admin, found.chronicleId, "edition"),
   ]);
   return (
+    <>
+    <OwnerPublicBar editionToken={token} />
     <EditionBook
       source={sourceFromOwned(owned, { films, editionPhotoIds: picks })}
       downloadHref={"/edition/" + token + "/pdf"}
       share={{ url: editionUrl(token), qrSrc: "/edition/" + token + "/qr", cardHref: "/edition/" + token + "/card" }}
     />
+    </>
   );
 }

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cache } from "react";
 import { ChronicleView } from "@/components/chronicle-view";
+import { OwnerPublicBar } from "@/components/owner-public-bar";
 import {
   getSession,
   loadChronicleBySlug,
@@ -153,7 +154,12 @@ export default async function ChroniclePage({ params, searchParams }: PageProps)
   const readable = await loadReadable(slug, query.token);
   if (!readable) return <PrivateChronicle />;
   const preview = readable.preview === "private" || readable.preview === "link" ? readable.preview : null;
-  return <ChronicleView model={readable.model} preview={preview} />;
+  return (
+    <>
+      <OwnerPublicBar slug={slug} />
+      <ChronicleView model={readable.model} preview={preview} />
+    </>
+  );
 }
 
 /** Shown when a Chronicle link cannot be opened by this visitor: private, retired, or unknown. Names no dog. */
