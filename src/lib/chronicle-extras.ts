@@ -49,7 +49,7 @@ export const profileFields = [
   { key: "quirks", column: "quirks", label: "Quirks", long: true, placeholder: "One per line, in your words" },
   { key: "dailyRoutine", column: "daily_routine", label: "A day in the life", long: true, placeholder: "One per line, e.g. 6:30 Wakes the house" },
   { key: "trainingWins", column: "training_wins", label: "Training wins", long: true, placeholder: "One per line, e.g. Sat at the curb on his own" },
-  { key: "groomingNotes", column: "grooming_notes", label: "Grooming notes", long: true, placeholder: "Brushing days, the bath face, the groomer he loves" },
+  { key: "groomingNotes", column: "grooming_notes", label: "Grooming Records", long: true, placeholder: "Brushing days, the bath face, the groomer he loves" },
   { key: "peopleAndDogs", column: "people_and_dogs", label: "People and dogs in their life", long: true, placeholder: "One per line, e.g. Grandma Jo, who keeps cookies in her pocket" },
 ] as const satisfies readonly { key: keyof ChronicleProfile; column: string; label: string; long: boolean; placeholder: string }[];
 

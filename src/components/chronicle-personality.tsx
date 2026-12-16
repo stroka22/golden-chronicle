@@ -114,7 +114,7 @@ export function TheirDays({ name, profile }: { name: string; profile: ChronicleP
         ) : null}
         {grooming ? (
           <div className="rounded-2xl border border-[var(--gc-line)] bg-white/75 p-5">
-            <h3 className="text-xl text-[#1f4d3a]">Grooming notes</h3>
+            <h3 className="text-xl text-[#1f4d3a]">Grooming Records</h3>
             <p className="chronicle-prose mt-4 text-base">{grooming}</p>
           </div>
         ) : null}
