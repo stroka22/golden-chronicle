@@ -50,8 +50,7 @@ export default function AboutPage() {
           questions to your veterinarian.
         </p>
         <p>
-          The signature of the site is the Chronicle: a structured life story for one dog, either living or in loving
-          memory. It is not a profile, and the site is not a social feed. There are no comments, reactions, or follower
+          The signature of the site is the Chronicle: a structured life story for one dog, a place to keep the photos, stories, milestones, and records. It is not a profile, and the site is not a social feed. There are no comments, reactions, or follower
           counts.
         </p>
         <p>
