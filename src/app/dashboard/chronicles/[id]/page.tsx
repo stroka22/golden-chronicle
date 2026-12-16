@@ -20,6 +20,7 @@ import { getSession, loadKeepsakeBooks, loadOwnedChronicle, loadOwnerCare, loadP
 import { earlierPhotosToShow, photoMoveEligibility } from "@/lib/keepsake/library";
 import type { LibraryExtra } from "@/lib/keepsake/types";
 import { requestOrigin } from "@/lib/http";
+import { digitalEdition, formatPrice } from "@/lib/digital/products";
 import {
   addEvent,
   addHealth,
@@ -106,7 +107,7 @@ export default async function EditChroniclePage({
             Open the page
           </Link>
           <Link href={`/dashboard/chronicles/${owned.chronicle.id}/digital`} className={`${quietButtonClass} no-underline`}>
-            Digital keepsakes
+            Digital Edition · {formatPrice(digitalEdition.priceCents)}
           </Link>
           <Link href={`/dashboard/chronicles/${owned.chronicle.id}/book`} className={`${buttonClass} no-underline`}>
             Keepsake book

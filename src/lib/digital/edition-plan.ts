@@ -24,6 +24,7 @@ export type EditionPage =
   | { kind: "feature"; entry: PhotoEntry }
   | { kind: "pair"; entries: PhotoEntry[] }
   | { kind: "moments"; chapter: string; entries: EventEntry[] }
+  | { kind: "films"; films: { id: string; title: string; date: string | null; durationSeconds: number | null }[]; watchUrl: string | null }
   | { kind: "closing" };
 
 function chapterRange(chapter: TimelineChapter) {
@@ -39,7 +40,14 @@ function chapterRange(chapter: TimelineChapter) {
  * of their own. Plain photographs share a page two at a time in print (one per page on a phone).
  * Life events are listed on each chapter's opening page, with overflow on "moments" pages.
  */
-export function planEdition(input: { chapters: TimelineChapter[]; dedication: string | null; format: EditionFormat }): EditionPage[] {
+export function planEdition(input: {
+  chapters: TimelineChapter[];
+  dedication: string | null;
+  format: EditionFormat;
+  /** Films listed on their own pages before the closing page, with a link to watch them online. */
+  films?: { id: string; title: string; date: string | null; durationSeconds: number | null }[];
+  watchUrl?: string | null;
+}): EditionPage[] {
   const perMoments = input.format === "print" ? 5 : 3;
   const perOpener = input.format === "print" ? 4 : 2;
   const body: EditionPage[] = [];
@@ -78,5 +86,10 @@ export function planEdition(input: { chapters: TimelineChapter[]; dedication: st
   const contentsAt = front.length;
   const offset = contentsAt + 2; // pages are numbered from 1; the contents page itself comes first
   front.push({ kind: "contents", items: starts.map((start) => ({ title: start.title, page: start.index + offset })) });
+  const films = input.films ?? [];
+  const perFilms = input.format === "print" ? 14 : 7;
+  for (let index = 0; index < films.length; index += perFilms) {
+    body.push({ kind: "films", films: films.slice(index, index + perFilms), watchUrl: input.watchUrl ?? null });
+  }
   return [...front, ...body, { kind: "closing" }];
 }

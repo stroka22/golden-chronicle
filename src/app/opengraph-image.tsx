@@ -3,7 +3,7 @@ import { sealDataUrl } from "@/lib/seal";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Golden Chronicle seal";
+export const alt = "Golden Chronicle seal. Start your Golden's Chronicle free.";
 
 export default async function OpenGraphImage() {
   const seal = await sealDataUrl();
@@ -19,16 +19,30 @@ export default async function OpenGraphImage() {
           justifyContent: "center",
           gap: 64,
           background: "#f8f2e7",
-          color: "#143047",
+          color: "#1f3d2e",
         }}
       >
         <img src={seal} alt="" width={340} height={340} />
-        <div style={{ display: "flex", flexDirection: "column", maxWidth: 560 }}>
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 600 }}>
           <div style={{ display: "flex", fontSize: 22, letterSpacing: 6, textTransform: "uppercase", color: "#6a4b2a" }}>
             Everything Golden Retriever
           </div>
-          <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, marginTop: 16 }}>Golden Chronicle</div>
+          <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, marginTop: 16, color: "#143047" }}>Golden Chronicle</div>
           <div style={{ display: "flex", width: 160, height: 6, background: "#d9a441", marginTop: 28 }} />
+          <div
+            style={{
+              display: "flex",
+              alignSelf: "flex-start",
+              marginTop: 30,
+              padding: "12px 28px",
+              borderRadius: 999,
+              background: "#8c1c3a",
+              color: "#fcf7ee",
+              fontSize: 30,
+            }}
+          >
+            Start your Golden&apos;s Chronicle free
+          </div>
         </div>
       </div>
     ),

@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { BookPageView, type PreviewSheet } from "@/components/keepsake/book-page-view";
 import { HardcoverSection, type HardcoverOffer } from "@/components/keepsake/hardcover-section";
 import { PhotoThumb } from "@/components/photos/photo-thumb";
+import { PhotoPicker } from "@/components/keepsake/photo-picker";
 import { buttonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { formatIsoDate } from "@/lib/dates";
 import { applyPageLayout, arrangeKeepsakePages, orderForBook } from "@/lib/keepsake/arrange";
 import { keepsakePageCount } from "@/lib/hardcover/products";
-import { milestoneLabel } from "@/lib/keepsake/milestones";
 import { layoutLabels, trimLabels, type KeepsakeLayout, type KeepsakePageDraft, type TrimSize } from "@/lib/keepsake/types";
 import type { ChroniclePhoto } from "@/lib/keepsake/types";
 import { saveKeepsakeBook } from "@/server/photo-actions";
@@ -72,6 +72,14 @@ export function BookStudio({
 }) {
   const router = useRouter();
   const ordered = useMemo(() => orderForBook(photos), [photos]);
+  // The book holds 100 pages. The automatic selection is every photograph in date order, trimmed to what fits.
+  const bookPhotoLimit = (() => {
+    if (arrangeKeepsakePages(ordered).length <= 100) return ordered.length;
+    let count = ordered.length;
+    while (count > 1 && arrangeKeepsakePages(ordered.slice(0, count)).length > 100) count -= 1;
+    return count;
+  })();
+  const automaticBookIds = ordered.slice(0, bookPhotoLimit).map((photo) => photo.id);
   const startingIds = (() => {
     const fromBook = (initial?.pages ?? []).flatMap((page) => page.photoIds);
     const known = fromBook.filter((id) => ordered.some((photo) => photo.id === id));
@@ -88,7 +96,6 @@ export function BookStudio({
   const [dedication, setDedication] = useState(initial?.dedication || defaults?.dedication || "");
   const [trimSize, setTrimSize] = useState<TrimSize>(initial?.trimSize ?? "square_8");
   const [notifyEmail, setNotifyEmail] = useState(initial?.notifyEmail ?? "");
-  const [included, setIncluded] = useState<string[]>(startingIds);
   const [pages, setPages] = useState<KeepsakePageDraft[]>(startingPages);
   const [cursor, setCursor] = useState(0);
   const [notice, setNotice] = useState(sample ? "Sample book. Nothing is stored." : "");
@@ -159,15 +166,12 @@ export function BookStudio({
 
   function reflow(ids: string[]) {
     const chosen = ordered.filter((photo) => ids.includes(photo.id));
-    setIncluded(ids);
+
     setPages(arrangeKeepsakePages(chosen));
     setCursor(0);
   }
 
-  function togglePhoto(id: string) {
-    const next = included.includes(id) ? included.filter((item) => item !== id) : [...included, id];
-    reflow(ordered.map((photo) => photo.id).filter((photoId) => next.includes(photoId)));
-  }
+
 
   async function save(emailOverride?: string) {
     const email = emailOverride ?? notifyEmail;
@@ -428,39 +432,29 @@ export function BookStudio({
 
       {ordered.length > 0 ? (
         <section aria-labelledby="choose-heading">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="choose-heading" className="text-3xl">
-              Photographs
-            </h2>
-            <button type="button" className={quietButtonClass} onClick={() => reflow(ordered.map((photo) => photo.id))}>
-              Use all, by date
-            </button>
-          </div>
+          <h2 id="choose-heading" className="text-3xl">
+            Choose your photos
+          </h2>
           <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-            Everything is included at first, in date order, with the cover photograph opening the book. Changing the set rearranges the pages.
+            Every photograph is included at first, in date order, with the cover photograph opening the book. Tap to add or remove; changing the set
+            rearranges the pages. The book holds up to 100 pages, so at most {bookPhotoLimit} photographs fit. Save the book to keep your selection.
           </p>
-          <ul className="mt-4 grid gap-2">
-            {ordered.map((photo) => (
-              <li key={photo.id}>
-                <label className="flex min-h-11 items-center gap-3 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-3 py-2">
-                  <input
-                    type="checkbox"
-                    className="size-5"
-                    checked={included.includes(photo.id)}
-                    onChange={() => togglePhoto(photo.id)}
-                  />
-                  <PhotoThumb photo={photo} alt="" width={64} height={64} className="size-12 rounded-lg object-cover" />
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold">{photo.caption || milestoneLabel(photo.milestone) || "Untitled plate"}</span>
-                    <span className="block text-xs text-[var(--gc-brown-soft)]">
-                      {photo.takenOn ? formatIsoDate(photo.takenOn) : "Undated"}
-                      {photo.isCover ? " · Cover" : ""}
-                    </span>
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-4">
+            <PhotoPicker
+              photos={ordered.map((photo) => ({
+                id: photo.id,
+                thumb: photo.thumbUrl ?? photo.url,
+                caption: photo.caption,
+                date: photo.takenOn ? formatIsoDate(photo.takenOn) : null,
+                isCover: photo.isCover,
+                milestone: Boolean(photo.milestone),
+              }))}
+              automaticIds={automaticBookIds}
+              savedIds={initial?.pages.length ? startingIds : null}
+              cap={bookPhotoLimit}
+              onChange={(ids) => reflow(ids)}
+            />
+          </div>
         </section>
       ) : null}
 

@@ -5,6 +5,9 @@ import { redirect } from "next/navigation";
 import { Notice, buttonClass, inputClass, labelClass, quietButtonClass } from "@/components/ui";
 import { getSession, loadDashboard } from "@/lib/data";
 import { updateDisplayName } from "@/server/actions";
+import { ChronicleKeepsakes } from "@/components/chronicle-keepsakes";
+import { hardcoverStatus } from "@/lib/hardcover/checkout";
+import { digitalEdition } from "@/lib/digital/products";
 
 export const metadata: Metadata = { title: "Your Chronicles", robots: { index: false, follow: false } };
 
@@ -23,6 +26,18 @@ export default async function DashboardPage({
   const session = await getSession();
   if (!session.supabase || !session.userId) redirect("/login");
   const desk = await loadDashboard(session.supabase, session.userId);
+  // Digital Editions already bought, keyed by Chronicle. RLS limits this to the owner's purchases.
+  const ownedEditions = new Set<string>();
+  if (desk.chronicles.length > 0) {
+    const { data } = await session.supabase
+      .from("digital_purchases")
+      .select("chronicle_id")
+      .in("chronicle_id", desk.chronicles.map((chronicle) => chronicle.id))
+      .eq("product", digitalEdition.id)
+      .eq("status", "paid");
+    for (const row of data ?? []) ownedEditions.add(row.chronicle_id as string);
+  }
+  const hardcoverOpen = hardcoverStatus().open;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
@@ -78,7 +93,8 @@ export default async function DashboardPage({
       ) : (
         <ul className="mt-6 grid gap-4">
           {desk.chronicles.map((chronicle) => (
-            <li key={chronicle.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--gc-line)] bg-white/75 p-4">
+            <li key={chronicle.id} className="rounded-2xl border border-[var(--gc-line)] bg-white/75 p-4">
+              <div className="flex flex-wrap items-center gap-4">
               {chronicle.portraitUrl ? (
                 <Image src={chronicle.portraitUrl} alt="" width={72} height={72} unoptimized className="size-16 rounded-full object-cover" />
               ) : (
@@ -104,6 +120,13 @@ export default async function DashboardPage({
                   Edit
                 </Link>
               </div>
+              </div>
+              <ChronicleKeepsakes
+                chronicleId={chronicle.id}
+                name={chronicle.name}
+                editionOwned={ownedEditions.has(chronicle.id)}
+                hardcoverOpen={hardcoverOpen}
+              />
             </li>
           ))}
         </ul>

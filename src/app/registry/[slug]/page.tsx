@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { cache } from "react";
 import { ChronicleView } from "@/components/chronicle-view";
 import {
@@ -21,6 +22,9 @@ type PageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ token?: string }>;
 };
+
+const privateDescription =
+  "This Chronicle is private. Start your Golden's Chronicle free at Golden Chronicle, for every chapter of a Golden's life.";
 
 const loadReadable = cache(async function loadReadable(slug: string, token?: string) {
   const supabase = await createClient();
@@ -75,7 +79,26 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const query = await searchParams;
   const readable = await loadReadable(slug, query.token);
   if (!readable) {
-    return { title: "Golden Chronicle", robots: { index: false, follow: false } };
+    // A private Chronicle, a retired secret link, or an unknown address. Link previews (iMessage,
+    // WhatsApp) skip pages that answer 404, so this answers 200 with a branded card that names no dog.
+    return {
+      title: "A Golden's Chronicle",
+      description: privateDescription,
+      robots: { index: false, follow: false },
+      openGraph: {
+        title: "A Golden's Chronicle · Golden Chronicle",
+        description: privateDescription,
+        siteName: "Golden Chronicle",
+        type: "website",
+        images: [{ url: "/registry/preview-card/private", width: 1200, height: 630, alt: "Golden Chronicle seal" }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: "A Golden's Chronicle · Golden Chronicle",
+        description: privateDescription,
+        images: [{ url: "/registry/preview-card/private", alt: "Golden Chronicle seal" }],
+      },
+    };
   }
   const description =
     readable.model.dedication ||
@@ -111,7 +134,35 @@ export default async function ChroniclePage({ params, searchParams }: PageProps)
   const { slug } = await params;
   const query = await searchParams;
   const readable = await loadReadable(slug, query.token);
-  if (!readable) notFound();
+  if (!readable) return <PrivateChronicle />;
   const preview = readable.preview === "private" || readable.preview === "link" ? readable.preview : null;
   return <ChronicleView model={readable.model} preview={preview} />;
+}
+
+/** Shown when a Chronicle link cannot be opened by this visitor: private, retired, or unknown. Names no dog. */
+function PrivateChronicle() {
+  return (
+    <article className="mx-auto max-w-xl px-4 py-14 text-center sm:px-8 sm:py-20">
+      <Image src="/golden-chronicle-seal.png" alt="Golden Chronicle seal" width={112} height={112} className="mx-auto" />
+      <p className="mt-6 text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Golden Chronicle</p>
+      <h1 className="mt-3 text-4xl">This Chronicle is private.</h1>
+      <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
+        Its owner keeps it private, or the link has been retired or mistyped. Ask the owner for a secret link if they meant to share it.
+      </p>
+      <div className="mt-8 grid gap-3 sm:flex sm:justify-center">
+        <Link
+          href="/signup"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#8c1c3a] px-6 text-base font-semibold text-[#fcf7ee] no-underline"
+        >
+          Start your Golden&apos;s Chronicle free
+        </Link>
+        <Link
+          href="/chronicles"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--gc-accent)] px-6 text-base font-semibold text-[var(--gc-accent)] no-underline"
+        >
+          What is a Chronicle?
+        </Link>
+      </div>
+    </article>
+  );
 }

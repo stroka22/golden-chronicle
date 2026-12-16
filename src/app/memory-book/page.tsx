@@ -4,7 +4,7 @@ import { EbaySearches } from "@/components/ebay-searches";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import { amazonFootSearches } from "@/content/amazon-searches";
 import { memoryEbaySearches } from "@/content/ebay-searches";
-import { getSession } from "@/lib/data";
+import { getSession, loadDashboard } from "@/lib/data";
 import { digitalEdition, formatPrice } from "@/lib/digital/products";
 import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { dollars, hardcoverQuantity, hardcoverSizes, hardcoverTerms } from "@/lib/hardcover/products";
@@ -32,10 +32,16 @@ function Point({ children }: { children: React.ReactNode }) {
 export default async function MemoryBookPage() {
   const session = await getSession();
   const signedIn = Boolean(session.userId);
+  // Signed in with exactly one Chronicle: go straight to its Digital Edition page.
+  let digitalHref = "/signup?next=%2Fdashboard";
+  if (signedIn && session.supabase && session.userId) {
+    const desk = await loadDashboard(session.supabase, session.userId);
+    digitalHref = desk.chronicles.length === 1 ? "/dashboard/chronicles/" + desk.chronicles[0]!.id + "/digital" : "/dashboard";
+  }
   const hardcoverOpen = hardcoverStatus().open;
   const start = signedIn
     ? { href: "/dashboard", label: "Open your Chronicles" }
-    : { href: "/signup", label: "Create a free account · Start a Chronicle" };
+    : { href: "/signup", label: "Start your Golden's Chronicle free" };
 
   return (
     <article className="mx-auto w-full min-w-0 max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
@@ -80,6 +86,9 @@ export default async function MemoryBookPage() {
                 <Point key={item}>{item}</Point>
               ))}
             </ul>
+            <Link href={digitalHref} className={cranberryButton + " mt-5 w-full"}>
+              Get the Digital Edition · {formatPrice(digitalEdition.priceCents)}
+            </Link>
             <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">
               One payment per Chronicle.{" "}
               <Link href="/gift" className="font-semibold text-[var(--gc-accent)]">
@@ -123,7 +132,7 @@ export default async function MemoryBookPage() {
           How it works
         </h2>
         <ol className="mt-5 grid list-decimal gap-3 pl-5 text-[15px] leading-7 text-[var(--gc-brown-deep)]">
-          <li>Create a free account and start a Chronicle for your Golden.</li>
+          <li>Start your Golden&apos;s Chronicle free: create an account and begin.</li>
           <li>Add photographs, captions, and dated milestones.</li>
           <li>Open the keepsake book in your Chronicle, choose and arrange the pages, and save.</li>
           <li>Download the free PDF, get the Digital Edition, or order the hardbound book.</li>
@@ -134,7 +143,7 @@ export default async function MemoryBookPage() {
         </p>
         <p className="mt-6">
           <Link href={start.href} className={buttonClass + " no-underline"}>
-            {signedIn ? "Open your Chronicles" : "Start a free Chronicle"}
+            {signedIn ? "Open your Chronicles" : "Start your Golden's Chronicle free"}
           </Link>
         </p>
       </section>

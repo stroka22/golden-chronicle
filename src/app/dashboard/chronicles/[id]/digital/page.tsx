@@ -9,9 +9,12 @@ import { loadEditionAccess } from "@/lib/digital/access";
 import { checkoutReadiness } from "@/lib/digital/checkout";
 import { suggestedWallpapers } from "@/lib/digital/picks";
 import { phoneWallpapers } from "@/lib/digital/products";
-import { yearsLine } from "@/lib/digital/stages";
+import { selectEditionPhotos, yearsLine } from "@/lib/digital/stages";
+import { loadSavedPicks } from "@/lib/digital/selection";
+import { digitalEdition } from "@/lib/digital/products";
+import { EditionPhotoStep } from "@/components/digital/edition-photo-step";
 
-export const metadata: Metadata = { title: "Digital keepsakes", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Digital Edition", robots: { index: false, follow: false } };
 
 export default async function DigitalKeepsakesPage({
   params,
@@ -27,6 +30,7 @@ export default async function DigitalKeepsakesPage({
   const owned = await loadOwnedChronicle(session.supabase, id);
   if (!owned || owned.chronicle.owner_id !== session.userId) notFound();
   const access = await loadEditionAccess(session.supabase, id);
+  const picks = await loadSavedPicks(session.supabase, id, "edition");
   const photos = owned.photos;
   const toPick = (photo: (typeof photos)[number]) => ({ id: photo.id, thumb: photo.thumbUrl ?? photo.url, caption: photo.caption });
   const cover = photos.find((photo) => photo.isCover) ?? photos[0] ?? null;
@@ -49,6 +53,25 @@ export default async function DigitalKeepsakesPage({
         </div>
       ) : null}
       <div className="mt-8">
+        <EditionPhotoStep
+          chronicleId={id}
+          photos={photos.map((photo) => ({
+            id: photo.id,
+            thumb: photo.thumbUrl ?? photo.url,
+            caption: photo.caption,
+            date: photo.takenOn,
+            isCover: photo.isCover,
+            milestone: Boolean(photo.milestone),
+          }))}
+          automaticIds={selectEditionPhotos(
+            [...photos].sort((a, b) => (a.takenOn ?? "9999-12-31").localeCompare(b.takenOn ?? "9999-12-31") || a.position - b.position),
+            digitalEdition.photoCap,
+          ).map((photo) => photo.id)}
+          savedIds={picks.ids}
+          cap={digitalEdition.photoCap}
+        />
+      </div>
+      <div className="mt-8">
         <DigitalShelf
           state={{
             name: owned.chronicle.name,
@@ -58,6 +81,7 @@ export default async function DigitalKeepsakesPage({
             purchased: access.purchased,
             checkoutReady: checkoutReadiness().ready && access.problem === null,
             editionLink: access.linkToken ? siteConfig.url + "/edition/" + access.linkToken : null,
+            shareAssets: access.linkToken ? { qrSrc: "/edition/" + access.linkToken + "/qr", cardHref: "/edition/" + access.linkToken + "/card" } : null,
             freeBookHref: "/dashboard/chronicles/" + id + "/book",
             editionHref: (format) => base + "/edition?format=" + format,
             posterHref: (size) => base + "/poster?size=" + size,

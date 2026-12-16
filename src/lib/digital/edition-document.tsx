@@ -4,7 +4,8 @@ import { palette, sealLines } from "@/lib/digital/palette";
 import { PdfSeal } from "@/lib/digital/pdf-seal";
 import { formatEditionDate } from "@/lib/digital/stages";
 
-const { Document, Page, Text, View, Image, renderToBuffer } = ReactPDF;
+const { Document, Page, Text, View, Image, Link, renderToBuffer } = ReactPDF;
+import { filmLength } from "@/lib/digital/films";
 
 export type EditionPhotoSource = { src: string | null; width: number | null; height: number | null };
 
@@ -204,6 +205,39 @@ export function EditionDocument(input: EditionDocumentInput) {
                     </View>
                   </View>
                 ))}
+              </View>
+              {footer(number)}
+            </Page>
+          );
+        }
+        if (page.kind === "films") {
+          return (
+            <Page key={key} size={[box.width, box.height]} style={pageStyle} wrap={false}>
+              <View style={{ paddingHorizontal: margin, paddingTop: phone ? 30 : 60 }}>
+                <Text style={kicker}>Films</Text>
+                <Text style={{ fontFamily: "Times-Roman", fontSize: phone ? 24 : 32, color: palette.pine, marginTop: 6 }}>{input.name} in motion</Text>
+                <View style={{ width: 48, height: 1.5, backgroundColor: palette.gold, marginTop: 10, marginBottom: 16 }} />
+                {page.films.map((film) => {
+                  const length = filmLength(film.durationSeconds);
+                  return (
+                    <View key={film.id} style={{ flexDirection: "row", justifyContent: "space-between", borderBottomWidth: 0.5, borderBottomColor: palette.gold, paddingVertical: phone ? 6 : 8 }}>
+                      <Text style={{ fontFamily: "Times-Roman", fontSize: phone ? 12 : 14, color: palette.ink, flex: 1 }}>{film.title}</Text>
+                      <Text style={{ fontFamily: "Helvetica", fontSize: phone ? 7.5 : 9, color: palette.gold, marginLeft: 10 }}>
+                        {[formatEditionDate(film.date), length].filter(Boolean).join("  ·  ")}
+                      </Text>
+                    </View>
+                  );
+                })}
+                <Text style={{ fontFamily: "Times-Italic", fontSize: phone ? 11 : 13, color: palette.ink, marginTop: 18 }}>
+                  {page.watchUrl
+                    ? "Films play on the private web page of this edition:"
+                    : "Films play on the private web page of this edition, opened from the link in your Chronicle."}
+                </Text>
+                {page.watchUrl ? (
+                  <Link src={page.watchUrl} style={{ fontFamily: "Helvetica", fontSize: phone ? 8 : 10, color: palette.cranberry, marginTop: 6 }}>
+                    {page.watchUrl}
+                  </Link>
+                ) : null}
               </View>
               {footer(number)}
             </Page>

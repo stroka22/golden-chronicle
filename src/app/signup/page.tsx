@@ -10,8 +10,8 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Start a Chronicle",
-    description: "Create your place in the Golden Chronicle registry with your email and a password.",
+    title: "Start your Golden's Chronicle free",
+    description: "Start your Golden's Chronicle free. Create your account with your email and a password.",
     path: "/signup",
   }),
   robots: { index: false, follow: false },
@@ -32,7 +32,7 @@ export default async function SignupPage({
   return (
     <article className="mx-auto max-w-lg px-4 py-12 sm:px-8 sm:py-16">
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Chronicles</p>
-      <h1 className="mt-4 text-4xl">Start a Chronicle</h1>
+      <h1 className="mt-4 text-4xl">Start your Golden&apos;s Chronicle free</h1>
       <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">
         {showCode
           ? "Enter the 6-digit code from your email to open your place in the registry."

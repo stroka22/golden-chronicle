@@ -4,6 +4,10 @@ import { isEditionFormat } from "@/lib/digital/edition-plan";
 import { fileResponse, ownerSource } from "@/lib/digital/owner";
 import { fileSlug } from "@/lib/digital/picks";
 import { photoDataUri } from "@/lib/keepsake/photo-source";
+import { signEditionFilms } from "@/lib/digital/films";
+import { loadSavedPicks } from "@/lib/digital/selection";
+import { sourceFromOwned } from "@/lib/digital/source";
+import { siteConfig } from "@/lib/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,6 +25,15 @@ export async function GET(request: Request, context: { params: Promise<{ chronic
     return new Response("The Digital Edition unlocks after it is bought for this Chronicle.", { status: 402 });
   }
   if (loaded.source.photos.length === 0) return new Response("Add photographs before making the edition.", { status: 400 });
-  const result = await buildEditionPdf(loaded.source, format, photoDataUri);
+  const [films, picks] = await Promise.all([
+    signEditionFilms(loaded.supabase, loaded.owned.media, loaded.owned.events),
+    loadSavedPicks(loaded.supabase, chronicleId, "edition"),
+  ]);
+  const source = sourceFromOwned(loaded.owned, {
+    films,
+    editionPhotoIds: picks.ids,
+    editionUrl: access.linkToken ? siteConfig.url + "/edition/" + access.linkToken : null,
+  });
+  const result = await buildEditionPdf(source, format, photoDataUri);
   return fileResponse(result.buffer, "application/pdf", fileSlug(loaded.source.name) + "-digital-edition-" + format + ".pdf");
 }

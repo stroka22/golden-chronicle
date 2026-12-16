@@ -429,7 +429,7 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
                     onClick={closeMobile}
                     className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--gc-accent)] px-3 text-center text-sm font-semibold text-[var(--gc-surface)] no-underline"
                   >
-                    Start a Chronicle
+                    Start free
                   </Link>
                 )}
                 <Link

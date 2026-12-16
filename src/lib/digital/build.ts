@@ -12,7 +12,13 @@ export type PhotoLoader = (url: string) => Promise<string | null>;
 
 export async function buildEditionPdf(source: DigitalSource, format: EditionFormat, load: PhotoLoader, sample = false) {
   const timeline = buildTimeline(source, digitalEdition.photoCap);
-  const pages = planEdition({ chapters: timeline.chapters, dedication: source.dedication, format });
+  const pages = planEdition({
+    chapters: timeline.chapters,
+    dedication: source.dedication,
+    format,
+    films: source.films ?? [],
+    watchUrl: source.editionUrl ?? null,
+  });
   const used = new Set(timeline.chapters.flatMap((chapter) => chapter.entries.flatMap((entry) => (entry.kind === "photo" ? [entry.photoId] : []))));
   const cover = source.photos.find((photo) => photo.isCover) ?? source.photos[0] ?? null;
   if (cover) used.add(cover.id);

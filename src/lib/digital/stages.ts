@@ -1,4 +1,5 @@
 import { milestoneLabel } from "@/lib/keepsake/milestones";
+import { chosenPhotos } from "@/lib/digital/selection";
 
 /**
  * Chapters of the Digital Edition timeline. These are editorial chapters for a keepsake, not health
@@ -27,6 +28,8 @@ export type TimelineSource = {
     position: number;
   }[];
   events: { id: string; title: string; body: string | null; eventDate: string }[];
+  /** Photographs the owner chose for the Digital Edition. Null or missing: the automatic selection. */
+  editionPhotoIds?: string[] | null;
 };
 
 export type TimelineEntry =
@@ -105,7 +108,7 @@ export function buildTimeline(source: TimelineSource, photoCap: number): { chapt
     const bk = validDate(b.takenOn) ?? "9999-12-31";
     return ak.localeCompare(bk) || a.position - b.position;
   });
-  const chosen = selectEditionPhotos(ordered, photoCap);
+  const chosen = chosenPhotos(ordered, selectEditionPhotos(ordered, photoCap), source.editionPhotoIds, photoCap);
   const entries: TimelineEntry[] = [
     ...chosen.map((photo): TimelineEntry => ({
       kind: "photo",

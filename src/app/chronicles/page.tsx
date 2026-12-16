@@ -115,13 +115,13 @@ export default async function ChroniclesPage() {
             </p>
             <p className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
               <Link href={signedIn ? "/dashboard" : "/signup"} className={cranberryButton}>
-                {signedIn ? "Your Chronicles" : "Create a free account"}
+                {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
               </Link>
               <Link href="#whats-included" className={quietOnCream}>
                 See what’s included
               </Link>
             </p>
-            <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">Free to start. Your email and a password.</p>
+            <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">Your email and a password. The Digital Edition and hardbound book are optional extras.</p>
           </div>
           <div className="flex justify-center lg:justify-end">
             <figure className="w-full max-w-sm">
@@ -215,7 +215,7 @@ export default async function ChroniclesPage() {
               ))}
             </ul>
             <Link href={signedIn ? "/dashboard" : "/signup"} className={solid}>
-              {signedIn ? "Your Chronicles" : "Create a free account"}
+              {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
             </Link>
           </article>
 
@@ -312,7 +312,7 @@ export default async function ChroniclesPage() {
           </p>
           <p className="mt-6 grid justify-center gap-3 sm:flex">
             <Link href={signedIn ? "/dashboard" : "/signup"} className={cranberryButton}>
-              {signedIn ? "Your Chronicles" : "Create a free account"}
+              {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
             </Link>
             <Link href="/registry" className={quietOnCream}>
               Browse the registry

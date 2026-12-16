@@ -14,7 +14,8 @@ export const digitalEdition = {
     "The full timeline, from puppyhood through each life stage, with captions and dates",
     "A high-resolution PDF made for printing at home",
     "A version sized for phones, to share with family",
-    "A private web page of the Chronicle you can share by link",
+    "A private web page of the Chronicle you can share by link, designed as a book you turn page by page",
+    "Your Golden's films, playable on the private web page",
   ],
   /** Photographs placed in the edition. Every life event and milestone is listed; photographs past this are left out. */
   photoCap: 60,

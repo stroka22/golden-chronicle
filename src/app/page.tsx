@@ -148,7 +148,7 @@ export default async function Home() {
                   href={signedIn ? "/dashboard" : "/signup"}
                   className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#8c1c3a] px-4 text-center text-sm font-semibold text-[#fcf7ee] no-underline shadow-[0_6px_18px_rgba(140,28,58,0.25)] transition-colors hover:bg-[#721530] sm:w-auto sm:px-6 sm:text-base"
                 >
-                  {signedIn ? "Your Chronicles" : "Create a free account · Start a Chronicle"}
+                  {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
                 </Link>
                 <Link
                   href="/chronicles"
@@ -246,7 +246,7 @@ export default async function Home() {
           </p>
           <p className="mt-6 flex flex-wrap gap-3">
             <Link href={signedIn ? "/dashboard" : "/signup"} className={`${buttonClass} no-underline`}>
-              {signedIn ? "Your Chronicles" : "Start a Chronicle"}
+              {signedIn ? "Your Chronicles" : "Start your Golden's Chronicle free"}
             </Link>
             <Link href="/chronicles" className={`${quietButtonClass} no-underline`}>
               What a Chronicle includes

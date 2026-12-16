@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DigitalShelf } from "@/components/digital/digital-shelf";
+import { EditionPhotoStep } from "@/components/digital/edition-photo-step";
+import { selectEditionPhotos } from "@/lib/digital/stages";
+import { digitalEdition } from "@/lib/digital/products";
 import { suggestedWallpapers } from "@/lib/digital/picks";
 import { phoneWallpapers } from "@/lib/digital/products";
 import { sampleDigitalSource } from "@/lib/digital/sample";
 import { yearsLine } from "@/lib/digital/stages";
 import { sampleNote } from "@/lib/keepsake/sample";
+import { siteConfig } from "@/lib/config";
 
 export const metadata: Metadata = { title: "Sample digital keepsakes", robots: { index: false, follow: false } };
 
@@ -26,6 +30,16 @@ export default async function SampleDigitalPage({ searchParams }: { searchParams
         Keepsakes made from the photographs and milestones you have added. Add more and they appear the next time you download.
       </p>
       <div className="mt-8">
+        <EditionPhotoStep
+          chronicleId={null}
+          sample
+          photos={source.photos.map((photo) => ({ id: photo.id, thumb: photo.thumbUrl ?? photo.url, caption: photo.caption, date: photo.takenOn, isCover: photo.isCover, milestone: Boolean(photo.milestone) }))}
+          automaticIds={selectEditionPhotos(source.photos, digitalEdition.photoCap).map((photo) => photo.id)}
+          savedIds={null}
+          cap={digitalEdition.photoCap}
+        />
+      </div>
+      <div className="mt-8">
         <DigitalShelf
           state={{
             name: source.name,
@@ -34,7 +48,8 @@ export default async function SampleDigitalPage({ searchParams }: { searchParams
             coverUrl: cover?.url ?? null,
             purchased: owned,
             checkoutReady: false,
-            editionLink: owned ? "http://localhost:3000/keepsake/preview/digital/web" : null,
+            editionLink: owned ? siteConfig.url + "/keepsake/preview/digital/web" : null,
+            shareAssets: { qrSrc: "/keepsake/preview/digital/share/qr", cardHref: "/keepsake/preview/digital/share/card" },
             freeBookHref: "/keepsake/preview/book",
             editionHref: (format) => "/keepsake/preview/digital/edition?format=" + format,
             posterHref: (size) => "/keepsake/preview/digital/poster?size=" + size,

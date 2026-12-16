@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CopyLink } from "@/components/copy-link";
+import { EditionShare } from "@/components/digital/edition-share";
 import { EditionSeal } from "@/components/digital/edition-seal";
 import { WallpaperPicker, type WallpaperPhoto } from "@/components/digital/wallpaper-picker";
 import { editionFormats, type EditionFormat } from "@/lib/digital/edition-plan";
@@ -17,6 +17,8 @@ export type ShelfState = {
   checkoutReady: boolean;
   /** Absolute URL of the private web page, once bought. */
   editionLink: string | null;
+  /** QR PNG and printable card for the private link. */
+  shareAssets?: { qrSrc: string; cardHref: string } | null;
   freeBookHref: string;
   editionHref: (format: EditionFormat) => string;
   posterHref: (size: PosterSize) => string;
@@ -99,7 +101,14 @@ export function DigitalShelf({ state }: { state: ShelfState }) {
                 <div className="mt-5 rounded-2xl bg-[#F8F2E7] p-4 text-[var(--gc-brown-deep)]">
                   <p className="text-sm font-semibold">Private web page</p>
                   <p className="text-sm text-[var(--gc-brown-soft)]">Anyone with this link can read the edition. It is not listed or searchable.</p>
-                  <CopyLink url={state.editionLink} />
+                  <div className="mt-3">
+                    <EditionShare
+                      url={state.editionLink}
+                      name={state.name}
+                      qrSrc={state.shareAssets?.qrSrc ?? state.editionLink}
+                      cardHref={state.shareAssets?.cardHref ?? state.editionLink}
+                    />
+                  </div>
                 </div>
               ) : null}
             </div>
