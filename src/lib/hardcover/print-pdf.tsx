@@ -3,15 +3,16 @@ import * as ReactPDF from "@react-pdf/renderer";
 import { PdfSeal } from "@/lib/digital/pdf-seal";
 import { KeepsakeDocument, type PdfSheet } from "@/lib/keepsake/pdf-document";
 import { blankPagesNeeded, coverLayout, interiorPageSize, printPageCount, type RpiBookSpec } from "@/lib/hardcover/rpi-spec";
+import { italicFont, sansFont, serifFont } from "@/lib/keepsake/pdf-fonts";
 
 const { Document, Page, Text, View, Image, Font, renderToBuffer } = ReactPDF;
 
-let serif = "Times-Roman";
+let serif = serifFont;
 try {
   Font.register({ family: "Fraunces", src: path.join(process.cwd(), "src/assets/fonts/Fraunces-SemiBold.ttf") });
   serif = "Fraunces";
 } catch {
-  serif = "Times-Roman";
+  serif = serifFont;
 }
 
 const cream = "#F8F2E7";
@@ -65,7 +66,7 @@ export function PrintCover({ cover, spec, printPages }: { cover: CoverInput; spe
         <View style={{ position: "absolute", left: front.x + frameInset + 7 * s, top: front.y + frameInset + 7 * s, width: front.size - (frameInset + 7 * s) * 2, height: front.size - (frameInset + 7 * s) * 2, borderWidth: 0.5 * s, borderColor: goldSoft }} />
         <View style={{ position: "absolute", left: front.x, top: front.y + frameInset + 24 * s, width: front.size, alignItems: "center" }}>
           {cover.coverSrc ? <PdfSeal size={64 * s} /> : <View style={{ width: 64 * s, height: 64 * s }} />}
-          <Text style={{ fontFamily: "Helvetica", fontSize: 9 * s, letterSpacing: 3.2 * s, color: cranberry, marginTop: 12 * s }}>A GOLDEN&apos;S CHRONICLE</Text>
+          <Text style={{ fontFamily: sansFont, fontSize: 9 * s, letterSpacing: 3.2 * s, color: cranberry, marginTop: 12 * s }}>A GOLDEN&apos;S CHRONICLE</Text>
           <View style={{ marginTop: 16 * s, width: photoW, height: photoH, borderWidth: cover.coverSrc ? 3 * s : 0, borderColor: gold, padding: cover.coverSrc ? 3 * s : 0, alignItems: "center", justifyContent: "center" }}>
             {cover.coverSrc ? (
               // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image is not an HTML img
@@ -75,7 +76,7 @@ export function PrintCover({ cover, spec, printPages }: { cover: CoverInput; spe
             )}
           </View>
           <Text style={{ fontFamily: serif, fontSize: nameSize, color: pine, marginTop: 18 * s, textAlign: "center", maxWidth: front.size - frameInset * 2 - 24 * s }}>{cover.title}</Text>
-          {cover.years ? <Text style={{ fontFamily: "Helvetica", fontSize: 10 * s, letterSpacing: 2.6 * s, color: brown, marginTop: 8 * s }}>{cover.years.toUpperCase()}</Text> : null}
+          {cover.years ? <Text style={{ fontFamily: sansFont, fontSize: 10 * s, letterSpacing: 2.6 * s, color: brown, marginTop: 8 * s }}>{cover.years.toUpperCase()}</Text> : null}
         </View>
 
         {/* Spine lettering, reading top to bottom, kept inside the spine safety margin. */}
@@ -92,7 +93,7 @@ export function PrintCover({ cover, spec, printPages }: { cover: CoverInput; spe
               transform: "rotate(90deg)",
             }}
           >
-            <Text style={{ fontFamily: "Helvetica", fontSize: spineText, letterSpacing: 1.5, color: cream }}>
+            <Text style={{ fontFamily: sansFont, fontSize: spineText, letterSpacing: 1.5, color: cream }}>
               {cover.title.toUpperCase()}  ·  GOLDEN CHRONICLE
             </Text>
           </View>
@@ -102,12 +103,12 @@ export function PrintCover({ cover, spec, printPages }: { cover: CoverInput; spe
         <View style={{ position: "absolute", left: back.x + frameInset, top: back.y + frameInset, width: back.size - frameInset * 2, height: back.size - frameInset * 2, borderWidth: 1.2 * s, borderColor: gold }} />
         <View style={{ position: "absolute", left: back.x, top: back.y + back.size * 0.3, width: back.size, alignItems: "center" }}>
           <PdfSeal size={96 * s} />
-          <Text style={{ fontFamily: "Times-Italic", fontSize: 14 * s, color: brown, marginTop: 20 * s, textAlign: "center" }}>For every chapter of a Golden&apos;s life</Text>
+          <Text style={{ fontFamily: italicFont, fontSize: 14 * s, color: brown, marginTop: 20 * s, textAlign: "center" }}>For every chapter of a Golden&apos;s life</Text>
           {cover.dedication ? (
-            <Text style={{ fontFamily: "Times-Italic", fontSize: 11 * s, lineHeight: 1.45, color: brown, marginTop: 14 * s, textAlign: "center", maxWidth: back.size * 0.6 }}>{cover.dedication}</Text>
+            <Text style={{ fontFamily: italicFont, fontSize: 11 * s, lineHeight: 1.45, color: brown, marginTop: 14 * s, textAlign: "center", maxWidth: back.size * 0.6 }}>{cover.dedication}</Text>
           ) : null}
         </View>
-        <Text style={{ position: "absolute", left: back.x, top: back.y + back.size - frameInset - 30 * s, width: back.size, textAlign: "center", fontFamily: "Helvetica", fontSize: 8 * s, letterSpacing: 2.4 * s, color: "#8A6A2A" }}>
+        <Text style={{ position: "absolute", left: back.x, top: back.y + back.size - frameInset - 30 * s, width: back.size, textAlign: "center", fontFamily: sansFont, fontSize: 8 * s, letterSpacing: 2.4 * s, color: "#8A6A2A" }}>
           GOLDENCHRONICLE.COM
         </Text>
       </Page>

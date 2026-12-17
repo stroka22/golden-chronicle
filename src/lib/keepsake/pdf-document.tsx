@@ -3,17 +3,18 @@ import * as ReactPDF from "@react-pdf/renderer";
 import { PdfSeal } from "@/lib/digital/pdf-seal";
 import { milestoneLabel } from "@/lib/keepsake/milestones";
 import type { KeepsakeLayout, TrimSize } from "@/lib/keepsake/types";
+import { italicFont, sansFont, serifFont } from "@/lib/keepsake/pdf-fonts";
 
 const { Document, Page, Text, View, Image, StyleSheet, Font } = ReactPDF;
 
 // Fraunces, the site's serif, for the cover name. Falls back to Times if the file cannot be read.
-let coverSerif = "Times-Roman";
+let coverSerif = serifFont;
 try {
   Font.register({ family: "Fraunces", src: path.join(process.cwd(), "src/assets/fonts/Fraunces-SemiBold.ttf") });
   Font.registerHyphenationCallback((word) => [word]);
   coverSerif = "Fraunces";
 } catch {
-  coverSerif = "Times-Roman";
+  coverSerif = serifFont;
 }
 
 const cream = "#F8F2E7";
@@ -46,7 +47,7 @@ function fixedPage(box: { width: number; height: number }) {
 const styles = StyleSheet.create({
   page: {
     backgroundColor: cream,
-    fontFamily: "Times-Roman",
+    fontFamily: serifFont,
     color: ink,
   },
   titleWrap: {
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     paddingVertical: 72,
   },
   kicker: {
-    fontFamily: "Times-Roman",
+    fontFamily: serifFont,
     fontSize: 9,
     letterSpacing: 3.2,
     color: gold,
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
   title: {
-    fontFamily: "Times-Roman",
+    fontFamily: serifFont,
     fontSize: 36,
     textAlign: "center",
     color: navy,
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
   },
   dedication: {
     marginTop: 28,
-    fontFamily: "Times-Italic",
+    fontFamily: italicFont,
     fontSize: 13,
     lineHeight: 1.45,
     textAlign: "center",
@@ -128,7 +129,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   scrimCaption: {
-    fontFamily: "Times-Italic",
+    fontFamily: italicFont,
     fontSize: 13,
     color: cream,
     lineHeight: 1.35,
@@ -242,7 +243,7 @@ export function KeepsakeDocument({
                   // No photograph: the large seal stands in for it, so the small seal is not repeated.
                   <View style={{ width: letter ? 84 : 74, height: letter ? 84 : 74 }} />
                 )}
-                <Text style={{ fontFamily: "Helvetica", fontSize: 9, letterSpacing: 3.2, color: "#8E2C3F", marginTop: 16 }}>A GOLDEN&apos;S CHRONICLE</Text>
+                <Text style={{ fontFamily: sansFont, fontSize: 9, letterSpacing: 3.2, color: "#8E2C3F", marginTop: 16 }}>A GOLDEN&apos;S CHRONICLE</Text>
                 <View
                   style={{
                     marginTop: letter ? 26 : 20,
@@ -264,15 +265,15 @@ export function KeepsakeDocument({
                 </View>
                 <Text style={{ fontFamily: coverSerif, fontSize: nameSize, color: "#1F3D2E", marginTop: letter ? 28 : 22, textAlign: "center" }}>{sheet.title}</Text>
                 {sheet.years ? (
-                  <Text style={{ fontFamily: "Helvetica", fontSize: 10, letterSpacing: 2.6, color: "#6A4B2A", marginTop: 10 }}>{sheet.years.toUpperCase()}</Text>
+                  <Text style={{ fontFamily: sansFont, fontSize: 10, letterSpacing: 2.6, color: "#6A4B2A", marginTop: 10 }}>{sheet.years.toUpperCase()}</Text>
                 ) : null}
                 {sheet.dedication ? (
-                  <Text style={{ fontFamily: "Times-Italic", fontSize: 12, lineHeight: 1.45, color: "#6A4B2A", marginTop: 12, textAlign: "center", maxWidth: 380 }}>
+                  <Text style={{ fontFamily: italicFont, fontSize: 12, lineHeight: 1.45, color: "#6A4B2A", marginTop: 12, textAlign: "center", maxWidth: 380 }}>
                     {sheet.dedication}
                   </Text>
                 ) : null}
               </View>
-              <Text style={{ position: "absolute", bottom: 36, left: 48, right: 48, textAlign: "center", fontFamily: "Helvetica", fontSize: 7.5, letterSpacing: 2.4, color: "#8A6A2A" }}>
+              <Text style={{ position: "absolute", bottom: 36, left: 48, right: 48, textAlign: "center", fontFamily: sansFont, fontSize: 7.5, letterSpacing: 2.4, color: "#8A6A2A" }}>
                 GOLDEN CHRONICLE
               </Text>
             </Page>
