@@ -109,7 +109,7 @@ export function GiftMaker({
           2. Pick a gift
         </h2>
         <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          Each gift opens on Zazzle with your photo in place. You can adjust it there before ordering.
+          Each gift opens on Zazzle with your photo in place.
         </p>
         <ul className="mt-4 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3">
           {giftProducts.map((product) => {
@@ -151,7 +151,13 @@ export function GiftMaker({
             );
           })}
         </ul>
-        <p className="mt-4 text-xs leading-5 text-[var(--gc-brown-soft)]">
+        <div className="mt-4 rounded-2xl border border-[var(--gc-line)] bg-[#fcf7ee] px-4 py-3 text-sm leading-6 text-[var(--gc-brown-deep)]">
+          <p className="font-semibold">Want to move or resize your photo?</p>
+          <p className="mt-1">
+            On the Zazzle product page, click <span className="font-semibold">Personalize this design</span>. Then click the photo and drag it to move it, or use <span className="font-semibold">Crop</span>, <span className="font-semibold">Fit</span> (shows the whole photo) and <span className="font-semibold">Fill</span>. On the calendar, pick the cover or a month on the right to adjust that photo.
+          </p>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-[var(--gc-brown-soft)]">
           Zazzle makes, ships and handles orders and payments for these gifts. Golden Chronicle may earn a commission on purchases.
         </p>
       </section>
