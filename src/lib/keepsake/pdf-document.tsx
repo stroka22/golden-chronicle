@@ -206,15 +206,24 @@ function Caption({ photo }: { photo: PdfPhoto | undefined }) {
   );
 }
 
-export function KeepsakeDocument({ trim, sheets }: { trim: TrimSize; sheets: PdfSheet[] }) {
-  const box = trimBoxes[trim];
+export function KeepsakeDocument({
+  trim,
+  sheets,
+  box: pageBox,
+  blankPages = 0,
+  subject = "Free digital keepsake",
+}: {
+  trim: TrimSize;
+  sheets: PdfSheet[];
+  /** Page size override in points. The printed book passes its trim plus bleed (rpi-spec.ts). */
+  box?: { width: number; height: number };
+  /** Blank cream pages added at the end, so a printed interior reaches the printer's minimum and an even count. */
+  blankPages?: number;
+  subject?: string;
+}) {
+  const box = pageBox ?? trimBoxes[trim];
   return (
-    <Document
-      title="Golden Chronicle keepsake"
-      author="Golden Chronicle"
-      subject="Free digital keepsake"
-      creator="Golden Chronicle"
-    >
+    <Document title="Golden Chronicle keepsake" author="Golden Chronicle" subject={subject} creator="Golden Chronicle">
       {sheets.map((sheet, index) => {
         const number = index + 1;
         if (sheet.kind === "title") {
@@ -343,6 +352,9 @@ export function KeepsakeDocument({ trim, sheets }: { trim: TrimSize; sheets: Pdf
           </Page>
         );
       })}
+      {Array.from({ length: blankPages }, (_, index) => (
+        <Page key={"blank-" + index} size={[box.width, box.height]} style={fixedPage(box)} wrap={false} />
+      ))}
     </Document>
   );
 }
