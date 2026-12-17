@@ -113,6 +113,16 @@ export function KeepsakeCompare({
         The free PDF memory book and the {digitalPrice} Digital Edition are different keepsakes. Here is what each one includes.
       </p>
 
+      {/* The mini website is the Chronicle page itself, part of every Chronicle, not one of the three keepsakes. */}
+      <div className="mt-5 max-w-3xl rounded-2xl border border-[var(--gc-line)] bg-[#fcf7ee] px-4 py-3 text-[15px] leading-7 text-[var(--gc-brown-deep)] sm:px-5">
+        <p className="m-0">
+          <span className="font-semibold">Mini website for your pet: included with every Chronicle, free.</span> Your Golden gets
+          its own page at goldenchronicle.com/registry/your-address, with the photos, timeline and films you add. You can choose
+          the address in your Chronicle&apos;s title page. When your Chronicle is Public, anyone can open the page; otherwise it
+          stays private to you, or opens only for people you give your secret link to.
+        </p>
+      </div>
+
       {/* Wide screens: a comparison table. */}
       <div className="mt-6 hidden overflow-hidden rounded-3xl border border-[var(--gc-line)] bg-white/80 md:block">
         <table className="w-full border-collapse text-left text-[15px] leading-6">
