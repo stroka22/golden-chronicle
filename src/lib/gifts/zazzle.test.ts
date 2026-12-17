@@ -5,11 +5,15 @@ import {
   calendarImageOrder,
   calendarSlots,
   giftOpenPath,
+  giftCategories,
+  giftCategory,
+  giftCategoryGroups,
   giftProduct,
   giftProducts,
   isAllowedImageUrl,
   zazzleCreateUrl,
   zazzlePreviewUrl,
+  type GiftProduct,
 } from "./zazzle";
 
 test("twelve gift products with the store template ids", () => {
@@ -127,4 +131,52 @@ test("all 12 products have unique ids and template ids, and build valid Zazzle l
     const preview = new URL(zazzlePreviewUrl(product, images));
     assert.equal(preview.searchParams.get("pid"), product.templateId);
   }
+});
+
+test("every gift product sits in a known category, and grouping follows the category order", () => {
+  const known = new Set<string>(giftCategories.map((category) => category.id));
+  for (const product of giftProducts) {
+    assert.ok(known.has(product.category), product.id + " has an unknown category: " + product.category);
+    assert.match(product.id, /^[a-z0-9-]+$/, product.id + " is not URL-safe");
+  }
+  assert.equal(new Set(giftProducts.map((product) => product.id)).size, giftProducts.length);
+  assert.equal(new Set(giftProducts.map((product) => product.templateId)).size, giftProducts.length);
+  const groups = giftCategoryGroups();
+  const order = giftCategories.map((category) => category.id as string);
+  const positions = groups.map((group) => order.indexOf(group.id));
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  assert.equal(
+    groups.reduce((sum, group) => sum + group.products.length, 0),
+    giftProducts.length,
+  );
+  for (const group of groups) assert.ok(group.products.length > 0);
+  assert.equal(giftCategory("home"), "home");
+  assert.equal(giftCategory("nope"), null);
+  assert.equal(giftCategory(null), null);
+});
+
+test("the current products are categorized", () => {
+  const byCategory = Object.fromEntries(giftCategoryGroups().map((group) => [group.id, group.products.map((product) => product.id)]));
+  const expected: Record<string, string[]> = {
+    drinkware: ["mug"],
+    "wall-art": ["canvas", "framed-print"],
+    home: ["blanket", "pillow"],
+    pet: ["bandana"],
+    "accessories-tech": ["phone-case", "tote"],
+    "calendars-keepsakes": ["ornament", "calendar", "puzzle", "photo-block"],
+  };
+  for (const [category, ids] of Object.entries(expected)) {
+    for (const id of ids) assert.ok(byCategory[category]?.includes(id), id + " should be in " + category);
+  }
+});
+
+test("empty categories are left out, and new products join their category by data alone", () => {
+  const extra: GiftProduct[] = [
+    { id: "x-tumbler", name: "Tumbler", note: "", templateId: "1", slots: 1, category: "drinkware" },
+  ];
+  const groups = giftCategoryGroups(extra);
+  assert.deepEqual(groups.map((group) => group.id), ["drinkware"]);
+  assert.equal(giftCategory("pet", extra), null);
+  const mugPlus = giftCategoryGroups([...giftProducts, ...extra]).find((group) => group.id === "drinkware");
+  assert.deepEqual(mugPlus?.products.map((product) => product.id), ["mug", "x-tumbler"]);
 });

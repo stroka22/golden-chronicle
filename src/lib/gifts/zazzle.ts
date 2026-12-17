@@ -11,48 +11,57 @@ export const zazzleTrackingCode = "goldenchronicle_gifts";
 /** Hosts Zazzle is allowed to fetch photographs from (declared in the Zazzle store settings). */
 export const allowedImageHosts = ["www.goldenchronicle.com", "vkfbdnewvirkkmsdnaia.supabase.co"] as const;
 
-export type GiftProductId =
-  | "mug"
-  | "blanket"
-  | "canvas"
-  | "ornament"
-  | "framed-print"
-  | "calendar"
-  | "pillow"
-  | "phone-case"
-  | "tote"
-  | "puzzle"
-  | "photo-block"
-  | "bandana";
+/**
+ * Product ids are plain strings so a new product is one entry in giftProducts and nothing else.
+ */
+
+/** Category tabs on the Make gifts page, in display order. */
+export const giftCategories = [
+  { id: "drinkware", label: "Drinkware" },
+  { id: "wall-art", label: "Wall art" },
+  { id: "home", label: "Home" },
+  { id: "pet", label: "Pet" },
+  { id: "accessories-tech", label: "Accessories and tech" },
+  { id: "calendars-keepsakes", label: "Calendars and keepsakes" },
+] as const;
+
+export type GiftCategoryId = (typeof giftCategories)[number]["id"];
 
 export type GiftProduct = {
-  id: GiftProductId;
+  /** Unique, URL-safe id used in ?product= on the open route. */
+  id: string;
   name: string;
   note: string;
   templateId: string;
   /** Number of photograph slots: 1, or 13 for the calendar (12 months plus the cover). */
   slots: number;
+  /** Which category tab and heading the product sits under. */
+  category: GiftCategoryId;
 };
 
+// To add a product: add one entry here (id, name, note, templateId, slots, category).
+// The page, the category chips and the open route all read this list.
+
 export const giftProducts: readonly GiftProduct[] = [
-  { id: "mug", name: "Photo mug", note: "11 oz ceramic mug with one photo.", templateId: "256208625565518540", slots: 1 },
-  { id: "blanket", name: "Fleece blanket", note: "50 × 60 in soft fleece with one photo.", templateId: "256429862677163321", slots: 1 },
-  { id: "canvas", name: "Wrapped canvas", note: "12 × 12 in canvas, ready to hang.", templateId: "256635219449615259", slots: 1 },
-  { id: "ornament", name: "Round ornament", note: "Ceramic ornament for the tree.", templateId: "256997291094697742", slots: 1 },
-  { id: "framed-print", name: "Framed print", note: "12 × 12 in print in a frame.", templateId: "256917835392799570", slots: 1 },
+  { id: "mug", name: "Photo mug", note: "11 oz ceramic mug with one photo.", templateId: "256208625565518540", slots: 1, category: "drinkware" },
+  { id: "blanket", name: "Fleece blanket", note: "50 × 60 in soft fleece with one photo.", templateId: "256429862677163321", slots: 1, category: "home" },
+  { id: "canvas", name: "Wrapped canvas", note: "12 × 12 in canvas, ready to hang.", templateId: "256635219449615259", slots: 1, category: "wall-art" },
+  { id: "ornament", name: "Round ornament", note: "Ceramic ornament for the tree.", templateId: "256997291094697742", slots: 1, category: "calendars-keepsakes" },
+  { id: "framed-print", name: "Framed print", note: "12 × 12 in print in a frame.", templateId: "256917835392799570", slots: 1, category: "wall-art" },
   {
     id: "calendar",
     name: "2027 wall calendar",
     note: "Cover plus 12 months, filled from your Chronicle photos.",
     templateId: "256570560543121637",
     slots: 13,
+    category: "calendars-keepsakes",
   },
-  { id: "pillow", name: "Throw pillow", note: "16 × 16 in pillow with one photo.", templateId: "256672757976755804", slots: 1 },
-  { id: "phone-case", name: "iPhone case", note: "Tough case for iPhone 17 Pro.", templateId: "256139593977727084", slots: 1 },
-  { id: "tote", name: "Tote bag", note: "Jumbo natural tote with one photo.", templateId: "256703222363253356", slots: 1 },
-  { id: "puzzle", name: "Jigsaw puzzle", note: "11 × 14 in puzzle, 252 pieces.", templateId: "256735543557221891", slots: 1 },
-  { id: "photo-block", name: "Acrylic photo block", note: "5 × 7 in acrylic block, horizontal.", templateId: "256063082844373623", slots: 1 },
-  { id: "bandana", name: "Pet bandana", note: "22 in bandana with one photo.", templateId: "256054447021731644", slots: 1 },
+  { id: "pillow", name: "Throw pillow", note: "16 × 16 in pillow with one photo.", templateId: "256672757976755804", slots: 1, category: "home" },
+  { id: "phone-case", name: "iPhone case", note: "Tough case for iPhone 17 Pro.", templateId: "256139593977727084", slots: 1, category: "accessories-tech" },
+  { id: "tote", name: "Tote bag", note: "Jumbo natural tote with one photo.", templateId: "256703222363253356", slots: 1, category: "accessories-tech" },
+  { id: "puzzle", name: "Jigsaw puzzle", note: "11 × 14 in puzzle, 252 pieces.", templateId: "256735543557221891", slots: 1, category: "calendars-keepsakes" },
+  { id: "photo-block", name: "Acrylic photo block", note: "5 × 7 in acrylic block, horizontal.", templateId: "256063082844373623", slots: 1, category: "calendars-keepsakes" },
+  { id: "bandana", name: "Pet bandana", note: "22 in bandana with one photo.", templateId: "256054447021731644", slots: 1, category: "pet" },
 ];
 
 export function giftProduct(id: string | null | undefined): GiftProduct | null {
@@ -135,6 +144,32 @@ export function zazzlePreviewUrl(product: GiftProduct, imageUrls: readonly strin
 }
 
 /** Our own route that signs the chosen photograph and redirects to Zazzle. */
-export function giftOpenPath(chronicleId: string, product: GiftProductId, photoId: string): string {
+export function giftOpenPath(chronicleId: string, product: string, photoId: string): string {
   return "/api/gifts/" + chronicleId + "/open?product=" + product + "&photo=" + photoId;
+}
+
+export type GiftCategoryGroup = {
+  id: GiftCategoryId;
+  label: string;
+  products: GiftProduct[];
+};
+
+/**
+ * Products grouped by category in giftCategories order, keeping each category's list order.
+ * Categories with no products are left out, so a category appears as soon as it has a product.
+ */
+export function giftCategoryGroups(products: readonly GiftProduct[] = giftProducts): GiftCategoryGroup[] {
+  return giftCategories
+    .map((category) => ({
+      id: category.id,
+      label: category.label,
+      products: products.filter((product) => product.category === category.id),
+    }))
+    .filter((group) => group.products.length > 0);
+}
+
+/** A category id from a query string or chip, or null when it isn't a category that has products. */
+export function giftCategory(value: string | null | undefined, products: readonly GiftProduct[] = giftProducts): GiftCategoryId | null {
+  const group = giftCategoryGroups(products).find((item) => item.id === value);
+  return group ? group.id : null;
 }
