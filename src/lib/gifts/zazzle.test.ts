@@ -12,7 +12,7 @@ import {
   zazzlePreviewUrl,
 } from "./zazzle";
 
-test("six gift products with the store template ids", () => {
+test("twelve gift products with the store template ids", () => {
   assert.deepEqual(
     giftProducts.map((product) => [product.id, product.templateId, product.slots]),
     [
@@ -22,6 +22,12 @@ test("six gift products with the store template ids", () => {
       ["ornament", "256997291094697742", 1],
       ["framed-print", "256917835392799570", 1],
       ["calendar", "256570560543121637", 13],
+      ["pillow", "256672757976755804", 1],
+      ["phone-case", "256139593977727084", 1],
+      ["tote", "256703222363253356", 1],
+      ["puzzle", "256735543557221891", 1],
+      ["photo-block", "256063082844373623", 1],
+      ["bandana", "256054447021731644", 1],
     ],
   );
   assert.equal(giftProduct("poster"), null);
@@ -83,4 +89,42 @@ test("preview and open paths", () => {
     "https://rlv.zazzle.com/svc/view?pid=256208625565518540&max_dim=512&at=238311577277041472&t_image1_url=https%3A%2F%2Fwww.goldenchronicle.com%2Fa.jpg",
   );
   assert.equal(giftOpenPath("c1", "mug", "p1"), "/api/gifts/c1/open?product=mug&photo=p1");
+});
+
+test("all 12 products have unique ids and template ids, and build valid Zazzle links", () => {
+  const expected: Record<string, string> = {
+    mug: "256208625565518540",
+    blanket: "256429862677163321",
+    canvas: "256635219449615259",
+    ornament: "256997291094697742",
+    "framed-print": "256917835392799570",
+    calendar: "256570560543121637",
+    pillow: "256672757976755804",
+    "phone-case": "256139593977727084",
+    tote: "256703222363253356",
+    puzzle: "256735543557221891",
+    "photo-block": "256063082844373623",
+    bandana: "256054447021731644",
+  };
+  assert.equal(giftProducts.length, 12);
+  assert.deepEqual(Object.fromEntries(giftProducts.map((p) => [p.id, p.templateId])), expected);
+  assert.equal(new Set(giftProducts.map((p) => p.templateId)).size, 12);
+  const image = "https://www.goldenchronicle.com/api/gifts/i/abc.jpg?x=1&y=2";
+  for (const product of giftProducts) {
+    assert.equal(giftProduct(product.id), product);
+    const images = product.slots === 13 ? Array.from({ length: 13 }, () => image) : [image];
+    const link = zazzleCreateUrl(product, images);
+    const url = new URL(link);
+    assert.equal(url.origin + url.pathname, "https://www.zazzle.com/api/create/at-238311577277041472");
+    assert.equal(url.searchParams.get("pd"), product.templateId);
+    assert.equal(url.searchParams.get("ed"), "true");
+    assert.equal(url.searchParams.get("ax"), "Linkover");
+    assert.equal(url.searchParams.get("tc"), "goldenchronicle_gifts");
+    assert.equal(url.searchParams.has("rf"), false);
+    for (let slot = 1; slot <= product.slots; slot++) assert.equal(url.searchParams.get("t_image" + slot + "_iid"), image);
+    assert.equal(url.searchParams.has("t_image" + (product.slots + 1) + "_iid"), false);
+    if (product.id !== "calendar") assert.equal(product.slots, 1);
+    const preview = new URL(zazzlePreviewUrl(product, images));
+    assert.equal(preview.searchParams.get("pid"), product.templateId);
+  }
 });

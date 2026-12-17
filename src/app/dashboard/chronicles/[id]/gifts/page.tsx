@@ -72,7 +72,7 @@ export default async function ChronicleGiftsPage({
       <p className="mt-8 text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Gifts</p>
       <h1 className="mt-2 text-4xl">Make gifts with {name}&apos;s photos</h1>
       <p className="mt-3 text-lg leading-8 text-[var(--gc-brown-soft)]">
-        Turn a favorite Chronicle photo into a mug, blanket, canvas, ornament, framed print or 2027 calendar.
+        Turn a favorite Chronicle photo into a mug, blanket, pillow, puzzle, calendar and more.
       </p>
       {query.notice ? (
         <div className="mt-6">

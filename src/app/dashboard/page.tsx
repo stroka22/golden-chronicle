@@ -95,8 +95,8 @@ export default async function DashboardPage({
             <span className="block font-serif text-2xl">Make gifts</span>
             <span className="block text-sm text-[#E3BD6B]">
               {desk.chronicles.length === 1
-                ? "Mugs, blankets, canvas, ornaments, prints and a calendar from " + desk.chronicles[0]!.name + "'s photos"
-                : "Mugs, blankets, canvas, ornaments, prints and a calendar from your Golden's photos"}
+                ? "Gifts like mugs, blankets, pillows, puzzles and calendars from " + desk.chronicles[0]!.name + "'s photos"
+                : "Gifts like mugs, blankets, pillows, puzzles and calendars from your Golden's photos"}
             </span>
           </span>
           <span aria-hidden="true" className="text-2xl text-[#E3BD6B]">›</span>

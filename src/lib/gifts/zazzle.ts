@@ -11,7 +11,19 @@ export const zazzleTrackingCode = "goldenchronicle_gifts";
 /** Hosts Zazzle is allowed to fetch photographs from (declared in the Zazzle store settings). */
 export const allowedImageHosts = ["www.goldenchronicle.com", "vkfbdnewvirkkmsdnaia.supabase.co"] as const;
 
-export type GiftProductId = "mug" | "blanket" | "canvas" | "ornament" | "framed-print" | "calendar";
+export type GiftProductId =
+  | "mug"
+  | "blanket"
+  | "canvas"
+  | "ornament"
+  | "framed-print"
+  | "calendar"
+  | "pillow"
+  | "phone-case"
+  | "tote"
+  | "puzzle"
+  | "photo-block"
+  | "bandana";
 
 export type GiftProduct = {
   id: GiftProductId;
@@ -35,6 +47,12 @@ export const giftProducts: readonly GiftProduct[] = [
     templateId: "256570560543121637",
     slots: 13,
   },
+  { id: "pillow", name: "Throw pillow", note: "16 × 16 in pillow with one photo.", templateId: "256672757976755804", slots: 1 },
+  { id: "phone-case", name: "iPhone case", note: "Tough case for iPhone 17 Pro.", templateId: "256139593977727084", slots: 1 },
+  { id: "tote", name: "Tote bag", note: "Jumbo natural tote with one photo.", templateId: "256703222363253356", slots: 1 },
+  { id: "puzzle", name: "Jigsaw puzzle", note: "11 × 14 in puzzle, 252 pieces.", templateId: "256735543557221891", slots: 1 },
+  { id: "photo-block", name: "Acrylic photo block", note: "5 × 7 in acrylic block, horizontal.", templateId: "256063082844373623", slots: 1 },
+  { id: "bandana", name: "Pet bandana", note: "22 in bandana with one photo.", templateId: "256054447021731644", slots: 1 },
 ];
 
 export function giftProduct(id: string | null | undefined): GiftProduct | null {
