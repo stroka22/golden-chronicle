@@ -11,6 +11,7 @@ import {
   giftProduct,
   giftSlotPhotos,
   giftProducts,
+  visibleGiftProducts,
   isAllowedImageUrl,
   zazzleCreateUrl,
   zazzlePreviewUrl,
@@ -196,7 +197,7 @@ test("every gift product sits in a known category, and grouping follows the cate
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   assert.equal(
     groups.reduce((sum, group) => sum + group.products.length, 0),
-    giftProducts.length,
+    visibleGiftProducts.length,
   );
   for (const group of groups) assert.ok(group.products.length > 0);
   assert.equal(giftCategory("home"), "home");
@@ -212,7 +213,7 @@ test("the current products are categorized", () => {
     home: ["blanket", "pillow", "doormat", "beach-towel", "coasters", "sherpa-blanket"],
     pet: ["bandana", "pet-bed", "pet-bowl", "pet-id-tag"],
     apparel: ["t-shirt", "hoodie", "trucker-hat", "crew-socks"],
-    "accessories-tech": ["phone-case", "tote", "mouse-pad", "wireless-charger", "acrylic-keychain"],
+    "accessories-tech": ["phone-case", "tote", "mouse-pad", "acrylic-keychain"],
     "calendars-keepsakes": ["ornament", "calendar", "puzzle", "photo-block", "spiral-notebook", "photo-magnet", "sticker-sheet"],
   };
   for (const [category, ids] of Object.entries(expected)) {
@@ -264,4 +265,16 @@ test("category chips are ordered with Apparel after Pet", () => {
     ["Drinkware", "Wall art", "Home", "Pet", "Apparel", "Accessories and tech", "Calendars and keepsakes"],
   );
   assert.equal(giftProduct("crew-socks")?.slots, 4);
+});
+
+test("the sold-out wireless charger is hidden, leaving 35 visible gifts and 4 in Accessories and tech", () => {
+  assert.equal(giftProducts.length, 36);
+  assert.equal(giftProduct("wireless-charger")?.hidden, true);
+  assert.deepEqual(giftProducts.filter((product) => product.hidden).map((product) => product.id), ["wireless-charger"]);
+  assert.equal(visibleGiftProducts.length, 35);
+  assert.ok(!visibleGiftProducts.some((product) => product.id === "wireless-charger"));
+  const groups = giftCategoryGroups();
+  assert.equal(groups.reduce((sum, group) => sum + group.products.length, 0), 35);
+  assert.equal(groups.find((group) => group.id === "accessories-tech")?.products.length, 4);
+  assert.ok(!giftCategoryGroups(giftProducts).some((group) => group.products.some((product) => product.id === "wireless-charger")));
 });

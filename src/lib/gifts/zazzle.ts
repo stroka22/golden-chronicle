@@ -41,6 +41,8 @@ export type GiftProduct = {
   slots: number;
   /** Which category tab and heading the product sits under. */
   category: GiftCategoryId;
+  /** Set to true to hide the product from the Make gifts page (e.g. sold out on Zazzle). Remove the line to show it again. */
+  hidden?: boolean;
 };
 
 // To add a product: add one entry here (id, name, note, templateId, slots, category).
@@ -83,7 +85,7 @@ export const giftProducts: readonly GiftProduct[] = [
   { id: "trucker-hat", name: "Trucker hat", note: "Trucker hat with one photo.", templateId: "256594068168760306", slots: 1, category: "apparel" },
   { id: "crew-socks", name: "Crew socks", note: "Pair of socks, filled from your Chronicle photos.", templateId: "256482296430453718", slots: 4, category: "apparel" },
   { id: "mouse-pad", name: "Mouse pad", note: "Mouse pad with one photo.", templateId: "256608244809603528", slots: 1, category: "accessories-tech" },
-  { id: "wireless-charger", name: "Wireless charger", note: "Wireless charging pad with one photo.", templateId: "256072447702272271", slots: 1, category: "accessories-tech" },
+  { id: "wireless-charger", name: "Wireless charger", note: "Wireless charging pad with one photo.", templateId: "256072447702272271", slots: 1, category: "accessories-tech", hidden: true }, // sold out on Zazzle Dec 17, 2026
   { id: "spiral-notebook", name: "Spiral notebook", note: "Spiral notebook with one photo on the cover.", templateId: "256013367211293578", slots: 1, category: "calendars-keepsakes" },
   { id: "acrylic-keychain", name: "Acrylic keychain", note: "Acrylic keychain with one photo.", templateId: "256159342433910700", slots: 1, category: "accessories-tech" },
   { id: "photo-magnet", name: "Photo magnet", note: "3 × 4 in photo magnet.", templateId: "256981503316677800", slots: 1, category: "calendars-keepsakes" },
@@ -91,6 +93,9 @@ export const giftProducts: readonly GiftProduct[] = [
   { id: "sherpa-blanket", name: "Sherpa blanket", note: "50 × 60 in sherpa blanket with one photo.", templateId: "256638002219979209", slots: 1, category: "home" },
   { id: "tapestry", name: "Tapestry", note: "50 × 60 in tapestry with one photo.", templateId: "256094258518312008", slots: 1, category: "wall-art" },
 ];
+
+/** Products shown on the Make gifts page: every entry in giftProducts that is not hidden. */
+export const visibleGiftProducts: readonly GiftProduct[] = giftProducts.filter((product) => !product.hidden);
 
 export function giftProduct(id: string | null | undefined): GiftProduct | null {
   return giftProducts.find((product) => product.id === id) ?? null;
@@ -186,18 +191,18 @@ export type GiftCategoryGroup = {
  * Products grouped by category in giftCategories order, keeping each category's list order.
  * Categories with no products are left out, so a category appears as soon as it has a product.
  */
-export function giftCategoryGroups(products: readonly GiftProduct[] = giftProducts): GiftCategoryGroup[] {
+export function giftCategoryGroups(products: readonly GiftProduct[] = visibleGiftProducts): GiftCategoryGroup[] {
   return giftCategories
     .map((category) => ({
       id: category.id,
       label: category.label,
-      products: products.filter((product) => product.category === category.id),
+      products: products.filter((product) => product.category === category.id && !product.hidden),
     }))
     .filter((group) => group.products.length > 0);
 }
 
 /** A category id from a query string or chip, or null when it isn't a category that has products. */
-export function giftCategory(value: string | null | undefined, products: readonly GiftProduct[] = giftProducts): GiftCategoryId | null {
+export function giftCategory(value: string | null | undefined, products: readonly GiftProduct[] = visibleGiftProducts): GiftCategoryId | null {
   const group = giftCategoryGroups(products).find((item) => item.id === value);
   return group ? group.id : null;
 }

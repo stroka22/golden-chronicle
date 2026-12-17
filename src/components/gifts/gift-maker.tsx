@@ -8,7 +8,7 @@ import {
   giftCategoryGroups,
   giftOpenPath,
   giftSlotPhotos,
-  giftProducts,
+  visibleGiftProducts,
   zazzleCreateUrl,
   zazzlePreviewUrl,
   type GiftCategoryId,
@@ -229,7 +229,7 @@ function GiftCard({
 
 /**
  * "Make gifts": pick one Chronicle photograph, then tap a product to open it on Zazzle with that photo.
- * Products are grouped by the category on each entry in giftProducts, so new products slot in by data.
+ * Products are grouped by the category on each entry in visibleGiftProducts, so new products slot in by data.
  * Each product is a plain link to our own route, which signs the photo and redirects to Zazzle, so it
  * opens in a new tab even before JavaScript loads.
  */
@@ -251,7 +251,7 @@ export function GiftMaker({
   const category = useSyncExternalStore(subscribeCategory, categoryFromLocation, serverCategory);
   const productsRef = useRef<HTMLDivElement>(null);
 
-  const groups = giftCategoryGroups(giftProducts);
+  const groups = giftCategoryGroups(visibleGiftProducts);
   const counts = new Map(groups.map((group) => [group.id, group.products.length]));
   const shown = category === "all" ? groups : groups.filter((group) => group.id === category);
 
@@ -350,7 +350,7 @@ export function GiftMaker({
         <p className="mt-1 text-sm leading-6 text-[var(--gc-brown-soft)]">
           Each gift opens on Zazzle with your photo in place. Browse by category or see them all.
         </p>
-        {groups.length > 1 ? <CategoryChips active={category} onSelect={selectCategory} counts={counts} total={giftProducts.length} /> : null}
+        {groups.length > 1 ? <CategoryChips active={category} onSelect={selectCategory} counts={counts} total={visibleGiftProducts.length} /> : null}
         <div ref={productsRef} className="scroll-mt-[calc(4rem+3rem+3.75rem)]">
           {shown.map((group) => (
             <section key={group.id} aria-labelledby={"gift-group-" + group.id} className="mt-4">
@@ -378,7 +378,7 @@ export function GiftMaker({
           ))}
         </div>
         <p className="sr-only" aria-live="polite">
-          {category === "all" ? "Showing all " + giftProducts.length + " gifts." : "Showing " + (shown[0]?.label ?? "") + "."}
+          {category === "all" ? "Showing all " + visibleGiftProducts.length + " gifts." : "Showing " + (shown[0]?.label ?? "") + "."}
         </p>
         <div className="mt-5 rounded-2xl border border-[var(--gc-line)] bg-[#fcf7ee] px-4 py-3 text-sm leading-6 text-[var(--gc-brown-deep)]">
           <p className="font-semibold">Want to move or resize your photo?</p>
