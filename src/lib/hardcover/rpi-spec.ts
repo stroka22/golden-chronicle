@@ -105,6 +105,9 @@ export function blankPagesNeeded(bookPages: number, spec: RpiBookSpec) {
 
 /** Spine width in points for an interior of this many pages (RPI's BY_PAGECOUNT_RANGES table). */
 export function spineWidth(printPages: number, spec: RpiBookSpec) {
+  if (!Number.isInteger(printPages) || printPages < spec.minPages || printPages % spec.pageStep !== 0) {
+    throw new Error("Print page counts are even and at least " + spec.minPages + "; got " + printPages + ".");
+  }
   if (printPages < spec.minPagesForSpine) return 0;
   const row = spec.spine.find((range) => printPages >= range.from && printPages <= range.to);
   if (!row) throw new Error("No spine width for " + printPages + " pages.");
