@@ -3,12 +3,11 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { scrollEdges, scrollTarget, type ScrollEdges } from "@/lib/chip-scroll";
 import {
-  calendarImageOrder,
-  calendarSlots,
   giftCategories,
   giftCategory,
   giftCategoryGroups,
   giftOpenPath,
+  giftSlotPhotos,
   giftProducts,
   zazzleCreateUrl,
   zazzlePreviewUrl,
@@ -184,19 +183,20 @@ function GiftCard({
   chronicleId,
   sample,
   chosen,
-  calendarPreviewPhotos,
+  previewByPhoto,
 }: {
   product: GiftProduct;
   chronicleId: string;
   sample: boolean;
   chosen: GiftPickerPhoto;
-  calendarPreviewPhotos: string[];
+  previewByPhoto: { id: string; preview: string }[];
 }) {
-  const previewImages = product.slots === 13 ? calendarPreviewPhotos : chosen.preview ? [chosen.preview] : [];
+  const previewImages =
+    product.slots === 1 ? (chosen.preview ? [chosen.preview] : []) : giftSlotPhotos(product, previewByPhoto, chosen.id).map((photo) => photo.preview);
   const preview =
     previewImages.length > 0 && previewImages.every((url) => url.length > 0) ? zazzlePreviewUrl(product, previewImages, 512) : null;
   const href = sample
-    ? zazzleCreateUrl(product, product.slots === 13 ? calendarPreviewPhotos : chosen.preview ? [chosen.preview] : [])
+    ? zazzleCreateUrl(product, previewImages)
     : giftOpenPath(chronicleId, product.id, chosen.id);
   return (
     <li className="min-w-0">
@@ -272,7 +272,7 @@ export function GiftMaker({
     }
   }
 
-  const calendarPreviewPhotos = chosen ? calendarImageOrder(calendarSlots(photos, chosen.id).map((photo) => photo.preview ?? "")) : [];
+  const previewByPhoto = photos.map((photo) => ({ id: photo.id, preview: photo.preview ?? "" }));
 
   if (photos.length === 0 || !chosen) {
     return (
@@ -370,7 +370,7 @@ export function GiftMaker({
                     chronicleId={chronicleId}
                     sample={sample}
                     chosen={chosen}
-                    calendarPreviewPhotos={calendarPreviewPhotos}
+                    previewByPhoto={previewByPhoto}
                   />
                 ))}
               </ul>

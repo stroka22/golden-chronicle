@@ -9,6 +9,7 @@ import {
   giftCategory,
   giftCategoryGroups,
   giftProduct,
+  giftSlotPhotos,
   giftProducts,
   isAllowedImageUrl,
   zazzleCreateUrl,
@@ -16,7 +17,7 @@ import {
   type GiftProduct,
 } from "./zazzle";
 
-test("twelve gift products with the store template ids", () => {
+test("twenty-four gift products with the store template ids and slot counts", () => {
   assert.deepEqual(
     giftProducts.map((product) => [product.id, product.templateId, product.slots]),
     [
@@ -32,9 +33,21 @@ test("twelve gift products with the store template ids", () => {
       ["puzzle", "256735543557221891", 1],
       ["photo-block", "256063082844373623", 1],
       ["bandana", "256054447021731644", 1],
+      ["travel-mug", "256411905237145757", 1],
+      ["color-morph-mug", "256454838993198265", 1],
+      ["water-bottle", "256140086578583266", 1],
+      ["poster", "256235637854268411", 1],
+      ["metal-print", "256390282294939629", 1],
+      ["wood-wall-art", "256367932591591444", 1],
+      ["doormat", "256924102943704672", 1],
+      ["beach-towel", "256426275968709513", 1],
+      ["coasters", "256209905719536572", 4],
+      ["pet-bed", "256741344802476063", 1],
+      ["pet-bowl", "256801656854194071", 1],
+      ["pet-id-tag", "256071745012781073", 2],
     ],
   );
-  assert.equal(giftProduct("poster"), null);
+  assert.equal(giftProduct("not-a-gift"), null);
   assert.equal(giftProduct(null), null);
 });
 
@@ -95,7 +108,7 @@ test("preview and open paths", () => {
   assert.equal(giftOpenPath("c1", "mug", "p1"), "/api/gifts/c1/open?product=mug&photo=p1");
 });
 
-test("all 12 products have unique ids and template ids, and build valid Zazzle links", () => {
+test("all 24 products have unique ids and template ids, and build valid Zazzle links", () => {
   const expected: Record<string, string> = {
     mug: "256208625565518540",
     blanket: "256429862677163321",
@@ -109,14 +122,26 @@ test("all 12 products have unique ids and template ids, and build valid Zazzle l
     puzzle: "256735543557221891",
     "photo-block": "256063082844373623",
     bandana: "256054447021731644",
+    "travel-mug": "256411905237145757",
+    "color-morph-mug": "256454838993198265",
+    "water-bottle": "256140086578583266",
+    poster: "256235637854268411",
+    "metal-print": "256390282294939629",
+    "wood-wall-art": "256367932591591444",
+    doormat: "256924102943704672",
+    "beach-towel": "256426275968709513",
+    coasters: "256209905719536572",
+    "pet-bed": "256741344802476063",
+    "pet-bowl": "256801656854194071",
+    "pet-id-tag": "256071745012781073",
   };
-  assert.equal(giftProducts.length, 12);
+  assert.equal(giftProducts.length, 24);
   assert.deepEqual(Object.fromEntries(giftProducts.map((p) => [p.id, p.templateId])), expected);
-  assert.equal(new Set(giftProducts.map((p) => p.templateId)).size, 12);
+  assert.equal(new Set(giftProducts.map((p) => p.templateId)).size, 24);
   const image = "https://www.goldenchronicle.com/api/gifts/i/abc.jpg?x=1&y=2";
   for (const product of giftProducts) {
     assert.equal(giftProduct(product.id), product);
-    const images = product.slots === 13 ? Array.from({ length: 13 }, () => image) : [image];
+    const images = Array.from({ length: product.slots }, () => image);
     const link = zazzleCreateUrl(product, images);
     const url = new URL(link);
     assert.equal(url.origin + url.pathname, "https://www.zazzle.com/api/create/at-238311577277041472");
@@ -127,7 +152,7 @@ test("all 12 products have unique ids and template ids, and build valid Zazzle l
     assert.equal(url.searchParams.has("rf"), false);
     for (let slot = 1; slot <= product.slots; slot++) assert.equal(url.searchParams.get("t_image" + slot + "_iid"), image);
     assert.equal(url.searchParams.has("t_image" + (product.slots + 1) + "_iid"), false);
-    if (product.id !== "calendar") assert.equal(product.slots, 1);
+    assert.ok([1, 2, 4, 13].includes(product.slots));
     const preview = new URL(zazzlePreviewUrl(product, images));
     assert.equal(preview.searchParams.get("pid"), product.templateId);
   }
@@ -158,10 +183,10 @@ test("every gift product sits in a known category, and grouping follows the cate
 test("the current products are categorized", () => {
   const byCategory = Object.fromEntries(giftCategoryGroups().map((group) => [group.id, group.products.map((product) => product.id)]));
   const expected: Record<string, string[]> = {
-    drinkware: ["mug"],
-    "wall-art": ["canvas", "framed-print"],
-    home: ["blanket", "pillow"],
-    pet: ["bandana"],
+    drinkware: ["mug", "travel-mug", "color-morph-mug", "water-bottle"],
+    "wall-art": ["canvas", "framed-print", "poster", "metal-print", "wood-wall-art"],
+    home: ["blanket", "pillow", "doormat", "beach-towel", "coasters"],
+    pet: ["bandana", "pet-bed", "pet-bowl", "pet-id-tag"],
     "accessories-tech": ["phone-case", "tote"],
     "calendars-keepsakes": ["ornament", "calendar", "puzzle", "photo-block"],
   };
@@ -178,5 +203,32 @@ test("empty categories are left out, and new products join their category by dat
   assert.deepEqual(groups.map((group) => group.id), ["drinkware"]);
   assert.equal(giftCategory("pet", extra), null);
   const mugPlus = giftCategoryGroups([...giftProducts, ...extra]).find((group) => group.id === "drinkware");
-  assert.deepEqual(mugPlus?.products.map((product) => product.id), ["mug", "x-tumbler"]);
+  assert.deepEqual(mugPlus?.products.map((product) => product.id), [...giftProducts.filter((p) => p.category === "drinkware").map((p) => p.id), "x-tumbler"]);
+});
+
+test("multi-slot products fill every slot from the chosen photo and the next Chronicle photos", () => {
+  const photos = ["a", "b", "c"].map((id) => ({ id }));
+  const ids = (list: { id: string }[]) => list.map((photo) => photo.id);
+  assert.deepEqual(ids(giftSlotPhotos({ slots: 4 }, photos, "b")), ["b", "c", "a", "b"]);
+  assert.deepEqual(ids(giftSlotPhotos({ slots: 2 }, photos, "c")), ["c", "a"]);
+  assert.deepEqual(ids(giftSlotPhotos({ slots: 2 }, [{ id: "only" }], "only")), ["only", "only"]);
+  assert.deepEqual(ids(giftSlotPhotos({ slots: 1 }, photos, "c")), ["c"]);
+  assert.deepEqual(ids(giftSlotPhotos({ slots: 4 }, photos, "missing")), ["a", "b", "c", "a"]);
+  const many = Array.from({ length: 15 }, (_, index) => ({ id: "p" + index }));
+  assert.deepEqual(ids(giftSlotPhotos({ slots: 13 }, many, "p2")), calendarImageOrder(calendarSlots(many, "p2").map((photo) => photo.id)));
+  assert.deepEqual(giftSlotPhotos({ slots: 4 }, [], "a"), []);
+  assert.equal(giftProduct("coasters")?.slots, 4);
+  assert.equal(giftProduct("pet-id-tag")?.slots, 2);
+});
+
+test("multi-slot links stay well under Zazzle's length limit, even with signed-URL fallbacks", () => {
+  const signed = "https://vkfbdnewvirkkmsdnaia.supabase.co/storage/v1/object/sign/chronicle-photos/" + "a".repeat(40) + "/photo.jpg?token=" + "t".repeat(560);
+  const short = "https://www.goldenchronicle.com/api/gifts/i/" + "x".repeat(150) + ".jpg";
+  for (const id of ["coasters", "pet-id-tag", "calendar"]) {
+    const product = giftProduct(id)!;
+    const signedLength = zazzleCreateUrl(product, Array.from({ length: product.slots }, () => signed)).length;
+    const shortLength = zazzleCreateUrl(product, Array.from({ length: product.slots }, () => short)).length;
+    if (id !== "calendar") assert.ok(signedLength < 8000, id + " signed link " + signedLength);
+    assert.ok(shortLength < 8000, id + " short link " + shortLength);
+  }
 });

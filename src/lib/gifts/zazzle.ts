@@ -33,7 +33,10 @@ export type GiftProduct = {
   name: string;
   note: string;
   templateId: string;
-  /** Number of photograph slots: 1, or 13 for the calendar (12 months plus the cover). */
+  /**
+   * Number of photograph slots: 1, 4 for the coasters (image1-image4, one per coaster), 2 for the
+   * pet ID tag (image1 front, image2 back), or 13 for the calendar (12 months plus the cover).
+   */
   slots: number;
   /** Which category tab and heading the product sits under. */
   category: GiftCategoryId;
@@ -62,6 +65,18 @@ export const giftProducts: readonly GiftProduct[] = [
   { id: "puzzle", name: "Jigsaw puzzle", note: "11 × 14 in puzzle, 252 pieces.", templateId: "256735543557221891", slots: 1, category: "calendars-keepsakes" },
   { id: "photo-block", name: "Acrylic photo block", note: "5 × 7 in acrylic block, horizontal.", templateId: "256063082844373623", slots: 1, category: "calendars-keepsakes" },
   { id: "bandana", name: "Pet bandana", note: "22 in bandana with one photo.", templateId: "256054447021731644", slots: 1, category: "pet" },
+  { id: "travel-mug", name: "Travel mug", note: "Insulated travel mug with one photo.", templateId: "256411905237145757", slots: 1, category: "drinkware" },
+  { id: "color-morph-mug", name: "Color-changing mug", note: "Mug that reveals the photo when hot.", templateId: "256454838993198265", slots: 1, category: "drinkware" },
+  { id: "water-bottle", name: "Water bottle", note: "18 oz water bottle with one photo.", templateId: "256140086578583266", slots: 1, category: "drinkware" },
+  { id: "poster", name: "Poster", note: "20 × 20 in poster with one photo.", templateId: "256235637854268411", slots: 1, category: "wall-art" },
+  { id: "metal-print", name: "Metal print", note: "16 × 20 in metal print with one photo.", templateId: "256390282294939629", slots: 1, category: "wall-art" },
+  { id: "wood-wall-art", name: "Wood wall art", note: "12 × 12 in wood print with one photo.", templateId: "256367932591591444", slots: 1, category: "wall-art" },
+  { id: "doormat", name: "Doormat", note: "18 × 24 in doormat with one photo.", templateId: "256924102943704672", slots: 1, category: "home" },
+  { id: "beach-towel", name: "Beach towel", note: "70 × 35 in beach towel with one photo.", templateId: "256426275968709513", slots: 1, category: "home" },
+  { id: "coasters", name: "Coasters", note: "Set of 4 coasters, filled from your Chronicle photos.", templateId: "256209905719536572", slots: 4, category: "home" },
+  { id: "pet-bed", name: "Pet bed", note: "Large pet bed with one photo.", templateId: "256741344802476063", slots: 1, category: "pet" },
+  { id: "pet-bowl", name: "Pet bowl", note: "Large pet bowl with one photo.", templateId: "256801656854194071", slots: 1, category: "pet" },
+  { id: "pet-id-tag", name: "Pet ID tag", note: "Round tag: front photo, back from the next Chronicle photo.", templateId: "256071745012781073", slots: 2, category: "pet" },
 ];
 
 export function giftProduct(id: string | null | undefined): GiftProduct | null {
@@ -172,4 +187,25 @@ export function giftCategoryGroups(products: readonly GiftProduct[] = giftProduc
 export function giftCategory(value: string | null | undefined, products: readonly GiftProduct[] = giftProducts): GiftCategoryId | null {
   const group = giftCategoryGroups(products).find((item) => item.id === value);
   return group ? group.id : null;
+}
+
+/**
+ * The photographs for a product, in Zazzle image1..imageN order.
+ * - 1 slot: the chosen photo.
+ * - Calendar (13 slots): months in image1-image12, the chosen photo as the cover in image13.
+ * - Other multi-slot products (coasters, pet ID tag): the chosen photo first, then the next
+ *   Chronicle photos in order, repeating when there are fewer photos, so no slot is blank.
+ */
+export function giftSlotPhotos<T extends { id: string }>(product: Pick<GiftProduct, "slots">, photos: readonly T[], chosenId: string): T[] {
+  if (photos.length === 0) return [];
+  if (product.slots === 13) {
+    const slots = calendarSlots(photos, chosenId);
+    return slots.length === 13 ? [...slots.slice(1), slots[0]!] : slots;
+  }
+  const chosenIndex = Math.max(
+    0,
+    photos.findIndex((photo) => photo.id === chosenId),
+  );
+  const count = Math.max(1, product.slots);
+  return Array.from({ length: count }, (_, index) => photos[(chosenIndex + index) % photos.length]!);
 }
