@@ -58,7 +58,7 @@ export function HardcoverSection({
   const [size, setSize] = useState<HardcoverSizeId>("8x8");
   const [quantity, setQuantity] = useState(1);
   const chosen = pageCount ? hardcoverPrice(size, pageCount) : null;
-  const sharpness = checkPrintQuality(pages, photos, size === "10x10" ? 10 : 8);
+  const sharpness = checkPrintQuality(pages, photos, hardcoverSize(size).edgeInches);
   const canOrder = offer.open && Boolean(offer.action && chronicleId && bookId) && !dirty && squarePages && pageCount !== null;
   const blocker = !offer.open
     ? null
@@ -223,7 +223,7 @@ function SizeComparison() {
         width={1178}
         height={864}
         sizes="(min-width: 768px) 640px, 100vw"
-        alt="Two square sizes, shown next to a phone so you can see the difference: the 8 × 8 inch hardbound book, $49, and the 10 × 10 inch hardbound book, $69, both with the sample cover Barley."
+        alt="Two square sizes, shown next to a phone so you can see the difference: the 8 × 8 inch hardbound book, $49, and the 10.75 × 10.75 inch hardbound book, $69, both with the sample cover Barley."
         className="mx-auto block h-auto w-full sm:max-w-xl"
       />
     </figure>

@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     return back(chronicleId, knownBook, "Printed books are not open for orders yet, so nothing was charged.");
   }
   if (!knownBook) return back(chronicleId, null, "Save your book first, then order the hardcover.");
-  if (!isHardcoverSize(size)) return back(chronicleId, knownBook, "Choose 8 × 8 or 10 × 10.");
+  if (!isHardcoverSize(size)) return back(chronicleId, knownBook, "Choose 8 × 8 or 10.75 × 10.75.");
   if (quantity === null) return back(chronicleId, knownBook, "Choose between " + hardcoverQuantity.min + " and " + hardcoverQuantity.max + " copies.");
   const { supabase, user } = await getVerifiedUser();
   if (!supabase || !user) return NextResponse.redirect(new URL("/login", siteConfig.url), 303);

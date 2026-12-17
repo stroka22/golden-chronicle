@@ -20,7 +20,7 @@ const frames = {
   two_up: { width: 0.41, height: 0.84 },
 } as const;
 
-/** Inches of each photo frame for a square book of this edge length (8 or 10 inches). */
+/** Inches of each photo frame for a square book of this edge length (8 or 10.75 inches). */
 export function photoFrameInches(layout: KeepsakePageDraft["layout"], edgeInches: number) {
   const frame = frames[layout] ?? frames.photo_caption;
   return { width: frame.width * edgeInches, height: frame.height * edgeInches };

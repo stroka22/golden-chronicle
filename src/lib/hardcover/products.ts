@@ -2,15 +2,18 @@ import type { KeepsakePageDraft } from "@/lib/keepsake/types";
 
 /**
  * The printed hardbound keepsake book. Prices were chosen by Brian on Dec 15, 2026: $49 for the
- * 8 × 8 and $69 for the 10 × 10. The terms that go with them (up to 40 pages included, free US
+ * 8 × 8 and $69 for the larger book. The terms that go with them (up to 40 pages included, free US
  * shipping, $1 for each extra page) come from the Dec 8, 2026 proposal and were not reconfirmed
- * on Dec 15. No print partner is connected, so ordering stays closed (see checkout.ts).
+ * on Dec 15. On Dec 16, 2026 Brian chose RPI Print as the printer and the 10.75 × 10.75 inch book
+ * in place of the 10 × 10 (RPI has no 10 × 10). Its internal id stays "10x10" because the database
+ * check, Stripe metadata and STRIPE_HARDCOVER_10X10_PRICE_ID use it. Print specs: rpi-spec.ts.
+ * Ordering stays closed until HARDCOVER_CHECKOUT_OPEN is set (see checkout.ts).
  */
 export const hardcoverProductId = "hardcover_book" as const;
 
 export const hardcoverSizes = [
-  { id: "8x8", label: "8 × 8 inch", short: "8 × 8", priceCents: 4900 },
-  { id: "10x10", label: "10 × 10 inch", short: "10 × 10", priceCents: 6900 },
+  { id: "8x8", label: "8 × 8 inch", short: "8 × 8", priceCents: 4900, edgeInches: 8 },
+  { id: "10x10", label: "10.75 × 10.75 inch", short: "10.75 × 10.75", priceCents: 6900, edgeInches: 10.75 },
 ] as const;
 
 export type HardcoverSizeId = (typeof hardcoverSizes)[number]["id"];

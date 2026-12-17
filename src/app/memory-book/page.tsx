@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Memory Book Press: keepsake books from a Chronicle",
   description:
-    "Turn your Golden's Chronicle into a keepsake book: a free PDF, the $4.97 Digital Edition, or a printed hardbound book (8 × 8 $49, 10 × 10 $69).",
+    "Turn your Golden's Chronicle into a keepsake book: a free PDF, the $4.97 Digital Edition, or a printed hardbound book (8 × 8 $49, 10.75 × 10.75 $69).",
   path: "/memory-book",
 });
 
