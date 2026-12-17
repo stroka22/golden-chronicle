@@ -8,6 +8,7 @@ import {
   dollars,
   hardcoverPrice,
   hardcoverQuantity,
+  hardcoverSize,
   hardcoverSizes,
   hardcoverTerms,
   type HardcoverSizeId,
