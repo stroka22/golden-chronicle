@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
+import { submitHardcoverOrder } from "@/lib/hardcover/fulfillment";
 import { retrieveCheckoutSession } from "@/lib/digital/checkout";
 import { hardcoverRecordingReady, verifiedHardcoverOrder, type HardcoverSession } from "@/lib/hardcover/checkout";
 import { recordHardcoverOrder } from "@/lib/hardcover/orders";
@@ -7,6 +8,7 @@ import { siteConfig } from "@/lib/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 300;
 
 /**
  * Stripe sends the buyer here after Checkout. The session is read back from Stripe; only a paid
@@ -28,7 +30,9 @@ export async function GET(request: Request) {
       target.searchParams.set("notice", "Stripe has not confirmed this payment yet. The order is recorded once it does.");
       return NextResponse.redirect(target, 303);
     }
-    await recordHardcoverOrder(order);
+    const orderId = await recordHardcoverOrder(order);
+    // Same as the webhook: send to RPI Print after the redirect; claiming makes a double send impossible.
+    if (orderId) after(() => submitHardcoverOrder(orderId).then(() => undefined));
     const target = new URL("/dashboard/chronicles/" + order.chronicleId + "/book", siteConfig.url);
     target.searchParams.set("book", order.bookId);
     target.searchParams.set("notice", "Thank you. Your hardcover order is recorded.");

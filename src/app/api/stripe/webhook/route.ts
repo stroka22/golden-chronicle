@@ -1,12 +1,16 @@
 import { recordEditionPurchase } from "@/lib/digital/access";
 import { verifiedHardcoverOrder, type HardcoverSession } from "@/lib/hardcover/checkout";
+import { after } from "next/server";
 import { recordHardcoverOrder } from "@/lib/hardcover/orders";
+import { submitHardcoverOrder } from "@/lib/hardcover/fulfillment";
 import { hardcoverProductId } from "@/lib/hardcover/products";
 import { giftProductId, recordGift, verifiedGift } from "@/lib/digital/gift";
 import { checkoutReadiness, verifiedPurchase, verifyStripeSignature, type CheckoutSession } from "@/lib/digital/checkout";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Sending a hardbound order to the printer (making its PDFs) runs after the response, within this limit.
+export const maxDuration = 300;
 
 /**
  * Stripe webhook: records a Digital Edition purchase, a Digital Edition gift, or a hardbound book order from a signed
@@ -33,11 +37,20 @@ export async function POST(request: Request) {
   if (session?.metadata?.product === hardcoverProductId) {
     const order = verifiedHardcoverOrder(session as HardcoverSession);
     if (!order) return Response.json({ received: true, recorded: false });
+    let orderId: string | null;
     try {
-      await recordHardcoverOrder(order);
+      orderId = await recordHardcoverOrder(order);
     } catch (error) {
       console.error(error instanceof Error ? error.message : error);
       return new Response("Could not record the order.", { status: 500 });
+    }
+    // Send it to RPI Print after answering Stripe. Does nothing until RPI_API_KEY is set.
+    if (orderId) {
+      const id = orderId;
+      after(async () => {
+        const result = await submitHardcoverOrder(id);
+        if (result.status === "failed") console.error("RPI submit failed for order " + id + ": " + result.error);
+      });
     }
     return Response.json({ received: true, recorded: true });
   }

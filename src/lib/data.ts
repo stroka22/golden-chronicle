@@ -402,7 +402,7 @@ export type KeepsakeRecord = {
   pages: KeepsakePageDraft[];
 };
 
-function mapKeepsake(data: {
+export function mapKeepsake(data: {
   id?: string;
   title?: string;
   years_label?: string | null;

@@ -1,8 +1,8 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { VerifiedHardcoverOrder } from "@/lib/hardcover/checkout";
 
-/** Records an order Stripe confirmed as paid. Safe to call twice for one session. */
-export async function recordHardcoverOrder(order: VerifiedHardcoverOrder) {
+/** Records an order Stripe confirmed as paid. Safe to call twice for one session. Returns the order id. */
+export async function recordHardcoverOrder(order: VerifiedHardcoverOrder): Promise<string | null> {
   const admin = createAdminClient();
   if (!admin) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set.");
   const { data: chronicle, error: ownerError } = await admin
@@ -52,4 +52,6 @@ export async function recordHardcoverOrder(order: VerifiedHardcoverOrder) {
     { onConflict: "stripe_checkout_session_id", ignoreDuplicates: true },
   );
   if (error) throw new Error(error.message);
+  const { data: row } = await admin.from("hardcover_orders").select("id").eq("stripe_checkout_session_id", order.sessionId).maybeSingle();
+  return (row?.id as string | undefined) ?? null;
 }
