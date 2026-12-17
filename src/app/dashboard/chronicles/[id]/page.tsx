@@ -118,6 +118,9 @@ export default async function EditChroniclePage({
           <Link href={`/dashboard/chronicles/${owned.chronicle.id}/book`} className={`${buttonClass} no-underline`}>
             Keepsake book
           </Link>
+          <Link href={`/dashboard/chronicles/${owned.chronicle.id}/gifts`} className={`${quietButtonClass} no-underline`}>
+            Make gifts
+          </Link>
         </div>
       </div>
       <div className="mt-6">
