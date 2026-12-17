@@ -364,6 +364,7 @@ const staticRoutes = [
   "/get-a-golden",
   "/health",
   "/care-guide",
+  "/make-gifts",
   "/explore",
   "/llms.txt",
   "/llms-full.txt",

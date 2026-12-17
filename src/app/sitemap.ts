@@ -88,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/get-a-golden", copyTouch),
     entry("/health", copyTouch),
     entry("/care-guide", "2026-12-17"),
+    entry("/make-gifts", "2026-12-17"),
     entry("/explore", copyTouch),
     ...subgroupPages().map((page) => entry(page.href, copyTouch)),
   ];

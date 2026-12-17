@@ -202,6 +202,11 @@ export function llmsText() {
       "/care-guide",
       "Golden Chronicle’s AI Care Guide (an AI-generated host, not a veterinarian): natural care options and everyday wellness ideas for Golden Retrievers to talk over with your vet, with links to sourced Health & Care guides. Not veterinary advice.",
     ),
+    linkLine(
+      "Make gifts",
+      "/make-gifts",
+      "Turn photos from a free Chronicle into custom gifts made by Zazzle (mugs, blankets, canvases, ornaments, calendars, apparel, pet gifts and more). Zazzle makes, ships and handles orders and payments; Golden Chronicle may earn a commission on purchases.",
+    ),
     linkLine("History & Heritage", "/history", "Origins, kennel clubs, types and colors, famous Goldens, and the field and show tradition."),
     linkLine("Golden World", "/explore", "Leo’s Corner, tools, and games."),
     ...lifeStages,

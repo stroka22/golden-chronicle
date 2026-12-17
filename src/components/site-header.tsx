@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BrandSeal } from "@/components/brand-seal";
 import { SearchButton, SiteSearch } from "@/components/site-search";
-import { allOf, chronicleNav, mobilePolicyLinks, primaryNav, type NavGroup, type NavSection } from "@/content/nav-data";
+import { allOf, chronicleNav, featureNavLinks, mobilePolicyLinks, primaryNav, type NavGroup, type NavSection } from "@/content/nav-data";
 
 const searchDialogId = "site-search-dialog";
 const mobileMenuId = "site-mobile-menu";
@@ -22,7 +23,7 @@ function sectionIsCurrent(pathname: string, section: NavSection) {
 }
 
 function barClass(current: boolean) {
-  return `inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.8125rem] underline-offset-[0.7rem] ${
+  return `inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-1 text-[0.8125rem] underline-offset-[0.7rem] ${
     current
       ? "font-semibold text-[var(--gc-brown-deep)] underline decoration-[var(--gc-gold)] decoration-2"
       : "font-medium text-[var(--gc-accent)] hover:bg-white/75 hover:text-[var(--gc-brown-deep)]"
@@ -256,7 +257,7 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
   return (
     <header ref={headerRef} data-pagefind-ignore="" className="sticky top-0 z-40 h-16 border-b border-[var(--gc-line)] bg-[rgba(252,247,238,0.98)] print:hidden">
       <div className="relative mx-auto h-full max-w-6xl px-4 sm:px-8">
-        <div className="flex h-full flex-nowrap items-center gap-2 xl:gap-3" inert={mobileOpen ? true : undefined}>
+        <div className="flex h-full flex-nowrap items-center gap-2 xl:gap-2" inert={mobileOpen ? true : undefined}>
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
@@ -293,6 +294,16 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
                   </li>
                 );
               })}
+              {featureNavLinks.map((link) => {
+                const current = pathIsCurrent(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link href={link.href} aria-current={current ? "page" : undefined} onClick={closeDesktop} className={`${barClass(current)} no-underline`}>
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -301,7 +312,7 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
             <Link
               href={deskHref}
               aria-current={accountCurrent ? "page" : undefined}
-              className="hidden min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--gc-accent)] px-4 text-sm font-semibold text-[var(--gc-surface)] no-underline xl:inline-flex"
+              className="hidden min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--gc-accent)] px-3.5 text-sm font-semibold text-[var(--gc-surface)] no-underline xl:inline-flex"
             >
               {deskLabel}
             </Link>
@@ -359,6 +370,42 @@ export function SiteHeader({ signedIn, guideCount }: { signedIn: boolean; guideC
             <div className="mt-2">
               <SiteSearch variant="inline" guideCount={guideCount} onClose={closeMobile} />
             </div>
+
+            <nav aria-label="Featured" className="mt-3 grid grid-cols-2 gap-2">
+              {featureNavLinks.map((link) => {
+                const current = pathIsCurrent(pathname, link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMobile}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex min-h-12 items-center justify-center gap-2 rounded-2xl border px-3 text-center font-serif text-base leading-tight no-underline ${
+                      current
+                        ? "border-[var(--gc-gold)] bg-[rgba(217,164,65,0.22)] text-[var(--gc-brown-deep)]"
+                        : "border-[var(--gc-gold)] bg-[rgba(217,164,65,0.12)] text-[var(--gc-brown-deep)] hover:bg-[rgba(217,164,65,0.22)]"
+                    }`}
+                  >
+                    {link.href === "/care-guide" ? (
+                      <Image
+                        src="/images/golden-care-guide-avatar.jpg"
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="size-8 shrink-0 rounded-full border-2 border-[var(--gc-gold)] object-cover"
+                      />
+                    ) : (
+                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-[#1f3d2e] text-[var(--gc-gold-soft)]">
+                        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3.5-6-3.5-6-1 0 1.5 3 1 6 1Zm0 0c1.5-3.5 6-3.5 6-1 0 1.5-3 1-6 1Z" />
+                        </svg>
+                      </span>
+                    )}
+                    <span>{link.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
 
             <div className="mt-2">
               {phoneSections.map((section) => {

@@ -9,6 +9,7 @@ import { socialAccountsCheckedLabel, socialAccountsPath } from "@/content/social
 import { leo } from "@/content/leo";
 import { CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { getSession } from "@/lib/data";
+import { visibleGiftProducts } from "@/lib/gifts/zazzle";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -221,6 +222,71 @@ export default async function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="new-at-golden-chronicle-heading" className="mx-auto max-w-5xl px-4 pt-8 pb-2 sm:px-8">
+        <p className={kickerClass}>New at Golden Chronicle</p>
+        <h2 id="new-at-golden-chronicle-heading" className="mt-3 text-3xl sm:text-4xl">
+          Care ideas and gifts with your Golden
+        </h2>
+        <ul className="mt-6 grid list-none gap-4 p-0 md:grid-cols-2">
+          <li className="min-w-0">
+            <Link
+              href="/care-guide"
+              className="group flex h-full flex-col rounded-2xl border border-[var(--gc-gold)] bg-[#fbf3e1] p-5 text-inherit no-underline transition-colors hover:bg-[#f7ebcf] sm:p-6"
+            >
+              <span className="flex items-center gap-4">
+                <span className="relative block size-20 shrink-0 overflow-hidden rounded-full border-[3px] border-[var(--gc-gold)] sm:size-24">
+                  <Image src="/images/golden-care-guide-avatar.jpg" alt="" fill sizes="96px" className="object-cover" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[0.7rem] font-semibold tracking-[0.14em] text-[#8e2c3f] uppercase">
+                    AI Care Guide · Not a vet
+                  </span>
+                  <span className="mt-1 block font-serif text-2xl leading-7 text-[#1f3d2e]">The Golden Care Guide</span>
+                </span>
+              </span>
+              <span className="mt-4 block flex-1 text-sm leading-6 text-[var(--gc-brown-soft)] sm:text-base sm:leading-7">
+                Natural care options and everyday wellness ideas for your Golden, from food and grooming to daily walks and
+                the senior years, to talk over with your vet.
+              </span>
+              <span className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#1f3d2e] underline underline-offset-4">
+                Meet the Golden Care Guide
+                <span aria-hidden="true" className="ml-1.5 transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
+            </Link>
+          </li>
+          <li className="min-w-0">
+            <Link
+              href="/make-gifts"
+              className="group flex h-full flex-col rounded-2xl border border-[var(--gc-gold)] bg-white/75 p-5 text-inherit no-underline transition-colors hover:bg-white sm:p-6"
+            >
+              <span className="flex items-center gap-4">
+                <span className="grid shrink-0 grid-cols-2 gap-1 rounded-xl border border-[var(--gc-line)] bg-[#F8F2E7] p-1">
+                  {["mug", "blanket", "calendar", "ornament"].map((id) => (
+                    <span key={id} className="relative block size-9 overflow-hidden rounded-md bg-white sm:size-11">
+                      <Image src={`/images/make-gifts/${id}.webp`} alt="" fill sizes="44px" className="object-cover" />
+                    </span>
+                  ))}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[0.7rem] font-semibold tracking-[0.14em] text-[#8e2c3f] uppercase">
+                    {visibleGiftProducts.length} custom photo gifts
+                  </span>
+                  <span className="mt-1 block font-serif text-2xl leading-7 text-[#1f3d2e]">Make gifts</span>
+                </span>
+              </span>
+              <span className="mt-4 block flex-1 text-sm leading-6 text-[var(--gc-brown-soft)] sm:text-base sm:leading-7">
+                Turn your Golden&apos;s photos into {visibleGiftProducts.length} custom gifts made by Zazzle: mugs, blankets,
+                canvases, ornaments, calendars, apparel and more.
+              </span>
+              <span className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[#1f3d2e] underline underline-offset-4">
+                See all {visibleGiftProducts.length} gifts
+                <span aria-hidden="true" className="ml-1.5 transition-transform group-hover:translate-x-0.5">→</span>
+              </span>
+            </Link>
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="registry-heading" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">

@@ -42,8 +42,40 @@ const popularHubs = [
   { href: "/training", label: "Training & Activities" },
   { href: "/gear", label: "Gear" },
   { href: "/explore", label: "Golden World" },
+  { href: "/care-guide", label: "The Golden Care Guide" },
+  { href: "/make-gifts", label: "Make gifts" },
   { href: "/library", label: "All guides" },
 ];
+
+/** Shown before anything is typed, so the newest pages are one tap away. */
+const quickLinks = [
+  { href: "/care-guide", label: "The Golden Care Guide" },
+  { href: "/make-gifts", label: "Make gifts" },
+  { href: "/chronicles", label: "What is a Chronicle?" },
+  { href: "/library", label: "All guides A–Z" },
+];
+
+function QuickLinks({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <div className="px-1 py-1">
+      <p className="px-2 text-xs font-semibold tracking-[0.14em] text-[var(--gc-brown-soft)] uppercase">Quick links</p>
+      <ul aria-label="Quick links" className="mt-1">
+        {quickLinks.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              className="flex min-h-11 items-center justify-between gap-3 rounded-xl px-2 font-serif text-lg text-[var(--gc-brown-deep)] no-underline hover:bg-white/80"
+            >
+              {link.label}
+              <span aria-hidden="true" className="text-[var(--gc-gold)]">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function Excerpt({ excerpt }: { excerpt: string }) {
   const plain = excerpt.replace(/<(?!\/?mark\b)[^>]*>/gi, "");
@@ -175,9 +207,21 @@ function NoMatch({ query, onNavigate }: { query: string; onNavigate?: () => void
   );
 }
 
-function ResultList({ hits, state, query, onNavigate }: { hits: Hit[]; state: string; query: string; onNavigate?: () => void }) {
+function ResultList({
+  hits,
+  state,
+  query,
+  onNavigate,
+  variant,
+}: {
+  hits: Hit[];
+  state: string;
+  query: string;
+  onNavigate?: () => void;
+  variant: "dialog" | "inline";
+}) {
   const trimmed = query.trim();
-  if (!trimmed) return null;
+  if (!trimmed) return variant === "dialog" ? <QuickLinks onNavigate={onNavigate} /> : null;
   if (queryTokens(trimmed).length === 0) return <NoMatch query={trimmed} onNavigate={onNavigate} />;
   if (state === "loading" || state === "idle") {
     return <p className="px-3 py-2 text-sm text-[var(--gc-brown-soft)]">Searching guides…</p>;
@@ -279,7 +323,7 @@ export function SiteSearch({
 
   const results = (
     <div id={listId} aria-live="polite" className="mt-3 min-h-0 flex-1 overflow-y-auto pb-2 xl:max-h-[50vh] xl:flex-none">
-      <ResultList hits={hits} state={state} query={query} onNavigate={onClose} />
+      <ResultList hits={hits} state={state} query={query} onNavigate={onClose} variant={variant} />
     </div>
   );
 

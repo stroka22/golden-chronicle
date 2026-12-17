@@ -276,6 +276,7 @@ export const primaryNav: NavSection[] = [
     id: "training",
     label: "Training & Activities",
     href: "/training",
+    barLabel: "Training",
     groups: [
       {
         id: "basics",
@@ -469,8 +470,16 @@ export function chronicleNav(signedIn: boolean): NavSection {
   };
 }
 
+/** Direct links shown beside the section menus: desktop bar, top of the phone menu, and search quick links. */
+export const featureNavLinks: NavLink[] = [
+  { href: "/care-guide", label: "Care Guide" },
+  { href: "/make-gifts", label: "Make gifts" },
+];
+
 export const footerSectionLinks: NavLink[] = [
   ...primaryNav.map((section) => ({ href: section.href, label: section.label })),
+  { href: "/care-guide", label: "The Golden Care Guide" },
+  { href: "/make-gifts", label: "Make gifts" },
   { href: "/registry", label: "Chronicles" },
   { href: "/library", label: "All guides" },
 ];
@@ -494,6 +503,7 @@ export function everyNavHref(signedIn: boolean): string[] {
   const hrefs = [
     ...sections.flatMap((section) => [section.href, ...section.groups.flatMap((group) => [group.href, ...group.links.map((item) => item.href)])]),
     ...footerSectionLinks.map((item) => item.href),
+    ...featureNavLinks.map((item) => item.href),
     ...footerCompanyLinks.map((item) => item.href),
     "/llms.txt",
     "/llms-full.txt",
