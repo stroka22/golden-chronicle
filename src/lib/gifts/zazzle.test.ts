@@ -17,7 +17,7 @@ import {
   type GiftProduct,
 } from "./zazzle";
 
-test("twenty-four gift products with the store template ids and slot counts", () => {
+test("thirty-six gift products with the store template ids and slot counts", () => {
   assert.deepEqual(
     giftProducts.map((product) => [product.id, product.templateId, product.slots]),
     [
@@ -45,6 +45,18 @@ test("twenty-four gift products with the store template ids and slot counts", ()
       ["pet-bed", "256741344802476063", 1],
       ["pet-bowl", "256801656854194071", 1],
       ["pet-id-tag", "256071745012781073", 2],
+      ["t-shirt", "256222197437974021", 1],
+      ["hoodie", "256310607167434469", 1],
+      ["trucker-hat", "256594068168760306", 1],
+      ["crew-socks", "256482296430453718", 4],
+      ["mouse-pad", "256608244809603528", 1],
+      ["wireless-charger", "256072447702272271", 1],
+      ["spiral-notebook", "256013367211293578", 1],
+      ["acrylic-keychain", "256159342433910700", 1],
+      ["photo-magnet", "256981503316677800", 1],
+      ["sticker-sheet", "256798103763582495", 1],
+      ["sherpa-blanket", "256638002219979209", 1],
+      ["tapestry", "256094258518312008", 1],
     ],
   );
   assert.equal(giftProduct("not-a-gift"), null);
@@ -108,7 +120,7 @@ test("preview and open paths", () => {
   assert.equal(giftOpenPath("c1", "mug", "p1"), "/api/gifts/c1/open?product=mug&photo=p1");
 });
 
-test("all 24 products have unique ids and template ids, and build valid Zazzle links", () => {
+test("all 36 products have unique ids and template ids, and build valid Zazzle links", () => {
   const expected: Record<string, string> = {
     mug: "256208625565518540",
     blanket: "256429862677163321",
@@ -134,10 +146,22 @@ test("all 24 products have unique ids and template ids, and build valid Zazzle l
     "pet-bed": "256741344802476063",
     "pet-bowl": "256801656854194071",
     "pet-id-tag": "256071745012781073",
+    "t-shirt": "256222197437974021",
+    hoodie: "256310607167434469",
+    "trucker-hat": "256594068168760306",
+    "crew-socks": "256482296430453718",
+    "mouse-pad": "256608244809603528",
+    "wireless-charger": "256072447702272271",
+    "spiral-notebook": "256013367211293578",
+    "acrylic-keychain": "256159342433910700",
+    "photo-magnet": "256981503316677800",
+    "sticker-sheet": "256798103763582495",
+    "sherpa-blanket": "256638002219979209",
+    tapestry: "256094258518312008",
   };
-  assert.equal(giftProducts.length, 24);
+  assert.equal(giftProducts.length, 36);
   assert.deepEqual(Object.fromEntries(giftProducts.map((p) => [p.id, p.templateId])), expected);
-  assert.equal(new Set(giftProducts.map((p) => p.templateId)).size, 24);
+  assert.equal(new Set(giftProducts.map((p) => p.templateId)).size, 36);
   const image = "https://www.goldenchronicle.com/api/gifts/i/abc.jpg?x=1&y=2";
   for (const product of giftProducts) {
     assert.equal(giftProduct(product.id), product);
@@ -184,11 +208,12 @@ test("the current products are categorized", () => {
   const byCategory = Object.fromEntries(giftCategoryGroups().map((group) => [group.id, group.products.map((product) => product.id)]));
   const expected: Record<string, string[]> = {
     drinkware: ["mug", "travel-mug", "color-morph-mug", "water-bottle"],
-    "wall-art": ["canvas", "framed-print", "poster", "metal-print", "wood-wall-art"],
-    home: ["blanket", "pillow", "doormat", "beach-towel", "coasters"],
+    "wall-art": ["canvas", "framed-print", "poster", "metal-print", "wood-wall-art", "tapestry"],
+    home: ["blanket", "pillow", "doormat", "beach-towel", "coasters", "sherpa-blanket"],
     pet: ["bandana", "pet-bed", "pet-bowl", "pet-id-tag"],
-    "accessories-tech": ["phone-case", "tote"],
-    "calendars-keepsakes": ["ornament", "calendar", "puzzle", "photo-block"],
+    apparel: ["t-shirt", "hoodie", "trucker-hat", "crew-socks"],
+    "accessories-tech": ["phone-case", "tote", "mouse-pad", "wireless-charger", "acrylic-keychain"],
+    "calendars-keepsakes": ["ornament", "calendar", "puzzle", "photo-block", "spiral-notebook", "photo-magnet", "sticker-sheet"],
   };
   for (const [category, ids] of Object.entries(expected)) {
     for (const id of ids) assert.ok(byCategory[category]?.includes(id), id + " should be in " + category);
@@ -231,4 +256,12 @@ test("multi-slot links stay well under Zazzle's length limit, even with signed-U
     if (id !== "calendar") assert.ok(signedLength < 8000, id + " signed link " + signedLength);
     assert.ok(shortLength < 8000, id + " short link " + shortLength);
   }
+});
+
+test("category chips are ordered with Apparel after Pet", () => {
+  assert.deepEqual(
+    giftCategoryGroups().map((group) => group.label),
+    ["Drinkware", "Wall art", "Home", "Pet", "Apparel", "Accessories and tech", "Calendars and keepsakes"],
+  );
+  assert.equal(giftProduct("crew-socks")?.slots, 4);
 });

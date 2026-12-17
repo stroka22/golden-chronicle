@@ -21,6 +21,7 @@ export const giftCategories = [
   { id: "wall-art", label: "Wall art" },
   { id: "home", label: "Home" },
   { id: "pet", label: "Pet" },
+  { id: "apparel", label: "Apparel" },
   { id: "accessories-tech", label: "Accessories and tech" },
   { id: "calendars-keepsakes", label: "Calendars and keepsakes" },
 ] as const;
@@ -34,7 +35,7 @@ export type GiftProduct = {
   note: string;
   templateId: string;
   /**
-   * Number of photograph slots: 1, 4 for the coasters (image1-image4, one per coaster), 2 for the
+   * Number of photograph slots: 1, 4 for the coasters (image1-image4, one per coaster) and crew socks (image1 left sock, image2 right sock, image3 left calf, image4 right calf), 2 for the
    * pet ID tag (image1 front, image2 back), or 13 for the calendar (12 months plus the cover).
    */
   slots: number;
@@ -77,6 +78,18 @@ export const giftProducts: readonly GiftProduct[] = [
   { id: "pet-bed", name: "Pet bed", note: "Large pet bed with one photo.", templateId: "256741344802476063", slots: 1, category: "pet" },
   { id: "pet-bowl", name: "Pet bowl", note: "Large pet bowl with one photo.", templateId: "256801656854194071", slots: 1, category: "pet" },
   { id: "pet-id-tag", name: "Pet ID tag", note: "Round tag: front photo, back from the next Chronicle photo.", templateId: "256071745012781073", slots: 2, category: "pet" },
+  { id: "t-shirt", name: "T-shirt", note: "Men's basic tee with one photo on the front.", templateId: "256222197437974021", slots: 1, category: "apparel" },
+  { id: "hoodie", name: "Hoodie", note: "Adult pullover hoodie with one photo on the front.", templateId: "256310607167434469", slots: 1, category: "apparel" },
+  { id: "trucker-hat", name: "Trucker hat", note: "Trucker hat with one photo.", templateId: "256594068168760306", slots: 1, category: "apparel" },
+  { id: "crew-socks", name: "Crew socks", note: "Pair of socks, filled from your Chronicle photos.", templateId: "256482296430453718", slots: 4, category: "apparel" },
+  { id: "mouse-pad", name: "Mouse pad", note: "Mouse pad with one photo.", templateId: "256608244809603528", slots: 1, category: "accessories-tech" },
+  { id: "wireless-charger", name: "Wireless charger", note: "Wireless charging pad with one photo.", templateId: "256072447702272271", slots: 1, category: "accessories-tech" },
+  { id: "spiral-notebook", name: "Spiral notebook", note: "Spiral notebook with one photo on the cover.", templateId: "256013367211293578", slots: 1, category: "calendars-keepsakes" },
+  { id: "acrylic-keychain", name: "Acrylic keychain", note: "Acrylic keychain with one photo.", templateId: "256159342433910700", slots: 1, category: "accessories-tech" },
+  { id: "photo-magnet", name: "Photo magnet", note: "3 × 4 in photo magnet.", templateId: "256981503316677800", slots: 1, category: "calendars-keepsakes" },
+  { id: "sticker-sheet", name: "Sticker sheet", note: "Sheet of stickers with one photo.", templateId: "256798103763582495", slots: 1, category: "calendars-keepsakes" },
+  { id: "sherpa-blanket", name: "Sherpa blanket", note: "50 × 60 in sherpa blanket with one photo.", templateId: "256638002219979209", slots: 1, category: "home" },
+  { id: "tapestry", name: "Tapestry", note: "50 × 60 in tapestry with one photo.", templateId: "256094258518312008", slots: 1, category: "wall-art" },
 ];
 
 export function giftProduct(id: string | null | undefined): GiftProduct | null {
