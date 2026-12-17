@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CareGuideCallout } from "@/components/care-guide-callout";
 import { BackToTopLink } from "@/components/back-to-top";
 import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import {
@@ -99,6 +100,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
         />
         <LeoClip path={libraryPath(article.slug)} />
         {guide?.section === "history" ? null : <VetNote subject="article" />}
+        {guide?.section === "health" ? <CareGuideCallout className="mt-8" /> : null}
         {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         <SourceList sources={article.sources} />
         {isTrainingHubHref(libraryPath(article.slug)) ? <TrainingHubLink /> : null}

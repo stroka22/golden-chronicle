@@ -1,3 +1,4 @@
+import { CareGuideCallout } from "@/components/care-guide-callout";
 import { SectionHub } from "@/components/section-hub";
 import { sectionById } from "@/content/taxonomy";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,5 +12,5 @@ export const metadata = pageMetadata({
 });
 
 export default function HealthPage() {
-  return <SectionHub sectionId="health" />;
+  return <SectionHub sectionId="health" lead={<CareGuideCallout />} />;
 }

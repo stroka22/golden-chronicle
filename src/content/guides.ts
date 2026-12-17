@@ -363,6 +363,7 @@ const staticRoutes = [
   "/dashboard/chronicles/new",
   "/get-a-golden",
   "/health",
+  "/care-guide",
   "/explore",
   "/llms.txt",
   "/llms-full.txt",

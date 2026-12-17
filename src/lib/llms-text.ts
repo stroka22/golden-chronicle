@@ -197,6 +197,11 @@ export function llmsText() {
     ),
     linkLine("Get a Golden", "/get-a-golden", "Choosing, breeders, rescue, and the cost of living with a Golden."),
     linkLine("Health & Care", "/health", "Conditions, feeding, grooming, and seasonal safety."),
+    linkLine(
+      "The Golden Care Guide",
+      "/care-guide",
+      "Golden Chronicle’s AI Care Guide (an AI-generated host, not a veterinarian): natural care options and everyday wellness ideas for Golden Retrievers to talk over with your vet, with links to sourced Health & Care guides. Not veterinary advice.",
+    ),
     linkLine("History & Heritage", "/history", "Origins, kennel clubs, types and colors, famous Goldens, and the field and show tradition."),
     linkLine("Golden World", "/explore", "Leo’s Corner, tools, and games."),
     ...lifeStages,
