@@ -7,8 +7,7 @@ import { giftImageLinksReady, giftImageUrl, sealGiftImage } from "@/lib/gifts/im
 import { earlierPhotosToShow } from "@/lib/keepsake/library";
 import {
   absoluteStorageUrl,
-  calendarImageOrder,
-  calendarSlots,
+  giftSlotPhotos,
   giftProduct,
   isAllowedImageUrl,
   isUuid,
@@ -78,7 +77,7 @@ export async function GET(request: Request, context: { params: Promise<{ chronic
   const chosen = photos.find((photo) => photo.id === photoId);
   if (!chosen) return back(request, chronicleId, "That photograph is not in this Chronicle.");
 
-  const needed = product.slots === 13 ? calendarSlots(photos, chosen.id) : [chosen];
+  const needed = giftSlotPhotos(product, photos, chosen.id);
 
   // Short encrypted links on www.goldenchronicle.com (about 200 characters each). Supabase signed URLs
   // are about 600 characters, and 13 of them make the calendar link too long for Zazzle (414).
@@ -108,7 +107,7 @@ export async function GET(request: Request, context: { params: Promise<{ chronic
   }
   if (!ready.every(isAllowedImageUrl)) return back(request, chronicleId, "That photograph could not be prepared. Please try again.");
 
-  const imageUrls = product.slots === 13 ? calendarImageOrder(ready) : ready;
+  const imageUrls = ready;
   const target = zazzleCreateUrl(product, imageUrls);
   // Zazzle rejects links longer than about 8,060 characters.
   if (target.length > zazzleMaxLinkLength) {
