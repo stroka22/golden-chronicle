@@ -82,6 +82,27 @@ export default async function DashboardPage({
         </Link>
       </p>
 
+      {desk.chronicles.length > 0 ? (
+        <Link
+          href={
+            desk.chronicles.length === 1
+              ? "/dashboard/chronicles/" + desk.chronicles[0]!.id + "/gifts"
+              : "/dashboard/gifts"
+          }
+          className="mt-8 flex min-h-[4.5rem] items-center justify-between gap-4 rounded-2xl border border-[#1F3D2E] bg-[#1F3D2E] px-5 py-3 text-[#F8F2E7] no-underline transition-colors hover:bg-[#18322A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E2C3F]"
+        >
+          <span className="min-w-0">
+            <span className="block font-serif text-2xl">Make gifts</span>
+            <span className="block text-sm text-[#E3BD6B]">
+              {desk.chronicles.length === 1
+                ? "Mugs, blankets, canvas, ornaments, prints and a calendar from " + desk.chronicles[0]!.name + "'s photos"
+                : "Mugs, blankets, canvas, ornaments, prints and a calendar from your Golden's photos"}
+            </span>
+          </span>
+          <span aria-hidden="true" className="text-2xl text-[#E3BD6B]">›</span>
+        </Link>
+      ) : null}
+
       <div className="mt-10 flex items-center justify-between gap-4">
         <h2 className="text-3xl">Chronicles</h2>
         <Link href="/dashboard/chronicles/new" className={`${buttonClass} no-underline`}>
