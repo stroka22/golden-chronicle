@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getVerifiedUser } from "@/lib/data";
 import { registryConfig } from "@/lib/config";
 import { getSupabaseEnv } from "@/lib/supabase/env";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { giftImageLinksReady, giftImageUrl, sealGiftImage } from "@/lib/gifts/image-token";
 import { earlierPhotosToShow } from "@/lib/keepsake/library";
 import {
   absoluteStorageUrl,
@@ -18,6 +20,9 @@ export const dynamic = "force-dynamic";
 
 /** Signed links handed to Zazzle last one hour: long enough for Zazzle to fetch the photo, then they expire. */
 const giftSignedUrlSeconds = 60 * 60;
+
+/** Zazzle starts answering 404/414 for links above roughly 8,060 characters (measured Dec 17, 2026). */
+const zazzleMaxLinkLength = 8000;
 
 type GiftPhotoRef = { id: string; bucket: string; path: string };
 
@@ -74,26 +79,42 @@ export async function GET(request: Request, context: { params: Promise<{ chronic
   if (!chosen) return back(request, chronicleId, "That photograph is not in this Chronicle.");
 
   const needed = product.slots === 13 ? calendarSlots(photos, chosen.id) : [chosen];
-  const env = getSupabaseEnv();
-  if (!env) return back(request, chronicleId, "Gifts are not available right now.");
 
-  const signed = new Map<string, string>();
-  for (const bucket of [registryConfig.photoBucket, registryConfig.bucket]) {
-    const paths = [...new Set(needed.filter((photo) => photo.bucket === bucket).map((photo) => photo.path))];
-    if (paths.length === 0) continue;
-    const { data } = await supabase.storage.from(bucket).createSignedUrls(paths, giftSignedUrlSeconds);
-    (data ?? []).forEach((item, index) => {
-      const path = item.path || paths[index];
-      if (path && item.signedUrl && !item.error) signed.set(bucket + ":" + path, absoluteStorageUrl(item.signedUrl, env.url));
-    });
+  // Short encrypted links on www.goldenchronicle.com (about 200 characters each). Supabase signed URLs
+  // are about 600 characters, and 13 of them make the calendar link too long for Zazzle (414).
+  let ready: string[] | null = null;
+  if (giftImageLinksReady() && createAdminClient()) {
+    const tokens = needed.map((photo) => sealGiftImage({ bucket: photo.bucket, path: photo.path }));
+    if (tokens.every((token) => token !== null)) ready = (tokens as string[]).map(giftImageUrl);
   }
-  const urls = needed.map((photo) => signed.get(photo.bucket + ":" + photo.path) ?? null);
-  if (urls.some((url) => url === null)) return back(request, chronicleId, "That photograph could not be prepared. Please try again.");
-  const ready = urls as string[];
+
+  // Fallback when the server key is not set (for example on a preview): one-hour signed URLs.
+  if (!ready) {
+    const env = getSupabaseEnv();
+    if (!env) return back(request, chronicleId, "Gifts are not available right now.");
+    const signed = new Map<string, string>();
+    for (const bucket of [registryConfig.photoBucket, registryConfig.bucket]) {
+      const paths = [...new Set(needed.filter((photo) => photo.bucket === bucket).map((photo) => photo.path))];
+      if (paths.length === 0) continue;
+      const { data } = await supabase.storage.from(bucket).createSignedUrls(paths, giftSignedUrlSeconds);
+      (data ?? []).forEach((item, index) => {
+        const path = item.path || paths[index];
+        if (path && item.signedUrl && !item.error) signed.set(bucket + ":" + path, absoluteStorageUrl(item.signedUrl, env.url));
+      });
+    }
+    const urls = needed.map((photo) => signed.get(photo.bucket + ":" + photo.path) ?? null);
+    if (urls.some((url) => url === null)) return back(request, chronicleId, "That photograph could not be prepared. Please try again.");
+    ready = urls as string[];
+  }
   if (!ready.every(isAllowedImageUrl)) return back(request, chronicleId, "That photograph could not be prepared. Please try again.");
 
   const imageUrls = product.slots === 13 ? calendarImageOrder(ready) : ready;
-  return NextResponse.redirect(zazzleCreateUrl(product, imageUrls), {
+  const target = zazzleCreateUrl(product, imageUrls);
+  // Zazzle rejects links longer than about 8,060 characters.
+  if (target.length > zazzleMaxLinkLength) {
+    return back(request, chronicleId, "This gift could not be opened on Zazzle because the photo links are too long. Please try again later.");
+  }
+  return NextResponse.redirect(target, {
     status: 303,
     headers: { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer" },
   });
