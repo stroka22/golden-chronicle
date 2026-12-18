@@ -1074,4 +1074,49 @@ export const librarySources = {
     publisher: "VCA Animal Hospitals",
     url: "https://vcahospitals.com/know-your-pet/dogs-and-destructive-chewing",
   },
+  akcBored: {
+    title: "Bored Dogs: How to Recognize and Solve Doggy Boredom",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/bored-dogs-how-to-recognize-doggy-boredom-and-help/",
+  },
+  vcaPickyEaters: {
+    title: "My Dog Won’t Eat: Feeding Picky Eaters",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/feeding-canine-picky-eaters",
+  },
+  akcCarRides: {
+    title: "Preventing Motion Sickness and Anxiety in Dogs During Car Rides",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/home-living/ask-trainers-get-dog-ride-car/",
+  },
+  spruceStairs: {
+    title: "What to Do When Your Dog Is Afraid of Stairs",
+    publisher: "The Spruce Pets",
+    url: "https://www.thesprucepets.com/dogs-and-fear-of-stairs-1117881",
+  },
+  petmdPanting: {
+    title: "Why Do Dogs Pant? What To Know About Dogs and Panting",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/why-do-dogs-pant",
+  },
+  petmdHeavyBreathing: {
+    title: "Dog Breathing Heavy? Why It Happens and When To Worry",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/dog-breathing-heavy",
+  },
+  petmdBile: {
+    title: "Why Is My Dog Throwing Up Yellow? Is It an Emergency?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/dog-throwing-up-yellow-bile",
+  },
+  petmdVomiting: {
+    title: "Dog Vomiting: Causes & When To See a Vet",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/vomiting-in-dogs",
+  },
+  dogsterWhiteFoam: {
+    title: "Why Is My Dog Throwing Up White Foam? Our Vet Discusses 7 Possible Reasons",
+    publisher: "Dogster",
+    url: "https://www.dogster.com/ask-the-vet/dog-throwing-up-white-foam/",
+  },
 } as const satisfies Record<string, Source>;

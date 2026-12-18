@@ -66,6 +66,12 @@ import { foodAllergyVsEnvironmental } from "@/content/site-library/food-allergy-
 import { foxtails } from "@/content/site-library/foxtails";
 import { fleaAndTickPrevention } from "@/content/site-library/flea-and-tick-prevention";
 import { goldenRetrieverDestructiveChewing } from "@/content/site-library/golden-retriever-destructive-chewing";
+import { goldenRetrieverAfraidOfStairs } from "@/content/site-library/golden-retriever-afraid-of-stairs";
+import { goldenRetrieverBored } from "@/content/site-library/golden-retriever-bored";
+import { goldenRetrieverPantingAtNight } from "@/content/site-library/golden-retriever-panting-at-night";
+import { goldenRetrieverRefusesToGetInTheCar } from "@/content/site-library/golden-retriever-refuses-to-get-in-the-car";
+import { goldenRetrieverVomitingYellowBile } from "@/content/site-library/golden-retriever-vomiting-yellow-bile";
+import { goldenRetrieverWontEatDryFood } from "@/content/site-library/golden-retriever-wont-eat-dry-food";
 import { goldenRetrieverEatingGrass } from "@/content/site-library/golden-retriever-eating-grass";
 import { goldenRetrieverHairOnClothes } from "@/content/site-library/golden-retriever-hair-on-clothes";
 import { goldenRetrieverLickingPaws } from "@/content/site-library/golden-retriever-licking-paws";
@@ -638,6 +644,12 @@ const libraryArticleRecords: LibraryArticle[] = [
   bestWaterFountainForGoldenRetriever,
   goldenRetrieverDestructiveChewing,
   goldenRetrieverEatingGrass,
+  goldenRetrieverAfraidOfStairs,
+  goldenRetrieverBored,
+  goldenRetrieverPantingAtNight,
+  goldenRetrieverRefusesToGetInTheCar,
+  goldenRetrieverVomitingYellowBile,
+  goldenRetrieverWontEatDryFood,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

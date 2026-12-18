@@ -66,6 +66,7 @@ export const stairsAndGrowthPlates: LibraryArticle = {
       links: [
         { href: "/library/puppy-limping", label: "Limping in a Golden puppy" },
         { href: "/library/senior-car-and-stairs", label: "Helping a senior into the car" },
+        { href: "/library/golden-retriever-afraid-of-stairs", label: "Golden Retriever afraid of stairs" },
       ],
     },
   ],

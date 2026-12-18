@@ -43,6 +43,7 @@ export const switchingDogFood: LibraryArticle = {
       ],
       links: [
         { href: "/library/feeding-by-life-stage", label: "Feeding a Golden Retriever by life stage" },
+        { href: "/library/golden-retriever-wont-eat-dry-food", label: "Golden Retriever won’t eat dry food" },
         { href: "/library/large-breed-puppy-food", label: "Large-breed puppy food" },
       ],
     },

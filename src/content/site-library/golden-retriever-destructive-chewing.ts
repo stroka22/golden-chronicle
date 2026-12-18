@@ -115,6 +115,7 @@ export const goldenRetrieverDestructiveChewing: LibraryArticle = {
       ],
       links: [
         { href: "/library/mental-exercise", label: "Mental exercise for Golden Retrievers" },
+        { href: "/library/golden-retriever-bored", label: "Golden Retriever bored? How to keep a Golden entertained" },
       ],
     },
     {
