@@ -6,14 +6,16 @@ import { amazonPicksItemList, amazonProductUrl } from "../lib/amazon";
 import { buyingGuides } from "./buying-guides";
 import { bedGuide } from "./owner-consensus-beds";
 import { carGuide } from "./owner-consensus-car";
+import { crateGuide } from "./owner-consensus-crates";
 import { dryerGuide } from "./owner-consensus-dryers";
 import { feederGuide } from "./owner-consensus-feeders";
 import { ownerConsensusGuides } from "./owner-consensus-guides";
 import { fenceGuide } from "./owner-consensus-fences";
+import { lifeJacketGuide } from "./owner-consensus-life-jackets";
 import { purifierGuide } from "./owner-consensus-purifiers";
 import { rampGuide } from "./owner-consensus-ramps";
 
-const fullGuides = [dryerGuide, bedGuide, carGuide, fenceGuide, rampGuide, purifierGuide, feederGuide];
+const fullGuides = [dryerGuide, bedGuide, carGuide, fenceGuide, rampGuide, purifierGuide, feederGuide, crateGuide, lifeJacketGuide];
 
 describe("every Golden Owner Consensus guide", () => {
   it("has a unique path with a thin route file", () => {

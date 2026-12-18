@@ -1,8 +1,10 @@
 import { bedGuide, bedGuideDescription, bedGuidePath, bedGuideTitle } from "./owner-consensus-beds";
 import { carGuide, carGuideDescription, carGuidePath, carGuideTitle } from "./owner-consensus-car";
+import { crateGuide, crateGuideDescription, crateGuidePath, crateGuideResearched, crateGuideTitle } from "./owner-consensus-crates";
 import { dryerGuide, dryerGuideDescription, dryerGuidePath, dryerGuideTitle } from "./owner-consensus-dryers";
 import { feederGuide, feederGuideDescription, feederGuidePath, feederGuideResearched, feederGuideTitle } from "./owner-consensus-feeders";
 import { fenceGuide, fenceGuideDescription, fenceGuidePath, fenceGuideResearched, fenceGuideTitle } from "./owner-consensus-fences";
+import { lifeJacketGuide, lifeJacketGuideDescription, lifeJacketGuidePath, lifeJacketGuideResearched, lifeJacketGuideTitle } from "./owner-consensus-life-jackets";
 import { purifierGuide, purifierGuideDescription, purifierGuidePath, purifierGuideResearched, purifierGuideTitle } from "./owner-consensus-purifiers";
 import { rampGuide, rampGuideDescription, rampGuidePath, rampGuideResearched, rampGuideTitle } from "./owner-consensus-ramps";
 import { researchedIso } from "./owner-consensus-shared";
@@ -89,5 +91,25 @@ export const ownerConsensusGuides = [
     blurb: "Two floor-level slow bowls and two food toys, with notes on maze depth, frustration, drool, and why the bowl stays on the floor.",
     picks: feederGuide.picks,
     faqs: feederGuide.faqs,
+  },
+  {
+    path: crateGuidePath,
+    title: crateGuideTitle,
+    description: crateGuideDescription,
+    researched: crateGuideResearched,
+    pickCount: crateGuide.picks.length,
+    blurb: "42-inch wire crates, a hard-sided travel kennel, and a folding soft crate, with notes on divider panels, double doors, airflow, and chewers.",
+    picks: crateGuide.picks,
+    faqs: crateGuide.faqs,
+  },
+  {
+    path: lifeJacketGuidePath,
+    title: lifeJacketGuideTitle,
+    description: lifeJacketGuideDescription,
+    researched: lifeJacketGuideResearched,
+    pickCount: lifeJacketGuide.picks.length,
+    blurb: "Ruffwear, Outward Hound, Kurgo, and Hurtta vests, with notes on chest-girth sizing, lift handles for 75+ lb Goldens, chin floats, and double-coat chafing.",
+    picks: lifeJacketGuide.picks,
+    faqs: lifeJacketGuide.faqs,
   },
 ] as const;
