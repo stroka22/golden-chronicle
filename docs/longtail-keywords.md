@@ -44,12 +44,12 @@ Buyer intent:
 
 Problem and question intent:
 
-- how to keep golden retriever entertained / golden retriever bored. Autocomplete present. Related: /library/mental-exercise.
-- golden retriever won't eat dry food. Autocomplete present.
-- golden retriever refuses to get in car. Autocomplete present. Related: /library/motion-sickness.
-- golden retriever afraid of stairs. Autocomplete present.
-- golden retriever panting at night. Autocomplete present. Health topic; needs careful sourcing.
-- golden retriever vomiting yellow bile / white foam. Autocomplete present. Health topic; related: /library/vomiting-and-diarrhea.
+- how to keep golden retriever entertained / golden retriever bored. Autocomplete present. Related: /library/mental-exercise. Published Dec 18, 2026: /library/golden-retriever-bored.
+- golden retriever won't eat dry food. Autocomplete present. Published Dec 18, 2026: /library/golden-retriever-wont-eat-dry-food.
+- golden retriever refuses to get in car. Autocomplete present. Related: /library/motion-sickness. Published Dec 18, 2026: /library/golden-retriever-refuses-to-get-in-the-car.
+- golden retriever afraid of stairs. Autocomplete present. Published Dec 18, 2026: /library/golden-retriever-afraid-of-stairs.
+- golden retriever panting at night. Autocomplete present. Health topic; needs careful sourcing. Published Dec 18, 2026: /library/golden-retriever-panting-at-night.
+- golden retriever vomiting yellow bile / white foam. Autocomplete present. Health topic; related: /library/vomiting-and-diarrhea. Published Dec 18, 2026: /library/golden-retriever-vomiting-yellow-bile.
 - golden retriever drinking a lot of water. Autocomplete present. Related: /library/excessive-drinking.
 
 ## Improve existing pages

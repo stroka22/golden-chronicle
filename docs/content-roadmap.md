@@ -10,7 +10,7 @@ Intent is why the search exists: **Informational** (learn), **Commercial** (choo
 
 ## How many topics
 
-This map holds **414** topics across 18 clusters. 354 are published. 0 are planned. 60 are deferred.
+This map holds **420** topics across 18 clusters. 360 are published. 0 are planned. 60 are deferred.
 
 ## Batch 2
 
@@ -54,11 +54,26 @@ Famous sporting Goldens and Goldens in popular culture are published. State and 
 
 Do not publish a state page that invents a rescue list.
 
+## Daily article batch: December 18, 2026
+
+The roadmap had no planned topics left, so this daily batch uses the researched owner-problem ideas in `docs/longtail-keywords.md` ("Later batches: new page ideas"). All six are published:
+
+| Topic | URL | Cluster |
+| --- | --- | --- |
+| How to keep a Golden Retriever entertained / Golden Retriever bored | `/library/golden-retriever-bored` | Activities |
+| Golden Retriever won’t eat dry food | `/library/golden-retriever-wont-eat-dry-food` | Nutrition |
+| Golden Retriever refuses to get in the car | `/library/golden-retriever-refuses-to-get-in-the-car` | Travel |
+| Golden Retriever afraid of stairs | `/library/golden-retriever-afraid-of-stairs` | Senior care and end of life |
+| Golden Retriever panting at night | `/library/golden-retriever-panting-at-night` | Health conditions |
+| Golden Retriever vomiting yellow bile / white foam | `/library/golden-retriever-vomiting-yellow-bile` | Health conditions |
+
+Golden Retriever drinking a lot of water was skipped because `/library/excessive-drinking` already covers it.
+
 ## Clusters
 
 ### Health conditions
 
-56 topics. 56 published.
+58 topics. 58 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -118,10 +133,13 @@ Do not publish a state page that invents a rescue list.
 | von Willebrand disease and clotting questions | `/library/von-willebrand` | Informational | P3 | Published |
 | Obesity as a disease | `/library/obesity` | Informational | P1 | Published |
 | How to use a wellness visit | `/library/wellness-visit-checklist` | Informational | P2 | Published |
+| Golden Retriever panting at night | `/library/golden-retriever-panting-at-night` | Informational | P3 | Published |
+| Golden Retriever vomiting yellow bile / white foam | `/library/golden-retriever-vomiting-yellow-bile` | Informational | P3 | Published |
+
 
 ### Nutrition
 
-24 topics. 24 published.
+25 topics. 25 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -149,6 +167,8 @@ Do not publish a state page that invents a rescue list.
 | Supplements: what not to add on your own | `/library/supplements` | Informational | P2 | Published |
 | Fish oil, questions for a vet | `/library/fish-oil` | Informational | P3 | Published |
 | Raised bowls and meal size | `/library/meal-size-and-bowls` | Informational | P2 | Published |
+| Golden Retriever won’t eat dry food | `/library/golden-retriever-wont-eat-dry-food` | Informational | P3 | Published |
+
 
 ### Grooming and shedding
 
@@ -264,7 +284,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Senior care and end of life
 
-18 topics. 18 published.
+19 topics. 19 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -286,6 +306,8 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | After the euthanasia appointment | `/library/after-euthanasia` | Informational | P2 | Published |
 | Children and the death of a dog | `/library/children-and-grief` | Informational | P2 | Published |
 | Keeping a Chronicle for a dog who has died | `/library/memorial-chronicle` | Navigational | P3 | Published |
+| Golden Retriever afraid of stairs | `/library/golden-retriever-afraid-of-stairs` | Informational | P3 | Published |
+
 
 ### Colors and types
 
@@ -389,7 +411,7 @@ Published guides are gathered on the Training hub at `/training`. That page does
 
 ### Activities
 
-21 topics. 21 published.
+22 topics. 22 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -414,10 +436,12 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Fetch, shoulders, and repetition | `/library/repetitive-fetch` | Informational | P1 | Published |
 | Swimming lessons | `/library/swimming-lessons` | Informational | P2 | Published |
 | Life jackets | `/library/life-jackets` | Commercial | P2 | Published |
+| How to keep a Golden Retriever entertained / Golden Retriever bored | `/library/golden-retriever-bored` | Informational | P3 | Published |
+
 
 ### Travel
 
-11 topics. 11 published.
+12 topics. 12 published.
 
 | Topic | URL | Intent | Priority | Status |
 | --- | --- | --- | --- | --- |
@@ -432,6 +456,8 @@ Published guides are gathered on the Training hub at `/training`. That page does
 | Boarding versus a pet sitter | `/library/boarding-vs-sitter` | Commercial | P1 | Published |
 | Daycare | `/library/doggy-daycare` | Commercial | P2 | Published |
 | What to leave with a pet sitter | `/library/pet-sitter-instructions` | Informational | P2 | Published |
+| Golden Retriever refuses to get in the car | `/library/golden-retriever-refuses-to-get-in-the-car` | Informational | P3 | Published |
+
 
 ### Seasonal care
 

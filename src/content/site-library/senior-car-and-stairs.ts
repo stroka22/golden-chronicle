@@ -58,6 +58,8 @@ export const seniorCarAndStairs: LibraryArticle = {
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
         { href: "/library/cruciate-ligament", label: "Cruciate ligament tears" },
         { href: "/library/golden-retriever-slipping-on-floors", label: "Golden Retriever slipping on hardwood floors" },
+        { href: "/library/golden-retriever-afraid-of-stairs", label: "Golden Retriever afraid of stairs" },
+        { href: "/library/golden-retriever-refuses-to-get-in-the-car", label: "Golden Retriever refuses to get in the car" },
         { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
       ],
     },

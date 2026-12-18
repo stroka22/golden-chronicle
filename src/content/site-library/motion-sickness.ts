@@ -44,6 +44,7 @@ export const motionSickness: LibraryArticle = {
       links: [
         { href: "/library/car-harnesses", label: "Car safety and restraints" },
         { href: "/library/traveling-with-a-golden-retriever", label: "Traveling with a Golden Retriever" },
+        { href: "/library/golden-retriever-refuses-to-get-in-the-car", label: "Golden Retriever refuses to get in the car" },
       ],
     },
     {

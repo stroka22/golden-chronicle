@@ -44,6 +44,7 @@ export const treatsAndTableScraps: LibraryArticle = {
       links: [
         { href: "/library/how-much-to-feed-an-adult", label: "How much to feed an adult Golden" },
         { href: "/library/body-condition-score", label: "Body condition score" },
+        { href: "/library/golden-retriever-wont-eat-dry-food", label: "Golden Retriever won’t eat dry food" },
       ],
     },
     {

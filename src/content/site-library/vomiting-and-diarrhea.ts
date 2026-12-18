@@ -68,6 +68,10 @@ export const vomitingAndDiarrhea: LibraryArticle = {
           href: "/library/golden-retriever-eating-grass",
           label: "Golden Retriever eating grass",
         },
+        {
+          href: "/library/golden-retriever-vomiting-yellow-bile",
+          label: "Golden Retriever vomiting yellow bile or white foam",
+        },
       ],
     },
   ],
