@@ -22,6 +22,9 @@ export function ChronicleView({
   preview?: "private" | "link" | null;
 }) {
   const note = lifeNote(model);
+  // Films get their own section above Photographs; earlier photographs from the older Plates stay below it.
+  const films = model.gallery.filter((item) => item.kind === "video");
+  const legacyPhotos = model.gallery.filter((item) => item.kind !== "video");
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8 sm:py-16">
@@ -107,6 +110,36 @@ export function ChronicleView({
 
       {model.profile ? <TheirDays name={model.name} profile={model.profile} /> : null}
 
+      {films.length > 0 ? (
+        <section className="mt-16" aria-labelledby="films-heading">
+          <h2 id="films-heading" className="text-3xl">
+            Films
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+            {films.length === 1 ? "A short film" : `${films.length} short films`} from {model.name}&apos;s Chronicle.
+          </p>
+          <ul className="mt-8 grid gap-8 sm:grid-cols-2">
+            {films.map((item) => (
+              <li key={item.id}>
+                <figure>
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    src={item.url}
+                    className="aspect-video w-full rounded-2xl bg-[var(--gc-accent)]"
+                    aria-label={item.caption ?? "Film"}
+                  />
+                  {item.caption ? (
+                    <figcaption className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{item.caption}</figcaption>
+                  ) : null}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <PhotoTimeline name={model.name} photos={model.photos} />
 
       {model.events.length > 0 ? (
@@ -156,34 +189,23 @@ export function ChronicleView({
         </section>
       ) : null}
 
-      {model.gallery.length > 0 ? (
+      {legacyPhotos.length > 0 ? (
         <section className="mt-16" aria-labelledby="plates-heading">
           <h2 id="plates-heading" className="text-3xl">
-            {model.gallery.every((item) => item.kind === "video") ? "Films" : "Photographs and films"}
+            {model.photos.length > 0 ? "Earlier photographs" : "Photographs"}
           </h2>
           <ul className="mt-8 grid gap-8 sm:grid-cols-2">
-            {model.gallery.map((item) => (
+            {legacyPhotos.map((item) => (
               <li key={item.id}>
                 <figure>
-                  {item.kind === "photo" ? (
-                    <Image
-                      src={item.url}
-                      alt={item.caption ?? ""}
-                      width={900}
-                      height={700}
-                      unoptimized
-                      className="aspect-[4/3] w-full rounded-2xl object-cover"
-                    />
-                  ) : (
-                    <video
-                      controls
-                      playsInline
-                      preload="metadata"
-                      src={item.url}
-                      className="aspect-video w-full rounded-2xl bg-[var(--gc-accent)]"
-                      aria-label={item.caption ?? "Film"}
-                    />
-                  )}
+                  <Image
+                    src={item.url}
+                    alt={item.caption ?? ""}
+                    width={900}
+                    height={700}
+                    unoptimized
+                    className="aspect-[4/3] w-full rounded-2xl object-cover"
+                  />
                   {item.caption ? (
                     <figcaption className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{item.caption}</figcaption>
                   ) : null}
