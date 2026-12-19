@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type DragEvent } from "react";
 import { useRouter } from "next/navigation";
 import { PhotoGrid } from "@/components/photos/photo-grid";
 import { ThumbnailBackfill } from "@/components/photos/thumbnail-backfill";
+import { FilmPosterBackfill } from "@/components/photos/film-poster-backfill";
 import { MediaUploader } from "@/components/media-uploader";
 import { PhotoUploader, type PhotoUploaderHandle } from "@/components/photos/photo-uploader";
 import { buttonClass, quietButtonClass } from "@/components/ui";
@@ -148,6 +149,7 @@ export function PhotoDesk({
         videosLeft={videosLeft}
         sample={sample}
       />
+      <FilmPosterBackfill extras={extras} sample={sample} />
       <PhotoGrid
         key={`${photos.map((photo) => `${photo.id}${photo.isCover ? "*" : ""}`).join(",")}|${extras.map((item) => `${item.id}${item.isMain ? "*" : ""}`).join(",")}`}
         photos={photos}

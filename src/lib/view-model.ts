@@ -9,6 +9,8 @@ export type ViewMedia = {
   caption: string | null;
   durationSeconds: number | null;
   eventId: string | null;
+  /** Signed URL of the film's preview picture (poster), or null when there is none yet. */
+  posterUrl?: string | null;
 };
 
 export type ChronicleViewModel = {

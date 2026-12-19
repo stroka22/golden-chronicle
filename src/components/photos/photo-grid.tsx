@@ -22,6 +22,7 @@ import { buttonClass, dangerButtonClass, inputClass, labelClass, quietButtonClas
 import { formatIsoDate } from "@/lib/dates";
 import { milestoneLabel, photoMilestones, type PhotoMilestone } from "@/lib/keepsake/milestones";
 import { filmDuration } from "@/lib/keepsake/library";
+import { filmVideoSrc } from "@/lib/film-poster";
 import type { ChroniclePhoto, LibraryExtra, MilestoneOption } from "@/lib/keepsake/types";
 import {
   deleteChroniclePhotos,
@@ -63,7 +64,12 @@ function ExtraTile({ item, dimmed, wide = false, onOpen }: { item: LibraryExtra;
       aria-label={item.caption || (film ? "Film" : "Photograph")}
     >
       {item.url && !film ? <Image src={item.url} alt="" fill unoptimized sizes="(max-width: 640px) 33vw, 16vw" className="pointer-events-none object-cover" /> : null}
-      {item.url && film ? (
+      {film && item.posterUrl ? (
+        // A poster image shows reliably on iPhone Safari, unlike a paused video.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={item.posterUrl} alt="" className="pointer-events-none absolute inset-0 size-full object-cover" />
+      ) : null}
+      {item.url && film && !item.posterUrl ? (
         <video src={`${item.url}#t=0.1`} preload="metadata" muted playsInline className="pointer-events-none absolute inset-0 size-full object-cover" />
       ) : null}
       {film ? (
@@ -557,7 +563,7 @@ export function PhotoGrid({
             <div className="mx-auto grid max-w-lg gap-4">
               {activeExtra.kind === "film" ? (
                 activeExtra.url ? (
-                  <video controls playsInline preload="metadata" src={activeExtra.url} className="w-full rounded-2xl bg-[#143047]" aria-label={activeExtra.caption ?? "Film"} />
+                  <video controls playsInline preload="metadata" src={filmVideoSrc(activeExtra.url, activeExtra.posterUrl)} poster={activeExtra.posterUrl ?? undefined} className="w-full rounded-2xl bg-[#143047]" aria-label={activeExtra.caption ?? "Film"} />
                 ) : (
                   <p className="grid aspect-video w-full place-items-center rounded-2xl bg-[#143047] text-sm text-[#fcf7ee]">Sample film</p>
                 )

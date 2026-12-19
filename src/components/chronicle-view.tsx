@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { MeetProfile, TheirDays } from "@/components/chronicle-personality";
+import { FilmPlayer } from "@/components/film-player";
 import { PhotoTimeline } from "@/components/photos/photo-timeline";
 import { formatIsoDate, yearsBetween } from "@/lib/dates";
+import { filmVideoSrc } from "@/lib/film-poster";
 import type { ChronicleViewModel } from "@/lib/view-model";
 
 function lifeNote(model: ChronicleViewModel) {
@@ -122,14 +124,7 @@ export function ChronicleView({
             {films.map((item) => (
               <li key={item.id}>
                 <figure>
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    src={item.url}
-                    className="aspect-video w-full rounded-2xl bg-[var(--gc-accent)]"
-                    aria-label={item.caption ?? "Film"}
-                  />
+                  <FilmPlayer url={item.url} posterUrl={item.posterUrl} label={item.caption ?? "Film"} />
                   {item.caption ? (
                     <figcaption className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{item.caption}</figcaption>
                   ) : null}
@@ -174,8 +169,9 @@ export function ChronicleView({
                             controls
                             playsInline
                             preload="metadata"
-                            src={item.url}
-                            className="w-full rounded-xl"
+                            src={filmVideoSrc(item.url, item.posterUrl)}
+                            poster={item.posterUrl ?? undefined}
+                            className="w-full rounded-xl bg-[var(--gc-accent)]"
                             aria-label={item.caption ?? event.title}
                           />
                         )}

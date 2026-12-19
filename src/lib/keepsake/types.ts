@@ -40,6 +40,10 @@ export type LibraryExtra = {
   caption: string | null;
   eventId: string | null;
   durationSeconds: number | null;
+  /** Signed URL of a film's preview picture (poster), or null when there is none yet. */
+  posterUrl?: string | null;
+  /** Set for a film that has no poster yet, so the owner dashboard can make one. */
+  missingPoster?: { from: string; to: string } | null;
   /** An earlier photograph that is the Chronicle's main photo. */
   isMain: boolean;
   /** An earlier photograph that can be moved into the library so it can go in a book. */
