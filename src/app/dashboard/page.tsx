@@ -9,6 +9,7 @@ import { ChronicleKeepsakes } from "@/components/chronicle-keepsakes";
 import { chronicleKeepsakeLinks, KeepsakeCompare } from "@/components/keepsake-compare";
 import { hardcoverStatus } from "@/lib/hardcover/checkout";
 import { digitalEdition } from "@/lib/digital/products";
+import { isAdminEmail } from "@/lib/admin-auth";
 
 export const metadata: Metadata = { title: "Your Chronicles", robots: { index: false, follow: false } };
 
@@ -75,6 +76,14 @@ export default async function DashboardPage({
           Save name
         </button>
       </form>
+
+      {isAdminEmail(session.email) ? (
+        <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">
+          <Link href="/admin" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            Admin: clients &amp; purchases
+          </Link>
+        </p>
+      ) : null}
 
       <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">
         <Link href="/dashboard/password" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
