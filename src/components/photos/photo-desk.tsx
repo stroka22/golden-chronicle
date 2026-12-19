@@ -84,7 +84,7 @@ export function PhotoDesk({
     setDragging(false);
     const { photos, films, other } = sortDropped([...event.dataTransfer.files]);
     const notes: string[] = [];
-    if (films.length > 0) notes.push("Films are added with Add a short film, just below.");
+    if (films.length > 0) notes.push("Films are added with Add short films, just below.");
     if (other.length > 0) notes.push(other.length === 1 ? "1 file wasn't a photo, so it was skipped." : `${other.length} files weren't photos, so they were skipped.`);
     setDropNote(notes.join(" "));
     uploader.current?.addFiles(photos);
