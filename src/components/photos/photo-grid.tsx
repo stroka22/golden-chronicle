@@ -51,7 +51,7 @@ function MainBadge() {
   );
 }
 
-function ExtraTile({ item, dimmed, onOpen }: { item: LibraryExtra; dimmed: boolean; onOpen: (id: string) => void }) {
+function ExtraTile({ item, dimmed, wide = false, onOpen }: { item: LibraryExtra; dimmed: boolean; wide?: boolean; onOpen: (id: string) => void }) {
   const film = item.kind === "film";
   return (
     <button
@@ -59,7 +59,7 @@ function ExtraTile({ item, dimmed, onOpen }: { item: LibraryExtra; dimmed: boole
       data-extra-id={item.id}
       onClick={() => onOpen(item.id)}
       disabled={dimmed}
-      className={`relative block aspect-square w-full overflow-hidden rounded-xl bg-[#143047] ${dimmed ? "opacity-40" : ""}`}
+      className={`relative block ${wide ? "aspect-video rounded-2xl" : "aspect-square rounded-xl"} w-full overflow-hidden bg-[#143047] ${dimmed ? "opacity-40" : ""}`}
       aria-label={item.caption || (film ? "Film" : "Photograph")}
     >
       {item.url && !film ? <Image src={item.url} alt="" fill unoptimized sizes="(max-width: 640px) 33vw, 16vw" className="pointer-events-none object-cover" /> : null}
@@ -149,6 +149,9 @@ export function PhotoGrid({
   const [moving, setMoving] = useState(false);
   const activeExtra = items.find((item) => item.id === extraId) ?? null;
   const movableCount = items.filter((item) => item.movable).length;
+  // Films get their own section above the photographs; earlier photographs stay in the photograph grid.
+  const films = items.filter((item) => item.kind === "film");
+  const earlierPhotos = items.filter((item) => item.kind !== "film");
   const mainExtra = items.some((item) => item.isMain);
   const [order, setOrder] = useState(photos);
   const [sheetId, setSheetId] = useState<string | null>(null);
@@ -344,10 +347,37 @@ export function PhotoGrid({
     setConfirmDelete(false);
   }
 
+  const openExtra = (id: string) => {
+    setConfirmExtraDelete(false);
+    setExtraId(id);
+  };
+
   return (
+    <div className="grid min-w-0 gap-8">
+      {films.length > 0 ? (
+        <section id="films" aria-labelledby="films-heading" className="min-w-0">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 id="films-heading" className="text-2xl">
+              Films
+            </h3>
+            <span className="rounded-full border border-[var(--gc-line)] bg-white/70 px-2.5 py-0.5 text-xs font-semibold text-[var(--gc-brown-soft)]">
+              {films.length}
+            </span>
+          </div>
+          <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">Tap a film to play it, add a caption or remove it.</p>
+          <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {films.map((item) => (
+              <li key={item.id}>
+                <ExtraTile item={item} dimmed={false} wide onOpen={openExtra} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
     <div id="library" className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-2xl">Library</h3>
+        <h3 className="text-2xl">Photographs</h3>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={quietButtonClass} onClick={() => void persist(byDate(shown))}>
             Sort by date
@@ -366,7 +396,7 @@ export function PhotoGrid({
         </div>
       </div>
       <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
-        Photos and short films live here together. Tap one to add a caption or make it the main photo. Press and hold a photo to rearrange.
+        Tap a photo to add a caption or make it the main photo. Press and hold a photo to rearrange.
       </p>
       {movableCount > 0 && !sample ? (
         <div className="mt-3 rounded-2xl border border-[var(--gc-line)] bg-white/70 p-4">
@@ -379,8 +409,8 @@ export function PhotoGrid({
           </button>
         </div>
       ) : null}
-      {shown.length === 0 && items.length === 0 ? (
-        <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">No photographs or films yet.</p>
+      {shown.length === 0 && earlierPhotos.length === 0 ? (
+        <p className="mt-4 text-sm leading-6 text-[var(--gc-brown-soft)]">No photographs yet.</p>
       ) : (
         <DndContext id="chronicle-photo-grid" sensors={sensors} collisionDetection={closestCenter} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDraggingId(null)}>
           <SortableContext items={shown.map((photo) => photo.id)} strategy={rectSortingStrategy}>
@@ -400,16 +430,9 @@ export function PhotoGrid({
                   />
                 </li>
               ))}
-              {items.map((item) => (
+              {earlierPhotos.map((item) => (
                 <li key={item.id}>
-                  <ExtraTile
-                    item={item}
-                    dimmed={selecting}
-                    onOpen={(id) => {
-                      setConfirmExtraDelete(false);
-                      setExtraId(id);
-                    }}
-                  />
+                  <ExtraTile item={item} dimmed={selecting} onOpen={openExtra} />
                 </li>
               ))}
             </ul>
@@ -656,5 +679,7 @@ export function PhotoGrid({
         </div>
       ) : null}
     </div>
+    </div>
+
   );
 }
