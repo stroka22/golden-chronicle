@@ -48,6 +48,7 @@ export const swimmingSafety: LibraryArticle = {
       links: [
         { href: "/library/harmful-algae", label: "Algae and lakes" },
         { href: "/library/dock-diving", label: "Dock diving with a Golden Retriever" },
+        { href: "/library/best-dog-pool-for-golden-retrievers", label: "Best dog pool for Golden Retrievers" },
       ],
     },
     {

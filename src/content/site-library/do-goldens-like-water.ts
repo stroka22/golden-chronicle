@@ -66,6 +66,7 @@ export const doGoldensLikeWater: LibraryArticle = {
       links: [
         { href: "/library/ear-infections", label: "Ear infections in Golden Retrievers" },
         { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
+        { href: "/library/best-dog-pool-for-golden-retrievers", label: "Best dog pool for Golden Retrievers" },
       ],
     },
   ],

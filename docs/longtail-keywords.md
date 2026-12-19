@@ -33,14 +33,14 @@ No search-volume numbers are available from these sources. None are estimated he
 
 Buyer intent:
 
-- best dog stairs for golden retriever. Autocomplete: "best dog stairs for golden retriever", "golden retriever stairs for bed". Results include large review sites (Good Housekeeping, Spruce Pets), so harder.
-- best nail grinder for golden retrievers. Autocomplete present. Results are large review sites, so harder. Could instead be a section on /library/nail-trims.
-- best treats for golden retrievers / best training treats for golden retriever puppies. Autocomplete present. Mixed results, including Business Insider. Related: /library/treats-and-table-scraps.
-- best recovery suit for golden retriever / best cone for golden retriever. Autocomplete present. Related: /library/cruciate-ligament, feeding-after-surgery.
-- best collar for golden retriever puppy / best collar for golden retriever that pulls. Autocomplete present.
-- best raincoat for golden retriever. Autocomplete present.
-- best dog pool for golden retrievers. Autocomplete present. Results are large review sites. Could be a section on swimming pages.
-- best muzzle for golden retriever / what size muzzle. Autocomplete present.
+- best dog stairs for golden retriever. Autocomplete: "best dog stairs for golden retriever", "golden retriever stairs for bed". Results include large review sites (Good Housekeeping, Spruce Pets), so harder. Published Dec 19, 2026: /library/best-dog-stairs-for-golden-retrievers.
+- best nail grinder for golden retrievers. Autocomplete present. Results are large review sites, so harder. Could instead be a section on /library/nail-trims. Published Dec 19, 2026 as its own page: /library/best-nail-grinder-for-golden-retrievers.
+- best treats for golden retrievers / best training treats for golden retriever puppies. Autocomplete present. Mixed results, including Business Insider. Related: /library/treats-and-table-scraps. Published Dec 19, 2026: /library/best-treats-for-golden-retrievers.
+- best recovery suit for golden retriever / best cone for golden retriever. Autocomplete present. Related: /library/cruciate-ligament, feeding-after-surgery. Published Dec 19, 2026: /library/best-recovery-suit-and-cone-for-golden-retrievers.
+- best collar for golden retriever puppy / best collar for golden retriever that pulls. Autocomplete present. Published Dec 19, 2026: /library/best-collar-for-golden-retriever.
+- best raincoat for golden retriever. Autocomplete present. Published Dec 19, 2026: /library/best-raincoat-for-golden-retriever.
+- best dog pool for golden retrievers. Autocomplete present. Results are large review sites. Could be a section on swimming pages. Published Dec 19, 2026 as its own page: /library/best-dog-pool-for-golden-retrievers.
+- best muzzle for golden retriever / what size muzzle. Autocomplete present. Published Dec 19, 2026: /library/best-muzzle-for-golden-retriever.
 
 Problem and question intent:
 
@@ -50,7 +50,7 @@ Problem and question intent:
 - golden retriever afraid of stairs. Autocomplete present. Published Dec 18, 2026: /library/golden-retriever-afraid-of-stairs.
 - golden retriever panting at night. Autocomplete present. Health topic; needs careful sourcing. Published Dec 18, 2026: /library/golden-retriever-panting-at-night.
 - golden retriever vomiting yellow bile / white foam. Autocomplete present. Health topic; related: /library/vomiting-and-diarrhea. Published Dec 18, 2026: /library/golden-retriever-vomiting-yellow-bile.
-- golden retriever drinking a lot of water. Autocomplete present. Related: /library/excessive-drinking.
+- golden retriever drinking a lot of water. Autocomplete present. Related: /library/excessive-drinking. Covered by /library/excessive-drinking; skipped Dec 18, 2026.
 
 ## Improve existing pages
 

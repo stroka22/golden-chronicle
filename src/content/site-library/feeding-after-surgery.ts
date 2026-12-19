@@ -47,6 +47,7 @@ export const feedingAfterSurgery: LibraryArticle = {
       links: [
         { href: "/library/fish-oil", label: "Fish oil" },
         { href: "/library/pancreatitis", label: "Pancreatitis" },
+        { href: "/library/best-recovery-suit-and-cone-for-golden-retrievers", label: "Best recovery suit and cone for Golden Retrievers" },
       ],
     },
     {

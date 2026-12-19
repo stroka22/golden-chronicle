@@ -44,6 +44,7 @@ export const nailTrims: LibraryArticle = {
       links: [
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },
+        { href: "/library/best-nail-grinder-for-golden-retrievers", label: "Best nail grinder for Golden Retrievers" },
       ],
     },
     {
