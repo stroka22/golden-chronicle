@@ -68,6 +68,7 @@ export const professionalGrooming: LibraryArticle = {
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
         { href: "/library/paw-care", label: "Paw care and pad cracks" },
+        { href: "/library/best-muzzle-for-golden-retriever", label: "Best muzzle for a Golden Retriever" },
       ],
     },
   ],

@@ -326,6 +326,14 @@ import { goldensInPopularCulture } from "@/content/site-library/goldens-in-popul
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
+import { bestDogStairsForGoldenRetrievers } from "@/content/site-library/best-dog-stairs-for-golden-retrievers";
+import { bestNailGrinderForGoldenRetrievers } from "@/content/site-library/best-nail-grinder-for-golden-retrievers";
+import { bestTreatsForGoldenRetrievers } from "@/content/site-library/best-treats-for-golden-retrievers";
+import { bestRecoverySuitAndConeForGoldenRetrievers } from "@/content/site-library/best-recovery-suit-and-cone-for-golden-retrievers";
+import { bestCollarForGoldenRetriever } from "@/content/site-library/best-collar-for-golden-retriever";
+import { bestRaincoatForGoldenRetriever } from "@/content/site-library/best-raincoat-for-golden-retriever";
+import { bestDogPoolForGoldenRetrievers } from "@/content/site-library/best-dog-pool-for-golden-retrievers";
+import { bestMuzzleForGoldenRetriever } from "@/content/site-library/best-muzzle-for-golden-retriever";
 
 export type PlacedLibraryArticle = LibraryArticle & {
   section: SectionId;
@@ -650,6 +658,14 @@ const libraryArticleRecords: LibraryArticle[] = [
   goldenRetrieverRefusesToGetInTheCar,
   goldenRetrieverVomitingYellowBile,
   goldenRetrieverWontEatDryFood,
+  bestDogStairsForGoldenRetrievers,
+  bestNailGrinderForGoldenRetrievers,
+  bestTreatsForGoldenRetrievers,
+  bestRecoverySuitAndConeForGoldenRetrievers,
+  bestCollarForGoldenRetriever,
+  bestRaincoatForGoldenRetriever,
+  bestDogPoolForGoldenRetrievers,
+  bestMuzzleForGoldenRetriever,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

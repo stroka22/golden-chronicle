@@ -114,6 +114,7 @@ export const goldenRetrieverSlippingOnFloors: LibraryArticle = {
         { href: "/library/senior-car-and-stairs", label: "Helping a senior into the car" },
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
         { href: "/gear/best-dog-ramps-for-golden-retrievers", label: "Best dog ramps for Golden Retrievers" },
+        { href: "/library/best-dog-stairs-for-golden-retrievers", label: "Best dog stairs for Golden Retrievers" },
         { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: orthopedic dog beds for Golden Retrievers" },
       ],
     },

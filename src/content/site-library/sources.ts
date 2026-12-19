@@ -1119,4 +1119,74 @@ export const librarySources = {
     publisher: "Dogster",
     url: "https://www.dogster.com/ask-the-vet/dog-throwing-up-white-foam/",
   },
+  akcStairsRamps: {
+    title: "Dog Stairs vs. Ramps: Choosing the Right Option for Your Dog",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/dog-stairs-and-ramps/",
+  },
+  vcaTrimNails: {
+    title: "How to Trim a Dog's Nails",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/how-to-trim-a-dogs-nails",
+  },
+  akcGroomingFeet: {
+    title: "Expert Tips on Grooming Feet, Eyes, and Ears",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/expert-tips-on-grooming-feet-eyes-and-ears/",
+  },
+  akcFoodRewards: {
+    title: "Using Food Rewards in Dog Training",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/using-food-rewards/",
+  },
+  akcFreezeDriedTreats: {
+    title: "Why Freeze-Dried Treats Are Great for Dog Training",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/freeze-dried-treats-dog-training/",
+  },
+  petmdConeAlternatives: {
+    title: "Cone of Shame: What It Is and Cone Alternatives",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/cone-of-shame-what-it-is-and-cone-alternatives",
+  },
+  akcCone: {
+    title: "How To Teach Your Dog to Wear a Cone Comfortably",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/health/teach-dog-to-wear-cone/",
+  },
+  vcaElizabethanCollar: {
+    title: "Elizabethan Collars in Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/elizabethan-collars-in-dogs",
+  },
+  akcCollars: {
+    title: "Finding and Choosing the Right Dog Collar for Your Dog",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/the-best-collars-and-leashes-for-puppies-and-dogs/",
+  },
+  akcHarnessVsCollar: {
+    title: "Dog Harnesses and Dog Collars: Which Is Right For Your Dog?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/dog-harness-vs-collar/",
+  },
+  vcaCollarHarness: {
+    title: "Collar and Harness Options for Training Your Dog",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/collar-and-harness-options-for-training-your-dog",
+  },
+  akcRaincoats: {
+    title: "Does Your Dog Need a Raincoat? When to Use Dog Raincoats",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/lifestyle/dog-raincoats/",
+  },
+  akcMuzzles: {
+    title: "When, Why, and How to Correctly Use Dog Muzzles",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/dog-muzzles-about-when-why-and-how-to-use-one/",
+  },
+  vcaMuzzleTraining: {
+    title: "Muzzle Training for Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/muzzle-training-for-dogs",
+  },
 } as const satisfies Record<string, Source>;

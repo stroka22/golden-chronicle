@@ -69,6 +69,21 @@ The roadmap had no planned topics left, so this daily batch uses the researched 
 
 Golden Retriever drinking a lot of water was skipped because `/library/excessive-drinking` already covers it.
 
+## Daily article batch: December 19, 2026
+
+This daily batch uses the eight researched buyer-intent ideas left in `docs/longtail-keywords.md` ("Later batches: new page ideas"). None is already covered by an existing Library article or /gear Owner Consensus guide. The nail-grinder and dog-pool ideas are noted there as possible sections on existing pages; each gets its own page instead, because those existing pages are about technique and safety, not choosing gear, and each new page links back to them:
+
+| Topic | URL | Cluster |
+| --- | --- | --- |
+| Best dog stairs for a Golden Retriever / stairs for bed | `/library/best-dog-stairs-for-golden-retrievers` | Senior care and end of life |
+| Best nail grinder for Golden Retrievers | `/library/best-nail-grinder-for-golden-retrievers` | Grooming |
+| Best treats for Golden Retrievers / best training treats for Golden Retriever puppies | `/library/best-treats-for-golden-retrievers` | Nutrition |
+| Best recovery suit for a Golden Retriever / best cone for a Golden Retriever | `/library/best-recovery-suit-and-cone-for-golden-retrievers` | Health conditions |
+| Best collar for a Golden Retriever puppy / best collar for a Golden Retriever that pulls | `/library/best-collar-for-golden-retriever` | Training basics |
+| Best raincoat for a Golden Retriever | `/library/best-raincoat-for-golden-retriever` | Grooming |
+| Best dog pool for Golden Retrievers | `/library/best-dog-pool-for-golden-retrievers` | Activities |
+| Best muzzle for a Golden Retriever / what size muzzle | `/library/best-muzzle-for-golden-retriever` | Training basics |
+
 ## Clusters
 
 ### Health conditions

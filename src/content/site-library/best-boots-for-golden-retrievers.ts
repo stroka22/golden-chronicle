@@ -70,6 +70,7 @@ export const bestBootsForGoldenRetrievers: LibraryArticle = {
       links: [
         { href: "/library/antifreeze-and-ice-melt", label: "Antifreeze and ice melt" },
         { href: "/library/best-paw-balm-for-golden-retrievers", label: "Best paw balm for Golden Retrievers" },
+        { href: "/library/best-raincoat-for-golden-retriever", label: "Best raincoat for a Golden Retriever" },
       ],
     },
     {

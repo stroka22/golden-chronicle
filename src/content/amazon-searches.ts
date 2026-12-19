@@ -1134,6 +1134,104 @@ export const amazonPages: readonly AmazonPageLinks[] = [
       ),
     ],
   },
+  {
+    path: libraryPath("best-dog-stairs-for-golden-retrievers"),
+    sections: [
+      block(
+        "Dog stairs to look for on Amazon",
+        [
+          search("stairs-large", "dog stairs for large dogs", "Dog stairs for large dogs", "Search, not a checked product. Look for deep, non-slip steps, enough width for a Golden, and a weight rating above your dog's weight."),
+          search("stairs-bed", "dog stairs for bed", "Dog stairs for the bed", "Search, not a checked product. Measure from the floor to the top of the bed first."),
+        ],
+        ["senior"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-nail-grinder-for-golden-retrievers"),
+    sections: [
+      block(
+        "Nail grinders we checked on Amazon",
+        [
+          checked("grinder-casfuy", "B07W85ZPL1", "Casfuy nail grinder", "Checked product, a quiet 2-speed grinder for shortening nails gradually. Introduce it slowly, with treats."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-treats-for-golden-retrievers"),
+    sections: [
+      block(
+        "Training treats we checked on Amazon",
+        [
+          checked("best-treats-zukes", "B000H0ZJIG", "Zuke's Mini Naturals, peanut butter (16 oz)", "Checked product, a small soft training treat. Count treats in the day's food."),
+          checked("best-treats-pouch", "B0CQQF67P1", "heouvo treat pouch (1.67 cup)", "Checked product, a magnetic treat pouch with a clicker."),
+        ],
+        ["training"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-recovery-suit-and-cone-for-golden-retrievers"),
+    sections: [
+      block(
+        "Recovery suits and cones on Amazon",
+        [
+          search("recovery-suit", "dog recovery suit", "Dog recovery suits", "Search, not a checked product. Ask your vet whether a suit protects your dog's wound, and check the size chart."),
+          search("recovery-cone", "dog cone large", "Dog cones", "Search, not a checked product. The cone should extend past the muzzle; ask your vet to check the fit."),
+        ],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-collar-for-golden-retriever"),
+    sections: [
+      block(
+        "Collars and harnesses on Amazon",
+        [
+          search("collar-puppy", "puppy dog collar", "Puppy collars", "Search, not a checked product. A collar that fits now, with room for an ID tag."),
+          search("collar-large", "large dog collar", "Collars for large dogs", "Search, not a checked product. Measure the neck; two fingers should fit under the collar."),
+          checked("collar-front-range", "B0CLB5H8MZ", "Ruffwear Front Range harness (Large/X-Large)", "Checked product, a harness option for a Golden that pulls. Choose by chest measurement."),
+        ],
+        ["harnesses-leashes"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-raincoat-for-golden-retriever"),
+    sections: [
+      block(
+        "Raincoats on Amazon",
+        [
+          search("raincoat-large", "dog raincoat for large dogs", "Raincoats for large dogs", "Search, not a checked product. Compare the size chart with your Golden's back length and chest."),
+        ],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-dog-pool-for-golden-retrievers"),
+    sections: [
+      block(
+        "Dog pools we checked on Amazon",
+        [
+          checked("pool-jasonwell", "B01I3DIWDM", "Jasonwell foldable dog pool (48 in)", "Checked product, a foldable pool. Supervise, and keep it in the shade."),
+        ],
+        ["cooling"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-muzzle-for-golden-retriever"),
+    sections: [
+      block(
+        "Muzzles on Amazon",
+        [
+          search("muzzle-basket", "basket muzzle for large dogs", "Basket muzzles for large dogs", "Search, not a checked product. Use the maker's size chart, and check that the dog can pant and take treats."),
+        ],
+      ),
+    ],
+  },
 ];
 
 export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {

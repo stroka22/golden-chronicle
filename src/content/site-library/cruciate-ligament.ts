@@ -63,6 +63,7 @@ export const cruciateLigament: LibraryArticle = {
       links: [
         { href: "/library/arthritis", label: "Arthritis in dogs" },
         { href: "/library/repetitive-fetch", label: "Fetch, shoulders, and repetition" },
+        { href: "/library/best-recovery-suit-and-cone-for-golden-retrievers", label: "Best recovery suit and cone for Golden Retrievers" },
         { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
       ],
     },
