@@ -7,7 +7,7 @@
     "build": "tsx scripts/build-pagefind.mts && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/amazon.test.ts src/data/buying-guides.test.ts src/data/owner-consensus-vacuums.test.ts src/data/owner-consensus-fences.test.ts src/data/owner-consensus-all.test.ts src/data/leo-videos.test.ts src/content/leo-instagram.test.ts src/content/training-center.test.ts src/content/nav-sitemap.test.ts src/lib/keepsake/upload-queue.test.ts src/lib/keepsake/library.test.ts src/lib/keepsake/thumbnail.test.ts src/lib/chronicle-extras.test.ts src/lib/chip-scroll.test.ts src/lib/digital/digital.test.ts src/lib/digital/gift.test.ts src/lib/digital/selection.test.ts src/lib/hardcover/hardcover.test.ts src/lib/sign-in.test.ts src/lib/gifts/zazzle.test.ts src/lib/gifts/image-token.test.ts src/content/care-guide.test.ts"
+    "test": "tsx --test src/lib/amazon.test.ts src/data/buying-guides.test.ts src/data/owner-consensus-vacuums.test.ts src/data/owner-consensus-fences.test.ts src/data/owner-consensus-all.test.ts src/data/leo-videos.test.ts src/content/leo-instagram.test.ts src/content/training-center.test.ts src/content/nav-sitemap.test.ts src/lib/keepsake/upload-queue.test.ts src/lib/keepsake/library.test.ts src/lib/keepsake/thumbnail.test.ts src/lib/chronicle-extras.test.ts src/lib/chip-scroll.test.ts src/lib/digital/digital.test.ts src/lib/digital/gift.test.ts src/lib/digital/selection.test.ts src/lib/hardcover/hardcover.test.ts src/lib/sign-in.test.ts src/lib/gifts/zazzle.test.ts src/lib/gifts/image-token.test.ts src/content/care-guide.test.ts src/lib/media-file.test.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

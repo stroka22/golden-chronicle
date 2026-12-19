@@ -16,7 +16,12 @@ export const registryConfig = {
   thumbQuality: 0.78,
   videosPerChronicle: 50,
   maxPhotoBytes: 50 * 1024 * 1024,
-  maxVideoBytes: 50 * 1024 * 1024,
+  /**
+   * Films up to 200 MiB. Needs supabase/migrations/20261219170000_raise_film_size_limit.sql
+   * (bucket chronicle-media file_size_limit and media_byte_size_check) applied first; the
+   * organization is on the Pro plan, which allows files above 50 MB.
+   */
+  maxVideoBytes: 200 * 1024 * 1024,
   maxVideoSeconds: 60,
   signedUrlSeconds: 60 * 60 * 6,
   maxSections: 40,
