@@ -2,6 +2,8 @@ import type { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { VerifiedPurchase } from "@/lib/digital/checkout";
 import { digitalEdition } from "@/lib/digital/products";
+import { notifyOwner, nowIso } from "@/lib/owner-alerts";
+import { buyerEmailFor, chronicleLabel } from "@/lib/owner-alert-lookups";
 
 type SupabaseServer = NonNullable<Awaited<ReturnType<typeof createClient>>>;
 
@@ -36,8 +38,11 @@ export async function loadEditionAccess(supabase: SupabaseServer, chronicleId: s
   return { purchased, linkToken: purchased ? ((link.data?.token as string | undefined) ?? null) : null, problem: null };
 }
 
-/** Records a purchase Stripe confirmed as paid. Safe to call twice for one session. */
-export async function recordEditionPurchase(purchase: VerifiedPurchase) {
+/**
+ * Records a purchase Stripe confirmed as paid. Safe to call twice for one session.
+ * `alert: false` records without an owner alert, used when a gift code is redeemed (the gift purchase was alerted already).
+ */
+export async function recordEditionPurchase(purchase: VerifiedPurchase, options: { alert?: boolean } = {}) {
   const admin = createAdminClient();
   if (!admin) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set.");
   const { data: chronicle, error: ownerError } = await admin
@@ -47,7 +52,7 @@ export async function recordEditionPurchase(purchase: VerifiedPurchase) {
     .maybeSingle();
   if (ownerError) throw new Error(ownerError.message);
   if (!chronicle || chronicle.owner_id !== purchase.userId) throw new Error("The purchase does not match a Chronicle owner.");
-  const { error } = await admin.from("digital_purchases").upsert(
+  const { data, error } = await admin.from("digital_purchases").upsert(
     {
       chronicle_id: purchase.chronicleId,
       user_id: purchase.userId,
@@ -60,8 +65,29 @@ export async function recordEditionPurchase(purchase: VerifiedPurchase) {
       paid_at: new Date().toISOString(),
     },
     { onConflict: "stripe_checkout_session_id", ignoreDuplicates: true },
-  );
+  ).select("id");
   if (error) throw new Error(error.message);
+  // With ignoreDuplicates, only a newly inserted row comes back, so a replay never alerts twice.
+  if (options.alert !== false && (data ?? []).length > 0) {
+    try {
+      const [label, buyerEmail] = await Promise.all([
+        chronicleLabel(admin, purchase.chronicleId),
+        buyerEmailFor(admin, purchase.userId),
+      ]);
+      notifyOwner({
+        type: "purchase.digital",
+        amountCents: purchase.amountCents,
+        currency: purchase.currency,
+        chronicleName: label.name,
+        slug: label.slug,
+        buyerEmail,
+        sessionId: purchase.sessionId,
+        at: nowIso(),
+      });
+    } catch (alertError) {
+      console.error(alertError instanceof Error ? alertError.message : alertError);
+    }
+  }
   const { error: linkError } = await admin
     .from("digital_edition_links")
     .upsert({ chronicle_id: purchase.chronicleId }, { onConflict: "chronicle_id", ignoreDuplicates: true });
