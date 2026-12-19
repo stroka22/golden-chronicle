@@ -1,4 +1,5 @@
 "use server";
+import { withFilmPosters } from "@/lib/film-poster";
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -395,7 +396,7 @@ export async function deleteLibraryMedia(input: { chronicleId: string; mediaId: 
     .eq("chronicle_id", input.chronicleId)
     .maybeSingle();
   if (!data) return { ok: false as const, message: "That item is already gone." };
-  const removed = await context.supabase.storage.from(registryConfig.bucket).remove([data.storage_path as string]);
+  const removed = await context.supabase.storage.from(registryConfig.bucket).remove(withFilmPosters([data.storage_path as string]));
   if (removed.error) return { ok: false as const, message: "That could not be removed. Try again." };
   const { error } = await context.supabase.from("media").delete().eq("id", input.mediaId).eq("chronicle_id", input.chronicleId);
   if (error) return { ok: false as const, message: "That could not be removed." };

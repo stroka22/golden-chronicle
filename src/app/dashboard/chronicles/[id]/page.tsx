@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { filmPosterPath } from "@/lib/film-poster";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ChronicleFields } from "@/components/chronicle-fields";
@@ -96,6 +97,11 @@ export default async function EditChroniclePage({
         caption: item.caption,
         eventId: item.event_id,
         durationSeconds: item.duration_seconds,
+        posterUrl: shown.posterUrl ?? null,
+        missingPoster:
+          !photo && !shown.posterUrl && filmPosterPath(item.storage_path)
+            ? { from: item.storage_path, to: filmPosterPath(item.storage_path) as string }
+            : null,
         isMain: photo && owned.chronicle.portrait_path === item.storage_path,
         movable: photo && photoMoveEligibility({ storagePath: item.storage_path, byteSize: item.byte_size, eventId: item.event_id }).ok,
       },

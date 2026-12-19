@@ -1,4 +1,5 @@
 "use server";
+import { filmPosterPath, withFilmPosters } from "@/lib/film-poster";
 
 import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
@@ -103,6 +104,10 @@ async function relocateMedia(
     }
     if (nextPath === item.storage_path) continue;
     const moved = await context.supabase.storage.from(registryConfig.bucket).move(item.storage_path, nextPath);
+    const posterFrom = filmPosterPath(item.storage_path);
+    const posterTo = filmPosterPath(nextPath);
+    // A film's preview picture lives next to it and moves with it. A missing poster is fine.
+    if (!moved.error && posterFrom && posterTo) await context.supabase.storage.from(registryConfig.bucket).move(posterFrom, posterTo);
     if (moved.error) return "The files could not be moved for the new privacy setting. Try again.";
     const updated = await context.supabase.from("media").update({ storage_path: nextPath }).eq("id", item.id);
     if (updated.error) return "A file moved, but its record could not be updated. Try again.";
@@ -286,7 +291,7 @@ export async function deleteChronicle(formData: FormData) {
   const { data: media } = await context.supabase.from("media").select("storage_path").eq("chronicle_id", id);
   const paths = (media ?? []).map((item) => item.storage_path as string);
   if (paths.length > 0) {
-    await context.supabase.storage.from(registryConfig.bucket).remove(paths);
+    await context.supabase.storage.from(registryConfig.bucket).remove(withFilmPosters(paths));
   }
   const { data: library, error: libraryError } = await context.supabase
     .from("chronicle_photos")

@@ -11,12 +11,30 @@ import {
   type FilmSkip,
 } from "@/lib/film-batch";
 import { checkMediaMetadata, contentTypeFor, limitLabel, readVideoDuration } from "@/lib/media-file";
+import { filmPosterPath } from "@/lib/film-poster";
+import { captureFilmPoster } from "@/lib/film-poster-capture";
 import { storagePath } from "@/lib/media-path";
 import { createClient } from "@/lib/supabase/client";
 import { registerMedia } from "@/server/actions";
 import { quietButtonClass } from "@/components/ui";
 
 type SupabaseBrowserClient = NonNullable<ReturnType<typeof createClient>>;
+
+/** Saves a JPEG preview frame next to the film. Never throws: a missing poster only means no preview yet. */
+async function storeFilmPoster(supabase: SupabaseBrowserClient, file: File, filmPath: string) {
+  const posterPath = filmPosterPath(filmPath);
+  if (!posterPath) return;
+  try {
+    const poster = await captureFilmPoster(file);
+    if (!poster) return;
+    await supabase.storage.from(registryConfig.bucket).upload(posterPath, poster, {
+      contentType: "image/jpeg",
+      upsert: false,
+    });
+  } catch {
+    // The film itself is stored; the dashboard backfill can make the poster later.
+  }
+}
 
 /**
  * Adds short films to the one library. Photos have their own path, the sticky Add photos button,
@@ -111,9 +129,12 @@ export function MediaUploader({
         await supabase.storage.from(registryConfig.bucket).remove([path]);
         return skip("failed", result.message);
       }
+      // A preview picture is a bonus: if the browser cannot grab a frame, the film is still added.
+      await storeFilmPoster(supabase, file, path);
       return null;
     } catch {
-      await supabase.storage.from(registryConfig.bucket).remove([path]).catch(() => undefined);
+      const poster = filmPosterPath(path);
+      await supabase.storage.from(registryConfig.bucket).remove(poster ? [path, poster] : [path]).catch(() => undefined);
       return skip("failed", "The upload stopped. Try again.");
     }
   }

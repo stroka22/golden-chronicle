@@ -1,4 +1,5 @@
 import { registryConfig, type ChroniclePrivacy, type ChronicleStatus, type DateKind, type MediaKind } from "@/lib/config";
+import { filmPosterPath } from "@/lib/film-poster";
 import { isPhotoMilestone } from "@/lib/keepsake/milestones";
 import { chunk, thumbnailPath } from "@/lib/keepsake/thumbnail";
 import { isKeepsakeLayout, isTrimSize, type ChroniclePhoto, type KeepsakePageDraft, type TrimSize } from "@/lib/keepsake/types";
@@ -226,6 +227,13 @@ export function toChroniclePhotos(
   });
 }
 
+/** Signed poster URL for a film, or null when the film has no poster yet. */
+function posterFor(item: { kind: MediaKind; storage_path: string }, posterSigned: Map<string, string>) {
+  if (item.kind !== "video") return null;
+  const poster = filmPosterPath(item.storage_path);
+  return (poster && posterSigned.get(poster)) || null;
+}
+
 export async function toViewModel(
   supabase: SupabaseServer,
   chronicle: ChronicleRow,
@@ -240,8 +248,12 @@ export async function toViewModel(
   media = media.filter((item) => !(item.kind === "photo" && !item.event_id && libraryIds.has(item.id)));
   const paths = media.map((item) => item.storage_path);
   if (chronicle.portrait_path) paths.push(chronicle.portrait_path);
+  const posterPaths = media.flatMap((item) => {
+    const poster = item.kind === "video" ? filmPosterPath(item.storage_path) : null;
+    return poster ? [poster] : [];
+  });
   const [signed, photoSigned, thumbSigned] = await Promise.all([
-    signPaths(supabase, paths),
+    signPaths(supabase, [...paths, ...posterPaths]),
     signPaths(
       supabase,
       photos.map((item) => item.storage_path),
@@ -260,9 +272,10 @@ export async function toViewModel(
         caption: item.caption,
         durationSeconds: item.duration_seconds,
         eventId: item.event_id,
+        posterUrl: posterFor(item, signed),
       };
     })
-    .filter((item): item is ViewMedia => item !== null);
+    .filter((item) => item !== null) as ViewMedia[];
   const viewPhotos = toChroniclePhotos(photos, photoSigned, "timeline", thumbSigned);
   const cover = viewPhotos.find((photo) => photo.isCover) ?? null;
 
