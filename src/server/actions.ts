@@ -1,4 +1,5 @@
 "use server";
+import { notifyOwner, nowIso } from "@/lib/owner-alerts";
 import { filmPosterPath, withFilmPosters } from "@/lib/film-poster";
 
 import { randomBytes } from "node:crypto";
@@ -164,6 +165,19 @@ export async function createChronicle(formData: FormData) {
   }
 
   if (!createdId) redirect(noticePath("/dashboard/chronicles/new", failure));
+  try {
+    notifyOwner({
+      type: "chronicle.created",
+      chronicleName: parsed.value.name,
+      slug,
+      privacy: parsed.value.privacy,
+      status: parsed.value.status,
+      ownerEmail: user.email ?? null,
+      at: nowIso(),
+    });
+  } catch {
+    // Alerts never block starting a Chronicle.
+  }
   revalidatePath("/dashboard");
   revalidatePath("/registry");
   redirect(`/dashboard/chronicles/${createdId}?notice=${encodeURIComponent("Chronicle begun.")}`);

@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { recordEditionPurchase } from "@/lib/digital/access";
 import { stripeRequest, type CheckoutSession } from "@/lib/digital/checkout";
 import { digitalEdition } from "@/lib/digital/products";
+import { notifyOwner, nowIso } from "@/lib/owner-alerts";
 
 /**
  * The Digital Edition as a gift. Same price and same Stripe price id as buying it for your own
@@ -80,8 +81,9 @@ export async function createGiftCheckout(input: { userId: string; email: string 
 export async function recordGift(gift: VerifiedGift) {
   const admin = createAdminClient();
   if (!admin) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set.");
+  let inserted = false;
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const { error } = await admin.from("digital_gifts").upsert(
+    const { data: rows, error } = await admin.from("digital_gifts").upsert(
       {
         code: generateGiftCode(),
         buyer_user_id: gift.buyerUserId,
@@ -94,14 +96,34 @@ export async function recordGift(gift: VerifiedGift) {
         paid_at: new Date().toISOString(),
       },
       { onConflict: "stripe_checkout_session_id", ignoreDuplicates: true },
-    );
-    if (!error) break;
+    ).select("id");
+    if (!error) {
+      inserted = (rows ?? []).length > 0;
+      break;
+    }
     // A clash on the code itself (vanishingly rare) gets a new code; anything else is a real error.
     if (!/digital_gifts_code_key/.test(error.message) || attempt === 2) throw new Error(error.message);
   }
   const { data, error } = await admin.from("digital_gifts").select("code").eq("stripe_checkout_session_id", gift.sessionId).maybeSingle();
   if (error) throw new Error(error.message);
-  return (data?.code as string | undefined) ?? null;
+  const code = (data?.code as string | undefined) ?? null;
+  // Only the call that inserted the gift alerts, so the webhook and the return page never both alert.
+  if (inserted) {
+    try {
+      notifyOwner({
+        type: "purchase.gift",
+        amountCents: gift.amountCents,
+        currency: gift.currency,
+        giftCode: code,
+        buyerEmail: gift.buyerEmail,
+        sessionId: gift.sessionId,
+        at: nowIso(),
+      });
+    } catch (alertError) {
+      console.error(alertError instanceof Error ? alertError.message : alertError);
+    }
+  }
+  return code;
 }
 
 export type GiftRow = { code: string; paidAt: string | null; redeemedAt: string | null };
@@ -163,7 +185,7 @@ export async function redeemGift(input: { code: string; chronicleId: string; use
       amountCents: claimed.amount_cents as number,
       currency: claimed.currency as string,
       paymentIntent: (claimed.stripe_payment_intent_id as string | null) ?? null,
-    });
+    }, { alert: false });
     return "redeemed";
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
