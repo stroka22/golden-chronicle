@@ -52,6 +52,39 @@ Problem and question intent:
 - golden retriever vomiting yellow bile / white foam. Autocomplete present. Health topic; related: /library/vomiting-and-diarrhea. Published Dec 18, 2026: /library/golden-retriever-vomiting-yellow-bile.
 - golden retriever drinking a lot of water. Autocomplete present. Related: /library/excessive-drinking. Covered by /library/excessive-drinking; skipped Dec 18, 2026.
 
+## Research round 2: December 20, 2026
+
+Research date: December 20, 2026. Free sources only: Google autocomplete (US English), Google Search Console for https://www.goldenchronicle.com/ (Sep 18 to Dec 19, 2026, queries by page), and the top results returned by web search for each candidate. No search-volume numbers are available from these sources, and none are estimated here. "Autocomplete" means Google suggested the phrase.
+
+Checked against existing Library articles, knowledge articles, and /gear guides, so none of these duplicates a published page.
+
+Buyer intent:
+
+- best dog grooming kit for golden retriever / golden retriever grooming kit / golden retriever grooming tools. Autocomplete: "best dog grooming kit for golden retriever", "golden retriever grooming kit", "best golden retriever grooming kit", "golden retriever puppy grooming kit". Search Console: "golden retriever grooming tools" 2 impressions at position 28, ranking on /gear/best-brushes. Results are small niche sites. Could be covered by upgrading /gear/best-brushes instead of a new page.
+- best leash for golden retriever / best leash for golden retriever puppy / best leash for golden retriever that pulls. Autocomplete present. Related: /gear/best-harnesses, /library/loose-leash-walking.
+- golden retriever conditioner / best golden retriever conditioner. Autocomplete present. Related: /library/best-shampoo-for-golden-retrievers.
+- best chew toys for golden retrievers / best chew toys for golden retriever puppies. Autocomplete present. Related: /library/best-toys-for-golden-retrievers, /library/bones-and-chews.
+- best dog toothpaste for dogs / best toothbrush for dogs. Autocomplete present (general dog phrasing). Related: /library/dental-care, /library/dental-chews-and-brushing.
+- best dog gate for large dogs / best dog gates for stairs. Autocomplete present (general dog phrasing).
+
+Behavior and question intent:
+
+- why does my golden retriever lick me so much / golden retriever keeps licking me. Autocomplete: "why does my golden retriever lick me so much", "golden retriever keeps licking me", "golden retriever wont stop licking me". Results are small dog blogs (Dogster, Hepper). Published Dec 20, 2026: /library/golden-retriever-licking-me.
+- why does my golden retriever follow me everywhere / golden retriever follows me to the bathroom. Autocomplete present. Results include PetMD and small breeder and blog pages. Published Dec 20, 2026: /library/golden-retriever-follows-me-everywhere.
+- why does my golden retriever put her paw on me / golden retriever puts paw on me. Autocomplete present. Results include PetMD and small blogs. Published Dec 20, 2026: /library/golden-retriever-puts-paw-on-me.
+- why does my golden retriever grunt / golden retriever grunting / what do golden retriever grunts mean. Autocomplete present. Results are small Golden breeder and blog pages. Published Dec 20, 2026: /library/golden-retriever-grunting.
+- golden retriever puppy hiccups / golden retriever puppy keeps getting hiccups. Autocomplete present. Results include PetMD and Dogster vet answers. Published Dec 20, 2026: /library/golden-retriever-puppy-hiccups.
+- golden retriever puppy eating poop / how to stop golden retriever from eating poop. Autocomplete present. Results include PetMD and Banfield. Published Dec 20, 2026: /library/golden-retriever-eating-poop.
+- golden retriever eating rocks / golden retriever puppy eating rocks / why does my golden retriever eat dirt. Autocomplete present. Results are veterinary pages on pica (PetMD and others). Published Dec 20, 2026: /library/golden-retriever-eating-rocks.
+- golden retriever constipated / golden retriever not pooping / golden retriever constipation remedies. Autocomplete present. Health topic. Results are veterinary pages (PetMD, WebMD, Dogster). Published Dec 20, 2026: /library/golden-retriever-constipated.
+- golden retriever dry heaving / golden retriever keeps dry heaving / golden retriever dry heaving at night. Autocomplete present. Health topic; overlaps /library/bloat-and-gdv and /library/vomiting-and-diarrhea, so a page must point clearly to the emergency signs.
+- golden retriever licking lips / golden retriever keeps licking lips. Autocomplete present.
+- golden retriever drooling / golden retriever drooling all of a sudden. Autocomplete present. Health topic.
+- golden retriever keeps gagging / golden retriever coughing and gagging. Autocomplete present. Health topic.
+- golden retriever limping on front leg / golden retriever limping on back leg. Autocomplete present. Related: /library/puppy-limping, /library/arthritis.
+- golden retriever haircut / golden retriever haircut styles / can you give a golden retriever a haircut. Autocomplete present. Related: /library/shaving-a-golden.
+- golden retriever won't walk / golden retriever wont walk. Autocomplete present.
+
 ## Improve existing pages
 
 Search Console queries with impressions where the ranking page sits worse than position 8:
