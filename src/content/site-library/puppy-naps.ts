@@ -42,6 +42,7 @@ export const puppyNaps: LibraryArticle = {
         "Stop while the puppy still wants a little more, then make the next thing quiet. Water. A chew. A crate or a pen they already accept. If you keep the game going because the puppy looks willing, you will often meet the bitey version an hour later.",
       ],
       links: [
+        { href: "/library/golden-retriever-puppy-hiccups", label: "Golden Retriever puppy hiccups" },
         { href: "/library/exercise-needs", label: "Exercise needs through a Golden’s life" },
         { href: "/knowledge/exercise-while-growing", label: "Exercise while growing" },
       ],
@@ -57,7 +58,7 @@ export const puppyNaps: LibraryArticle = {
         { href: "/library/night-waking", label: "Night waking in puppies" },
         { href: "/library/exercise-by-age", label: "Daily exercise by age" },
         { href: "/gear/best-crates", label: "Best crates and gates for Golden Retrievers" },
-        { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
+        { href: "/gear/best-dog-beds", label: "Best dog beds for Golden Retrievers: sizes, foam and covers" },
       ],
     },
     {

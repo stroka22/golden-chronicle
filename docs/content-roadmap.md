@@ -84,6 +84,51 @@ This daily batch uses the eight researched buyer-intent ideas left in `docs/long
 | Best dog pool for Golden Retrievers | `/library/best-dog-pool-for-golden-retrievers` | Activities |
 | Best muzzle for a Golden Retriever / what size muzzle | `/library/best-muzzle-for-golden-retriever` | Training basics |
 
+## Daily article batch: December 20, 2026
+
+The earlier roadmap and the researched ideas in `docs/longtail-keywords.md` were used up, so this batch uses eight owner-question subjects from research round 2 (below). All eight are published:
+
+| Topic | URL | Cluster |
+| --- | --- | --- |
+| Why does my Golden Retriever lick me so much | `/library/golden-retriever-licking-me` | Behavior |
+| Why does my Golden Retriever follow me everywhere | `/library/golden-retriever-follows-me-everywhere` | Behavior |
+| Why does my Golden Retriever put a paw on me | `/library/golden-retriever-puts-paw-on-me` | Behavior |
+| Why does my Golden Retriever grunt | `/library/golden-retriever-grunting` | Health conditions |
+| Golden Retriever puppy hiccups | `/library/golden-retriever-puppy-hiccups` | Puppy |
+| Golden Retriever eating poop | `/library/golden-retriever-eating-poop` | Behavior |
+| Golden Retriever eating rocks | `/library/golden-retriever-eating-rocks` | Health conditions |
+| Golden Retriever constipated | `/library/golden-retriever-constipated` | Health conditions |
+
+Existing-page upgrades done in the same batch: `/gear/best-brushes` (FAQ answers now cover the shedding brush and what a grooming kit includes, plus links to the nail-grinder and dematting-tool pages), `/gear/best-dog-beds` (title now leads with "Best Dog Beds for Golden Retrievers", and the size FAQ answers "best dog bed"), `/gear/best-harnesses` (FAQ answers now cover a puppy harness and which leash to pair with it, plus a link to loose-leash walking), and `/library/ear-infections` (search title and description now lead with "Golden Retriever ear infections", plus a prevention FAQ).
+
+## Research round 2: new subjects (December 20, 2026)
+
+From the second round of long-tail research in `docs/longtail-keywords.md` (Google autocomplete, Search Console, and web search results; no volumes available). Slugs are proposals until a page is written. Status **Published** means written on December 20, 2026; **Planned** means queued for a later daily batch.
+
+| Topic | URL | Intent | Cluster | Status |
+| --- | --- | --- | --- | --- |
+| Best dog grooming kit for a Golden Retriever | `/library/best-dog-grooming-kit-for-golden-retrievers (or upgrade /gear/best-brushes)` | Commercial | Grooming | Planned |
+| Best leash for a Golden Retriever / for a Golden that pulls | `/library/best-leash-for-golden-retriever` | Commercial | Training basics | Planned |
+| Golden Retriever conditioner | `/library/golden-retriever-conditioner` | Commercial | Grooming | Planned |
+| Best chew toys for Golden Retrievers and puppies | `/library/best-chew-toys-for-golden-retrievers` | Commercial | Activities | Planned |
+| Best dog toothpaste and toothbrush | `/library/best-dog-toothpaste-and-toothbrush` | Commercial | Grooming | Planned |
+| Best dog gate for large dogs | `/library/best-dog-gate-for-large-dogs` | Commercial | Training basics | Planned |
+| Why does my Golden Retriever lick me so much | `/library/golden-retriever-licking-me` | Informational | Behavior | Published |
+| Why does my Golden Retriever follow me everywhere | `/library/golden-retriever-follows-me-everywhere` | Informational | Behavior | Published |
+| Why does my Golden Retriever put a paw on me | `/library/golden-retriever-puts-paw-on-me` | Informational | Behavior | Published |
+| Why does my Golden Retriever grunt | `/library/golden-retriever-grunting` | Informational | Behavior | Published |
+| Golden Retriever puppy hiccups | `/library/golden-retriever-puppy-hiccups` | Informational | Puppy | Published |
+| Golden Retriever eating poop | `/library/golden-retriever-eating-poop` | Informational | Behavior | Published |
+| Golden Retriever eating rocks | `/library/golden-retriever-eating-rocks` | Informational | Behavior | Published |
+| Golden Retriever constipated | `/library/golden-retriever-constipated` | Informational | Health conditions | Published |
+| Golden Retriever dry heaving | `/library/golden-retriever-dry-heaving` | Informational | Health conditions | Planned |
+| Golden Retriever licking lips | `/library/golden-retriever-licking-lips` | Informational | Behavior | Planned |
+| Golden Retriever drooling | `/library/golden-retriever-drooling` | Informational | Health conditions | Planned |
+| Golden Retriever gagging / coughing and gagging | `/library/golden-retriever-gagging` | Informational | Health conditions | Planned |
+| Golden Retriever limping on front or back leg | `/library/golden-retriever-limping` | Informational | Health conditions | Planned |
+| Golden Retriever haircut styles | `/library/golden-retriever-haircut` | Informational | Grooming | Planned |
+| Golden Retriever won’t walk | `/library/golden-retriever-wont-walk` | Informational | Behavior | Planned |
+
 ## Clusters
 
 ### Health conditions

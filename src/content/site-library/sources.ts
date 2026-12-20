@@ -1189,4 +1189,59 @@ export const librarySources = {
     publisher: "VCA Animal Hospitals",
     url: "https://vcahospitals.com/know-your-pet/muzzle-training-for-dogs",
   },
+  akcDogLicksMe: {
+    title: "Why Does My Dog Lick Me? Why Do Dogs Lick People?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/advice/why-is-my-dog-licking-me/",
+  },
+  petmdDogsLickYou: {
+    title: "Why Do Dogs Lick You? Common Reasons Explained",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-do-dogs-lick-you",
+  },
+  vcaDogsLickHumans: {
+    title: "Why do dogs lick humans?",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/resources/behavior-dog/why-do-dogs-lick-humans",
+  },
+  petmdFollowsMe: {
+    title: "Why Does My Dog Follow Me Everywhere?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/4-reasons-your-dog-follows-you-everywhere",
+  },
+  petmdPawsOnPeople: {
+    title: "Why Do Dogs Put Their Paws On People?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-do-dogs-put-their-paws-on-people",
+  },
+  dogsterGroaning: {
+    title: "Why Does My Dog Groan When Lying Down? 6 Vet-Reviewed Reasons",
+    publisher: "Dogster",
+    url: "https://www.dogster.com/dog-health-care/why-do-dogs-groan-when-they-lie-down/",
+  },
+  akcDogSounds: {
+    title: "Deciphering What Different Dog Sounds Mean",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/advice/canine-communication-deciphering-different-dog-sounds/",
+  },
+  petmdHiccups: {
+    title: "Dog Hiccups: What Are They and How Do Dogs Get Them?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/dog-hiccups",
+  },
+  petmdPuppiesEatPoop: {
+    title: "Why Do Puppies Eat Poop?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/why-do-puppies-eat-poop",
+  },
+  petmdPica: {
+    title: "Pica in Dogs",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/conditions/behavioral/pica-dogs",
+  },
+  petmdConstipation: {
+    title: "Dog Constipation: Treatment and When To Call Your Vet",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/dog-constipation",
+  },
 } as const satisfies Record<string, Source>;

@@ -62,6 +62,7 @@ export const goldenRetrieverLickingPaws: LibraryArticle = {
         "Spread the toes and check between the pads. The paw-care article covers hair, debris, and cracks. Check the nails for splits or nails that have grown into the pad. In foxtail season, a seed head can lodge between the toes and work inward, which is why the foxtail article treats a lick that will not stop after a dry-grass walk as a reason to call.",
       ],
       links: [
+        { href: "/library/golden-retriever-licking-me", label: "Why does my Golden Retriever lick me so much?" },
         { href: "/library/paw-care", label: "Paw care and pad cracks" },
         { href: "/library/foxtails", label: "Foxtails" },
         { href: "/library/nail-trims", label: "Nail trims" },

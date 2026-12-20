@@ -42,6 +42,8 @@ export const jumping: LibraryArticle = {
         "The American Kennel Club’s article on greeting manners is plain about the cause. Dogs jump because they are excited and want attention, and face-to-face greeting is natural for many of them. The jump becomes a habit when people talk, touch, or otherwise respond while the feet are off the floor. A Golden who is rewarded for jumping by the very thing they wanted, which is your face and your hands, will keep the strategy. They are not confused. The paycheck arrived.",
       ],
       links: [
+        { href: "/library/golden-retriever-licking-me", label: "Why does my Golden Retriever lick me so much?" },
+        { href: "/library/golden-retriever-puts-paw-on-me", label: "Why does my Golden Retriever put a paw on me?" },
         {
           href: "/library/goldens-and-children",
           label: "Golden Retrievers and children",

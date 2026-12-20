@@ -49,6 +49,7 @@ export const houseTrainingAnAdult: LibraryArticle = {
         "Merck is also specific about dogs whose early life never required them to hold it. Dogs who were extensively caged, and dogs who lived only outdoors, can be harder to house train because they never practiced inhibition. That description fits some rescue histories and not others. Ask the group what they know, including “we don’t know,” and read the adoption article’s advice on records. Then teach the house you have. An adult body can wait longer than a puppy’s. An adult who has never been shown the rule cannot invent your particular back door.",
       ],
       links: [
+        { href: "/library/golden-retriever-eating-poop", label: "Golden Retriever eating poop" },
         {
           href: "/library/adopting-a-golden-retriever",
           label: "Adopting a Golden Retriever",

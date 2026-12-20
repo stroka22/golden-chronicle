@@ -323,6 +323,14 @@ import { trainingCosts } from "@/content/site-library/training-costs";
 import { trickTitles } from "@/content/site-library/trick-titles";
 import { famousSportingGoldens } from "@/content/site-library/famous-sporting-goldens";
 import { goldensInPopularCulture } from "@/content/site-library/goldens-in-popular-culture";
+import { goldenRetrieverLickingMe } from "@/content/site-library/golden-retriever-licking-me";
+import { goldenRetrieverFollowsMeEverywhere } from "@/content/site-library/golden-retriever-follows-me-everywhere";
+import { goldenRetrieverPutsPawOnMe } from "@/content/site-library/golden-retriever-puts-paw-on-me";
+import { goldenRetrieverGrunting } from "@/content/site-library/golden-retriever-grunting";
+import { goldenRetrieverPuppyHiccups } from "@/content/site-library/golden-retriever-puppy-hiccups";
+import { goldenRetrieverEatingPoop } from "@/content/site-library/golden-retriever-eating-poop";
+import { goldenRetrieverEatingRocks } from "@/content/site-library/golden-retriever-eating-rocks";
+import { goldenRetrieverConstipated } from "@/content/site-library/golden-retriever-constipated";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
@@ -666,6 +674,14 @@ const libraryArticleRecords: LibraryArticle[] = [
   bestRaincoatForGoldenRetriever,
   bestDogPoolForGoldenRetrievers,
   bestMuzzleForGoldenRetriever,
+  goldenRetrieverLickingMe,
+  goldenRetrieverFollowsMeEverywhere,
+  goldenRetrieverPutsPawOnMe,
+  goldenRetrieverGrunting,
+  goldenRetrieverPuppyHiccups,
+  goldenRetrieverEatingPoop,
+  goldenRetrieverEatingRocks,
+  goldenRetrieverConstipated,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

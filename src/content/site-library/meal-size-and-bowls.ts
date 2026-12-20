@@ -42,6 +42,7 @@ export const mealSizeAndBowls: LibraryArticle = {
         "For a Golden household the usable part is modest. Two measured meals rather than one huge one. Not a hard run in the hour around dinner, if your veterinarian agrees. A slow feeder if the dog inhales the bowl. None of that is a gastropexy, and none of it is a reason to skip the emergency hospital when the signs show up.",
       ],
       links: [
+        { href: "/library/golden-retriever-puppy-hiccups", label: "Golden Retriever puppy hiccups" },
         { href: "/library/bloat-and-gdv", label: "Bloat and GDV" },
         { href: "/library/how-much-to-feed-an-adult", label: "How much to feed an adult Golden" },
       ],

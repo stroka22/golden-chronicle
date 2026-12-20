@@ -42,6 +42,7 @@ export const dropItAndLeaveIt: LibraryArticle = {
         "The AKC’s aim is a dog who looks to you before eating off the ground, because you will not always see the hazard first. That is a long project for a Golden who was bred to pick things up. Short sessions, a leash outdoors, and a higher-value paycheck than the leaf, the goose dropping, or the sidewalk chicken bone.",
       ],
       links: [
+        { href: "/library/golden-retriever-eating-rocks", label: "Golden Retriever eating rocks" },
         { href: "/library/training-basics", label: "Training basics" },
         { href: "/library/common-poisons", label: "Chocolate, xylitol, and other poisons" },
       ],

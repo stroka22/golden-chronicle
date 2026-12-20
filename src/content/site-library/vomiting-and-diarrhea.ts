@@ -49,6 +49,7 @@ export const vomitingAndDiarrhea: LibraryArticle = {
         "A puppy with vomiting and diarrhea is the puppy-diarrhea article. Parvovirus is the disease that page is trying to keep you from waiting out. An adult who was normal at breakfast and is collapsed by dinner may be a poison, a foreign body, or something inside the abdomen, including the bleeding diseases in the hemangiosarcoma article. You will not sort those on the kitchen floor. The collapse article is the drive when you cannot tell.",
       ],
       links: [
+        { href: "/library/golden-retriever-constipated", label: "Golden Retriever constipated" },
         { href: "/library/bloat-and-gdv", label: "Bloat and GDV" },
         { href: "/library/puppy-diarrhea", label: "Diarrhea in a new Golden puppy" },
         { href: "/library/collapse-emergencies", label: "Bloat, heatstroke, and collapse" },
