@@ -42,6 +42,7 @@ export const doGoldensBark: LibraryArticle = {
         "Watch once and write it down. Door, window, yard, crate, or night. The cue changes the training. One article cannot cover all five as if they were the same noise.",
       ],
       links: [
+        { href: "/library/golden-retriever-grunting", label: "Why does my Golden Retriever grunt?" },
         { href: "/library/barking", label: "Barking at the door" },
         { href: "/library/exercise-needs", label: "Exercise needs through a Golden’s life" },
       ],

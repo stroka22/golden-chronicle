@@ -90,12 +90,12 @@ export const buyingGuides: readonly BuyingGuide[] = [
       {
         question: "What is the best brush for a Golden Retriever?",
         answer:
-          "A large slicker brush handles feathering, ears, and britches, and an undercoat rake or deshedding tool handles the undercoat during a seasonal blowout. Most Golden homes end up with one of each. Pick the one your dog tolerates and you will actually use.",
+          "A large slicker brush handles feathering, ears, and britches, and an undercoat rake or deshedding tool handles the undercoat during a seasonal blowout. Most Golden homes end up with one of each, which makes a simple grooming kit. Many owners add a nail grinder, a dog shampoo, and an ear cleaner. Pick tools your dog tolerates and you will actually use.",
       },
       {
         question: "Is a deshedding tool safe for a Golden?",
         answer:
-          "It can be, used gently. Use it on a dry, brushed coat, not over mats, and not every day. Overuse can pull healthy coat. If your dog flinches or the tool pulls, stop and ask a groomer or your vet.",
+          "It can be, used gently. A deshedding tool or undercoat rake made for long-haired dogs over 50 lb is the usual choice for the seasonal blowout. Use it on a dry, brushed coat, not over mats, and not every day. Overuse can pull healthy coat. If your dog flinches or the tool pulls, stop and ask a groomer or your vet.",
       },
       {
         question: "How often should I brush a Golden?",
@@ -108,7 +108,7 @@ export const buyingGuides: readonly BuyingGuide[] = [
           "No. The double coat helps insulate against heat and cold, and shaving does not stop shedding. Regular brushing is the routine fix. See our library guide on shaving a Golden.",
       },
     ],
-    libraryLinks: ["choosing-a-brush", "grooming-and-shedding", "how-often-to-brush", "shedding-season", "mats-and-feathering", "nail-trims"],
+    libraryLinks: ["choosing-a-brush", "grooming-and-shedding", "how-often-to-brush", "shedding-season", "mats-and-feathering", "nail-trims", "best-nail-grinder-for-golden-retrievers", "best-dematting-tool-for-golden-retrievers"],
   },
   {
     slug: "best-crates",
@@ -182,8 +182,8 @@ export const buyingGuides: readonly BuyingGuide[] = [
   {
     slug: "best-dog-beds",
     path: "/gear/best-dog-beds",
-    title: "Dog Bed Picks for Golden Retrievers: Sizes, Foam & Covers",
-    shortTitle: "Dog bed picks",
+    title: "Best Dog Beds for Golden Retrievers: Sizes, Foam & Covers",
+    shortTitle: "Best dog beds",
     description:
       "Our checked Amazon picks for Golden Retriever dog beds: XL sizes, thick support foam, and washable covers, curated by size, comfort, and owner demand. For what owners say about 70+ lb Goldens, see the Owner Consensus guide. No prices.",
     cardBlurb: "XL support-foam beds with washable covers, plus an elevated cot for warm weather.",
@@ -221,7 +221,7 @@ export const buyingGuides: readonly BuyingGuide[] = [
       {
         question: "What size bed does a Golden Retriever need?",
         answer:
-          "Most adult Goldens do best in an XL bed of about 44 by 32 inches, which fits a 55 to 75 lb dog stretched out. Some do fine in a Large (about 41 by 27 inches). Check that it is long enough for your dog.",
+          "Most adult Goldens do best in an XL bed of about 44 by 32 inches, which fits a 55 to 75 lb dog stretched out. Some do fine in a Large (about 41 by 27 inches). Check that it is long enough for your dog. The best bed for your Golden is usually that size with thick support foam and a washable cover.",
       },
       {
         question: "Do Goldens need an orthopedic bed?",
@@ -356,7 +356,7 @@ export const buyingGuides: readonly BuyingGuide[] = [
       {
         question: "What is the best harness for a Golden Retriever that pulls?",
         answer:
-          "A front-clip or front-and-back-clip harness gives you more control than a back clip alone. Measure the chest and check the size chart. Teach loose-leash walking with treats and practice, since a harness is a tool, not the training.",
+          "A front-clip or front-and-back-clip harness gives you more control than a back clip alone. Measure the chest and check the size chart. Pair it with a 6-ft leash for everyday walks, or a long line clipped to the harness for recall practice. Teach loose-leash walking with treats and practice, since a harness is a tool, not the training.",
       },
       {
         question: "Is a car harness really necessary for a Golden?",
@@ -371,10 +371,10 @@ export const buyingGuides: readonly BuyingGuide[] = [
       {
         question: "How do I size a harness for a Golden?",
         answer:
-          "Measure around the widest part of the chest, then compare it with the maker’s size chart. Sizes differ by brand, so do not assume Large fits.",
+          "Measure around the widest part of the chest, then compare it with the maker’s size chart. Sizes differ by brand, so do not assume Large fits. For a puppy, choose a harness that fits now and adjusts as the puppy grows, and re-measure often.",
       },
     ],
-    libraryLinks: ["car-harnesses", "traveling-with-a-golden-retriever", "training-basics", "motion-sickness", "senior-car-and-stairs"],
+    libraryLinks: ["car-harnesses", "traveling-with-a-golden-retriever", "training-basics", "loose-leash-walking", "motion-sickness", "senior-car-and-stairs"],
   },
 ];
 

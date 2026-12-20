@@ -42,6 +42,7 @@ export const settleAndPlace: LibraryArticle = {
         "Pick one mat or bed and leave it where you actually need it. A mat that lives in a closet is not a cue. Guide the dog on, mark the moment they lie down or simply stay, and pay. Release them before they leave on their own. The AKC’s crate guidance is the same kindness in a box: the place predicts rest and something good, not only your absence.",
       ],
       links: [
+        { href: "/library/golden-retriever-puts-paw-on-me", label: "Why does my Golden Retriever put a paw on me?" },
         { href: "/library/training-basics", label: "Training basics" },
         { href: "/library/alone-time", label: "Alone-time training" },
       ],

@@ -31,7 +31,7 @@ export const crateAndHouseTraining: Article = {
         "Start with short, calm stays while you are nearby, and build up slowly.",
       ],
       links: [
-        { href: "/gear/best-dog-beds", label: "Dog bed picks for Golden Retrievers: sizes, foam and covers" },
+        { href: "/gear/best-dog-beds", label: "Best dog beds for Golden Retrievers: sizes, foam and covers" },
         { href: "/library/crate-size", label: "Choosing the right crate size" },
       ],
     },

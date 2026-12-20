@@ -69,6 +69,8 @@ export const goldenRetrieverEatingGrass: LibraryArticle = {
         "PetMD also describes a study in which dogs with diarrhea were less likely to eat grass than dogs on a standard diet, which does not support the idea that stomach upset drives grass eating, though the diarrhea in that study came from the large intestine.",
       ],
       links: [
+        { href: "/library/golden-retriever-eating-poop", label: "Golden Retriever eating poop" },
+        { href: "/library/golden-retriever-eating-rocks", label: "Golden Retriever eating rocks" },
         { href: "/library/vomiting-and-diarrhea", label: "Vomiting and diarrhea in Golden Retrievers" },
       ],
     },
