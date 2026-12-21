@@ -37,7 +37,7 @@ function AiBadge({ className = "" }: { className?: string }) {
       style={{ color: pine }}
     >
       <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: cranberry }} />
-      AI Care Guide · Not a vet
+      Care Guide · Not a vet
     </span>
   );
 }

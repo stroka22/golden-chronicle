@@ -21,7 +21,7 @@ export function CareGuideCallout({ className = "mt-10" }: { className?: string }
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[0.7rem] font-semibold tracking-[0.14em] text-[#8e2c3f] uppercase">
-            AI Care Guide · Not a vet
+            Care Guide · Not a vet
           </span>
           <span id="care-guide-callout-heading" className="mt-1 block font-serif text-xl leading-6 text-[#1f3d2e]">
             Meet the Golden Care Guide

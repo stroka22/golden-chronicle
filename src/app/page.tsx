@@ -242,7 +242,7 @@ export default async function Home() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[0.7rem] font-semibold tracking-[0.14em] text-[#8e2c3f] uppercase">
-                    AI Care Guide · Not a vet
+                    Care Guide · Not a vet
                   </span>
                   <span className="mt-1 block font-serif text-2xl leading-7 text-[#1f3d2e]">The Golden Care Guide</span>
                 </span>
