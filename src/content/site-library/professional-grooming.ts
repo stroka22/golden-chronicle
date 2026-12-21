@@ -42,6 +42,7 @@ export const professionalGrooming: LibraryArticle = {
         "The AKC grooming guidance is a pin brush that reaches the skin, a bath about monthly for a companion dog unless the dog is dirty or swims, and nails that do not click. You can do some of that at home and hire the rest. The division of labor is fine. The shaved coat is not.",
       ],
       links: [
+        { href: "/library/golden-retriever-haircut", label: "Golden Retriever haircut styles" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
       ],

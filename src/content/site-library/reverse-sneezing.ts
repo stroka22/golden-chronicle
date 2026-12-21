@@ -52,6 +52,7 @@ export const reverseSneezing: LibraryArticle = {
         "Diagnosis, VCA says, is history and signs, after other causes are ruled out: infection, collapsing trachea, nasal tumors or polyps, and foreign bodies. Blood tests, allergy tests, or radiographs are sometimes used. Call if episodes are new, are getting longer, or the dog is not himself between them.",
       ],
       links: [
+        { href: "/library/golden-retriever-gagging", label: "Golden Retriever gagging" },
         { href: "/library/collapse-emergencies", label: "Collapse" },
         { href: "/library/wellness-visit-checklist", label: "The wellness visit" },
       ],

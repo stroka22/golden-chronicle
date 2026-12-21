@@ -42,6 +42,8 @@ export const motionSickness: LibraryArticle = {
         "A Golden who has only ever ridden to the veterinary clinic has a reason to feel awful before the wheels turn. Change the ending of a few trips. Park, walk, home. The car-harness article is how they ride while you do that. Loose in the back is not the rehearsal.",
       ],
       links: [
+        { href: "/library/golden-retriever-licking-lips", label: "Golden Retriever licking lips" },
+        { href: "/library/golden-retriever-drooling", label: "Golden Retriever drooling" },
         { href: "/library/car-harnesses", label: "Car safety and restraints" },
         { href: "/library/traveling-with-a-golden-retriever", label: "Traveling with a Golden Retriever" },
         { href: "/library/golden-retriever-refuses-to-get-in-the-car", label: "Golden Retriever refuses to get in the car" },

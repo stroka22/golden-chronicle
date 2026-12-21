@@ -101,9 +101,23 @@ The earlier roadmap and the researched ideas in `docs/longtail-keywords.md` were
 
 Existing-page upgrades done in the same batch: `/gear/best-brushes` (FAQ answers now cover the shedding brush and what a grooming kit includes, plus links to the nail-grinder and dematting-tool pages), `/gear/best-dog-beds` (title now leads with "Best Dog Beds for Golden Retrievers", and the size FAQ answers "best dog bed"), `/gear/best-harnesses` (FAQ answers now cover a puppy harness and which leash to pair with it, plus a link to loose-leash walking), and `/library/ear-infections` (search title and description now lead with "Golden Retriever ear infections", plus a prevention FAQ).
 
+## Daily article batch: December 21, 2026
+
+This daily batch writes the seven owner-question subjects still planned from research round 2 (below). The six buyer-intent gear subjects from that round stay planned for the next daily batch. All seven are published:
+
+| Topic | URL | Cluster |
+| --- | --- | --- |
+| Golden Retriever dry heaving | `/library/golden-retriever-dry-heaving` | Health conditions |
+| Golden Retriever licking lips | `/library/golden-retriever-licking-lips` | Behavior |
+| Golden Retriever drooling | `/library/golden-retriever-drooling` | Health conditions |
+| Golden Retriever gagging / coughing and gagging | `/library/golden-retriever-gagging` | Health conditions |
+| Golden Retriever limping on front or back leg | `/library/golden-retriever-limping` | Health conditions |
+| Golden Retriever haircut styles | `/library/golden-retriever-haircut` | Grooming |
+| Golden Retriever won’t walk | `/library/golden-retriever-wont-walk` | Behavior |
+
 ## Research round 2: new subjects (December 20, 2026)
 
-From the second round of long-tail research in `docs/longtail-keywords.md` (Google autocomplete, Search Console, and web search results; no volumes available). Slugs are proposals until a page is written. Status **Published** means written on December 20, 2026; **Planned** means queued for a later daily batch.
+From the second round of long-tail research in `docs/longtail-keywords.md` (Google autocomplete, Search Console, and web search results; no volumes available). Slugs are proposals until a page is written. Status **Published** means written on December 20 or 21, 2026; **Planned** means queued for a later daily batch.
 
 | Topic | URL | Intent | Cluster | Status |
 | --- | --- | --- | --- | --- |
@@ -121,13 +135,13 @@ From the second round of long-tail research in `docs/longtail-keywords.md` (Goog
 | Golden Retriever eating poop | `/library/golden-retriever-eating-poop` | Informational | Behavior | Published |
 | Golden Retriever eating rocks | `/library/golden-retriever-eating-rocks` | Informational | Behavior | Published |
 | Golden Retriever constipated | `/library/golden-retriever-constipated` | Informational | Health conditions | Published |
-| Golden Retriever dry heaving | `/library/golden-retriever-dry-heaving` | Informational | Health conditions | Planned |
-| Golden Retriever licking lips | `/library/golden-retriever-licking-lips` | Informational | Behavior | Planned |
-| Golden Retriever drooling | `/library/golden-retriever-drooling` | Informational | Health conditions | Planned |
-| Golden Retriever gagging / coughing and gagging | `/library/golden-retriever-gagging` | Informational | Health conditions | Planned |
-| Golden Retriever limping on front or back leg | `/library/golden-retriever-limping` | Informational | Health conditions | Planned |
-| Golden Retriever haircut styles | `/library/golden-retriever-haircut` | Informational | Grooming | Planned |
-| Golden Retriever won’t walk | `/library/golden-retriever-wont-walk` | Informational | Behavior | Planned |
+| Golden Retriever dry heaving | `/library/golden-retriever-dry-heaving` | Informational | Health conditions | Published |
+| Golden Retriever licking lips | `/library/golden-retriever-licking-lips` | Informational | Behavior | Published |
+| Golden Retriever drooling | `/library/golden-retriever-drooling` | Informational | Health conditions | Published |
+| Golden Retriever gagging / coughing and gagging | `/library/golden-retriever-gagging` | Informational | Health conditions | Published |
+| Golden Retriever limping on front or back leg | `/library/golden-retriever-limping` | Informational | Health conditions | Published |
+| Golden Retriever haircut styles | `/library/golden-retriever-haircut` | Informational | Grooming | Published |
+| Golden Retriever won’t walk | `/library/golden-retriever-wont-walk` | Informational | Behavior | Published |
 
 ## Clusters
 

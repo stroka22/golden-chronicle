@@ -331,6 +331,13 @@ import { goldenRetrieverPuppyHiccups } from "@/content/site-library/golden-retri
 import { goldenRetrieverEatingPoop } from "@/content/site-library/golden-retriever-eating-poop";
 import { goldenRetrieverEatingRocks } from "@/content/site-library/golden-retriever-eating-rocks";
 import { goldenRetrieverConstipated } from "@/content/site-library/golden-retriever-constipated";
+import { goldenRetrieverDryHeaving } from "@/content/site-library/golden-retriever-dry-heaving";
+import { goldenRetrieverLickingLips } from "@/content/site-library/golden-retriever-licking-lips";
+import { goldenRetrieverDrooling } from "@/content/site-library/golden-retriever-drooling";
+import { goldenRetrieverGagging } from "@/content/site-library/golden-retriever-gagging";
+import { goldenRetrieverLimping } from "@/content/site-library/golden-retriever-limping";
+import { goldenRetrieverHaircut } from "@/content/site-library/golden-retriever-haircut";
+import { goldenRetrieverWontWalk } from "@/content/site-library/golden-retriever-wont-walk";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
@@ -682,6 +689,13 @@ const libraryArticleRecords: LibraryArticle[] = [
   goldenRetrieverEatingPoop,
   goldenRetrieverEatingRocks,
   goldenRetrieverConstipated,
+  goldenRetrieverDryHeaving,
+  goldenRetrieverLickingLips,
+  goldenRetrieverDrooling,
+  goldenRetrieverGagging,
+  goldenRetrieverLimping,
+  goldenRetrieverHaircut,
+  goldenRetrieverWontWalk,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

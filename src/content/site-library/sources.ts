@@ -1244,4 +1244,44 @@ export const librarySources = {
     publisher: "PetMD",
     url: "https://www.petmd.com/dog/symptoms/dog-constipation",
   },
+  dogsterDryHeaving: {
+    title: "Why Is My Dog Dry Heaving? 5 Common Reasons & What to Do (Vet Answer)",
+    publisher: "Dogster",
+    url: "https://www.dogster.com/ask-the-vet/why-is-my-dog-dry-heaving/",
+  },
+  petmdRegurgitation: {
+    title: "Dog Regurgitation: Why is My Dog Throwing Up Undigested Food?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/dog-regurgitation",
+  },
+  petmdLipLicking: {
+    title: "Why Does My Dog Keep Licking His Lips?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-does-my-dog-keep-licking-his-lips",
+  },
+  petmdDrooling: {
+    title: "Excessive Drooling in Dogs",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/excessive-drooling-in-dogs",
+  },
+  vcaDrooling: {
+    title: "Dealing with Drooling",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/dealing-with-drooling",
+  },
+  petmdCoughingGagging: {
+    title: "Why Is My Dog Coughing and Gagging?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/why-is-my-dog-coughing-and-gagging",
+  },
+  petmdLimping: {
+    title: "Why Is My Dog Limping?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/why-is-my-dog-limping",
+  },
+  petmdWontWalk: {
+    title: "Why Your Dog Won’t Walk on the Leash, From Dog Training to Health Issues",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/training/why-your-dog-wont-walk-leash-dog-training-health-issues",
+  },
 } as const satisfies Record<string, Source>;

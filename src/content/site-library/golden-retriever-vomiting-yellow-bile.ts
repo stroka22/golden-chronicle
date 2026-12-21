@@ -70,6 +70,8 @@ export const goldenRetrieverVomitingYellowBile: LibraryArticle = {
         "Dogster notes that the first thing to work out is whether the dog vomited the foamy material or coughed it up, because the two are treated differently. If you are not sure, describe what you saw to your veterinarian.",
       ],
       links: [
+        { href: "/library/golden-retriever-dry-heaving", label: "Golden Retriever dry heaving" },
+        { href: "/library/golden-retriever-gagging", label: "Golden Retriever gagging" },
         { href: "/library/bloat-and-gdv", label: "Bloat and GDV" },
       ],
     },
