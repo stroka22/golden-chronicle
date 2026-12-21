@@ -14,6 +14,7 @@ import {
   type AdminPurchaseRow,
   type PurchaseType,
 } from "@/lib/admin-clients";
+import type { AdminSubscribersData } from "@/lib/admin-subscribers";
 
 const filters: { id: AdminFilter; label: string }[] = [
   { id: "all", label: "All" },
@@ -60,14 +61,22 @@ function PurchaseBadges({ c }: { c: AdminChronicleRow }) {
 function EmailLink({ email }: { email: string | null }) {
   if (!email) return <span className="text-[#6A4B2A]">No email</span>;
   return (
-    <a href={`mailto:${email}`} className="break-all font-semibold text-[#143047] underline-offset-4 hover:underline">
+    <a href={`mailto:${email}`} className="[overflow-wrap:anywhere] font-semibold text-[#143047] underline-offset-4 hover:underline">
       {email}
     </a>
   );
 }
 
-export function AdminClients({ chronicles, purchases }: { chronicles: AdminChronicleRow[]; purchases: AdminPurchaseRow[] }) {
-  const [tab, setTab] = useState<"chronicles" | "purchases">("chronicles");
+export function AdminClients({
+  chronicles,
+  purchases,
+  subscribers,
+}: {
+  chronicles: AdminChronicleRow[];
+  purchases: AdminPurchaseRow[];
+  subscribers?: AdminSubscribersData;
+}) {
+  const [tab, setTab] = useState<"chronicles" | "purchases" | "subscribers">("chronicles");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<AdminFilter>("all");
   const shown = useMemo(() => filterAdminChronicles(chronicles, query, filter), [chronicles, query, filter]);
@@ -87,9 +96,14 @@ export function AdminClients({ chronicles, purchases }: { chronicles: AdminChron
           <button type="button" role="tab" aria-selected={tab === "purchases"} className={tabClass(tab === "purchases")} onClick={() => setTab("purchases")}>
             Purchases <span className="opacity-80">({purchases.length})</span>
           </button>
+          {subscribers ? (
+            <button type="button" role="tab" aria-selected={tab === "subscribers"} className={tabClass(tab === "subscribers")} onClick={() => setTab("subscribers")}>
+              Subscribers <span className="opacity-80">({subscribers.available ? subscribers.active : 0})</span>
+            </button>
+          ) : null}
         </div>
         <a
-          href="/api/admin/clients/export"
+          href={tab === "subscribers" ? "/api/admin/subscribers/export" : "/api/admin/clients/export"}
           download
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#8E2C3F] px-5 text-sm font-semibold text-[#F8F2E7] no-underline hover:bg-[#7A2536]"
         >
@@ -97,7 +111,9 @@ export function AdminClients({ chronicles, purchases }: { chronicles: AdminChron
         </a>
       </div>
 
-      {tab === "chronicles" ? (
+      {tab === "subscribers" && subscribers ? (
+        <SubscribersPanel data={subscribers} />
+      ) : tab === "chronicles" ? (
         <div role="tabpanel" className="mt-6">
           <label className="block">
             <span className="sr-only">Search Chronicles</span>
@@ -269,5 +285,84 @@ export function AdminClients({ chronicles, purchases }: { chronicles: AdminChron
         </div>
       )}
     </section>
+  );
+}
+
+function SubscribersPanel({ data }: { data: AdminSubscribersData }) {
+  if (!data.available) {
+    return (
+      <div role="tabpanel" className="mt-6 rounded-2xl border border-dashed border-[#D9A441]/70 bg-white/60 p-8 text-center">
+        <p className="font-serif text-2xl text-[#3B2A1A]">Email list not set up yet</p>
+        <p className="mt-2 text-[#6A4B2A]">
+          {data.reason === "missing"
+            ? "The email_subscribers table has not been created yet. Subscribers will appear here once it is."
+            : "The email list could not be loaded right now. Please try again in a minute."}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div role="tabpanel" className="mt-6">
+      <p className="text-sm text-[#6A4B2A]">
+        {data.active} active {data.active === 1 ? "subscriber" : "subscribers"}
+        {data.unsubscribed ? ` · ${data.unsubscribed} unsubscribed` : ""}
+      </p>
+      {data.rows.length === 0 ? (
+        <div className="mt-3 rounded-2xl border border-dashed border-[#D9A441]/70 bg-white/60 p-8 text-center">
+          <p className="font-serif text-2xl text-[#3B2A1A]">No email subscribers yet</p>
+          <p className="mt-2 text-[#6A4B2A]">Sign-ups from the Golden Owner&apos;s Weekly Note forms will appear here.</p>
+        </div>
+      ) : (
+        <>
+          <ul className="mt-3 grid gap-3 lg:hidden">
+            {data.rows.map((r) => (
+              <li key={r.id} className="rounded-2xl border border-[#D9A441]/50 bg-white/80 p-4">
+                <p className="min-w-0 font-semibold [overflow-wrap:anywhere]"><EmailLink email={r.email} /></p>
+                <div className="mt-1.5"><StatusBadge status={r.status} /></div>
+                <p className="mt-1 text-sm text-[#6A4B2A]">
+                  Signed up {easternDay(r.subscribedAt)}
+                  {r.goldenName ? ` · ${r.goldenName}` : ""}
+                </p>
+                {r.sourcePath ? <p className="text-sm break-all text-[#6A4B2A]">From {r.sourcePath}</p> : null}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 hidden overflow-x-auto rounded-2xl border border-[#D9A441]/50 bg-white/80 lg:block">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-[#1F4A38] text-xs tracking-wide text-[#F8F2E7] uppercase">
+                <tr>
+                  {["Email", "Golden", "Status", "Signed up", "Source page"].map((h) => (
+                    <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {data.rows.map((r) => (
+                  <tr key={r.id} className="border-t border-[#D9A441]/30 align-top">
+                    <td className="px-3 py-3"><EmailLink email={r.email} /></td>
+                    <td className="px-3 py-3">{r.goldenName ?? "—"}</td>
+                    <td className="px-3 py-3"><StatusBadge status={r.status} /></td>
+                    <td className="px-3 py-3 whitespace-nowrap">{easternDay(r.subscribedAt)}</td>
+                    <td className="px-3 py-3 break-all">{r.sourcePath ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function StatusBadge({ status }: { status: "active" | "unsubscribed" }) {
+  return (
+    <span
+      className={`inline-flex shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+        status === "active" ? "border-[#1F4A38] bg-[#1F4A38] text-[#F8F2E7]" : "border-[#6A4B2A]/40 bg-white text-[#6A4B2A]"
+      }`}
+    >
+      {status === "active" ? "Active" : "Unsubscribed"}
+    </span>
   );
 }

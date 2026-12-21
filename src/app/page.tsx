@@ -11,6 +11,7 @@ import { CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { getSession } from "@/lib/data";
 import { visibleGiftProducts } from "@/lib/gifts/zazzle";
 import { pageMetadata } from "@/lib/metadata";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 
 export const metadata = pageMetadata({
   title: "Golden Chronicle: Everything Golden Retriever",
@@ -542,6 +543,10 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-label="Golden Owner's Weekly Note" className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
+        <NewsletterSignup variant="band" />
       </section>
 
       <section aria-label="Our promise" className="mx-auto max-w-3xl px-4 pt-8 pb-4 sm:px-8">

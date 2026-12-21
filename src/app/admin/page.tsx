@@ -4,6 +4,7 @@ import { AdminClients } from "@/components/admin/admin-clients";
 import { requireAdminPage } from "@/lib/admin-auth";
 import { formatMoney, loadAdminClients, type AdminSummary } from "@/lib/admin-clients";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { loadAdminSubscribers, type AdminSubscribersData } from "@/lib/admin-subscribers";
 
 export const metadata: Metadata = {
   title: "Client directory",
@@ -38,11 +39,13 @@ export default async function AdminPage() {
   const admin = createAdminClient();
   let data = null;
   let problem: string | null = null;
+  let subscribers: AdminSubscribersData = { available: false, reason: "error" };
   if (!admin) {
     problem = "The server database key is not configured, so the directory cannot load.";
   } else {
     try {
       data = await loadAdminClients(admin);
+      subscribers = await loadAdminSubscribers(admin);
     } catch {
       problem = "The directory could not be loaded right now. Please try again in a minute.";
     }
@@ -70,7 +73,7 @@ export default async function AdminPage() {
       ) : (
         <>
           <SummaryGrid s={data.summary} />
-          <AdminClients chronicles={data.chronicles} purchases={data.purchases} />
+          <AdminClients chronicles={data.chronicles} purchases={data.purchases} subscribers={subscribers} />
         </>
       )}
     </div>
