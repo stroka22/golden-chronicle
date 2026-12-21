@@ -6,6 +6,9 @@ export const lifeStages: LibraryArticle = {
   title: "Puppy, adolescent, adult, senior",
   description:
     "The age bands this site uses to file articles, and the AAHA definition of senior that is not a single birthday.",
+  metaTitle: "Dog Life Stages: Puppy, Adult & Senior Ages · Golden Chronicle",
+  metaDescription:
+    "At what age is a dog an adult, and when is it a senior? The puppy, adolescent, adult, and senior age bands used here, and AAHA’s definition of senior.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",

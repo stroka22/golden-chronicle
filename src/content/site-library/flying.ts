@@ -6,6 +6,9 @@ export const flying: LibraryArticle = {
   title: "Flying with a Golden Retriever",
   description:
     "Why a large dog usually does not ride in the cabin, and which official rules to read instead of a blog’s crate dimensions.",
+  metaTitle: "Flying with a Golden Retriever · Golden Chronicle",
+  metaDescription:
+    "Flying with a Golden Retriever: can a large dog fly in the cabin? Why a Golden usually travels as cargo, which airline rules to read, and what papers.",
   stage: "all",
   topic: "Safety",
   published: "2026-12-08",

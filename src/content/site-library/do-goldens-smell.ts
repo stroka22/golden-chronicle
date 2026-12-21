@@ -6,6 +6,9 @@ export const doGoldensSmell: LibraryArticle = {
   title: "Do Golden Retrievers smell?",
   description:
     "A clean Golden still smells like a dog. When an odor is the coat, the ears, the mouth, or a bath that never dried.",
+  metaTitle: "Do Golden Retrievers Smell? Why & Fixes · Golden Chronicle",
+  metaDescription:
+    "Do Golden Retrievers smell or stink? A clean Golden still smells like a dog. When odor comes from the coat, ears, mouth, or a bath that never fully dried.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",

@@ -6,6 +6,9 @@ export const panosteitis: LibraryArticle = {
   title: "Growing pains (panosteitis)",
   description:
     "What Merck says panosteitis is in young large-breed dogs, and why a shifting limp is a radiograph, not a phase you walk off.",
+  metaTitle: "Panosteitis in Dogs: Puppy Growing Pains · Golden Chronicle",
+  metaDescription:
+    "Panosteitis, or “pano,” causes shifting limps in young large-breed dogs. What Merck says it is, why a vet visit and X-rays matter, and how rest fits in.",
   stage: "puppy",
   topic: "Health",
   published: "2026-12-08",

@@ -6,6 +6,8 @@ export const goodWithKids: LibraryArticle = {
   title: "Are Golden Retrievers good with kids?",
   description:
     "The breed standard describes a friendly dog. The AVMA says any dog can bite, and that children are not left alone with one.",
+  metaDescription:
+    "Are Golden Retrievers good with kids? The standard describes a friendly dog, but the AVMA says any dog can bite and kids shouldn’t be left alone with one.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",

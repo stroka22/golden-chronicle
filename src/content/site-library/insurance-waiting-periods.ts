@@ -6,9 +6,9 @@ export const insuranceWaitingPeriods: LibraryArticle = {
   title: "Pet insurance waiting periods",
   description:
     "Why the gap between enrollment and coverage is often different for accidents, illness, and cruciate tears, and why this page will not quote a number of days.",
-  metaTitle: "Pet Insurance Waiting Periods Explained · Golden Chronicle",
+  metaTitle: "Pet Insurance Waiting Periods: What to Know · Golden Chronicle",
   metaDescription:
-    "Accident, illness and orthopedic waiting periods often differ. How to read yours, what a cruciate tear mid-wait can mean, and what to ask before enrolling.",
+    "Is there a waiting period for pet insurance? Accident, illness, and orthopedic waits often differ. How to read yours and what to ask before you enroll.",
   stage: "all",
   topic: "Planning",
   published: "2026-12-08",

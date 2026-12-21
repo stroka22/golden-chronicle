@@ -6,6 +6,9 @@ export const canineGoodCitizen: LibraryArticle = {
   title: "Canine Good Citizen",
   description:
     "What the AKC’s CGC test actually asks a Golden to do, and what passing it does not make the dog.",
+  metaTitle: "Canine Good Citizen Test (CGC): What It Asks · Golden Chronicle",
+  metaDescription:
+    "What does the AKC Canine Good Citizen test ask a dog to do? The ten skills, the items Goldens often find exciting, and what passing the CGC does not mean.",
   stage: "all",
   topic: "Training",
   published: "2026-12-08",

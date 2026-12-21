@@ -6,9 +6,9 @@ export const addisonsDisease: LibraryArticle = {
   title: "Addison’s disease",
   description:
     "What Merck says Addison’s disease is, which breeds that page actually names, and why a waxing-and-waning Golden needs a clinic rather than a theory.",
-  metaTitle: "Addison’s Disease in Dogs and Goldens · Golden Chronicle",
+  metaTitle: "Addison’s Disease in Dogs: Signs & Care · Golden Chronicle",
   metaDescription:
-    "What Merck Veterinary Manual says Addison’s disease is, which breeds it names, and why a Golden whose signs come and go needs a vet exam, not a guess.",
+    "Addison’s disease in dogs: symptoms Merck lists, like repeated vomiting, diarrhea, and weight loss, how vets diagnose it, and lifelong treatment.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",

@@ -6,6 +6,9 @@ export const whiteMarkings: LibraryArticle = {
   title: "White markings on a Golden",
   description:
     "What the AKC standard penalizes as white, what it allows on the chest, and why a light feather is not the same mark.",
+  metaTitle: "Can Golden Retrievers Have White Markings? · Golden Chronicle",
+  metaDescription:
+    "Can Golden Retrievers have white markings? What the AKC standard penalizes as white, the small chest mark it allows, and why light feathering is different.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",

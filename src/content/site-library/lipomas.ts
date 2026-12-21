@@ -6,6 +6,9 @@ export const lipomas: LibraryArticle = {
   title: "Lipomas and other fatty lumps",
   description:
     "Why a soft, movable lump still needs a needle, and why Merck does not let you call it a lipoma from the couch.",
+  metaTitle: "Lipomas in Dogs: Fatty Lumps and What to Do · Golden Chronicle",
+  metaDescription:
+    "Lipomas in dogs are soft, movable fatty lumps, but any lump needs a vet to name it. Why you can’t diagnose one by looking, and why a needle sample helps.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",

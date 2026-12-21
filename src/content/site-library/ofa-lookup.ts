@@ -6,9 +6,9 @@ export const ofaLookup: LibraryArticle = {
   title: "How to look up a dog on OFA",
   description:
     "How to search the Orthopedic Foundation for Animals with a registered name or number, and what a missing dog usually means.",
-  metaTitle: "OFA Search: Look Up a Dog’s Health Results · Golden Chronicle",
+  metaTitle: "OFA Lookup: Search a Dog’s Health Results · Golden Chronicle",
   metaDescription:
-    "Search the OFA database by registered name or number, read the hip, elbow, eye and heart lines and dates, and learn what a dog that isn’t listed can mean.",
+    "OFA database search: look up a dog by registered name or number, read the hip, elbow, eye, and heart results and dates, and know what “not found” can mean.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",

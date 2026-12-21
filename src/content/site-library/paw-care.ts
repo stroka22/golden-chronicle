@@ -6,6 +6,9 @@ export const pawCare: LibraryArticle = {
   title: "Paw care and pad cracks",
   description:
     "Pad hair, salt, hot pavement, and foxtails: the foot checks the AKC and the ASPCA already put on a Golden’s week.",
+  metaTitle: "Cracked Dog Paws: Causes and Pad Care · Golden Chronicle",
+  metaDescription:
+    "Cracked dog paws and paw pads: check a Golden’s feet weekly, see what salt, hot pavement, snow, and foxtails do to pads, and when cracked pads need a vet.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",
