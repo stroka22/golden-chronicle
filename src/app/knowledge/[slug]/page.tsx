@@ -27,6 +27,7 @@ import { TrainingHubLink } from "@/components/training-hub";
 import { isTrainingHubHref } from "@/content/training-hub";
 import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { pageMetadata } from "@/lib/metadata";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -76,6 +77,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         {article.links ? <SiteLinks links={article.links} /> : null}
         <SourceList sources={article.sources} />
         {isTrainingHubHref(articlePath(article.slug)) ? <TrainingHubLink /> : null}
+        <NewsletterSignup variant="card" />
       </article>
 
       {related.length > 0 ? (

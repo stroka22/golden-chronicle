@@ -35,6 +35,7 @@ import { sectionById, subgroupById } from "@/content/taxonomy";
 import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { libraryEbaySearches } from "@/content/ebay-searches";
 import { pageMetadata } from "@/lib/metadata";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -112,6 +113,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
             searches={searches.searches}
           />
         ) : null}
+        <NewsletterSignup variant="card" />
         <BackToTopLink />
       </article>
 

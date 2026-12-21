@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { BackToTopLink } from "@/components/back-to-top";
 import { footerCompanyLinks, footerSectionLinks } from "@/content/nav-data";
+import { FooterNewsletterSignup } from "@/components/newsletter-signup";
 
 export async function SiteFooter() {
   await connection();
@@ -11,6 +12,7 @@ export async function SiteFooter() {
     <footer data-pagefind-ignore="" className="mt-16 border-t border-[var(--gc-line)] print:hidden">
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
         <BackToTopLink />
+        <FooterNewsletterSignup className="mb-8" />
         <nav aria-label="Footer" className="grid gap-6">
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {footerSectionLinks.map((link) => (
