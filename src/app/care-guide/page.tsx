@@ -4,7 +4,6 @@ import { Breadcrumbs } from "@/components/article-parts";
 import { JsonLd, absoluteUrl } from "@/components/json-ld";
 import {
   careGuideDescription,
-  careGuideAvatar,
   careGuideImage,
   careGuidePath,
   careGuideSocial,
@@ -12,6 +11,14 @@ import {
   careGuideUpdated,
 } from "@/content/care-guide";
 import { pageMetadata } from "@/lib/metadata";
+import { CareGuideVideoPlayer } from "@/components/care-guide-videos";
+import {
+  careGuideAllVideos,
+  careGuideEpisodes,
+  careGuideIntroVideo,
+  careGuideVideoPoster,
+  careGuideVideoSrc,
+} from "@/data/care-guide-videos";
 
 export const metadata = pageMetadata({
   title: "The Golden Care Guide: Natural Care for Your Golden",
@@ -33,6 +40,22 @@ function AiBadge({ className = "" }: { className?: string }) {
       AI Care Guide · Not a vet
     </span>
   );
+}
+
+function careGuideVideoJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": careGuideAllVideos.map((video) => ({
+      "@type": "VideoObject",
+      name: video.title,
+      description: video.description,
+      thumbnailUrl: [absoluteUrl(careGuideVideoPoster(video))],
+      uploadDate: video.uploadDate,
+      duration: video.durationIso,
+      contentUrl: absoluteUrl(careGuideVideoSrc(video)),
+      url: absoluteUrl(careGuidePath + "#video-" + video.id),
+    })),
+  };
 }
 
 const socialLinkClass =
@@ -176,69 +199,42 @@ export default function CareGuidePage() {
       </section>
 
       {/* Short videos */}
-      <section
-        id="videos"
-        aria-labelledby="videos-heading"
-        className="mt-14 scroll-mt-24 overflow-hidden rounded-3xl text-white"
-        style={{ background: pine }}
-      >
-        <div className="grid items-center gap-6 p-5 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 lg:p-10">
-          <div className="flex items-center gap-4 md:block">
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-4 border-[var(--gc-gold)] sm:h-28 sm:w-28 md:h-44 md:w-44">
-              <Image
-                src={careGuideAvatar}
-                alt=""
-                fill
-                sizes="176px"
-                className="object-cover"
-              />
-            </div>
-            <p className="text-sm leading-6 text-white/85 md:hidden">
-              Hosted by the Golden Care Guide
-              <br />
-              <span className="text-white/70">AI Care Guide · Not a vet</span>
-            </p>
+      <section id="videos" aria-labelledby="videos-heading" className="mt-14 scroll-mt-24">
+        <JsonLd data={careGuideVideoJsonLd()} />
+        <p className="text-xs font-semibold tracking-[0.18em] uppercase" style={{ color: cranberry }}>
+          Watch
+        </p>
+        <h2 id="videos-heading" className="mt-2 text-3xl" style={{ color: pine }}>
+          Short videos with the Golden Care Guide
+        </h2>
+        <p className="mt-3 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
+          Short, practical tips for Goldens, with captions built in so they work on mute. Tap play to watch.
+        </p>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:items-start">
+          <div className="mx-auto w-full max-w-[20rem] md:mx-0">
+            <CareGuideVideoPlayer video={careGuideIntroVideo} featured />
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[var(--gc-gold-soft)] uppercase">Coming soon</p>
-            <h2 id="videos-heading" className="mt-2 text-3xl text-white">
-              Short videos with the Golden Care Guide
-            </h2>
-            <p className="mt-3 max-w-2xl leading-7 text-white/90">
-              Starting this week, the Golden Care Guide will share short natural-care tips for Goldens, two to three times
-              a week, on Golden Chronicle’s social channels. Follow along so you don’t miss the first one.
-            </p>
-            <ul className="mt-5 grid max-w-md gap-2">
-              {[
-                { label: "Instagram", href: careGuideSocial.instagram },
-                { label: "YouTube", href: careGuideSocial.youtube },
-              ].map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-[var(--gc-gold)] bg-white/90 px-4 py-2 text-[var(--gc-brown-deep)] no-underline transition-colors hover:bg-[#fbf3e1]"
-                  >
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold">{item.label}</span>
-                      <span className="block truncate text-sm text-[var(--gc-brown-soft)]">{careGuideSocial.handle}</span>
-                    </span>
-                    <span aria-hidden="true" className="shrink-0 text-lg">↗</span>
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-              <li className="flex min-h-12 items-center rounded-2xl border border-white/30 px-4 py-2">
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-white">Facebook</span>
-                  <span className="block text-sm text-white/80">{careGuideSocial.facebookName} page</span>
-                </span>
+          <ul className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-3">
+            {careGuideEpisodes.map((video) => (
+              <li key={video.id} className="mx-auto w-full max-w-[20rem] min-[480px]:max-w-none">
+                <CareGuideVideoPlayer video={video} />
               </li>
-            </ul>
-            <p className="mt-4 text-sm text-white/75">AI Care Guide · Not a vet. Tips are ideas to discuss with your veterinarian.</p>
-          </div>
+            ))}
+          </ul>
         </div>
+
+        <p className="mt-6 text-sm leading-6 text-[var(--gc-brown-soft)]">
+          Educational only, not veterinary advice. Follow along on{" "}
+          <a href={careGuideSocial.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            Instagram
+          </a>{" "}
+          and{" "}
+          <a href={careGuideSocial.youtube} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            YouTube
+          </a>{" "}
+          ({careGuideSocial.handle}) for new shorts.
+        </p>
       </section>
 
       {/* Disclaimer */}
