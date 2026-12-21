@@ -1,6 +1,6 @@
 // Leo's Instagram reels, in the exact order of his Instagram grid
 // (https://www.instagram.com/leothegoldensaysno/), newest grid position first,
-// with the pinned reel first. Collected Dec 13, 2026. Image posts are left out.
+// with the pinned reel first. Last synced Dec 20, 2026. Image posts are left out.
 //
 // To sync new reels: add each new reel at the top of `catalog` (right after any
 // pinned reel), save its cover as public/leo/ig/<code>.webp (9:16, 540x960,
@@ -32,6 +32,13 @@ type ReelInput = {
 
 const catalog: readonly ReelInput[] = [
   { code: "Dgmd8Stqf-D", title: "Hi, I’m Leo.", pinned: true, matchedVideoId: "8Q17epiHrxE" },
+  { code: "DhKxZhhRPao", title: "Leo crushed Santa’s reindeer tryouts—right up until he heard “no sleeping until morning.”" },
+  { code: "DhIU91FxtSf", title: "Dad spent all day setting up the Christmas village. Leo took one look and appointed himself mayor." },
+  { code: "DhFobCsRiAm", title: "Carolers came to sing for us. Leo took it as an audition." },
+  { code: "DhC7ro3BaeO", title: "When your stocking is clearly too small for a whole year of being a very good boy" },
+  { code: "DhAqEWORvuu", title: "Dad: “Christmas tradition. You get a kiss under the mistletoe.”" },
+  { code: "Dg-gGgGRAQX", title: "Dad: “See, buddy? That wasn’t so bad.”" },
+  { code: "Dg7V2HKRUf3", title: "Dad: “Santa sent him to make sure you’re behaving.”" },
   { code: "Dg5DOBQRItp", title: "Dad: “Leo, sometimes I just need a little personal space.”" },
   { code: "Dg2dFqCRMhr", title: "Dad: “How do you still have any hair left?”" },
   { code: "DgzkQIzxcL1", title: "Your Honor, I can explain." },

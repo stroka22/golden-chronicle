@@ -4,16 +4,17 @@ import test from "node:test";
 import { leoInstagramReels } from "./leo-instagram";
 import { leoVideos } from "@/data/leo-videos";
 
-// Instagram grid order as collected on Dec 13, 2026 (pinned reel first).
+// Instagram grid order as synced on Dec 20, 2026 (pinned reel first).
 const gridOrder = [
-  "Dgmd8Stqf-D", "Dg5DOBQRItp", "Dg2dFqCRMhr", "DgzkQIzxcL1", "Dgw0pVihmP3", "DguXzXJqLKG",
+  "Dgmd8Stqf-D", "DhKxZhhRPao", "DhIU91FxtSf", "DhFobCsRiAm", "DhC7ro3BaeO",
+  "DhAqEWORvuu", "Dg-gGgGRAQX", "Dg7V2HKRUf3", "Dg5DOBQRItp", "Dg2dFqCRMhr", "DgzkQIzxcL1", "Dgw0pVihmP3", "DguXzXJqLKG",
   "Dgr7k0bq855", "DgpcMW1KxAD", "DgkWJj6KhmI", "DghvL06q47i", "DgfLNkmqiP1", "DgcmpY8xe1n",
   "DgZ7iKax6dT", "DgXZE8Jxl6S", "DgU5oz5xH0J", "DgSDeayBRtv", "DgPja4kx_Al", "DgN6rFsBYjX",
   "DgNE7KDhaIv", "DgKwoQ6RQkb", "DgIhhUvKK_U", "DgIIW1Lqo8v", "DgDXguYKzi_", "DgDXX7JKbAB",
 ];
 
-test("Instagram list has 24 reels in grid order with existing cover files", () => {
-  assert.equal(leoInstagramReels.length, 24);
+test("Instagram list has 31 reels in grid order with existing cover files", () => {
+  assert.equal(leoInstagramReels.length, 31);
   assert.deepEqual(leoInstagramReels.map((reel) => reel.code), gridOrder);
   assert.equal(leoInstagramReels.filter((reel) => reel.pinned).length, 1);
   assert.equal(leoInstagramReels[0].pinned, true);
