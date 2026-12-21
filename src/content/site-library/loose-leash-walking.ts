@@ -42,6 +42,7 @@ export const looseLeashWalking: LibraryArticle = {
         "Puppies are not born knowing what a leash is. AKC’s puppy leash article says owners get frustrated because they expect the dog to understand the equipment on the first outing. Loose-leash walking is a trained skill, and it has to be reinforced as the dog grows. Polite walking is not the formal heel used in obedience or rally. Heel can wait, if you ever want it. What a household needs is a dog who can stay near you with the leash slack.",
       ],
       links: [
+        { href: "/library/golden-retriever-wont-walk", label: "Golden Retriever won’t walk" },
         {
           href: "/library/training-basics",
           label: "Training basics for a Golden Retriever",

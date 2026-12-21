@@ -49,6 +49,7 @@ export const cruciateLigament: LibraryArticle = {
         "The breeds ACVS names as higher incidence include the Labrador Retriever, Rottweiler, Newfoundland, and several others. A genetic pattern has been shown in Newfoundlands and Labradors, on that page. Goldens are not in that sentence. They are still large dogs who hike and chase balls, and the other causes ACVS lists, including obesity, are household facts. The obesity article is the body-condition chart. The puppy-limping article is why a young dog’s limp is not assumed to be this injury, and why it is still seen.",
       ],
       links: [
+        { href: "/library/golden-retriever-limping", label: "Golden Retriever limping" },
         { href: "/library/obesity", label: "Obesity as a disease" },
         { href: "/library/puppy-limping", label: "Limping in a Golden puppy" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },

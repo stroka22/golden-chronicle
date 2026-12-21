@@ -42,6 +42,7 @@ export const puppyLimping: LibraryArticle = {
         "AAHA’s owner guidance is the drug rule. Human pain medicines, and another pet’s, can be life-threatening. A puppy who is quiet because you gave a tablet is not a puppy who is fine. Call. If the puppy will not bear weight, is crying, or the leg looks swollen, that call is today.",
       ],
       links: [
+        { href: "/library/golden-retriever-limping", label: "Golden Retriever limping" },
         { href: "/knowledge/exercise-while-growing", label: "Exercise while growing" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },
       ],

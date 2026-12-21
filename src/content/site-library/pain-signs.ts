@@ -42,6 +42,7 @@ export const painSigns: LibraryArticle = {
         "The 2022 AAHA pain-management guidelines add the clinical version. Dogs change posture and movement to protect a sore place. A poor appetite and an unusually calm dog can be subtle pain, not a good day. There is no owner-completed scale the guidelines endorse for acute pain at home, so the veterinary team has to coach you. For chronic joint pain, owners are good at seeing the change and, the guidelines note, often wait months before they do anything about it. That delay is the reason this page exists.",
       ],
       links: [
+        { href: "/library/golden-retriever-wont-walk", label: "Golden Retriever won’t walk" },
         { href: "/library/golden-retriever-grunting", label: "Why does my Golden Retriever grunt?" },
         { href: "/library/senior-golden-care", label: "Caring for a senior Golden Retriever" },
       ],

@@ -77,13 +77,13 @@ Behavior and question intent:
 - golden retriever puppy eating poop / how to stop golden retriever from eating poop. Autocomplete present. Results include PetMD and Banfield. Published Dec 20, 2026: /library/golden-retriever-eating-poop.
 - golden retriever eating rocks / golden retriever puppy eating rocks / why does my golden retriever eat dirt. Autocomplete present. Results are veterinary pages on pica (PetMD and others). Published Dec 20, 2026: /library/golden-retriever-eating-rocks.
 - golden retriever constipated / golden retriever not pooping / golden retriever constipation remedies. Autocomplete present. Health topic. Results are veterinary pages (PetMD, WebMD, Dogster). Published Dec 20, 2026: /library/golden-retriever-constipated.
-- golden retriever dry heaving / golden retriever keeps dry heaving / golden retriever dry heaving at night. Autocomplete present. Health topic; overlaps /library/bloat-and-gdv and /library/vomiting-and-diarrhea, so a page must point clearly to the emergency signs.
-- golden retriever licking lips / golden retriever keeps licking lips. Autocomplete present.
-- golden retriever drooling / golden retriever drooling all of a sudden. Autocomplete present. Health topic.
-- golden retriever keeps gagging / golden retriever coughing and gagging. Autocomplete present. Health topic.
-- golden retriever limping on front leg / golden retriever limping on back leg. Autocomplete present. Related: /library/puppy-limping, /library/arthritis.
-- golden retriever haircut / golden retriever haircut styles / can you give a golden retriever a haircut. Autocomplete present. Related: /library/shaving-a-golden.
-- golden retriever won't walk / golden retriever wont walk. Autocomplete present.
+- golden retriever dry heaving / golden retriever keeps dry heaving / golden retriever dry heaving at night. Autocomplete present. Health topic; overlaps /library/bloat-and-gdv and /library/vomiting-and-diarrhea, so a page must point clearly to the emergency signs. Published Dec 21, 2026: /library/golden-retriever-dry-heaving.
+- golden retriever licking lips / golden retriever keeps licking lips. Autocomplete present. Published Dec 21, 2026: /library/golden-retriever-licking-lips.
+- golden retriever drooling / golden retriever drooling all of a sudden. Autocomplete present. Health topic. Published Dec 21, 2026: /library/golden-retriever-drooling.
+- golden retriever keeps gagging / golden retriever coughing and gagging. Autocomplete present. Health topic. Published Dec 21, 2026: /library/golden-retriever-gagging.
+- golden retriever limping on front leg / golden retriever limping on back leg. Autocomplete present. Related: /library/puppy-limping, /library/arthritis. Published Dec 21, 2026: /library/golden-retriever-limping.
+- golden retriever haircut / golden retriever haircut styles / can you give a golden retriever a haircut. Autocomplete present. Related: /library/shaving-a-golden. Published Dec 21, 2026: /library/golden-retriever-haircut.
+- golden retriever won't walk / golden retriever wont walk. Autocomplete present. Published Dec 21, 2026: /library/golden-retriever-wont-walk.
 
 ## Improve existing pages
 

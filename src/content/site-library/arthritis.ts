@@ -42,6 +42,7 @@ export const arthritis: LibraryArticle = {
         "Golden Retrievers are large dogs who carry hip and elbow disease on the breed’s screening list. The Orthopedic Foundation for Animals describes hip dysplasia as a disease that leads to arthritis. Not every stiff Golden has dysplasia, and not every dog with a bad radiograph is lame today. The exam connects the films to the dog who will not do the stairs.",
       ],
       links: [
+        { href: "/library/golden-retriever-limping", label: "Golden Retriever limping" },
         { href: "/library/hip-dysplasia", label: "Hip dysplasia in Golden Retrievers" },
         { href: "/library/elbow-dysplasia", label: "Elbow dysplasia in Golden Retrievers" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },

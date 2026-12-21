@@ -69,6 +69,7 @@ export const goldenRetrieverLickingMe: LibraryArticle = {
         "VCA says excessive licking of themselves, you, or objects can be linked to anxiety, pain, or allergies, so book an appointment with your veterinarian to check for a medical issue. If your Golden is licking one spot on its own body, our article on licking paws covers that pattern.",
       ],
       links: [
+        { href: "/library/golden-retriever-licking-lips", label: "Golden Retriever licking lips" },
         { href: "/library/golden-retriever-licking-paws", label: "Golden Retriever licking paws" },
         { href: "/library/allergies-and-itchy-skin", label: "Allergies and itchy skin" },
         { href: "/library/golden-retriever-bored", label: "Golden Retriever bored: how to keep a Golden entertained" },
