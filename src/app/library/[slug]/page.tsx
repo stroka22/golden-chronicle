@@ -15,6 +15,7 @@ import {
 import { amazonAfterSections } from "@/components/amazon-shop";
 import { EbaySearches } from "@/components/ebay-searches";
 import { LeoClip } from "@/components/leo-clip";
+import { CareGuideVideoLinks } from "@/components/care-guide-videos";
 import { faqLd, JsonLd } from "@/components/json-ld";
 import { BreedHistoryLink, HistoryMore } from "@/components/history-links";
 import { TrainingVideoPlayer } from "@/components/training-video";
@@ -100,6 +101,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           afterHeading={sectionVideos}
         />
         <LeoClip path={libraryPath(article.slug)} />
+        <CareGuideVideoLinks path={libraryPath(article.slug)} />
         {guide?.section === "history" ? null : <VetNote subject="article" />}
         {guide?.section === "health" ? <CareGuideCallout className="mt-8" /> : null}
         {article.faqs ? <FaqList faqs={article.faqs} /> : null}
