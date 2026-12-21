@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/privacy",
 });
 
-const updated = "2026-12-07";
+const updated = "2026-12-21";
 
 const sections: Section[] = [
   {
@@ -30,6 +30,13 @@ const sections: Section[] = [
     paragraphs: [
       "If you create a Chronicle, you provide an email address and the story, photographs, and other material you choose to store. Sign-in is handled with Supabase Authentication, and the Chronicle data is stored in Supabase. Session cookies are used so you can stay signed in. You choose whether a Chronicle is private, shared by a secret link, or listed in the public registry.",
       "Do not put passwords, payment card numbers, or someone else’s private information into a Chronicle. Health notes you add are yours to store. They are not a veterinary record and they are not reviewed by a veterinarian.",
+    ],
+  },
+  {
+    heading: "The Golden Owner’s Weekly Note",
+    paragraphs: [
+      "If you sign up for The Golden Owner’s Weekly Note, we collect your email address, your Golden’s name if you choose to share it, and the page you signed up from. We use this only to email you the free Golden Care Checklist and a short weekly note from Golden Chronicle. Sign-up details are stored in our database, hosted by Supabase, and the emails are delivered through Resend, our email delivery provider.",
+      "We do not sell or share your email address for advertising. Every email includes an unsubscribe link that removes you from the list in one click, and you can also ask us to remove your details through the contact page.",
     ],
   },
   {
