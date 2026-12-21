@@ -6,6 +6,9 @@ export const areGoldensAggressive: LibraryArticle = {
   title: "Are Golden Retrievers aggressive?",
   description:
     "The breed standard describes a friendly dog. The AVMA says any dog can bite, and that prevention is not a breed score.",
+  metaTitle: "Are Golden Retrievers Aggressive? · Golden Chronicle",
+  metaDescription:
+    "Are Golden Retrievers aggressive or dangerous? The standard says friendly, but the AVMA says any dog can bite. What looks like aggression, and prevention.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",

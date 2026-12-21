@@ -6,6 +6,9 @@ export const whatChicMeans: LibraryArticle = {
   title: "What a CHIC number does not mean",
   description:
     "Why an OFA CHIC number means the parent club’s tests were done and made public, not that every result was normal.",
+  metaTitle: "CHIC Number for Dogs: What It Means · Golden Chronicle",
+  metaDescription:
+    "What is a CHIC number? An OFA CHIC number means the parent club’s health tests were done and made public, not that every result was normal.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",

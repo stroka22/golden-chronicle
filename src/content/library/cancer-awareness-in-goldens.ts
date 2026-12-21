@@ -7,9 +7,9 @@ export const cancerAwarenessInGoldens: Article = {
   title: "Cancer awareness in Golden Retrievers",
   summary:
     "Goldens are known to be at higher risk of certain cancers, including hemangiosarcoma and lymphoma. What that means day to day, the changes worth a call to your vet, and the research looking for answers.",
-  metaTitle: "Golden Retriever Cancer: Signs and Risk · Golden Chronicle",
+  metaTitle: "Golden Retriever Cancer: Signs & Prevention · Golden Chronicle",
   metaDescription:
-    "Goldens are at higher risk of certain cancers. The changes worth a vet call, what GRCA says about how common cancer is, and the research under way.",
+    "Golden Retriever cancer: how common it is, the cancers Goldens get most, early signs worth a vet call, and what can and can’t help prevent it.",
   stage: "adult",
   reviewed: "2026-12-14",
   readingMinutes: 6,

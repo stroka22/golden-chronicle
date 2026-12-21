@@ -6,6 +6,9 @@ export const whyGoldensEnterRescue: LibraryArticle = {
   title: "Why Goldens enter rescue",
   description:
     "Why this site will not publish a surrender census, and what to ask the rescue that actually has the dog.",
+  metaTitle: "Why Golden Retrievers End Up in Rescue · Golden Chronicle",
+  metaDescription:
+    "Why do Golden Retrievers end up in rescue? Why this site won’t publish a surrender census, and questions to ask the rescue that actually has the dog.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",

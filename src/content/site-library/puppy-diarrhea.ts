@@ -6,6 +6,9 @@ export const puppyDiarrhea: LibraryArticle = {
   title: "Puppy diarrhea in the first week",
   description:
     "Which stools can wait for the appointment you already booked, and which ones the AVMA and Cornell say are a same-day emergency.",
+  metaTitle: "Puppy Diarrhea: When to Call the Vet · Golden Chronicle",
+  metaDescription:
+    "Puppy diarrhea or loose stool? Some loose stools can wait for a booked visit; AVMA and Cornell list signs, including parvovirus, that need same-day care.",
   stage: "puppy",
   topic: "Health",
   published: "2026-12-08",
