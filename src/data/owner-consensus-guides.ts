@@ -1,3 +1,4 @@
+import { cameraGuide, cameraGuideDescription, cameraGuidePath, cameraGuideResearched, cameraGuideTitle } from "./owner-consensus-cameras";
 import { bedGuide, bedGuideDescription, bedGuidePath, bedGuideTitle } from "./owner-consensus-beds";
 import { carGuide, carGuideDescription, carGuidePath, carGuideTitle } from "./owner-consensus-car";
 import { crateGuide, crateGuideDescription, crateGuidePath, crateGuideResearched, crateGuideTitle } from "./owner-consensus-crates";
@@ -5,6 +6,8 @@ import { dryerGuide, dryerGuideDescription, dryerGuidePath, dryerGuideTitle } fr
 import { feederGuide, feederGuideDescription, feederGuidePath, feederGuideResearched, feederGuideTitle } from "./owner-consensus-feeders";
 import { fenceGuide, fenceGuideDescription, fenceGuidePath, fenceGuideResearched, fenceGuideTitle } from "./owner-consensus-fences";
 import { lifeJacketGuide, lifeJacketGuideDescription, lifeJacketGuidePath, lifeJacketGuideResearched, lifeJacketGuideTitle } from "./owner-consensus-life-jackets";
+import { mobilityGuide, mobilityGuideDescription, mobilityGuidePath, mobilityGuideResearched, mobilityGuideTitle } from "./owner-consensus-mobility";
+import { pawCleanerGuide, pawCleanerGuideDescription, pawCleanerGuidePath, pawCleanerGuideResearched, pawCleanerGuideTitle } from "./owner-consensus-paw-cleaners";
 import { purifierGuide, purifierGuideDescription, purifierGuidePath, purifierGuideResearched, purifierGuideTitle } from "./owner-consensus-purifiers";
 import { rampGuide, rampGuideDescription, rampGuidePath, rampGuideResearched, rampGuideTitle } from "./owner-consensus-ramps";
 import { researchedIso } from "./owner-consensus-shared";
@@ -111,5 +114,35 @@ export const ownerConsensusGuides = [
     blurb: "Ruffwear, Outward Hound, Kurgo, and Hurtta vests, with notes on chest-girth sizing, lift handles for 75+ lb Goldens, chin floats, and double-coat chafing.",
     picks: lifeJacketGuide.picks,
     faqs: lifeJacketGuide.faqs,
+  },
+  {
+    path: cameraGuidePath,
+    title: cameraGuideTitle,
+    description: cameraGuideDescription,
+    researched: cameraGuideResearched,
+    pickCount: cameraGuide.picks.length,
+    blurb: "Furbo, Petcube, and Wyze cameras, with notes on treat tossing, subscriptions, pan-and-tilt coverage, and checking on a Golden home alone.",
+    picks: cameraGuide.picks,
+    faqs: cameraGuide.faqs,
+  },
+  {
+    path: pawCleanerGuidePath,
+    title: pawCleanerGuideTitle,
+    description: pawCleanerGuideDescription,
+    researched: pawCleanerGuideResearched,
+    pickCount: pawCleanerGuide.picks.length,
+    blurb: "MudBuster and other large-breed paw cleaner cups, with notes on Large sizing for wide Golden paws, toe feathering, winter salt, and drying.",
+    picks: pawCleanerGuide.picks,
+    faqs: pawCleanerGuide.faqs,
+  },
+  {
+    path: mobilityGuidePath,
+    title: mobilityGuideTitle,
+    description: mobilityGuideDescription,
+    researched: mobilityGuideResearched,
+    pickCount: mobilityGuide.picks.length,
+    blurb: "Help 'Em Up lift harnesses, a GingerLead rear sling, and a rear-leg wheelchair for aging Goldens, with notes on sizing, male cutouts, and the owner's back.",
+    picks: mobilityGuide.picks,
+    faqs: mobilityGuide.faqs,
   },
 ] as const;

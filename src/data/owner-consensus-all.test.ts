@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import { libraryArticles } from "../content/site-library";
 import { amazonPicksItemList, amazonProductUrl } from "../lib/amazon";
 import { buyingGuides } from "./buying-guides";
+import { cameraGuide } from "./owner-consensus-cameras";
 import { bedGuide } from "./owner-consensus-beds";
 import { carGuide } from "./owner-consensus-car";
 import { crateGuide } from "./owner-consensus-crates";
@@ -12,10 +13,12 @@ import { feederGuide } from "./owner-consensus-feeders";
 import { ownerConsensusGuides } from "./owner-consensus-guides";
 import { fenceGuide } from "./owner-consensus-fences";
 import { lifeJacketGuide } from "./owner-consensus-life-jackets";
+import { mobilityGuide } from "./owner-consensus-mobility";
+import { pawCleanerGuide } from "./owner-consensus-paw-cleaners";
 import { purifierGuide } from "./owner-consensus-purifiers";
 import { rampGuide } from "./owner-consensus-ramps";
 
-const fullGuides = [dryerGuide, bedGuide, carGuide, fenceGuide, rampGuide, purifierGuide, feederGuide, crateGuide, lifeJacketGuide];
+const fullGuides = [dryerGuide, bedGuide, carGuide, fenceGuide, rampGuide, purifierGuide, feederGuide, crateGuide, lifeJacketGuide, cameraGuide, pawCleanerGuide, mobilityGuide];
 
 describe("every Golden Owner Consensus guide", () => {
   it("has a unique path with a thin route file", () => {
