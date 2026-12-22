@@ -85,6 +85,7 @@ export const bestDemattingToolForGoldenRetrievers: LibraryArticle = {
         "Slicker brushes and undercoat rakes: for regular brushing that prevents mats from forming.",
       ],
       links: [
+        { href: "/library/golden-retriever-conditioner", label: "Golden Retriever conditioner" },
         { href: "/gear/best-brushes", label: "Best brushes for Golden Retrievers" },
       ],
     },

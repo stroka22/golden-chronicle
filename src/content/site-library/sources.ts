@@ -1279,6 +1279,11 @@ export const librarySources = {
     publisher: "PetMD",
     url: "https://www.petmd.com/dog/symptoms/why-is-my-dog-limping",
   },
+  vcaBrushingTeeth: {
+    title: "Brushing Teeth in Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/brushing-teeth-in-dogs",
+  },
   petmdWontWalk: {
     title: "Why Your Dog Won’t Walk on the Leash, From Dog Training to Health Issues",
     publisher: "PetMD",

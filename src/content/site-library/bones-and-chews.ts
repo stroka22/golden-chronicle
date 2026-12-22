@@ -42,6 +42,7 @@ export const bonesAndChews: LibraryArticle = {
         "The AVMA’s dental advice is the other half. A chew that breaks teeth is a bad trade. Pieces that can be gulped are a choking and obstruction risk, which is a particular talent in a breed that swallows first. Antlers, hooves, and some nylon bones show up in the dental article as causes of slab fractures. If you cannot dent the object with a fingernail, do not hand it to the dog.",
       ],
       links: [
+        { href: "/library/best-chew-toys-for-golden-retrievers", label: "Best chew toys for Golden Retrievers" },
         { href: "/library/dental-care", label: "Dental care for a Golden Retriever" },
         { href: "/library/dental-chews-and-brushing", label: "Dental chews and brushing" },
       ],

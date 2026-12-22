@@ -59,6 +59,7 @@ export const aloneTime: LibraryArticle = {
         "Give them a job for the minutes you are gone. A food-stuffed chew is the example AKC uses, because working the food out rewards the chewing. Hidden kibble and food puzzles are the other options they list. Puppy-sized only. Watch any new chew until you know it will not come apart. If you are unsure, ask your veterinarian before you leave the house.",
       ],
       links: [
+        { href: "/library/best-dog-gate-for-large-dogs", label: "Best dog gate for large dogs" },
         {
           href: "/puppy-guide/crate-and-potty-training",
           label: "Crate training and potty training",

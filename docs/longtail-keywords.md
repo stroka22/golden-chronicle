@@ -60,12 +60,12 @@ Checked against existing Library articles, knowledge articles, and /gear guides,
 
 Buyer intent:
 
-- best dog grooming kit for golden retriever / golden retriever grooming kit / golden retriever grooming tools. Autocomplete: "best dog grooming kit for golden retriever", "golden retriever grooming kit", "best golden retriever grooming kit", "golden retriever puppy grooming kit". Search Console: "golden retriever grooming tools" 2 impressions at position 28, ranking on /gear/best-brushes. Results are small niche sites. Could be covered by upgrading /gear/best-brushes instead of a new page.
-- best leash for golden retriever / best leash for golden retriever puppy / best leash for golden retriever that pulls. Autocomplete present. Related: /gear/best-harnesses, /library/loose-leash-walking.
-- golden retriever conditioner / best golden retriever conditioner. Autocomplete present. Related: /library/best-shampoo-for-golden-retrievers.
-- best chew toys for golden retrievers / best chew toys for golden retriever puppies. Autocomplete present. Related: /library/best-toys-for-golden-retrievers, /library/bones-and-chews.
-- best dog toothpaste for dogs / best toothbrush for dogs. Autocomplete present (general dog phrasing). Related: /library/dental-care, /library/dental-chews-and-brushing.
-- best dog gate for large dogs / best dog gates for stairs. Autocomplete present (general dog phrasing).
+- best dog grooming kit for golden retriever / golden retriever grooming kit / golden retriever grooming tools. Autocomplete: "best dog grooming kit for golden retriever", "golden retriever grooming kit", "best golden retriever grooming kit", "golden retriever puppy grooming kit". Search Console: "golden retriever grooming tools" 2 impressions at position 28, ranking on /gear/best-brushes. Results are small niche sites. Could be covered by upgrading /gear/best-brushes instead of a new page. Published Dec 22, 2026: /library/best-dog-grooming-kit-for-golden-retrievers.
+- best leash for golden retriever / best leash for golden retriever puppy / best leash for golden retriever that pulls. Autocomplete present. Related: /gear/best-harnesses, /library/loose-leash-walking. Published Dec 22, 2026: /library/best-leash-for-golden-retriever.
+- golden retriever conditioner / best golden retriever conditioner. Autocomplete present. Related: /library/best-shampoo-for-golden-retrievers. Published Dec 22, 2026: /library/golden-retriever-conditioner.
+- best chew toys for golden retrievers / best chew toys for golden retriever puppies. Autocomplete present. Related: /library/best-toys-for-golden-retrievers, /library/bones-and-chews. Published Dec 22, 2026: /library/best-chew-toys-for-golden-retrievers.
+- best dog toothpaste for dogs / best toothbrush for dogs. Autocomplete present (general dog phrasing). Related: /library/dental-care, /library/dental-chews-and-brushing. Published Dec 22, 2026: /library/best-dog-toothpaste-and-toothbrush.
+- best dog gate for large dogs / best dog gates for stairs. Autocomplete present (general dog phrasing). Published Dec 22, 2026: /library/best-dog-gate-for-large-dogs.
 
 Behavior and question intent:
 

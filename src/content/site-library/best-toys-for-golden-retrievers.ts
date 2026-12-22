@@ -94,6 +94,7 @@ export const bestToysForGoldenRetrievers: LibraryArticle = {
         "Supervise chew time. The AVMA warns that pieces small enough to gulp are a choking and obstruction risk, and a retrieving breed is quick to finish a chew in one swallow. Take a chew away when it gets small, and replace rubber toys when chunks start to break off.",
       ],
       links: [
+        { href: "/library/best-chew-toys-for-golden-retrievers", label: "Best chew toys for Golden Retrievers" },
         { href: "/library/bones-and-chews", label: "Bones, antlers, and broken teeth" },
         { href: "/library/dental-chews-and-brushing", label: "Dental chews and brushing" },
       ],

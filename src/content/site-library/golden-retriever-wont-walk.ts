@@ -90,6 +90,7 @@ export const goldenRetrieverWontWalk: LibraryArticle = {
         "If your dog has a clean bill of health and you have tried training yourself without success, PetMD suggests a trainer who uses only positive reinforcement.",
       ],
       links: [
+        { href: "/library/best-leash-for-golden-retriever", label: "Best leash for a Golden Retriever" },
         { href: "/gear/best-harnesses", label: "Best harnesses for Golden Retrievers" },
         { href: "/library/when-to-hire-a-trainer", label: "When to hire a trainer" },
       ],

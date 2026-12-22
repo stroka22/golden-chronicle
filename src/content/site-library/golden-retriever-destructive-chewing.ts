@@ -94,6 +94,7 @@ export const goldenRetrieverDestructiveChewing: LibraryArticle = {
         "The ASPCA suggests noticing which toys keep your dog chewing longest and offering those, and giving a puzzle toy filled with something tasty at the times of day the dog is most likely to chew.",
       ],
       links: [
+        { href: "/library/best-chew-toys-for-golden-retrievers", label: "Best chew toys for Golden Retrievers" },
         { href: "/library/best-toys-for-golden-retrievers", label: "Best toys for Golden Retrievers" },
         { href: "/library/best-puzzle-toys-for-golden-retrievers", label: "Best puzzle toys for Golden Retrievers" },
         { href: "/library/bones-and-chews", label: "Bones, antlers, and broken teeth" },

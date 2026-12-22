@@ -338,6 +338,12 @@ import { goldenRetrieverGagging } from "@/content/site-library/golden-retriever-
 import { goldenRetrieverLimping } from "@/content/site-library/golden-retriever-limping";
 import { goldenRetrieverHaircut } from "@/content/site-library/golden-retriever-haircut";
 import { goldenRetrieverWontWalk } from "@/content/site-library/golden-retriever-wont-walk";
+import { bestDogGroomingKitForGoldenRetrievers } from "@/content/site-library/best-dog-grooming-kit-for-golden-retrievers";
+import { bestLeashForGoldenRetriever } from "@/content/site-library/best-leash-for-golden-retriever";
+import { goldenRetrieverConditioner } from "@/content/site-library/golden-retriever-conditioner";
+import { bestChewToysForGoldenRetrievers } from "@/content/site-library/best-chew-toys-for-golden-retrievers";
+import { bestDogToothpasteAndToothbrush } from "@/content/site-library/best-dog-toothpaste-and-toothbrush";
+import { bestDogGateForLargeDogs } from "@/content/site-library/best-dog-gate-for-large-dogs";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
@@ -696,6 +702,12 @@ const libraryArticleRecords: LibraryArticle[] = [
   goldenRetrieverLimping,
   goldenRetrieverHaircut,
   goldenRetrieverWontWalk,
+  bestDogGroomingKitForGoldenRetrievers,
+  bestLeashForGoldenRetriever,
+  goldenRetrieverConditioner,
+  bestChewToysForGoldenRetrievers,
+  bestDogToothpasteAndToothbrush,
+  bestDogGateForLargeDogs,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

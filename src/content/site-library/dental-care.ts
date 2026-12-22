@@ -28,6 +28,7 @@ export const dentalCare: LibraryArticle = {
         "Dental diets, chews, and water additives are heavily marketed. The AVMA’s advice is to talk with your veterinarian before you rely on them, because not every product with a dental claim does useful work. A chew that breaks teeth is a bad trade. Pieces that can be gulped are a choking and obstruction risk in a breed that swallows first and considers later. If you use a chew, stay in the room, pick a size the dog cannot inhale, and take it away when it is small enough to swallow whole.",
       ],
       links: [
+        { href: "/library/best-dog-toothpaste-and-toothbrush", label: "Best dog toothpaste and toothbrush" },
         { href: "/library/golden-retriever-drooling", label: "Golden Retriever drooling" },
         { href: "/library/golden-retriever-licking-lips", label: "Golden Retriever licking lips" },
         { href: "/library/dental-chews-and-brushing", label: "Dental chews and brushing" },

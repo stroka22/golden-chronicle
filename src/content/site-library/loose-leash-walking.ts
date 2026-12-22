@@ -78,6 +78,7 @@ export const looseLeashWalking: LibraryArticle = {
         "Distractions are where manners fall apart. Another dog, a squirrel, a person the dog wants to meet: AKC says to get their attention before the distraction owns them. A sit, a hand target, or a watch-me cue, paid calmly, gives the dog a job while the thing passes. Talk to the dog. A person staring at a phone is not worth walking next to. If the distraction is another dog and the Golden lunges to get there, that is the next article, not a reason to yank them through the greeting. Stay as calm as you can. AKC notes that a tight, anxious handler travels down the leash.",
       ],
       links: [
+        { href: "/library/best-leash-for-golden-retriever", label: "Best leash for a Golden Retriever" },
         {
           href: "/library/leash-greetings",
           label: "Other dogs on the leash",

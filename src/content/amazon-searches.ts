@@ -1232,6 +1232,94 @@ export const amazonPages: readonly AmazonPageLinks[] = [
       ),
     ],
   },
+  {
+    path: libraryPath("best-dog-grooming-kit-for-golden-retrievers"),
+    sections: [
+      block(
+        "Grooming kit pieces we checked on Amazon",
+        [
+          checked("kit-slicker", "B000YIWVA0", "Coastal Pet Safari self-cleaning slicker brush (Large)", "Checked product, for feathering, ears, and britches."),
+          checked("kit-rake", "B07P2N8HQH", "Maxpower Planet undercoat rake (Large)", "Checked product, for loose undercoat on the body. Use it gently, on the body only."),
+          checked("kit-grinder", "B07W85ZPL1", "Casfuy nail grinder", "Checked product, a quiet 2-speed grinder for shortening nails gradually."),
+          checked("kit-shampoo", "B005CUTWDE", "Wahl Dry Skin & Itch Relief shampoo (24 oz)", "Checked product, an itch-relief shampoo for dogs. It is not a medicine; ask your vet if your Golden itches."),
+          checked("kit-ear", "B0056EAKUA", "Virbac Epiotic ear cleanser (4 oz)", "Checked product, a neutral-pH ear cleanser. Ask your vet before cleaning ears that may be infected."),
+          search("kit-comb", "dog grooming comb", "Metal grooming combs", "Search, not a checked product. A metal comb with medium to wide teeth is on the AKC's Golden grooming list."),
+          search("kit-toothbrush", "dog toothbrush", "Dog toothbrushes", "Search, not a checked product. Use toothpaste made for dogs, never human toothpaste."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-leash-for-golden-retriever"),
+    sections: [
+      block(
+        "Leashes we checked on Amazon",
+        [
+          checked("best-leash-taglory", "B099WM7ZT7", "Taglory rope leash (6 ft)", "Checked product, a 6-foot rope leash with a padded handle. Not a retractable leash."),
+          checked("best-leash-joytale", "B08574XLL8", "Joytale reflective leash (6 ft)", "Checked product, a reflective leash for evening walks."),
+          checked("best-leash-longline", "B072MNCJ8K", "Hi Kiss training leash (30 ft)", "Checked product, a long line for recall practice. Use it with a harness, never a collar or headcollar."),
+        ],
+        ["harnesses-leashes"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("golden-retriever-conditioner"),
+    sections: [
+      block(
+        "Conditioners on Amazon",
+        [
+          search("conditioner-dog", "dog conditioner", "Conditioners for dogs", "Search, not a checked product. Choose a conditioner made for dogs, and rinse a rinse-out conditioner out."),
+          search("conditioner-detangle", "dog detangling spray", "Detangling and conditioning sprays", "Search, not a checked product. Check whether the spray is meant to be left in or rinsed out."),
+          checked("conditioner-ice", "B079C4719B", "Chris Christensen Ice on Ice conditioning spray", "Checked product, a conditioning spray listed to demat and detangle, used alongside a comb."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-chew-toys-for-golden-retrievers"),
+    sections: [
+      block(
+        "Chew toys we checked on Amazon",
+        [
+          checked("best-chew-kong", "B0002DHNZA", "KONG Extreme (X-Large)", "Checked product, durable natural rubber that can be stuffed and frozen. Supervise, and replace it when chunks break off."),
+          checked("best-chew-hurley", "B004A7X21I", "West Paw Hurley bone (Large)", "Checked product, a flexible rubber bone that floats. Supervise."),
+          checked("best-chew-goughnuts", "B0996YDBXX", "Goughnuts chew toy (Large)", "Checked product, a heavy-duty rubber toy for strong chewers. Supervise."),
+          checked("best-chew-toppl", "B00N54E9MI", "West Paw Toppl (Large)", "Checked product, a stuffable rubber toy. Frozen fillings last longer."),
+          checked("best-chew-bully", "B07NLD18RW", "Natural Farm bully sticks (6 in)", "Checked product, an edible chew. Count it in the day's food, supervise, and take away the last small piece."),
+        ],
+        ["chews", "food-puzzles"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-dog-toothpaste-and-toothbrush"),
+    sections: [
+      block(
+        "Dog toothpaste and toothbrushes on Amazon",
+        [
+          search("best-dental-paste", "dog toothpaste", "Toothpaste made for dogs", "Search, not a checked product. Use toothpaste made for dogs, never human toothpaste."),
+          search("best-dental-brush", "dog toothbrush", "Dog toothbrushes", "Search, not a checked product. Finger brushes and angled brushes are among the types vets describe."),
+        ],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("best-dog-gate-for-large-dogs"),
+    sections: [
+      block(
+        "Tall gates we checked on Amazon",
+        [
+          checked("best-gate-regalo", "B001OC5UNA", "Regalo extra-tall gate (36 in)", "Checked product, for standard doorways and hallways. For stairs, use a gate bolted to the wall."),
+          checked("best-gate-cumbor", "B0GG92XCQT", "Cumbor dog gate (36 in)", "Checked product, for wide doorways and open-plan rooms. For stairs, use a gate bolted to the wall."),
+          checked("best-gate-rise", "B0F2M4C28K", "Rise C1 pet gate (55 in)", "Checked product, very tall, for a jumper or a gate-hopping adolescent Golden."),
+        ],
+        ["crates-gates"],
+      ),
+    ],
+  },
 ];
 
 export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {

@@ -115,18 +115,33 @@ This daily batch writes the seven owner-question subjects still planned from res
 | Golden Retriever haircut styles | `/library/golden-retriever-haircut` | Grooming |
 | Golden Retriever won’t walk | `/library/golden-retriever-wont-walk` | Behavior |
 
+## Daily article batch: December 22, 2026
+
+This daily batch writes the six buyer-intent gear subjects still planned from research round 2 (below), which completes that round. All six are new Library pages:
+
+| Topic | URL | Cluster |
+| --- | --- | --- |
+| Best dog grooming kit for a Golden Retriever | `/library/best-dog-grooming-kit-for-golden-retrievers` | Grooming |
+| Best leash for a Golden Retriever / for a Golden that pulls | `/library/best-leash-for-golden-retriever` | Training basics |
+| Golden Retriever conditioner | `/library/golden-retriever-conditioner` | Grooming |
+| Best chew toys for Golden Retrievers and puppies | `/library/best-chew-toys-for-golden-retrievers` | Activities |
+| Best dog toothpaste and toothbrush | `/library/best-dog-toothpaste-and-toothbrush` | Grooming |
+| Best dog gate for large dogs | `/library/best-dog-gate-for-large-dogs` | Training basics |
+
+The grooming kit got its own page rather than another upgrade to `/gear/best-brushes`: that guide is about choosing brushes, its FAQ already covers what a kit includes, and the new page covers the whole AKC grooming-day list (coat, nails, teeth, ears, bath, scissors) and links to the brush guide. The gate page covers choosing a gate for a large dog and for stairs, and links to `/gear/best-crates`, which lists the same checked gates.
+
 ## Research round 2: new subjects (December 20, 2026)
 
-From the second round of long-tail research in `docs/longtail-keywords.md` (Google autocomplete, Search Console, and web search results; no volumes available). Slugs are proposals until a page is written. Status **Published** means written on December 20 or 21, 2026; **Planned** means queued for a later daily batch.
+From the second round of long-tail research in `docs/longtail-keywords.md` (Google autocomplete, Search Console, and web search results; no volumes available). Slugs are proposals until a page is written. Status **Published** means written on December 20, 21, or 22, 2026; **Planned** means queued for a later daily batch.
 
 | Topic | URL | Intent | Cluster | Status |
 | --- | --- | --- | --- | --- |
-| Best dog grooming kit for a Golden Retriever | `/library/best-dog-grooming-kit-for-golden-retrievers (or upgrade /gear/best-brushes)` | Commercial | Grooming | Planned |
-| Best leash for a Golden Retriever / for a Golden that pulls | `/library/best-leash-for-golden-retriever` | Commercial | Training basics | Planned |
-| Golden Retriever conditioner | `/library/golden-retriever-conditioner` | Commercial | Grooming | Planned |
-| Best chew toys for Golden Retrievers and puppies | `/library/best-chew-toys-for-golden-retrievers` | Commercial | Activities | Planned |
-| Best dog toothpaste and toothbrush | `/library/best-dog-toothpaste-and-toothbrush` | Commercial | Grooming | Planned |
-| Best dog gate for large dogs | `/library/best-dog-gate-for-large-dogs` | Commercial | Training basics | Planned |
+| Best dog grooming kit for a Golden Retriever | `/library/best-dog-grooming-kit-for-golden-retrievers` | Commercial | Grooming | Published |
+| Best leash for a Golden Retriever / for a Golden that pulls | `/library/best-leash-for-golden-retriever` | Commercial | Training basics | Published |
+| Golden Retriever conditioner | `/library/golden-retriever-conditioner` | Commercial | Grooming | Published |
+| Best chew toys for Golden Retrievers and puppies | `/library/best-chew-toys-for-golden-retrievers` | Commercial | Activities | Published |
+| Best dog toothpaste and toothbrush | `/library/best-dog-toothpaste-and-toothbrush` | Commercial | Grooming | Published |
+| Best dog gate for large dogs | `/library/best-dog-gate-for-large-dogs` | Commercial | Training basics | Published |
 | Why does my Golden Retriever lick me so much | `/library/golden-retriever-licking-me` | Informational | Behavior | Published |
 | Why does my Golden Retriever follow me everywhere | `/library/golden-retriever-follows-me-everywhere` | Informational | Behavior | Published |
 | Why does my Golden Retriever put a paw on me | `/library/golden-retriever-puts-paw-on-me` | Informational | Behavior | Published |

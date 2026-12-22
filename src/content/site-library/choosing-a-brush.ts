@@ -64,6 +64,7 @@ export const choosingABrush: LibraryArticle = {
         "Puppies learn the tool in short sessions, which is the puppy-coat article. An adult who was never brushed can learn the same way. Let them leave. A groomer can show you one pass behind the ear. That demonstration is worth more than a set sold as “the Golden kit.”",
       ],
       links: [
+        { href: "/library/best-dog-grooming-kit-for-golden-retrievers", label: "Best dog grooming kit for a Golden Retriever" },
         { href: "/library/puppy-coat", label: "Puppy coat and the adult coat" },
         { href: "/library/do-goldens-shed", label: "Do Golden Retrievers shed?" },
         { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },

@@ -53,6 +53,7 @@ export const matsAndFeathering: LibraryArticle = {
         "A mat tight against the skin is past a home battle. Stop. A groomer or a veterinarian can release it without a puncture. Scissors pointed at a mat on a moving Golden are how a nick becomes a wound. The shaving article is the separate rule: a full clip is not the tidy answer to one mat, unless a clinician says the coat has to come off for treatment.",
       ],
       links: [
+        { href: "/library/golden-retriever-conditioner", label: "Golden Retriever conditioner" },
         { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
         { href: "/library/puppy-coat", label: "Puppy coat and the adult coat" },
         { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
