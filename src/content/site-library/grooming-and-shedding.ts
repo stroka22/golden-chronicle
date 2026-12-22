@@ -40,6 +40,7 @@ export const groomingAndShedding: LibraryArticle = {
         "Keep sessions short while a puppy or a newly adopted dog is learning the routine. A few minutes of calm handling, a treat, and a release beats a long battle. If you only have five minutes, do the ears, the collar line, and the backs of the legs. Those are the places that mat first. Spray a light mist of water, or a conditioner your groomer recommends, when the coat is tangled. Dry yanking breaks hair and teaches the dog that the brush predicts pain. If a mat is tight against the skin, stop and ask a groomer or your vet to show you how to release it. Cutting a mat out with scissors is how dogs get accidental wounds.",
       ],
       links: [
+        { href: "/library/best-dog-grooming-kit-for-golden-retrievers", label: "Best dog grooming kit for a Golden Retriever" },
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/shedding-season", label: "Shedding season and blowing coat" },
         { href: "/library/golden-retriever-hair-on-clothes", label: "How to get Golden Retriever hair out of clothes" },

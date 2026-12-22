@@ -78,6 +78,7 @@ export const goldenRetrieverAfraidOfStairs: LibraryArticle = {
         "For puppies, our stairs and growth plates article explains what the AKC says about repetitive impact while a large-breed puppy is growing. Keep practice sessions sensible for a growing dog.",
       ],
       links: [
+        { href: "/library/best-dog-gate-for-large-dogs", label: "Best dog gate for large dogs" },
         { href: "/library/stairs-and-growth-plates", label: "Stairs and growth plates" },
       ],
     },

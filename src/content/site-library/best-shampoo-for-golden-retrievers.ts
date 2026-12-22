@@ -117,6 +117,7 @@ export const bestShampooForGoldenRetrievers: LibraryArticle = {
         "Brush the coat once it is dry to separate the feathering and catch loose hair. The grooming articles on this site cover brushes and brushing frequency.",
       ],
       links: [
+        { href: "/library/golden-retriever-conditioner", label: "Golden Retriever conditioner" },
         { href: "/library/choosing-a-brush", label: "Choosing a brush for a Golden" },
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
       ],

@@ -54,6 +54,7 @@ export const howOftenToBathe: LibraryArticle = {
         "Human shampoo, human conditioner, and a hot human dryer are the three shortcuts that cause the problems people then try to solve with another bath. Use products made for dogs. Keep the dryer moving. If the skin is already broken or the dog has a hot spot, stop and call the clinic before you soak it.",
       ],
       links: [
+        { href: "/library/golden-retriever-conditioner", label: "Golden Retriever conditioner" },
         { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
         { href: "/library/hot-spots", label: "Hot spots" },
         { href: "/library/best-shampoo-for-golden-retrievers", label: "Best shampoo for Golden Retrievers" },

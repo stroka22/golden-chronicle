@@ -42,6 +42,7 @@ export const puppyProofing: LibraryArticle = {
         "AAHA suggests gates as a temporary boundary, then more access as the puppy learns the house. That matches the first-weeks plan: one or two rooms, not the whole hallway. The crate, which the AKC treats as a bedroom and not a punishment, is the place the puppy goes when you cannot watch. Proofing fails the hour you believe you have thought of everything and then take a call.",
       ],
       links: [
+        { href: "/library/best-dog-gate-for-large-dogs", label: "Best dog gate for large dogs" },
         { href: "/library/puppy-weeks-8-to-10", label: "A Golden puppy’s first weeks at home" },
         { href: "/knowledge/crate-and-house-training", label: "Crate and house training, kindly" },
       ],

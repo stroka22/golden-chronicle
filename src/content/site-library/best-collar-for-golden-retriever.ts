@@ -76,6 +76,7 @@ export const bestCollarForGoldenRetriever: LibraryArticle = {
         "Equipment helps, but the AKC’s pulling advice is about training: reward polite walking, stop when the dog pulls, and wait for a loose leash before moving on.",
       ],
       links: [
+        { href: "/library/best-leash-for-golden-retriever", label: "Best leash for a Golden Retriever" },
         { href: "/gear/best-harnesses", label: "Best harnesses, leashes and car restraints for Golden Retrievers" },
         { href: "/library/loose-leash-walking", label: "Loose-leash walking" },
         { href: "/library/leash-reactivity", label: "Leash reactivity" },

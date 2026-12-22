@@ -102,6 +102,7 @@ export const bestNailGrinderForGoldenRetrievers: LibraryArticle = {
         "Our nail-trims article says having the vet or groomer trim nails is a sound division of labor, as long as you still handle the feet at home. Broken, bleeding, or torn nails are a clinic visit, not a home job, and a senior who suddenly hates nail trims may be in pain rather than being difficult.",
       ],
       links: [
+        { href: "/library/best-dog-grooming-kit-for-golden-retrievers", label: "Best dog grooming kit for a Golden Retriever" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
       ],
     },

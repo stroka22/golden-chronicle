@@ -42,6 +42,7 @@ export const dentalChewsAndBrushing: LibraryArticle = {
         "A chew does not go under the gumline the way a brush and a professional cleaning do. If you use one, it is in addition to brushing, chosen with your veterinarian, not instead of the brush or instead of the dental procedure the mouth actually needs.",
       ],
       links: [
+        { href: "/library/best-dog-toothpaste-and-toothbrush", label: "Best dog toothpaste and toothbrush" },
         { href: "/library/dental-care", label: "Dental care for a Golden Retriever" },
       ],
     },
