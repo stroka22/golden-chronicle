@@ -42,6 +42,7 @@ export const holidayFoods: LibraryArticle = {
         "The useful rule is dull. The dog eats the food they always eat. People food stays on people plates, and the plates stay out of reach. Children need the rule in one sentence before the meal, because a grape or a piece of gum is an ordinary kid snack and a veterinary emergency in a dog. The children article is the supervision half.",
       ],
       links: [
+        { href: "/library/can-golden-retrievers-eat-bananas", label: "Can Golden Retrievers eat bananas?" },
         { href: "/library/goldens-and-children", label: "Golden Retrievers and children" },
         { href: "/library/feeding-by-life-stage", label: "Feeding a Golden by life stage" },
         { href: "/gear/christmas-gifts", label: "Best Christmas gifts for Golden Retrievers" },

@@ -55,6 +55,7 @@ export const bestTravelCrateForGoldenRetriever: LibraryArticle = {
         "If you choose a crate, the AKC’s travel guidance lists what it needs: large enough for the dog to stand, turn, and lie down; secured to the vehicle; strong; free of sharp points inside; a leak-proof floor with absorbent bedding; and ventilation on opposite sides so a wall cannot block the air. The CDC’s pet-travel guidance describes a crate that lets the dog stand, sit, lie down, and turn around, ventilated, and tied down so a stop does not turn it into a projectile.",
       ],
       links: [
+        { href: "/library/best-dog-crate-cover-for-golden-retrievers", label: "Best dog crate cover for a Golden Retriever" },
         { href: "/library/traveling-with-a-golden-retriever", label: "Traveling with a Golden Retriever" },
         { href: "/library/car-harnesses", label: "Car safety and restraints" },
       ],

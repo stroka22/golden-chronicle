@@ -55,6 +55,7 @@ export const bestEarCleanerForGoldenRetrievers: LibraryArticle = {
         "An ear cleaner is one tool in that plan. It is not a treatment for an infection, and it is not something every ear needs on a schedule. The first habit is looking: lift the flap once a week and learn what a healthy ear looks and smells like.",
       ],
       links: [
+        { href: "/library/golden-retriever-shaking-head", label: "Golden Retriever shaking head" },
         { href: "/library/ear-infections", label: "Ear infections in Golden Retrievers" },
         { href: "/library/ear-hair", label: "Ear hair" },
       ],

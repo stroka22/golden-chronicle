@@ -58,6 +58,7 @@ export const earInfections: LibraryArticle = {
         "Cleaning too often can cause trouble of its own. The AKC notes that over-cleaning can strip protective oils and the bacteria that belong there, and that the canal’s shape holds whatever you pour in. If your veterinarian has shown you a cleaner and a technique, use that. If you are looking at a red, painful ear and a bottle of vinegar, alcohol, or hydrogen peroxide, do not pour it in. A damaged eardrum turns those liquids into an injury.",
       ],
       links: [
+        { href: "/library/golden-retriever-shaking-head", label: "Golden Retriever shaking head" },
         {
           href: "/library/grooming-and-shedding",
           label: "Grooming and shedding",

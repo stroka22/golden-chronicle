@@ -85,6 +85,53 @@ Behavior and question intent:
 - golden retriever haircut / golden retriever haircut styles / can you give a golden retriever a haircut. Autocomplete present. Related: /library/shaving-a-golden. Published Dec 21, 2026: /library/golden-retriever-haircut.
 - golden retriever won't walk / golden retriever wont walk. Autocomplete present. Published Dec 21, 2026: /library/golden-retriever-wont-walk.
 
+## Research round 3: December 23, 2026
+
+Research date: December 23, 2026. Free sources only: Google autocomplete (US English), Google Search Console for https://www.goldenchronicle.com/ (Sep 23 to Dec 22, 2026, queries by page), and the top results returned by web search for sources on each candidate. No search-volume numbers are available from these sources, and none are estimated here. "Autocomplete" means Google suggested the phrase. Search Console had no meaningful impressions for these new subjects; the site's impressions are still mostly on existing pages.
+
+Checked against existing Library articles, knowledge articles, and /gear guides, so none of these duplicates a published page. Candidates already covered were left out: scooting, digging, barking, reverse sneezing, night crying, separation anxiety, refusing dry food, teething, vomiting and diarrhea, life jackets, car seat covers, ramps, dryers, beds, slow feeders, raised bowls, and bad breath.
+
+The first six topics, in list order (crate cover, winter coat, shaking head, bananas, zoomies, nose turning pink), are the December 23, 2026 daily batch.
+
+Buyer intent:
+
+- best dog crate cover / dog crate cover for chewers / dog crate cover for night. Autocomplete: "best dog crate cover", "best dog crate cover for chewers", "dog crate cover for night", "dog crate cover for warmth". Related: /library/crate-size, /gear/best-crates. Published Dec 23, 2026: /library/best-dog-crate-cover-for-golden-retrievers.
+- do golden retrievers need a winter coat / best winter coat for dogs / best dog coats for large breeds. Autocomplete: "best winter coat for dogs", "best dog coats for large breeds", "best dog sweaters for large breeds", "golden retriever cold weather". Related: /library/winter-exercise, /library/best-raincoat-for-golden-retriever. Published Dec 23, 2026: /library/do-golden-retrievers-need-a-winter-coat.
+- best dog id tags / best dog collar tags. Autocomplete present (general dog phrasing). Related: /library/microchips, /library/best-collar-for-golden-retriever.
+- best dog food storage container / best dog food storage container 50 lbs. Autocomplete present (general dog phrasing).
+- best dog ball launcher for large dogs / best automatic dog ball launcher for large dogs. Autocomplete present. Related: /library/best-toys-for-golden-retrievers, /library/repetitive-fetch.
+- best dog frisbee for chewers / most durable dog frisbee. Autocomplete present.
+- best dog backpack for large dogs / best large dog backpack for hiking. Autocomplete present. Related: /library/hiking.
+- golden retriever collar size / golden retriever collar size puppy / golden retriever neck size. Autocomplete present. Related: /library/best-collar-for-golden-retriever.
+- best dog nail clippers for large dogs / best dog nail clippers for thick nails. Autocomplete present (general dog phrasing). Related: /library/nail-trims, /library/best-nail-grinder-for-golden-retrievers.
+- best dog gps tracker / best dog gps tracker without subscription. Autocomplete present (general dog phrasing). Related: /library/microchips. Not the same as /gear/best-wireless-and-gps-dog-fences.
+- best calming treats for dogs / best calming treats for dogs with separation anxiety. Autocomplete present (general dog phrasing). Health topic; keep it vet-framed. Related: /library/separation-anxiety, /library/fireworks.
+- best dog bed for senior dogs / best dog bed for senior golden retriever / best dog bed for senior dogs with arthritis. Autocomplete present. Related: /gear/best-orthopedic-dog-beds-for-golden-retrievers, /library/senior-golden-care.
+
+Behavior and question intent:
+
+- golden retriever shaking head / golden retriever keeps shaking head / golden retriever head tremors. Autocomplete: "golden retriever shaking head", "golden retriever shaking head a lot", "golden retriever keeps shaking head", "golden retriever head tremors". Health topic. Related: /library/ear-infections, /library/ear-hematomas. Published Dec 23, 2026: /library/golden-retriever-shaking-head.
+- can golden retrievers eat bananas / can golden retrievers eat banana peel. Autocomplete present. Related: /library/treats-and-table-scraps. Published Dec 23, 2026: /library/can-golden-retrievers-eat-bananas.
+- golden retriever zoomies / golden retriever zoomies snow. Autocomplete present. Related: /library/puppy-witching-hour. Published Dec 23, 2026: /library/golden-retriever-zoomies.
+- golden retriever nose turning pink / golden retriever nose turning pink in winter / golden retriever nose turning pink in summer. Autocomplete present. Health topic. Published Dec 23, 2026: /library/golden-retriever-nose-turning-pink.
+- golden retriever losing hair / golden retriever losing hair in patches / why does my golden retriever have bald spots. Autocomplete: "golden retriever losing hair", "golden retriever losing hair on tail", "golden retriever losing hair in patches", "why does my golden retriever have bald spots". Health topic. Related: /library/hypothyroidism, /library/allergies-and-itchy-skin.
+- golden retriever not eating / golden retriever not eating as much. Autocomplete present. Health topic; distinct from /library/golden-retriever-wont-eat-dry-food, so a page must point to illness signs.
+- golden retriever shedding more than usual / why is my golden retriever shedding more than usual. Autocomplete present. Related: /library/do-goldens-shed, /library/shedding-season.
+- golden retriever nails splitting / golden retriever brittle nails. Autocomplete present. Related: /library/nail-trims.
+- golden retriever eyes watering / golden retriever one eye watering / golden retriever eyes tearing. Autocomplete present. Health topic. Related: /library/tear-stains.
+- golden retriever pooping blood / golden retriever blood in stool / golden retriever puppy pooping blood. Autocomplete present. Health topic; lead with when it is urgent.
+- golden retriever ears smell bad / golden retriever smelly ears. Autocomplete present. Related: /library/ear-infections, /library/best-ear-cleaner-for-golden-retrievers.
+- golden retriever licking legs. Autocomplete present. Related: /library/golden-retriever-licking-paws, /library/allergies-and-itchy-skin.
+- can golden retrievers eat pumpkin / can golden retrievers eat pumpkin seeds. Autocomplete present. Related: /library/golden-retriever-constipated.
+- can golden retrievers eat peanut butter / can golden retriever puppies eat peanut butter. Autocomplete present. Related: /library/common-poisons (xylitol).
+- golden retriever howling / golden retriever howling at night / golden retriever howling in sleep. Autocomplete present.
+- golden retriever chasing tail / golden retriever puppy chasing tail. Autocomplete present.
+- golden retriever growling / golden retriever growling at other dogs / golden retriever growling at child. Autocomplete present. Related: /library/resource-guarding, /library/are-goldens-aggressive.
+- golden retriever afraid of water / why is my golden retriever afraid of water. Autocomplete present. Related: /library/do-goldens-like-water, /library/swimming-lessons.
+- golden retriever afraid of nail cutting. Autocomplete present. Related: /library/nail-trims.
+- golden retriever weight chart / golden retriever weight by age / golden retriever puppy weight by age. Autocomplete: "golden retriever weight chart", "golden retriever weight chart by age", "golden retriever weight by age", "golden retriever puppy weight by age". Related: /library/how-big-do-goldens-get. Use only cited figures, such as the AKC breed standard; do not invent a growth chart.
+- golden retriever cold weather / golden retriever cold weather tolerant. Autocomplete present. Related: /library/winter-exercise, /library/do-golden-retrievers-need-a-winter-coat.
+
 ## Improve existing pages
 
 Search Console queries with impressions where the ranking page sits worse than position 8:

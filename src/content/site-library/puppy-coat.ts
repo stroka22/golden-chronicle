@@ -42,6 +42,7 @@ export const puppyCoat: LibraryArticle = {
         "GRCA’s coat-color review, already used on the English Cream page, says coat color does not decide health, soundness, or purpose. A pale puppy and a dark puppy get the same brush, the same skin checks, and the same skepticism toward anyone selling a color as a temperament.",
       ],
       links: [
+        { href: "/library/golden-retriever-nose-turning-pink", label: "Golden Retriever nose turning pink" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         { href: "/library/english-cream-golden-retrievers", label: "English Cream Golden Retrievers" },
       ],

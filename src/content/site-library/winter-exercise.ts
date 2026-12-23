@@ -42,6 +42,7 @@ export const winterExercise: LibraryArticle = {
         "The same guidance says not to shave the coat for winter. The coat is warmth. Trim for ice and salt, especially between the pads. That is the winter-paws article. Exercise still happens. It happens in a body that can feel its feet.",
       ],
       links: [
+        { href: "/library/do-golden-retrievers-need-a-winter-coat", label: "Do Golden Retrievers need a winter coat?" },
         { href: "/library/winter-paws", label: "Winter paws, salt, and ice melt" },
         { href: "/library/exercise-needs", label: "Exercise needs through a Golden’s life" },
       ],

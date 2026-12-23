@@ -1289,4 +1289,49 @@ export const librarySources = {
     publisher: "PetMD",
     url: "https://www.petmd.com/dog/training/why-your-dog-wont-walk-leash-dog-training-health-issues",
   },
+  cornellCrates: {
+    title: "Dog Crates: When to Use Them and How to Pick One",
+    publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/dog-crates-when-use-them-and-how-pick-one",
+  },
+  petmdHeadShaking: {
+    title: "Dog Shaking Head? Here’s When To Worry",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/dog-shaking-head",
+  },
+  akcBananas: {
+    title: "Can Dogs Eat Bananas? Benefits, Risks, and Safe Serving Tips",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/nutrition/can-dogs-eat-bananas/",
+  },
+  petmdBananas: {
+    title: "Can Dogs Eat Bananas? Benefits and Risks",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/nutrition/can-dogs-eat-bananas",
+  },
+  cornellZoomies: {
+    title: "What Are Zoomies?",
+    publisher: "Cornell University College of Veterinary Medicine, Riney Canine Health Center",
+    url: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/what-are-zoomies",
+  },
+  akcPuppyWildNight: {
+    title: "Why Does My Puppy Go Wild at Night?",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/training/why-does-my-puppy-go-wild-at-night/",
+  },
+  petmdZoomies: {
+    title: "Why Do Dogs Get the Zoomies?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-do-dogs-get-the-zoomies",
+  },
+  petmdSnowNose: {
+    title: "Snow Nose",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/snow-nose-dog",
+  },
+  akcWinterCoat: {
+    title: "Does My Dog Need a Winter Coat? Finding the Right Jacket for Your Dog",
+    publisher: akc,
+    url: "https://www.akc.org/expert-advice/lifestyle/dog-winter-coat/",
+  },
 } as const satisfies Record<string, Source>;

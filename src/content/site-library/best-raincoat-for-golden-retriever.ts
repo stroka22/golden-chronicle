@@ -51,6 +51,7 @@ export const bestRaincoatForGoldenRetriever: LibraryArticle = {
         "Cold, wet weather is different from rain on a mild day. The ASPCA warns that exposure to cold air and chilly rain, sleet, and snow can cause problems, and says not to shave a long coat in winter.",
       ],
       links: [
+        { href: "/library/do-golden-retrievers-need-a-winter-coat", label: "Do Golden Retrievers need a winter coat?" },
         { href: "/library/winter-exercise", label: "Cold-weather exercise" },
       ],
     },

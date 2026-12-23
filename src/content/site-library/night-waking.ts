@@ -42,6 +42,7 @@ export const nightWaking: LibraryArticle = {
         "Do not invent a rule that a puppy of a certain week should hold it until dawn. If you want a schedule for this puppy, ask the veterinarian. Overnight trips are ordinary. They get less frequent as the puppy can hold more, which you will notice, not as a date you read here.",
       ],
       links: [
+        { href: "/library/best-dog-crate-cover-for-golden-retrievers", label: "Best dog crate cover for a Golden Retriever" },
         { href: "/library/puppy-weeks-8-to-10", label: "A Golden puppy at 8 to 10 weeks" },
         { href: "/knowledge/crate-and-house-training", label: "Crate and house training" },
       ],

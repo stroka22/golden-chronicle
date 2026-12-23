@@ -44,6 +44,7 @@ export const tearStains: LibraryArticle = {
         "Wipe dried debris with a damp cloth if the dog allows it, and stop if it hurts. The grooming article is the bath and the brush. It is not a facial bleach.",
       ],
       links: [
+        { href: "/library/golden-retriever-nose-turning-pink", label: "Golden Retriever nose turning pink" },
         { href: "/library/common-poisons", label: "Poisons" },
         { href: "/library/deskunking", label: "Skunks and mud" },
       ],
