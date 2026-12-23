@@ -212,6 +212,14 @@ const standalone: Guide[] = [
     { inIndex: false, also: [{ section: "health", subgroup: "nutrition" }] },
   ),
   page(
+    "/label-check",
+    "Golden Label Check",
+    "Scan or paste a dog food or treat label. See red flags, sensitivity matches, and AAFCO wording.",
+    "golden-world",
+    "tools",
+    { inIndex: false, also: [{ section: "health", subgroup: "nutrition" }] },
+  ),
+  page(
     "/tools/golden-age-calculator",
     "Golden age calculator",
     "A published aging equation, and why it is not Golden-specific.",
@@ -335,6 +343,7 @@ const staticRoutes = [
   "/tools",
   "/tools/growth-tracker",
   "/tools/feeding-calculator",
+  "/label-check",
   "/tools/golden-age-calculator",
   "/tools/first-year-cost-planner",
   "/tools/pet-insurance",

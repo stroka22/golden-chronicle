@@ -60,7 +60,13 @@ const explore = [
     href: "/tools",
     title: "Tools",
     eyebrow: "Care and planning",
-    text: "A growth and weight tracker, feeding and age calculators, a first-year cost planner, a pet insurance research guide, a planning quiz, and a name finder.",
+    text: "A growth and weight tracker, feeding and age calculators, a label check for food and treats, a first-year cost planner, a pet insurance research guide, a planning quiz, and a name finder.",
+  },
+  {
+    href: "/label-check",
+    title: "Label check",
+    eyebrow: "Food and treats",
+    text: "Scan a barcode, snap a label, or paste ingredients. See red flags, sensitivity matches, and questions to ask your vet.",
   },
   {
     href: "/games",
@@ -88,11 +94,11 @@ const explore = [
   },
 ];
 
-// Counts come from live content, never hard-coded, except tools (the /tools hub lists 9 free tools).
+// Counts come from live content, never hard-coded, except tools (the /tools hub lists 10 free tools).
 const trustStats = [
   { value: `${Math.floor(libraryArticles.length / 50) * 50}+`, label: "Breed guides" },
   { value: String(amazonPicks.length), label: "Amazon picks" },
-  { value: "9", label: "Free tools" },
+  { value: "10", label: "Free tools" },
 ];
 
 const lifeStages = stages.filter((stage) => stage.id !== "all");

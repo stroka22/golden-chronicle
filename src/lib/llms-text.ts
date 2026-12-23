@@ -58,10 +58,15 @@ const toolLinks = [
   linkLine(
     "Tools",
     "/tools",
-    "Free browser tools: weight, feeding, age, a first-year budget, a pet insurance research guide, a planning quiz, and a name finder.",
+    "Free browser tools: weight, feeding, age, a first-year budget, a pet insurance research guide, a planning quiz, a name finder, and a dog food and treat label check.",
   ),
   linkLine("Growth & weight tracker", "/tools/growth-tracker", "Dated weights, a chart, and an export to take to a vet."),
   linkLine("Feeding calculator", "/tools/feeding-calculator", "AAHA calorie ranges, with food-label and equal-meal arithmetic."),
+  linkLine(
+    "Golden Label Check",
+    "/label-check",
+    "Scan or paste a dog food or treat label. Educational only, not veterinary advice.",
+  ),
   linkLine(
     "Golden age calculator",
     "/tools/golden-age-calculator",
