@@ -62,6 +62,7 @@ export const goldenRetrieverBored: LibraryArticle = {
         "Barking excessively.",
       ],
       links: [
+        { href: "/library/golden-retriever-zoomies", label: "Golden Retriever zoomies" },
         { href: "/library/golden-retriever-follows-me-everywhere", label: "Why does my Golden Retriever follow me everywhere?" },
         { href: "/library/golden-retriever-puts-paw-on-me", label: "Why does my Golden Retriever put a paw on me?" },
         { href: "/library/golden-retriever-destructive-chewing", label: "Golden Retriever chewing everything" },

@@ -42,6 +42,7 @@ export const winterPaws: LibraryArticle = {
         "The same page says not to shave a dog to the skin in winter. The coat is warmth. For a long-haired dog, trim enough to reduce clinging ice, salt, and de-icer, and do not skip the hair between the toes. That is coat care, not a summer lion cut. The grooming article explains the double coat the rest of the year. Repeated trips from a dry heated room into wet cold can also leave skin itchy and flaky. Towel the dog when you come in, including the feet.",
       ],
       links: [
+        { href: "/library/do-golden-retrievers-need-a-winter-coat", label: "Do Golden Retrievers need a winter coat?" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         {
           href: "/library/best-boots-for-golden-retrievers",

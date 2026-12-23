@@ -56,6 +56,7 @@ export const bestBootsForGoldenRetrievers: LibraryArticle = {
         "So the honest answer is: not always, but often enough that a pair is worth having if you walk a Golden on salted streets in winter, on hot pavement in summer, or on rocky trails. For everyday walks in mild weather, most Goldens do fine without them.",
       ],
       links: [
+        { href: "/library/do-golden-retrievers-need-a-winter-coat", label: "Do Golden Retrievers need a winter coat?" },
         { href: "/library/winter-paws", label: "Winter paws: snow, salt, and ice melt" },
         { href: "/library/paw-care", label: "Paw care for Golden Retrievers" },
       ],

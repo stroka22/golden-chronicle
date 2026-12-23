@@ -50,6 +50,7 @@ export const bestTreatsForGoldenRetrievers: LibraryArticle = {
         "It also ties treat value to difficulty: the more distracting the environment, the more motivating the treat needs to be. For a Golden, that means the treat that works in the kitchen may not be enough at the park.",
       ],
       links: [
+        { href: "/library/can-golden-retrievers-eat-bananas", label: "Can Golden Retrievers eat bananas?" },
         { href: "/library/training-basics", label: "Training basics" },
         { href: "/library/marker-training", label: "Marker training" },
       ],

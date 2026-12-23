@@ -42,6 +42,7 @@ export const puppyWitchingHour: LibraryArticle = {
         "The puppy-exercise article describes the ordinary pattern: chaos, then a nap in the middle of the room, then more chaos. If your evening has only the chaos, you skipped the nap. Put it in on purpose, before the biting starts, not after everyone is bleeding.",
       ],
       links: [
+        { href: "/library/golden-retriever-zoomies", label: "Golden Retriever zoomies" },
         { href: "/library/bite-inhibition", label: "Bite inhibition" },
         { href: "/library/puppy-naps", label: "Sleep and overtired puppies" },
       ],

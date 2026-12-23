@@ -42,6 +42,7 @@ export const treatsAndTableScraps: LibraryArticle = {
         "Commercial treats do not always print the calories. WSAVA says to ask the manufacturer if the label is silent. Human foods have calorie lists, and one ounce of cheese or one chew can be the whole day’s treat budget for some dogs. This page will not print a Golden’s allowance. Weights differ, and WSAVA says the table is for an average adult in ideal condition. Your clinic can do the arithmetic for this dog.",
       ],
       links: [
+        { href: "/library/can-golden-retrievers-eat-bananas", label: "Can Golden Retrievers eat bananas?" },
         { href: "/library/how-much-to-feed-an-adult", label: "How much to feed an adult Golden" },
         { href: "/library/body-condition-score", label: "Body condition score" },
         { href: "/library/golden-retriever-wont-eat-dry-food", label: "Golden Retriever won’t eat dry food" },

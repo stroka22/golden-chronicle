@@ -350,6 +350,12 @@ export const trainingProblems: TrainingProblem[] = [
     description: "A greeting puddle is not a forgotten housetraining lesson, and scolding makes it worse.",
     guides: [submissiveUrination],
   },
+  {
+    id: "zoomies",
+    title: "Zoomies",
+    description: "Sudden bursts of running are usually normal. Safety, and when frequent zoomies mean more exercise or stress.",
+    guides: [fromLibrary("golden-retriever-zoomies")],
+  },
 ];
 
 function uniqueGuides(groups: TrainingGuide[][]) {

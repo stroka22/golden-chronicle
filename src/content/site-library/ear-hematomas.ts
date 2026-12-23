@@ -42,6 +42,7 @@ export const earHematomas: LibraryArticle = {
         "The ear-infection article is why this breed’s hanging, coated ears show up in this story so often. Water, allergy, and a missed infection are common reasons for the shake. The hematoma is the injury. The itch is the disease under it.",
       ],
       links: [
+        { href: "/library/golden-retriever-shaking-head", label: "Golden Retriever shaking head" },
         { href: "/library/ear-infections", label: "Ear infections in Golden Retrievers" },
         { href: "/library/chronic-ear-disease", label: "When ear infections keep coming back" },
       ],

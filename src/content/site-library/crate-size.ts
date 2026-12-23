@@ -42,6 +42,7 @@ export const crateSize: LibraryArticle = {
         "This site will not publish a length in inches. Airline and brand charts change, and a wrong number is worse than a tape measure. Measure from the floor to the top of the head, and from the nose to the base of the tail, then add room to stand and to turn. Do it again when the puppy’s legs change.",
       ],
       links: [
+        { href: "/library/best-dog-crate-cover-for-golden-retrievers", label: "Best dog crate cover for a Golden Retriever" },
         { href: "/library/traveling-with-a-golden-retriever", label: "Traveling with a Golden Retriever" },
         { href: "/library/how-big-do-goldens-get", label: "How big do Golden Retrievers get?" },
       ],

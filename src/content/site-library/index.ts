@@ -344,6 +344,12 @@ import { goldenRetrieverConditioner } from "@/content/site-library/golden-retrie
 import { bestChewToysForGoldenRetrievers } from "@/content/site-library/best-chew-toys-for-golden-retrievers";
 import { bestDogToothpasteAndToothbrush } from "@/content/site-library/best-dog-toothpaste-and-toothbrush";
 import { bestDogGateForLargeDogs } from "@/content/site-library/best-dog-gate-for-large-dogs";
+import { bestDogCrateCoverForGoldenRetrievers } from "@/content/site-library/best-dog-crate-cover-for-golden-retrievers";
+import { goldenRetrieverShakingHead } from "@/content/site-library/golden-retriever-shaking-head";
+import { canGoldenRetrieversEatBananas } from "@/content/site-library/can-golden-retrievers-eat-bananas";
+import { goldenRetrieverZoomies } from "@/content/site-library/golden-retriever-zoomies";
+import { goldenRetrieverNoseTurningPink } from "@/content/site-library/golden-retriever-nose-turning-pink";
+import { doGoldenRetrieversNeedAWinterCoat } from "@/content/site-library/do-golden-retrievers-need-a-winter-coat";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
@@ -708,6 +714,12 @@ const libraryArticleRecords: LibraryArticle[] = [
   bestChewToysForGoldenRetrievers,
   bestDogToothpasteAndToothbrush,
   bestDogGateForLargeDogs,
+  bestDogCrateCoverForGoldenRetrievers,
+  goldenRetrieverShakingHead,
+  canGoldenRetrieversEatBananas,
+  goldenRetrieverZoomies,
+  goldenRetrieverNoseTurningPink,
+  doGoldenRetrieversNeedAWinterCoat,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

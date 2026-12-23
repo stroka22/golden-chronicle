@@ -158,6 +158,61 @@ From the second round of long-tail research in `docs/longtail-keywords.md` (Goog
 | Golden Retriever haircut styles | `/library/golden-retriever-haircut` | Informational | Grooming | Published |
 | Golden Retriever won’t walk | `/library/golden-retriever-wont-walk` | Informational | Behavior | Published |
 
+## Daily article batch: December 23, 2026
+
+This daily batch writes the first six subjects from research round 3 (below). All six are new Library pages:
+
+| Topic | URL | Cluster |
+| --- | --- | --- |
+| Best dog crate cover for a Golden Retriever | `/library/best-dog-crate-cover-for-golden-retrievers` | Training basics |
+| Do Golden Retrievers need a winter coat? | `/library/do-golden-retrievers-need-a-winter-coat` | Grooming |
+| Golden Retriever shaking head | `/library/golden-retriever-shaking-head` | Conditions |
+| Can Golden Retrievers eat bananas? | `/library/can-golden-retrievers-eat-bananas` | Nutrition |
+| Golden Retriever zoomies | `/library/golden-retriever-zoomies` | Behavior |
+| Golden Retriever nose turning pink | `/library/golden-retriever-nose-turning-pink` | Conditions |
+
+The winter coat page is placed under Health & Care, grooming, because seasonal already has 12 guides and a 13th would fail the navigation check, the same reason the boots page went there. The zoomies page is listed as a Zoomies problem on the Training Center hub, which requires every Training-topic Library article.
+
+## Research round 3: new subjects (December 23, 2026)
+
+From the third round of long-tail research in `docs/longtail-keywords.md` (Google autocomplete, Search Console, and web search results; no volumes available). Slugs are proposals until a page is written. Status **Published** means written on December 23, 2026; **Planned** means queued for a later daily batch.
+
+| Topic | URL | Intent | Cluster | Status |
+| --- | --- | --- | --- | --- |
+| Best dog crate cover | `/library/best-dog-crate-cover-for-golden-retrievers` | Commercial | Training basics | Published |
+| Do Golden Retrievers need a winter coat? | `/library/do-golden-retrievers-need-a-winter-coat` | Commercial / question | Grooming | Published |
+| Golden Retriever shaking head | `/library/golden-retriever-shaking-head` | Question | Conditions | Published |
+| Can Golden Retrievers eat bananas? | `/library/can-golden-retrievers-eat-bananas` | Question | Nutrition | Published |
+| Golden Retriever zoomies | `/library/golden-retriever-zoomies` | Question | Behavior | Published |
+| Golden Retriever nose turning pink | `/library/golden-retriever-nose-turning-pink` | Question | Conditions | Published |
+| Best dog ID tags | `/library/best-dog-id-tags` | Commercial | Safety | Planned |
+| Best dog food storage container | `/library/best-dog-food-storage-container` | Commercial | Nutrition | Planned |
+| Best dog ball launcher for large dogs | `/library/best-dog-ball-launcher-for-large-dogs` | Commercial | Activities | Planned |
+| Best dog frisbee for chewers | `/library/best-dog-frisbee-for-chewers` | Commercial | Activities | Planned |
+| Best dog backpack for large dogs | `/library/best-dog-backpack-for-large-dogs` | Commercial | Activities | Planned |
+| Golden Retriever collar size | `/library/golden-retriever-collar-size` | Commercial | Training basics | Planned |
+| Best dog nail clippers for large dogs | `/library/best-dog-nail-clippers-for-large-dogs` | Commercial | Grooming | Planned |
+| Best dog GPS tracker without subscription | `/library/best-dog-gps-tracker` | Commercial | Safety | Planned |
+| Best calming treats for dogs | `/library/best-calming-treats-for-dogs` | Commercial | Behavior | Planned |
+| Best dog bed for a senior Golden Retriever | `/library/best-dog-bed-for-senior-golden-retrievers` | Commercial | Senior | Planned |
+| Golden Retriever losing hair / bald spots | `/library/golden-retriever-losing-hair` | Question | Conditions | Planned |
+| Golden Retriever not eating | `/library/golden-retriever-not-eating` | Question | Conditions | Planned |
+| Golden Retriever shedding more than usual | `/library/golden-retriever-shedding-more-than-usual` | Question | Grooming | Planned |
+| Golden Retriever nails splitting | `/library/golden-retriever-nails-splitting` | Question | Grooming | Planned |
+| Golden Retriever eyes watering | `/library/golden-retriever-eyes-watering` | Question | Conditions | Planned |
+| Golden Retriever pooping blood | `/library/golden-retriever-pooping-blood` | Question | Conditions | Planned |
+| Golden Retriever ears smell bad | `/library/golden-retriever-ears-smell-bad` | Question | Conditions | Planned |
+| Golden Retriever licking legs | `/library/golden-retriever-licking-legs` | Question | Conditions | Planned |
+| Can Golden Retrievers eat pumpkin? | `/library/can-golden-retrievers-eat-pumpkin` | Question | Nutrition | Planned |
+| Can Golden Retrievers eat peanut butter? | `/library/can-golden-retrievers-eat-peanut-butter` | Question | Nutrition | Planned |
+| Golden Retriever howling | `/library/golden-retriever-howling` | Question | Behavior | Planned |
+| Golden Retriever chasing tail | `/library/golden-retriever-chasing-tail` | Question | Behavior | Planned |
+| Golden Retriever growling | `/library/golden-retriever-growling` | Question | Behavior | Planned |
+| Golden Retriever afraid of water | `/library/golden-retriever-afraid-of-water` | Question | Behavior | Planned |
+| Golden Retriever afraid of nail cutting | `/library/golden-retriever-afraid-of-nail-cutting` | Question | Grooming | Planned |
+| Golden Retriever weight chart / weight by age | `/library/golden-retriever-weight-chart` | Question | Life stages | Planned |
+| Golden Retriever cold weather tolerance | `/library/golden-retriever-cold-weather` | Question | Seasonal | Planned |
+
 ## Clusters
 
 ### Health conditions

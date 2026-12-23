@@ -42,6 +42,7 @@ export const shavingAGolden: LibraryArticle = {
         "Dogs do not cool the way people do. The same AKC pages say they pant, and they sweat in a limited way through the pads. A naked back is not a radiator. It is skin that can burn. The summer-heat article is how to keep a coated Golden safe: time of day, water, shade, and no parked car. The razor is not on that list.",
       ],
       links: [
+        { href: "/library/do-golden-retrievers-need-a-winter-coat", label: "Do Golden Retrievers need a winter coat?" },
         { href: "/library/golden-retriever-haircut", label: "Golden Retriever haircut styles" },
         { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },

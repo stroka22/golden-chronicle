@@ -1320,6 +1320,31 @@ export const amazonPages: readonly AmazonPageLinks[] = [
       ),
     ],
   },
+  {
+    path: libraryPath("best-dog-crate-cover-for-golden-retrievers"),
+    sections: [
+      block(
+        "Crate covers on Amazon",
+        [
+          search("crate-cover-42", "dog crate cover 42 inch", "Crate covers for a 42-inch crate", "Search, not a checked product. Match the cover to your crate’s length, width, and height."),
+          search("crate-cover-chewers", "dog crate cover for chewers", "Crate covers for chewers", "Search, not a checked product. Remove any cover your Golden pulls at or chews."),
+        ],
+        ["crates-gates"],
+      ),
+    ],
+  },
+  {
+    path: libraryPath("do-golden-retrievers-need-a-winter-coat"),
+    sections: [
+      block(
+        "Dog winter coats on Amazon",
+        [
+          search("winter-coat-large", "dog winter coat large", "Winter coats for large dogs", "Search, not a checked product. Check the size chart against your Golden’s back length and chest."),
+          search("winter-coat-harness", "dog winter coat with harness hole", "Winter coats that fit over a harness", "Search, not a checked product. The coat should not restrict walking, running, or play."),
+        ],
+      ),
+    ],
+  },
 ];
 
 export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {
