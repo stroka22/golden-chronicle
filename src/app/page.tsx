@@ -90,7 +90,7 @@ const explore = [
     href: socialAccountsPath,
     title: "Most-followed Goldens",
     eyebrow: "Social accounts",
-    text: `Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X, plus breed clubs and rescues. Counts were checked on ${socialAccountsCheckedLabel}.`,
+    text: `Ranked Golden Retriever accounts on YouTube, TikTok, Instagram, Facebook, and X. Counts were checked on ${socialAccountsCheckedLabel}.`,
   },
 ];
 
