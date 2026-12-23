@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
+import { faqLd, JsonLd } from "@/components/json-ld";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import {
   ArticleJsonLd,
-  Breadcrumbs,
   ChronicleCta,
   EntryBody,
   EntryCards,
+  FaqList,
   ReviewedLine,
   SiteLinks,
   SourceList,
@@ -19,9 +22,12 @@ import {
   getArticle,
   relatedArticles,
   stageFor,
-  stagePath,
 } from "@/content/library";
+import { TrainingHubLink } from "@/components/training-hub";
+import { isTrainingHubHref } from "@/content/training-hub";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { pageMetadata } from "@/lib/metadata";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -37,8 +43,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = getArticle((await params).slug);
   if (!article) return {};
   return pageMetadata({
-    title: article.title,
-    description: article.summary,
+    title: article.metaTitle ?? article.title,
+    absoluteTitle: Boolean(article.metaTitle),
+    description: article.metaDescription ?? article.summary,
     path: articlePath(article.slug),
     modifiedTime: article.reviewed,
   });
@@ -52,15 +59,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs
-        currentPath={articlePath(article.slug)}
-        items={[
-          { label: "Life-stage guides", href: "/knowledge" },
-          { label: stage.label, href: stagePath(stage.id) },
-          { label: article.title },
-        ]}
-      />
-      <article className="mt-6">
+      <GuideBreadcrumbs href={articlePath(article.slug)} title={article.title} />
+      <article data-pagefind-body="" className="mt-6">
         <header>
           <StageBadge stage={stage} />
           <h1 className="mt-5 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{article.title}</h1>
@@ -68,10 +68,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <ReviewedLine reviewed={article.reviewed} minutes={article.readingMinutes} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={article.sections} />
+        <EntryBody
+          sections={article.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(articlePath(article.slug)))}
+        />
         <VetNote subject="article" />
+        {article.faqs ? <FaqList faqs={article.faqs} /> : null}
         {article.links ? <SiteLinks links={article.links} /> : null}
         <SourceList sources={article.sources} />
+        {isTrainingHubHref(articlePath(article.slug)) ? <TrainingHubLink /> : null}
+        <NewsletterSignup variant="card" />
       </article>
 
       {related.length > 0 ? (
@@ -90,6 +96,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         path={articlePath(article.slug)}
         reviewed={article.reviewed}
       />
+      {article.faqs && article.faqs.length > 0 ? <JsonLd data={faqLd(article.faqs)} /> : null}
     </div>
   );
 }

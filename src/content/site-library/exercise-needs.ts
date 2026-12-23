@@ -9,7 +9,7 @@ export const exerciseNeeds: LibraryArticle = {
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["heat-safety-in-florida", "swimming-safety", "training-basics", "senior-golden-care"],
   sources: [s.akcRightForYou, s.akcLargeBreed, s.akcBreed, s.avmaFirstAid],
   sections: [
@@ -24,7 +24,11 @@ export const exerciseNeeds: LibraryArticle = {
       heading: "Puppies: let them play, and skip the jogging program",
       paragraphs: [
         "Puppy exercise should look like play. Short bursts, turns, pauses, and a nap afterward. The AKC’s large-breed care article quotes its chief veterinary officer on why structured running is different. Repetitive impact on hard surfaces, such as jogging on concrete, is thought to stress growth plates in the long bones. Those plates close later in large breeds than in small dogs. The same article says fusion is often around 16 to 18 months in large dogs, compared with much earlier in toy breeds, and it tells owners to ask their own veterinarian before sports that involve running and jumping.",
-        "That is not a rule to lock a puppy in a crate. It is a rule against mileage. Play with a well-mannered dog friend, a flirt pole used gently on grass, and retrieve games with a soft toy are the sort of motion the article prefers, because no single stride repeats for a long time. Stairs in moderation, as part of ordinary house life, are not the same as agility jumps. Avoid forced roadwork, weekend “conditioning” runs, and ball throwing that continues until the puppy is glassy-eyed. A useful household limit is to stop while the puppy still wants a little more, then offer water and a quiet chew. If you want a number of minutes, ask your vet for this puppy rather than copying a chart. Puppies also need several naps. A tired, overstimulated puppy is not a well-exercised puppy. They are often a puppy who will not sleep and will bite.",
+        "That is not a rule to lock a puppy in a crate. It is a rule against mileage. Play with a well-mannered dog friend, a flirt pole used gently on grass, and retrieve games with a soft toy are the sort of motion the article prefers, because no single stride repeats for a long time. Stairs in moderation, as part of ordinary house life, are not the same as agility jumps. Avoid forced roadwork, weekend “conditioning” runs, and ball throwing that continues until the puppy is glassy-eyed. A useful household limit is to stop while the puppy still wants a little more, then offer water and a quiet chew. If you want a number of minutes, ask your vet for this puppy rather than copying a chart. Puppies also need several naps. A tired, overstimulated puppy is not a well-exercised puppy. They are often a puppy who will not sleep and will bite. The nap article is that rest. The night-waking article is the puppy who is still loud after bedtime.",
+      ],
+      links: [
+        { href: "/library/puppy-naps", label: "Sleep and overtired puppies" },
+        { href: "/library/night-waking", label: "Night waking in puppies" },
       ],
     },
     {
@@ -33,12 +37,25 @@ export const exerciseNeeds: LibraryArticle = {
         "Most healthy adult Goldens do well with a mix. One or two walks that are long enough to matter, a chance to run or swim if the dog enjoys it and the conditions are safe, and short training or nosework so the brain gets a turn. Fetch is a Golden classic and it is easy to overdo. Hard stops, twists, and repetitive jumping after a ball are a common way enthusiastic dogs hurt themselves. Throw on grass, keep the sessions finite, and use a ball or bumper the dog can carry easily. If your dog sprints until they cannot stand, you have the intensity wrong even if the clock says twenty minutes.",
         "Increase distance gradually when you start jogging together or when the season changes. A dog who spent August on the air-conditioning vent is not ready for a March trail that you have been walking all winter. Watch the dog, not your fitness app. Happy trotting, a loose mouth, and interest in the environment are good signs. A dog who lags, sits down, or starts to look frantic needs the outing shortened. Soreness the next morning, a head bob, or a reluctance to jump into the car is a reason to rest and call your veterinarian, not a reason to “walk it off” for a week.",
       ],
+      links: [
+        { href: "/library/repetitive-fetch", label: "Fetch, shoulders, and repetition" },
+        { href: "/library/running", label: "Running with a Golden Retriever" },
+        { href: "/library/hiking", label: "Hiking with a Golden Retriever" },
+        { href: "/library/energy-level", label: "Are Goldens high energy?" },
+        { href: "/library/exercise-by-age", label: "Daily exercise by age" },
+      ],
     },
     {
       heading: "Heat, cold, and the surfaces underfoot",
       paragraphs: [
         "Exercise and weather are the same subject in much of the country, and especially in Florida. The heat-safety article covers that climate in detail. The short version belongs here because a perfect exercise plan at noon in July is a bad plan. Walk early or late. Prefer grass to pavement. Carry water. Stop if panting does not ease when the dog rests in the shade. The American Veterinary Medical Association treats heatstroke as an emergency: cool the dog with the steps in its first aid guidance and get to a veterinary hospital. Do not finish the loop.",
         "Cold has a threshold too. A Golden’s coat handles ordinary cool weather better than a short-haired dog’s, but ice-melt chemicals, frozen lakes, and long immobile waits in a truck are still problems. Wipe feet after salted sidewalks. If your dog is shivering, lifting paws, or refusing to move, the walk is over. Swimming is excellent exercise for many adults and it is also a skill and a safety problem. Read the swimming article before you assume the breed slogan means your particular dog can handle a boat, a current, or a pool with no steps.",
+      ],
+      links: [
+        { href: "/library/summer-heat", label: "Summer heat and Golden Retrievers" },
+        { href: "/library/hot-pavement", label: "Hot pavement" },
+        { href: "/library/winter-paws", label: "Winter paws, salt, and ice melt" },
+        { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
       ],
     },
     {

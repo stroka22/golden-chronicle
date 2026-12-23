@@ -1,11 +1,6 @@
 import Link from "next/link";
+import { AFFILIATE_REL } from "@/lib/affiliate";
 import { ebaySearchUrl, type EbaySearch } from "@/lib/ebay";
-
-/**
- * Same relationship as the insurer quote buttons, plus noreferrer, which those
- * buttons already set. `sponsored` is what the click counter looks for.
- */
-const affiliateRel = "sponsored nofollow noopener noreferrer";
 
 export function EbaySearches({
   headingId,
@@ -29,7 +24,7 @@ export function EbaySearches({
           <li key={search.customId}>
             <a
               href={ebaySearchUrl(search.keywords, search.customId)}
-              rel={affiliateRel}
+              rel={AFFILIATE_REL}
               target="_blank"
               className="block rounded-2xl border border-[var(--gc-line)] bg-white/70 p-5 text-inherit no-underline hover:border-[var(--gc-gold)]"
             >

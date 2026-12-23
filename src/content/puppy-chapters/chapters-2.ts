@@ -9,7 +9,7 @@ export const vetVisitsAndVaccines: PuppyChapter = {
     "What to bring to the first visits, how a general puppy vaccine series is structured, and why your own veterinarian sets the schedule.",
   published: "2026-12-06",
   updated: "2026-12-06",
-  library: ["common-health-issues", "pet-insurance-basics"],
+  library: ["common-health-issues", "pet-insurance-basics", "core-vaccines", "socialization-and-vaccines"],
   sources: [s.aahaVaccines, s.aahaCore, s.avmaPetOwners],
   sections: [
     {
@@ -58,7 +58,7 @@ export const teething: PuppyChapter = {
     "What Golden puppy teething looks like, which chews are reasonable, and how to teach a mouthy retriever that skin is not a toy.",
   published: "2026-12-06",
   updated: "2026-12-06",
-  library: ["dental-care", "training-basics"],
+  library: ["dental-care", "training-basics", "bite-inhibition"],
   sources: [s.akcPuppyTimeline, s.avmaDental, s.akcBreed],
   sections: [
     {
@@ -107,7 +107,7 @@ export const basicCommands: PuppyChapter = {
     "Sit, down, come, leave it, and a place to settle: how to teach the cues a Golden puppy uses every day.",
   published: "2026-12-06",
   updated: "2026-12-06",
-  library: ["training-basics"],
+  library: ["training-basics", "recall", "jumping"],
   sources: [s.akcPuppyTimeline, s.akcCrate, s.akcRightForYou],
   sections: [
     {

@@ -3,14 +3,15 @@ import type { ReactNode } from "react";
 import { articleLd, breadcrumbLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
 import type { HistoryImage, Section, SiteLink, Source, StageInfo } from "@/content/types";
+import { getSession } from "@/lib/data";
 import { formatIsoDate } from "@/lib/dates";
 
-export type Crumb = { label: string; href?: string };
+export type Crumb = { label: string; href?: string; visible?: boolean };
 
 export function PageIntro({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) {
   return (
     <header>
-      <p className={kickerClass}>{kicker}</p>
+      <p data-pagefind-ignore="" className={kickerClass}>{kicker}</p>
       <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{title}</h1>
       <div className="my-6 h-px w-16 bg-[var(--gc-gold)]" />
       {children ? <div className="max-w-2xl space-y-4 text-lg leading-8 text-[var(--gc-brown-soft)]">{children}</div> : null}
@@ -23,18 +24,21 @@ export function Breadcrumbs({ items, currentPath }: { items: Crumb[]; currentPat
     name: item.label,
     path: item.href ?? (index === items.length - 1 ? currentPath : undefined),
   }));
+  const visible = items.filter((item) => item.visible !== false);
 
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-[var(--gc-brown-soft)]">
+    <nav aria-label="Breadcrumb" data-pagefind-ignore="" className="text-sm text-[var(--gc-brown-soft)]">
       {items.length > 1 ? <JsonLd data={breadcrumbLd(trail)} /> : null}
       <ol className="flex flex-wrap items-center gap-x-2">
-        {items.map((item, index) => (
+        {visible.map((item, index) => (
           <li key={`${index}-${item.label}`} className="flex items-center gap-2">
             {index > 0 ? <span aria-hidden="true">/</span> : null}
             {item.href ? (
               <Link
                 href={item.href}
-                className="inline-flex min-h-11 items-center text-[var(--gc-accent)] underline-offset-4 hover:underline"
+                className={`inline-flex min-h-11 items-center text-[var(--gc-accent)] underline-offset-4 hover:underline ${
+                  item.href === "/" ? "min-w-11 px-3" : ""
+                }`}
               >
                 {item.label}
               </Link>
@@ -53,6 +57,7 @@ export function Breadcrumbs({ items, currentPath }: { items: Crumb[]; currentPat
 export function StageBadge({ stage }: { stage: StageInfo }) {
   return (
     <Link
+      data-pagefind-ignore=""
       href={`/knowledge/stage/${stage.id}`}
       className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--gc-line)] bg-white/70 px-4 text-xs font-semibold tracking-[0.14em] text-[var(--gc-accent)] uppercase no-underline hover:border-[var(--gc-gold)]"
     >
@@ -74,12 +79,22 @@ export function ReviewedLine({ reviewed, minutes }: { reviewed: string; minutes:
   );
 }
 
-export function EntryBody({ sections }: { sections: Section[] }) {
+export async function EntryBody({
+  sections,
+  afterSection,
+  afterHeading,
+}: {
+  sections: Section[];
+  afterSection?: Readonly<Record<string, ReactNode>>;
+  afterHeading?: Readonly<Record<string, ReactNode>>;
+}) {
+  const signedIn = Boolean((await getSession()).userId);
   return (
     <div className="mt-10 space-y-10">
       {sections.map((section) => (
         <section key={section.heading}>
           <h2 className="text-2xl text-[var(--gc-brown-deep)] sm:text-3xl">{section.heading}</h2>
+          {afterHeading?.[section.heading] ?? null}
           {section.paragraphs.map((paragraph, index) => (
             <p key={index} className="mt-4 text-lg leading-8 text-[var(--gc-brown-deep)]">
               {paragraph}
@@ -95,13 +110,14 @@ export function EntryBody({ sections }: { sections: Section[] }) {
           {section.links?.map((link) => (
             <p key={link.href} className="mt-4">
               <Link
-                href={link.href}
+                href={signedIn && link.href === "/signup" ? "/dashboard" : link.href}
                 className="font-semibold text-[var(--gc-accent)] underline decoration-[var(--gc-gold)] underline-offset-4"
               >
-                {link.label}
+                {signedIn && link.href === "/signup" ? "Your Chronicles" : link.label}
               </Link>
             </p>
           ))}
+          {afterSection?.[section.heading]}
         </section>
       ))}
     </div>
@@ -249,7 +265,7 @@ export function EntryCards({ items }: { items: CardItem[] }) {
   );
 }
 
-export function ChronicleCta({
+export async function ChronicleCta({
   title = "Start a Chronicle",
   action = "Start a Chronicle",
   children,
@@ -258,6 +274,7 @@ export function ChronicleCta({
   action?: string;
   children: ReactNode;
 }) {
+  const signedIn = Boolean((await getSession()).userId);
   return (
     <aside
       aria-labelledby="chronicle-cta-heading"
@@ -265,12 +282,12 @@ export function ChronicleCta({
     >
       <p className={kickerClass}>The Golden Registry</p>
       <h2 id="chronicle-cta-heading" className="mt-3 text-3xl text-[var(--gc-brown-deep)]">
-        {title}
+        {signedIn ? "Your Chronicles" : title}
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-[var(--gc-brown-soft)]">{children}</p>
       <p className="mt-6">
-        <Link href="/signup" className={`${buttonClass} no-underline`}>
-          {action}
+        <Link href={signedIn ? "/dashboard" : "/signup"} className={`${buttonClass} no-underline`}>
+          {signedIn ? "Your Chronicles" : action}
         </Link>
       </p>
     </aside>

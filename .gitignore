@@ -37,6 +37,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Pagefind writes this during `npm run build`.
+/public/pagefind
+
 # supabase cli
 supabase/.temp/
 

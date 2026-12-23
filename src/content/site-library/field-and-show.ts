@@ -46,6 +46,10 @@ export const fieldAndShow: LibraryArticle = {
           href: "/history/the-golden-retriever-club-of-america",
           label: "The Golden Retriever Club of America",
         },
+        {
+          href: "/library/hunt-tests",
+          label: "Hunt tests and field trials for Golden Retrievers",
+        },
       ],
     },
     {

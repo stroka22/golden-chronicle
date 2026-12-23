@@ -8,12 +8,13 @@ export const metadata = toolMetadata("Tools for a Golden life", description, "/t
 const cards = [
   { href: "/tools/growth-tracker", title: "Growth & weight tracker", detail: "Your dated weights, a simple chart, and an export to take to your vet.", icon: "chart", category: "Keep a record" },
   { href: "/tools/feeding-calculator", title: "Feeding calculator", detail: "AAHA calorie ranges, with food-label and equal-meal arithmetic.", icon: "bowl", category: "Understand the numbers" },
+  { href: "/label-check", title: "Golden Label Check", detail: "Scan or paste a dog food or treat label. See red flags, sensitivity matches, and AAFCO wording.", icon: "bowl", category: "Read the bag" },
   { href: "/tools/golden-age-calculator", title: "Golden age calculator", detail: "Explore a published aging equation, and why it is not Golden-specific.", icon: "clock", category: "A little perspective" },
   { href: "/tools/first-year-cost-planner", title: "First-year cost planner", detail: "Build a budget from your own quotes. No suggested prices.", icon: "list", category: "Plan ahead" },
   { href: "/tools/pet-insurance", title: "Pet insurance guide", detail: "Published research and official plan terms for Golden Retrievers. Not a quote.", icon: "page", category: "Read the research" },
   { href: "/tools/is-a-golden-right-for-me", title: "Is a Golden right for me?", detail: "Ten planning questions, transparent scoring, and a reason for every result.", icon: "check", category: "Find your fit" },
   { href: "/tools/golden-name-finder", title: "Golden name finder", detail: "Browse a curated name collection and keep a shortlist in this browser.", icon: "tag", category: "Make it personal" },
-  { href: "/tools/leo-videos", title: "Leo’s videos", detail: "Visit the video collection.", icon: "play", category: "Watch" },
+  { href: "/leo", title: "Leo’s Corner", detail: "Watch all of Leo’s Shorts.", icon: "play", category: "Watch" },
   { href: "/tools/leo-photos", title: "Leo’s photos", detail: "Visit the photo collection.", icon: "frame", category: "Look around" },
   { href: "/games", title: "Golden games", detail: "Visit the games room.", icon: "game", category: "Take a break" },
 ];

@@ -89,6 +89,7 @@ export const hipDysplasia: LibraryArticle = {
           href: "/knowledge/weight-exercise-and-lean-living",
           label: "Lean living: weight and exercise for the adult Golden",
         },
+        { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
       ],
     },
     {
@@ -102,6 +103,11 @@ export const hipDysplasia: LibraryArticle = {
         "Sudden swelling, heat, or a cry when the hip is touched: same day.",
         "Stiffness that is new, a bunny hop, or reluctance to jump: book a visit and mention how long it has been going on.",
         "A young dog from parents without published hip results: still treat the limp. The paperwork does not change the exam.",
+      ],
+      links: [
+        { href: "/library/arthritis", label: "Arthritis in dogs" },
+        { href: "/library/cruciate-ligament", label: "Cruciate ligament tears" },
+        { href: "/library/puppy-limping", label: "Limping in a Golden puppy" },
       ],
     },
     {

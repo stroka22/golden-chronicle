@@ -1,22 +1,18 @@
 import Image from "next/image";
+import { MeetProfile, TheirDays } from "@/components/chronicle-personality";
+import { FilmPlayer } from "@/components/film-player";
+import { PhotoTimeline } from "@/components/photos/photo-timeline";
 import { formatIsoDate, yearsBetween } from "@/lib/dates";
+import { filmVideoSrc } from "@/lib/film-poster";
 import type { ChronicleViewModel } from "@/lib/view-model";
 
 function lifeNote(model: ChronicleViewModel) {
   if (model.dateKind !== "birth" || !model.birthDate) return null;
-  if (model.status === "living") {
-    const years = yearsBetween(model.birthDate, new Date());
-    if (years === 0) return "In their first year";
-    if (years === 1) return "1 year old";
-    if (years != null) return `${years} years old`;
-  }
-  if (model.passingDate) {
-    const [year, month, day] = model.passingDate.split("-").map(Number);
-    if (!year || !month || !day) return null;
-    const years = yearsBetween(model.birthDate, new Date(Date.UTC(year, month - 1, day)));
-    if (years === 1) return "A life of 1 year";
-    if (years != null) return `A life of ${years} years`;
-  }
+  if (model.status !== "living") return null;
+  const years = yearsBetween(model.birthDate, new Date());
+  if (years === 0) return "In their first year";
+  if (years === 1) return "1 year old";
+  if (years != null) return `${years} years old`;
   return null;
 }
 
@@ -27,14 +23,16 @@ export function ChronicleView({
   model: ChronicleViewModel;
   preview?: "private" | "link" | null;
 }) {
-  const memorial = model.status === "in_loving_memory";
   const note = lifeNote(model);
+  // Films get their own section above Photographs; earlier photographs from the older Plates stay below it.
+  const films = model.gallery.filter((item) => item.kind === "video");
+  const legacyPhotos = model.gallery.filter((item) => item.kind !== "video");
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8 sm:py-16">
       {model.specimen ? (
         <p className="mb-8 rounded-2xl border border-[var(--gc-line)] bg-white/70 px-4 py-3 text-sm leading-6 text-[var(--gc-brown-soft)]">
-          Specimen page for the press. Barley is not a registered dog.
+          Specimen page for the press. Barley is not a registered dog. Sample photos: Pexels.
         </p>
       ) : null}
       {preview ? (
@@ -48,7 +46,7 @@ export function ChronicleView({
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">
         The Golden Registry
       </p>
-      <div className={`mt-8 ${memorial ? "border-y border-[var(--gc-accent)] py-8" : ""}`}>
+      <div className="mt-8">
         <figure className="flex flex-col items-center text-center">
           {model.portraitUrl ? (
             <Image
@@ -69,7 +67,7 @@ export function ChronicleView({
           )}
           <figcaption className="mt-8">
             <p className="text-xs font-semibold tracking-[0.22em] text-[var(--gc-accent)] uppercase">
-              {memorial ? "In Loving Memory" : "Living"}
+              A Golden Chronicle
             </p>
             <h1 className="mt-3 text-5xl text-[var(--gc-brown-deep)] sm:text-6xl">{model.name}</h1>
           </figcaption>
@@ -84,11 +82,6 @@ export function ChronicleView({
               <time dateTime={model.birthDate}>{formatIsoDate(model.birthDate)}</time>
             </p>
           ) : null}
-          {model.passingDate ? (
-            <p>
-              Remembered <time dateTime={model.passingDate}>{formatIsoDate(model.passingDate)}</time>
-            </p>
-          ) : null}
           {note ? <p>{note}</p> : null}
           {model.location ? <p>{model.location}</p> : null}
         </div>
@@ -98,6 +91,8 @@ export function ChronicleView({
           </blockquote>
         ) : null}
       </div>
+
+      {model.profile ? <MeetProfile name={model.name} profile={model.profile} /> : null}
 
       {model.sections.length > 0 ? (
         <section className="mt-16" aria-labelledby="narrative-heading">
@@ -114,6 +109,33 @@ export function ChronicleView({
           </div>
         </section>
       ) : null}
+
+      {model.profile ? <TheirDays name={model.name} profile={model.profile} /> : null}
+
+      {films.length > 0 ? (
+        <section className="mt-16" aria-labelledby="films-heading">
+          <h2 id="films-heading" className="text-3xl">
+            Films
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)]">
+            {films.length === 1 ? "A short film" : `${films.length} short films`} from {model.name}&apos;s Chronicle.
+          </p>
+          <ul className="mt-8 grid gap-8 sm:grid-cols-2">
+            {films.map((item) => (
+              <li key={item.id}>
+                <figure>
+                  <FilmPlayer url={item.url} posterUrl={item.posterUrl} label={item.caption ?? "Film"} />
+                  {item.caption ? (
+                    <figcaption className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{item.caption}</figcaption>
+                  ) : null}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <PhotoTimeline name={model.name} photos={model.photos} />
 
       {model.events.length > 0 ? (
         <section className="mt-16" aria-labelledby="life-heading">
@@ -147,8 +169,9 @@ export function ChronicleView({
                             controls
                             playsInline
                             preload="metadata"
-                            src={item.url}
-                            className="w-full rounded-xl"
+                            src={filmVideoSrc(item.url, item.posterUrl)}
+                            poster={item.posterUrl ?? undefined}
+                            className="w-full rounded-xl bg-[var(--gc-accent)]"
                             aria-label={item.caption ?? event.title}
                           />
                         )}
@@ -162,34 +185,23 @@ export function ChronicleView({
         </section>
       ) : null}
 
-      {model.gallery.length > 0 ? (
+      {legacyPhotos.length > 0 ? (
         <section className="mt-16" aria-labelledby="plates-heading">
           <h2 id="plates-heading" className="text-3xl">
-            Plates
+            {model.photos.length > 0 ? "Earlier photographs" : "Photographs"}
           </h2>
           <ul className="mt-8 grid gap-8 sm:grid-cols-2">
-            {model.gallery.map((item) => (
+            {legacyPhotos.map((item) => (
               <li key={item.id}>
                 <figure>
-                  {item.kind === "photo" ? (
-                    <Image
-                      src={item.url}
-                      alt={item.caption ?? ""}
-                      width={900}
-                      height={700}
-                      unoptimized
-                      className="aspect-[4/3] w-full rounded-2xl object-cover"
-                    />
-                  ) : (
-                    <video
-                      controls
-                      playsInline
-                      preload="metadata"
-                      src={item.url}
-                      className="aspect-video w-full rounded-2xl bg-[var(--gc-accent)]"
-                      aria-label={item.caption ?? "Film"}
-                    />
-                  )}
+                  <Image
+                    src={item.url}
+                    alt={item.caption ?? ""}
+                    width={900}
+                    height={700}
+                    unoptimized
+                    className="aspect-[4/3] w-full rounded-2xl object-cover"
+                  />
                   {item.caption ? (
                     <figcaption className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">{item.caption}</figcaption>
                   ) : null}

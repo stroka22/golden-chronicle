@@ -1,15 +1,31 @@
 "use server";
+import { notifyOwner, nowIso } from "@/lib/owner-alerts";
+import { filmPosterPath, withFilmPosters } from "@/lib/film-poster";
 
 import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { registryConfig } from "@/lib/config";
 import { parseChronicleForm, parseTitledBody } from "@/lib/chronicle-form";
-import { requestOrigin } from "@/lib/http";
+import { requestOrigin, safeNextPath } from "@/lib/http";
+import {
+  PASSWORD_SET_KEY,
+  SIGN_IN_EMAIL_COOKIE,
+  afterCodeSignInPath,
+  authErrorMessage,
+  normalizeSignInCode,
+  normalizeSignInEmail,
+  passwordProblem,
+} from "@/lib/sign-in";
 import { checkMediaMetadata, type MediaRegistration } from "@/lib/media-file";
+import { relocateChroniclePhotos } from "@/lib/keepsake/relocate";
+import { chunk, withThumbnails } from "@/lib/keepsake/thumbnail";
 import { storagePath } from "@/lib/media-path";
 import { isValidSlug, randomSlugSuffix, slugify } from "@/lib/slug";
 import { getVerifiedUser } from "@/lib/data";
+import { parseCarePlanForm, parseProfileForm, parseGroomingVisitForm, parseVetVisitForm, parseWeightForm } from "@/lib/chronicle-extras";
+import type { ChroniclePrivacy } from "@/lib/config";
 
 function noticePath(path: string, message: string) {
   const [pathname, hash] = path.split("#");
@@ -19,11 +35,15 @@ function noticePath(path: string, message: string) {
 
 function friendlyMessage(error: { code?: string; message?: string } | null, fallback: string) {
   const message = error?.message ?? "";
-  if (message.includes("photo cap")) return "This Chronicle already holds 100 photographs.";
-  if (message.includes("video cap")) return "This Chronicle already holds 10 films.";
+  if (message.includes("photo cap")) return `This Chronicle already holds ${registryConfig.photoLibraryPerChronicle} photographs.`;
+  if (message.includes("video cap")) return `This Chronicle already holds ${registryConfig.videosPerChronicle} films.`;
   if (message.includes("section cap")) return "This Chronicle already holds 40 chapters.";
   if (message.includes("event cap")) return "This Chronicle already holds 300 milestones.";
   if (message.includes("health cap")) return "This health history already holds 300 records.";
+  if (message.includes("vet visit cap")) return "This vet schedule already holds 500 visits.";
+  if (message.includes("grooming visit cap")) return "This grooming log already holds 500 visits.";
+  if (message.includes("weight log cap")) return "This weight log already holds 1,000 entries.";
+  if (error?.code === "23505" && message.includes("chronicle_weights_date_key")) return "There is already a weight for that date. Remove it first to replace it.";
   if (error?.code === "23505" || message.includes("chronicles_slug")) {
     return "That web address is already in use.";
   }
@@ -85,6 +105,10 @@ async function relocateMedia(
     }
     if (nextPath === item.storage_path) continue;
     const moved = await context.supabase.storage.from(registryConfig.bucket).move(item.storage_path, nextPath);
+    const posterFrom = filmPosterPath(item.storage_path);
+    const posterTo = filmPosterPath(nextPath);
+    // A film's preview picture lives next to it and moves with it. A missing poster is fine.
+    if (!moved.error && posterFrom && posterTo) await context.supabase.storage.from(registryConfig.bucket).move(posterFrom, posterTo);
     if (moved.error) return "The files could not be moved for the new privacy setting. Try again.";
     const updated = await context.supabase.from("media").update({ storage_path: nextPath }).eq("id", item.id);
     if (updated.error) return "A file moved, but its record could not be updated. Try again.";
@@ -141,6 +165,19 @@ export async function createChronicle(formData: FormData) {
   }
 
   if (!createdId) redirect(noticePath("/dashboard/chronicles/new", failure));
+  try {
+    notifyOwner({
+      type: "chronicle.created",
+      chronicleName: parsed.value.name,
+      slug,
+      privacy: parsed.value.privacy,
+      status: parsed.value.status,
+      ownerEmail: user.email ?? null,
+      at: nowIso(),
+    });
+  } catch {
+    // Alerts never block starting a Chronicle.
+  }
   revalidatePath("/dashboard");
   revalidatePath("/registry");
   redirect(`/dashboard/chronicles/${createdId}?notice=${encodeURIComponent("Chronicle begun.")}`);
@@ -155,9 +192,11 @@ export async function updateChronicle(formData: FormData) {
   const context = await editorContext(id);
   if (!context.ok || !context.shareToken) redirect(noticePath("/dashboard", context.ok ? "The share link is missing." : context.message));
 
-  if (parsed.value.privacy !== context.chronicle.privacy) {
-    const relocation = await relocateMedia(context, parsed.value.privacy, context.shareToken);
-    if (relocation) redirect(noticePath(back, relocation));
+  // The dashboard sets privacy with its own switch; the title page form only sends it when creating.
+  const privacy: ChroniclePrivacy = formData.has("privacy") ? parsed.value.privacy : context.chronicle.privacy;
+  if (privacy !== context.chronicle.privacy) {
+    const moved = await movePrivacyFiles(context, privacy, context.shareToken);
+    if (moved) redirect(noticePath(back, moved));
   }
 
   const { error } = await context.supabase
@@ -165,13 +204,11 @@ export async function updateChronicle(formData: FormData) {
     .update({
       name: parsed.value.name,
       slug: parsed.value.slug,
-      status: parsed.value.status,
       date_kind: parsed.value.dateKind,
       birth_date: parsed.value.birthDate,
-      passing_date: parsed.value.passingDate,
       location: parsed.value.location,
       dedication: parsed.value.dedication,
-      privacy: parsed.value.privacy,
+      privacy,
     })
     .eq("id", id);
 
@@ -181,6 +218,54 @@ export async function updateChronicle(formData: FormData) {
   revalidatePath(`/registry/${context.chronicle.slug}`);
   revalidatePath(`/registry/${parsed.value.slug}`);
   redirect(noticePath(back, "Saved."));
+}
+
+/** Moves films, earlier photos and library photos into the folder for the new privacy. Returns a message on failure. */
+async function movePrivacyFiles(
+  context: Extract<Awaited<ReturnType<typeof editorContext>>, { ok: true }>,
+  privacy: ChroniclePrivacy,
+  shareToken: string,
+) {
+  const relocation = await relocateMedia(context, privacy, shareToken);
+  if (relocation) return relocation;
+  return relocateChroniclePhotos(context.supabase, {
+    ownerId: context.user.id,
+    chronicleId: context.chronicle.id,
+    privacy,
+    shareToken,
+  });
+}
+
+/** The privacy switch on the dashboard: Public on, or Private / Secret link when off. Saves at once. */
+export async function setChroniclePrivacy(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = `/dashboard/chronicles/${id}#privacy`;
+  const value = formData.get("privacy");
+  if (value !== "public" && value !== "link" && value !== "private") redirect(noticePath(back, "Choose who can see this Chronicle."));
+  const privacy: ChroniclePrivacy = value;
+  const context = await editorContext(id);
+  if (!context.ok || !context.shareToken) redirect(noticePath("/dashboard", context.ok ? "The share link is missing." : context.message));
+  if (privacy === context.chronicle.privacy) redirect(back);
+
+  const moved = await movePrivacyFiles(context, privacy, context.shareToken);
+  if (moved) redirect(noticePath(back, moved));
+  const { error } = await context.supabase.from("chronicles").update({ privacy }).eq("id", id);
+  if (error) {
+    // Put the files back where the saved setting expects them, so the page keeps working.
+    const fresh = await editorContext(id);
+    if (fresh.ok) await movePrivacyFiles(fresh, context.chronicle.privacy, context.shareToken);
+    redirect(noticePath(back, friendlyMessage(error, "The privacy setting could not be saved. Try again.")));
+  }
+  revalidatePath("/dashboard");
+  revalidatePath("/registry");
+  revalidatePath(`/registry/${context.chronicle.slug}`);
+  const message =
+    privacy === "public"
+      ? "Public. The Chronicle is listed in the registry and anyone can read it."
+      : privacy === "link"
+        ? "Not public. Only people with the secret link can open it."
+        : "Not public. Private, so only you can open it.";
+  redirect(noticePath(back, message));
 }
 
 export async function rotateShareToken(formData: FormData) {
@@ -193,6 +278,13 @@ export async function rotateShareToken(formData: FormData) {
   if (context.chronicle.privacy === "link") {
     const relocation = await relocateMedia(context, "link", nextToken);
     if (relocation) redirect(noticePath(back, relocation));
+    const photoMove = await relocateChroniclePhotos(context.supabase, {
+      ownerId: context.user.id,
+      chronicleId: context.chronicle.id,
+      privacy: "link",
+      shareToken: nextToken,
+    });
+    if (photoMove) redirect(noticePath(back, photoMove));
   }
   const { error } = await context.supabase
     .from("chronicle_share_tokens")
@@ -213,7 +305,19 @@ export async function deleteChronicle(formData: FormData) {
   const { data: media } = await context.supabase.from("media").select("storage_path").eq("chronicle_id", id);
   const paths = (media ?? []).map((item) => item.storage_path as string);
   if (paths.length > 0) {
-    await context.supabase.storage.from(registryConfig.bucket).remove(paths);
+    await context.supabase.storage.from(registryConfig.bucket).remove(withFilmPosters(paths));
+  }
+  const { data: library, error: libraryError } = await context.supabase
+    .from("chronicle_photos")
+    .select("storage_path")
+    .eq("chronicle_id", id);
+  if (!libraryError) {
+    const photoPaths = (library ?? []).map((item) => item.storage_path as string);
+    if (photoPaths.length > 0) {
+      for (const group of chunk(withThumbnails(photoPaths), 200)) {
+        await context.supabase.storage.from(registryConfig.photoBucket).remove(group);
+      }
+    }
   }
   const { error } = await context.supabase.from("chronicles").delete().eq("id", id);
   if (error) redirect(noticePath(`/dashboard/chronicles/${id}`, "The Chronicle could not be removed."));
@@ -471,88 +575,319 @@ export async function registerMedia(input: MediaRegistration) {
   return { ok: true as const };
 }
 
-export async function updateMedia(formData: FormData) {
-  const chronicleId = String(formData.get("chronicle_id") ?? "");
-  const mediaId = String(formData.get("media_id") ?? "");
-  const back = `/dashboard/chronicles/${chronicleId}#plates`;
-  const context = await editorContext(chronicleId);
-  if (!context.ok) redirect(noticePath("/dashboard", context.message));
-  const captionRaw = String(formData.get("caption") ?? "").trim().replace(/\s+/g, " ");
-  if (captionRaw.length > registryConfig.maxCaptionChars) redirect(noticePath(back, "That caption is too long."));
-  const eventId = String(formData.get("event_id") ?? "");
-  const { error } = await context.supabase
-    .from("media")
-    .update({ caption: captionRaw || null, event_id: eventId || null })
-    .eq("id", mediaId)
-    .eq("chronicle_id", chronicleId);
-  if (error) redirect(noticePath(back, "The plate could not be saved."));
-  revalidatePath(`/registry/${context.chronicle.slug}`);
-  redirect(noticePath(back, "Plate saved."));
-}
+// ---------------------------------------------------------------------------
+// Sign-in: email and password, with a one-time email code as the backup.
+// ---------------------------------------------------------------------------
 
-export async function deleteMedia(formData: FormData) {
-  const chronicleId = String(formData.get("chronicle_id") ?? "");
-  const mediaId = String(formData.get("media_id") ?? "");
-  const back = `/dashboard/chronicles/${chronicleId}#plates`;
-  const context = await editorContext(chronicleId);
-  if (!context.ok) redirect(noticePath("/dashboard", context.message));
-  const { data } = await context.supabase
-    .from("media")
-    .select("storage_path")
-    .eq("id", mediaId)
-    .eq("chronicle_id", chronicleId)
-    .maybeSingle();
-  if (!data) redirect(noticePath(back, "That plate is already gone."));
-  await context.supabase.storage.from(registryConfig.bucket).remove([data.storage_path]);
-  await context.supabase.from("media").delete().eq("id", mediaId).eq("chronicle_id", chronicleId);
-  revalidatePath(`/registry/${context.chronicle.slug}`);
-  redirect(noticePath(back, "Plate removed."));
-}
-
-export async function setPortrait(formData: FormData) {
-  const chronicleId = String(formData.get("chronicle_id") ?? "");
-  const mediaId = String(formData.get("media_id") ?? "");
-  const back = `/dashboard/chronicles/${chronicleId}#plates`;
-  const context = await editorContext(chronicleId);
-  if (!context.ok) redirect(noticePath("/dashboard", context.message));
-  if (!mediaId) {
-    await context.supabase.from("chronicles").update({ portrait_path: null }).eq("id", chronicleId);
-    redirect(noticePath(back, "Portrait cleared."));
+async function rememberSignInEmail(email: string) {
+  try {
+    // Lets the code form fill in the email. It stays in this browser only.
+    (await cookies()).set(SIGN_IN_EMAIL_COOKIE, email, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60,
+    });
+  } catch {
+    // Remembering the email is only a convenience.
   }
-  const { data } = await context.supabase
-    .from("media")
-    .select("storage_path, kind")
-    .eq("id", mediaId)
-    .eq("chronicle_id", chronicleId)
-    .maybeSingle();
-  if (!data || data.kind !== "photo") redirect(noticePath(back, "Choose a photograph for the portrait."));
-  await context.supabase.from("chronicles").update({ portrait_path: data.storage_path }).eq("id", chronicleId);
-  revalidatePath(`/registry/${context.chronicle.slug}`);
-  redirect(noticePath(back, "Portrait set."));
 }
 
-export async function sendMagicLink(formData: FormData) {
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const next = String(formData.get("next") ?? "/dashboard");
-  const back = `/login?next=${encodeURIComponent(next.startsWith("/") ? next : "/dashboard")}`;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
-    redirect(noticePath(back, "Enter the email address you want to use."));
+async function forgetSignInEmail() {
+  try {
+    (await cookies()).delete(SIGN_IN_EMAIL_COOKIE);
+  } catch {
+    // The remembered email is only a convenience.
   }
+}
+
+function safeNextFrom(formData: FormData) {
+  const rawNext = String(formData.get("next") ?? "/dashboard");
+  return safeNextPath(rawNext.startsWith("/") ? rawNext : "/dashboard");
+}
+
+function pagePath(page: string, params: Record<string, string>) {
+  const query = new URLSearchParams(params);
+  return `${page}?${query.toString()}`;
+}
+
+function logAuthError(where: string, error: { code?: string; status?: number } | null) {
+  // Log only the error code and status, never the email, password, or code.
+  if (error) console.error(`auth ${where}: ${error.code ?? "unknown"} ${error.status ?? ""}`.trim());
+}
+
+export async function signInWithPassword(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  const password = String(formData.get("password") ?? "");
+  const back = (message: string) => pagePath("/login", { notice: message, next });
+  if (!email) redirect(back("Enter the email address you use for Golden Chronicle."));
+  if (!password) redirect(back("Enter your password, or use “Email me a code” below."));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    logAuthError("password sign-in", error);
+    await rememberSignInEmail(email);
+    redirect(back(authErrorMessage(error, "password-signin")));
+  }
+  await forgetSignInEmail();
+  redirect(next);
+}
+
+// Backup sign-in: emails a 6-digit code. On the sign-in page it never creates an
+// account; on the sign-up page it may, so someone can start without a password.
+export async function sendSignInCode(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const from = String(formData.get("from") ?? "") === "signup" ? "/signup" : "/login";
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  if (!email) redirect(pagePath(from, { notice: "Enter the email address you want to use.", next }));
   const { supabase } = await getVerifiedUser();
   if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
   const origin = await requestOrigin();
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
-  const redirectTo = `${origin}/auth/confirm?next=${encodeURIComponent(safeNext)}`;
+  const redirectTo = `${origin}/auth/confirm?next=${encodeURIComponent(next)}`;
   const { error } = await supabase.auth.signInWithOtp({
     email,
+    options: { emailRedirectTo: redirectTo, shouldCreateUser: from === "/signup" },
+  });
+  // On sign-in, an unknown email gets "Signups not allowed for otp". Say the same thing
+  // either way, so the page does not reveal which emails have accounts.
+  const unknownEmail = from === "/login" && (error?.code === "otp_disabled" || /signups not allowed/i.test(error?.message ?? ""));
+  if (error && !unknownEmail) {
+    logAuthError("send code", error);
+    redirect(pagePath(from, { notice: authErrorMessage(error, "send-code"), next }));
+  }
+  await rememberSignInEmail(email);
+  redirect(
+    pagePath(from, {
+      step: "code",
+      next,
+      notice: unknownEmail
+        ? "If that email has a Golden Chronicle account, we sent it a 6-digit code. New here? Create your place from the link below."
+        : "Check your email for a 6-digit code. Stay in this browser and enter the code below. If you don’t see our email, check your spam folder.",
+    }),
+  );
+}
+
+/** @deprecated Kept so older forms that still post here keep working. */
+export async function sendMagicLink(formData: FormData) {
+  return sendSignInCode(formData);
+}
+
+// One-time code sign-in. Typing the code from the email on this page signs the
+// person in, in whichever browser they use.
+export async function verifySignInCode(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const from = String(formData.get("from") ?? "") === "signup" ? "/signup" : "/login";
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  const token = normalizeSignInCode(String(formData.get("code") ?? ""));
+  const back = (message: string) => pagePath(from, { notice: message, next, step: "code" });
+  if (!email) redirect(back("Enter the email address the code was sent to."));
+  if (!token) redirect(back("Enter the 6-digit code from the email."));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/login", "The registry is not connected yet."));
+  // type "email" checks both the sign-up token (new accounts) and the magic-link token (existing accounts).
+  let { data, error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error && from === "/signup") {
+    ({ data, error } = await supabase.auth.verifyOtp({ email, token, type: "signup" }));
+  }
+  if (error || !data.user) {
+    logAuthError("verify code", error);
+    redirect(back(authErrorMessage(error ?? { code: "otp_expired" }, "verify-code")));
+  }
+  await forgetSignInEmail();
+  redirect(afterCodeSignInPath(data.user.user_metadata, next));
+}
+
+export async function signUpWithPassword(formData: FormData) {
+  const next = safeNextFrom(formData);
+  const email = normalizeSignInEmail(String(formData.get("email") ?? ""));
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("password_confirm") ?? "");
+  const back = (message: string) => pagePath("/signup", { notice: message, next });
+  if (!email) redirect(back("Enter the email address you want to use."));
+  const problem = passwordProblem(password, confirm);
+  if (problem) redirect(back(problem));
+  const { supabase } = await getVerifiedUser();
+  if (!supabase) redirect(noticePath("/signup", "The registry is not connected yet."));
+  const origin = await requestOrigin();
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
     options: {
-      emailRedirectTo: redirectTo,
-      shouldCreateUser: true,
+      emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
+      data: { [PASSWORD_SET_KEY]: true },
     },
   });
   if (error) {
-    console.error(error.message);
-    redirect(noticePath(back, "The sign-in link could not be sent. Wait a moment and try again."));
+    logAuthError("sign-up", error);
+    await rememberSignInEmail(email);
+    redirect(back(authErrorMessage(error, "signup")));
   }
-  redirect(noticePath("/login", "Check your email for a sign-in link. It opens your desk and, if you are new, begins your place in the registry."));
+  // With email confirmation on, an email that already has a confirmed account comes
+  // back as a placeholder user with no identities, and no email is sent.
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    await rememberSignInEmail(email);
+    redirect(back("There is already an account with that email. Sign in, or use “Email me a code” on the sign-in page."));
+  }
+  if (data.session) {
+    // Email confirmation is off: the account is ready now.
+    await forgetSignInEmail();
+    redirect(next);
+  }
+  await rememberSignInEmail(email);
+  redirect(
+    pagePath("/signup", {
+      step: "code",
+      next,
+      notice: "Check your email for a 6-digit code to confirm your account. Stay in this browser and enter the code below. If you don’t see our email, check your spam folder.",
+    }),
+  );
+}
+
+async function savePassword(formData: FormData, mode: "setup" | "change") {
+  const next = safeNextFrom(formData);
+  const back = (message: string) =>
+    pagePath("/dashboard/password", mode === "setup" ? { setup: "1", next, notice: message } : { next, notice: message });
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("password_confirm") ?? "");
+  const problem = passwordProblem(password, confirm);
+  if (problem) redirect(back(problem));
+  const { supabase, user } = await getVerifiedUser();
+  if (!supabase || !user) redirect(noticePath("/login", "Sign in to continue."));
+  const { error } = await supabase.auth.updateUser({ password, data: { [PASSWORD_SET_KEY]: true } });
+  if (error) {
+    logAuthError("set password", error);
+    redirect(back(authErrorMessage(error, "set-password")));
+  }
+  revalidatePath("/dashboard");
+  redirect(noticePath(next, mode === "setup" ? "Your password is saved. Next time, sign in with your email and password." : "Your password is changed."));
+}
+
+export async function setPassword(formData: FormData) {
+  return savePassword(formData, String(formData.get("setup") ?? "") === "1" ? "setup" : "change");
+}
+
+export async function skipPasswordSetup(formData: FormData) {
+  redirect(safeNextFrom(formData));
+}
+
+// ---------------------------------------------------------------------------
+// Personality (public story) and private care: plan, vet schedule, weights.
+// ---------------------------------------------------------------------------
+
+export async function saveProfile(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#personality";
+  const parsed = parseProfileForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase
+    .from("chronicle_profiles")
+    .upsert({ chronicle_id: id, ...parsed.value }, { onConflict: "chronicle_id" });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The personality profile could not be saved.")));
+  revalidatePath("/registry/" + context.chronicle.slug);
+  redirect(noticePath(back, "Personality saved. It shows on the Chronicle page for anyone who can open it."));
+}
+
+export async function saveCarePlan(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#care-plan";
+  const parsed = parseCarePlanForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase
+    .from("chronicle_care_plans")
+    .upsert({ chronicle_id: id, ...parsed.value }, { onConflict: "chronicle_id" });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The health and eating plan could not be saved.")));
+  redirect(noticePath(back, "Health and eating plan saved. It is visible only to you."));
+}
+
+export async function addVetVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#vet-schedule";
+  const parsed = parseVetVisitForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("vet_visits").insert({ chronicle_id: id, ...parsed.value });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The vet visit could not be added.")));
+  redirect(noticePath(back, "Vet visit saved. It is visible only to you."));
+}
+
+export async function deleteVetVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const visitId = String(formData.get("visit_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#vet-schedule";
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("vet_visits").delete().eq("id", visitId).eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, "The vet visit could not be removed."));
+  redirect(noticePath(back, "Vet visit removed."));
+}
+
+export async function addGroomingVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#grooming";
+  const parsed = parseGroomingVisitForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("grooming_visits").insert({ chronicle_id: id, ...parsed.value });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The grooming visit could not be added.")));
+  redirect(noticePath(back, "Grooming visit saved. It is visible only to you."));
+}
+
+export async function updateGroomingVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const visitId = String(formData.get("visit_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#grooming";
+  const parsed = parseGroomingVisitForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase
+    .from("grooming_visits")
+    .update(parsed.value)
+    .eq("id", visitId)
+    .eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The grooming visit could not be saved.")));
+  redirect(noticePath(back, "Grooming visit updated. It is visible only to you."));
+}
+
+export async function deleteGroomingVisit(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const visitId = String(formData.get("visit_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#grooming";
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("grooming_visits").delete().eq("id", visitId).eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, "The grooming visit could not be removed."));
+  redirect(noticePath(back, "Grooming visit removed."));
+}
+
+export async function addWeight(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#weights";
+  const parsed = parseWeightForm(formData);
+  if (!parsed.ok) redirect(noticePath(back, parsed.message));
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("chronicle_weights").insert({ chronicle_id: id, ...parsed.value });
+  if (error) redirect(noticePath(back, friendlyMessage(error, "The weight could not be saved.")));
+  redirect(noticePath(back, "Weight saved. It is visible only to you."));
+}
+
+export async function deleteWeight(formData: FormData) {
+  const id = String(formData.get("chronicle_id") ?? "");
+  const weightId = String(formData.get("weight_id") ?? "");
+  const back = "/dashboard/chronicles/" + id + "#weights";
+  const context = await editorContext(id);
+  if (!context.ok) redirect(noticePath("/dashboard", context.message));
+  const { error } = await context.supabase.from("chronicle_weights").delete().eq("id", weightId).eq("chronicle_id", id);
+  if (error) redirect(noticePath(back, "The weight could not be removed."));
+  redirect(noticePath(back, "Weight removed."));
 }

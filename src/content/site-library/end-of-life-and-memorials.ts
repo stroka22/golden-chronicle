@@ -9,7 +9,7 @@ export const endOfLifeAndMemorials: LibraryArticle = {
   stage: "senior",
   topic: "Senior years",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["senior-golden-care", "common-health-issues", "pet-insurance-basics"],
   sources: [s.avmaEuthanasia, s.avmaPetOwners, s.grcaHealth],
   sections: [
@@ -45,7 +45,7 @@ export const endOfLifeAndMemorials: LibraryArticle = {
     {
       heading: "Memorials that stay honest",
       paragraphs: [
-        "A memorial can be as small as a sentence. Golden Chronicle’s registry exists for a specific version of this: an In Loving Memory Chronicle, a life story rather than a feed, with no comments and no reactions. You can also do something that never touches a website. Plant a tree, frame one good photograph, write the dog’s ordinary day before you forget the order of the walk, or give the unused bag of food to a rescue. GRCA’s rescue network, mentioned in the choosing-a-dog article, is one place a practical gift can go. Give because you want to, not because grief has a bill.",
+        "A memorial can be as small as a sentence. Golden Chronicle’s registry can hold a Chronicle as a life story of memories and records, rather than a feed, with no comments and no reactions. You can also do something that never touches a website. Plant a tree, frame one good photograph, write the dog’s ordinary day before you forget the order of the walk, or give the unused bag of food to a rescue. GRCA’s rescue network, mentioned in the choosing-a-dog article, is one place a practical gift can go. Give because you want to, not because grief has a bill.",
         "Skip anything that asks you to perform. You do not owe a public tribute, a matching tattoo, or a new puppy on a timetable. People will ask when you are getting another dog. The fair answer is that you will know, and that a new dog is a new dog, not a replacement part. If you do bring another Golden home later, let them have their own name and their own story. Keeping one photograph of the dog who died, and not a shrine that a puppy is scolded for approaching, is a kindness to everyone who still lives in the house.",
         "If you want words, write the specific things. The way he waited until you sat down to shake off the rain. The toy that survived. The people she chose. Specific memory is sturdier than “best dog ever,” and it is what you will want in five years. A Chronicle, a notebook, or a letter in a drawer all work. The medium matters less than the fact that you told the truth about one dog.",
       ],
@@ -55,6 +55,11 @@ export const endOfLifeAndMemorials: LibraryArticle = {
       paragraphs: [
         "Planning is not the same as giving up. The senior-care article is about the living years: pain control, teeth, shorter walks, a bed they can get into. Do those things. Take the photograph on a normal Tuesday. Note the vet’s name and the emergency clinic on the same page as the microchip number. Talk with the other people in the house about who may authorize treatment if you are traveling. If you live alone, tell a friend what you would want.",
         "When a decision comes, you will not feel ready. Almost no one does. You can still be prepared enough to ask good questions, to refuse treatment that is not for the dog, and to stay kind. Call your veterinarian when you are unsure. That call is the point of the relationship you have been building at the ordinary visits. This article can only keep you company until you make it.",
+      ],
+      links: [
+        { href: "/library/quality-of-life-scales", label: "Quality-of-life scales" },
+        { href: "/library/after-euthanasia", label: "After the euthanasia appointment" },
+        { href: "/library/children-and-grief", label: "Children and the death of a dog" },
       ],
     },
   ],

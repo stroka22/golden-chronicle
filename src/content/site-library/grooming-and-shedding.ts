@@ -9,8 +9,14 @@ export const groomingAndShedding: LibraryArticle = {
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-06",
-  updated: "2026-12-06",
-  related: ["allergies-and-itchy-skin", "ear-infections", "ichthyosis", "dental-care", "swimming-safety"],
+  updated: "2026-12-08",
+  related: [
+    "how-often-to-brush",
+    "shedding-season",
+    "how-often-to-bathe",
+    "shaving-a-golden",
+    "allergies-and-itchy-skin",
+  ],
   sources: [s.akcGrooming, s.akcBreed, s.akcPuppyTimeline],
   sections: [
     {
@@ -33,6 +39,14 @@ export const groomingAndShedding: LibraryArticle = {
         "For ordinary weeks, a thorough brushing about once a week is the rhythm the AKC grooming article describes. During a heavy shed, daily brushing keeps the loose undercoat from circulating through the house. A pin brush reaches the Golden coat better than a bristle brush, which tends to skate over the top. Work in the direction the hair grows, then lift sections so you can see the skin. Mats hide where the hair is longer and the dog rubs: behind the ears, in the feathering on the chest and the backs of the thighs, under the collar, and in the tail.",
         "Keep sessions short while a puppy or a newly adopted dog is learning the routine. A few minutes of calm handling, a treat, and a release beats a long battle. If you only have five minutes, do the ears, the collar line, and the backs of the legs. Those are the places that mat first. Spray a light mist of water, or a conditioner your groomer recommends, when the coat is tangled. Dry yanking breaks hair and teaches the dog that the brush predicts pain. If a mat is tight against the skin, stop and ask a groomer or your vet to show you how to release it. Cutting a mat out with scissors is how dogs get accidental wounds.",
       ],
+      links: [
+        { href: "/library/best-dog-grooming-kit-for-golden-retrievers", label: "Best dog grooming kit for a Golden Retriever" },
+        { href: "/library/how-often-to-brush", label: "How often to brush a Golden Retriever" },
+        { href: "/library/shedding-season", label: "Shedding season and blowing coat" },
+        { href: "/library/golden-retriever-hair-on-clothes", label: "How to get Golden Retriever hair out of clothes" },
+        { href: "/library/do-goldens-shed", label: "Do Golden Retrievers shed?" },
+        { href: "/gear/best-brushes", label: "Best brushes and grooming tools for Golden Retrievers" },
+      ],
     },
     {
       heading: "Baths, and why shaving is a poor shortcut",
@@ -40,12 +54,25 @@ export const groomingAndShedding: LibraryArticle = {
         "Brush before the bath. Wet loose hair mats tighter, and a dirty coat does not rinse clean. Wet the dog through to the skin, use a shampoo made for dogs, and rinse until the water runs clear and then rinse once more. The double coat holds soap. Soap left behind itches, and an itchy dog scratches, and scratching makes more mess than the bath you were trying to finish. The AKC article notes that many companion Goldens do well with a bath about once a month, and more often if they swim, roll in something memorable, or visit people who need a clean dog. A dog who swims in a pool, a lake, or the ocean needs a freshwater rinse so chlorine, salt, and pond debris do not sit in the coat.",
         "Do not shave a Golden to reduce shedding or to “keep them cool.” The outer coat is the jacket. It protects skin from sun and burrs and helps regulate temperature. A shaved double coat often grows back patchy, and the undercoat can come in without the guard hair that sheds water. Light trimming of the feet, the sanitary area, and the wispy hair under the ears is a different task from clipping the body. If a veterinarian recommends a clip for a medical reason, such as a severe mat or a skin treatment, that is a medical decision. A summer shave for convenience is not.",
       ],
+      links: [
+        { href: "/library/how-often-to-bathe", label: "How often to bathe a Golden Retriever" },
+        { href: "/library/best-shampoo-for-golden-retrievers", label: "Best shampoo for Golden Retrievers" },
+        { href: "/library/shaving-a-golden", label: "Why shaving a Golden is not routine care" },
+      ],
     },
     {
       heading: "Nails, feet, ears, and teeth",
       paragraphs: [
-        "Nails that click on the floor are usually too long. Long nails change how the foot meets the ground and they snag and tear. The AKC grooming guidance suggests trimming about monthly for a companion dog, more often if the nails grow quickly or the dog spends most of the day on soft surfaces that do not wear them down. If you can hear a click with every step, book a trim or learn to use a grinder or clipper. Take off a little, look for the quick, and stop. A single bad nick can make the next trim harder. Many owners do nails at the vet or the groomer and handle the rest at home. That is a perfectly sound division of labor.",
+        "Nails that click on the floor are usually too long. Long nails change how the foot meets the ground and they snag and tear. The AKC grooming guidance suggests trimming about monthly for a companion dog, more often if the nails grow quickly or the dog spends most of the day on soft surfaces that do not wear them down. If you can hear a click with every step, book a trim or learn to use a grinder or clipper. Take off a little, look for the quick, and stop. A single bad nick can make the next trim harder. Many owners do nails at the vet or the groomer and handle the rest at home. That is a perfectly sound division of labor. The nail article is that job on its own. The mat article is the ears, the feathering, the collar line, and the tail.",
         "Hair between the pads collects sand, salt, and foxtails and reduces traction on tile. Trim it level with the pads, using blunt-nose scissors if you are new to the job. Check the ears once a week. Goldens have coated, hanging ears, and the AKC article notes that this shape makes infections more likely, especially in dogs who swim. A normal ear smells faintly of dog, not of yeast or decay, and the flap is not red or thickened. Wipe only what you can see, with a cleaner your veterinarian has approved, and do not push anything down the canal. Teeth are a separate habit, covered in the dental-care article: brushing with toothpaste made for dogs is the home step the American Veterinary Medical Association emphasizes, and it is easier if you fold it into the same evening as the brush and the ear check.",
+      ],
+      links: [
+        { href: "/library/nail-trims", label: "Nail trims" },
+        { href: "/library/mats-and-feathering", label: "Mats behind the ears and in the feathering" },
+        {
+          href: "/library/best-dematting-tool-for-golden-retrievers",
+          label: "Best dematting tool for Golden Retrievers",
+        },
       ],
     },
     {

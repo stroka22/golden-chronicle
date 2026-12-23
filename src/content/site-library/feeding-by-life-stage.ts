@@ -9,7 +9,7 @@ export const feedingByLifeStage: LibraryArticle = {
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-08",
   related: ["grain-free-diets-and-dcm", "exercise-needs", "senior-golden-care", "common-health-issues"],
   sources: [s.akcLargeBreedFood, s.akcLargeBreed, s.akcBreed, s.avmaFirstAid],
   sections: [
@@ -27,6 +27,10 @@ export const feedingByLifeStage: LibraryArticle = {
         "Choose a food labeled for growth, including large-breed or giant-breed growth, from a company that has met AAFCO feeding-trial or formulation standards for that life stage. The bag should say the food is complete and balanced for growth, not “all life stages,” unless your veterinarian has a reason to choose otherwise. All-life-stages foods are formulated to meet the higher needs of pregnancy and growth, which is not automatically the right calcium and calorie profile for a large puppy. Feed measured meals. Free-feeding a bowl that is always full is discouraged for large-breed puppies for the same growth reason. Three or four meals a day suit a young puppy. By about six months many families are at two meals. Your vet can set the schedule.",
         "Do not add calcium, vitamin D, or a “growth” supplement on top of a complete diet unless your veterinarian tells you to. The AKC large-breed article is explicit that extra products should be cleared with a vet, especially in a rapidly growing puppy. Treats count toward the day’s calories. A generous training household can accidentally feed a second meal in tiny pieces. Use part of the measured food as training pay, or keep treats small and include them when you decide how much dinner is.",
       ],
+      links: [
+        { href: "/library/large-breed-puppy-food", label: "Large-breed puppy food" },
+        { href: "/library/body-condition-score", label: "Body condition score" },
+      ],
     },
     {
       heading: "The long adolescent stretch",
@@ -41,6 +45,11 @@ export const feedingByLifeStage: LibraryArticle = {
         "An adult Golden in good weight looks athletic under the coat, not square and plush. The AKC breed description is of a medium-large dog built to retrieve, not a dog meant to carry a heavy fat cover. Extra weight is linked, in the AKC large-breed care article, with musculoskeletal problems and with other health risks. You do not need a percentage to act on that. If you cannot feel ribs, reduce the measured food a little, trade some treats for play, and ask your vet to rule out a medical reason for weight gain before you assume the dog is simply spoiled.",
         "Two measured meals a day suit most adult Goldens and are easier on the stomach than one very large feeding. Ask your vet what they recommend for your dog. Table scraps teach begging and they add fat and salt you did not measure. A bite of plain cooked meat or a carrot, offered as a known treat, is different from the plate being cleared into the bowl every night. Keep the dog out of the kitchen while you eat if begging has become the family sport. Everyone has to follow the same rule or the dog will simply shop the easiest person.",
       ],
+      links: [
+        { href: "/library/how-much-to-feed-an-adult", label: "How much to feed an adult Golden" },
+        { href: "/library/treats-and-table-scraps", label: "Treats and table scraps" },
+        { href: "/library/meal-size-and-bowls", label: "Meal size and raised bowls" },
+      ],
     },
     {
       heading: "Senior feeding",
@@ -48,12 +57,21 @@ export const feedingByLifeStage: LibraryArticle = {
         "Senior is not a single product line. Some older Goldens need fewer calories because they move less. Others need more calories, or a different texture, because dental disease, nausea, or a medical condition has cut their appetite. A food marketed as “senior” is not automatically appropriate. Muscle loss can hide under a stable number on the scale: the dog weighs the same and is thinner in the thighs and thicker through the middle. That pattern is worth mentioning at a vet visit.",
         "Practical changes that help many older dogs are smaller, more frequent meals, a raised bowl if a veterinarian has suggested it for this dog, and a rinse or warm water on kibble if the mouth is painful. Do not switch to a homemade diet, a raw diet, or a specialty formula because of something you read online without talking to your vet. Diet changes can help a specific medical problem and they can also create one. If your senior Golden is losing weight, drinking more, or leaving food, call the clinic. Those are medical clues, not a reason to top the bowl with gravy and wait.",
       ],
+      links: [
+        { href: "/library/feeding-a-senior", label: "Feeding a senior Golden" },
+        { href: "/library/raw-diets", label: "Raw diets" },
+        { href: "/library/switching-dog-food", label: "Switching foods" },
+      ],
     },
     {
       heading: "Foods that are not food, and the emergency call",
       paragraphs: [
         "A few human foods are well-established dangers. Chocolate, grapes and raisins, xylitol (a sweetener in some sugar-free gum, peanut butter, and baked goods), onions and garlic, and alcohol do not belong in a dog. Fatty leftovers such as trimmed ham and turkey skin can trigger painful pancreatitis. Corncobs, bones that splinter, and skewers are choking and obstruction risks even when the food itself is harmless. The American Veterinary Medical Association’s pet first aid brochure lists the ASPCA Animal Poison Control Center at 888-426-4435 and the Pet Poison Helpline at 855-764-7661, and notes that a fee may apply. Save those numbers before you need them.",
         "If your Golden eats something you are unsure about, call one of those lines or your veterinarian or an emergency clinic before you induce vomiting. The right response depends on the substance, the amount, and the dog. Do not wait to “see if they seem fine,” and do not rely on a home remedy from a social feed. Bring the package with you if you go to the clinic. The ingredient list is more useful than a description of the wrapper.",
+      ],
+      links: [
+        { href: "/library/common-poisons", label: "Chocolate, xylitol, and other poisons" },
+        { href: "/library/weight-loss-feeding", label: "Weight-loss feeding" },
       ],
     },
   ],

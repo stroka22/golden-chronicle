@@ -6,6 +6,9 @@ export const ichthyosis: LibraryArticle = {
   title: "Ichthyosis in Golden Retrievers",
   description:
     "What GRCA has published about Golden Retriever ichthyosis, how the common PNPLA1 form differs from the second form the club described in 2021, and what flaking skin needs from a vet.",
+  metaTitle: "Golden Retriever Ichthyosis: Signs and Tests · Golden Chronicle",
+  metaDescription:
+    "Ichthyosis in Golden Retrievers: what GRCA has published, the PNPLA1 form breeders test for, the second form from 2021, and when flaky skin needs a vet.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
@@ -110,7 +113,7 @@ export const ichthyosis: LibraryArticle = {
           label: "Common health issues in Golden Retrievers",
         },
         {
-          href: "/knowledge/grooming-and-shedding",
+          href: "/library/grooming-and-shedding",
           label: "Caring for the double coat",
         },
       ],

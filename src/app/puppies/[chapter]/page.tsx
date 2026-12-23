@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import {
   ArticleJsonLd,
-  Breadcrumbs,
   ChronicleCta,
   EntryBody,
   EntryCards,
@@ -14,8 +15,12 @@ import {
 } from "@/components/article-parts";
 import { kickerClass } from "@/components/ui";
 import { articleCard, getArticle } from "@/content/library";
+import { getLibraryArticle, libraryCard } from "@/content/site-library";
 import { adjacentChapters, chapterPath, chapters, getChapter } from "@/content/puppy-guide";
 import type { ChapterCta, GuideChapter } from "@/content/types";
+import { TrainingHubLink } from "@/components/training-hub";
+import { isTrainingHubHref } from "@/content/training-hub";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 type ChapterPageProps = {
@@ -65,18 +70,20 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
   const chapter = getChapter((await params).chapter);
   if (!chapter) notFound();
   const { previous, next } = adjacentChapters(chapter);
-  const library = (chapter.library ?? []).flatMap((slug) => getArticle(slug) ?? []);
+  const library = (chapter.library ?? []).flatMap((slug) => {
+    const knowledge = getArticle(slug);
+    if (knowledge) return [articleCard(knowledge)];
+    const article = getLibraryArticle(slug);
+    return article ? [libraryCard(article)] : [];
+  });
   const cta = chapter.cta ?? defaultCta;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs
-        currentPath={chapterPath(chapter.slug)}
-        items={[{ label: "Puppy Guide", href: "/puppies" }, { label: chapter.title }]}
-      />
-      <article className="mt-6">
+      <GuideBreadcrumbs href={chapterPath(chapter.slug)} title={chapter.title} />
+      <article data-pagefind-body="" className="mt-6">
         <header>
-          <p className={kickerClass}>
+          <p data-pagefind-ignore="" className={kickerClass}>
             Chapter {chapter.chapter} of {chapters.length}
           </p>
           <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{chapter.title}</h1>
@@ -84,18 +91,22 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
           <ReviewedLine reviewed={chapter.reviewed} minutes={chapter.readingMinutes} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={chapter.sections} />
+        <EntryBody
+          sections={chapter.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(chapterPath(chapter.slug)))}
+        />
         {chapter.healthNote ? <VetNote subject="chapter" /> : null}
         {library.length > 0 ? (
           <section aria-labelledby="library-heading" className="mt-12 print:hidden">
             <h2 id="library-heading" className="text-2xl">
               From the Library
             </h2>
-            <EntryCards items={library.map(articleCard)} />
+            <EntryCards items={library} />
           </section>
         ) : null}
         {chapter.links ? <SiteLinks links={chapter.links} /> : null}
         <SourceList sources={chapter.sources} />
+        {isTrainingHubHref(chapterPath(chapter.slug)) ? <TrainingHubLink /> : null}
       </article>
 
       <nav aria-label="Puppy Guide chapters" className="mt-14 grid gap-4 sm:grid-cols-2 print:hidden">

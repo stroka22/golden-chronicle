@@ -1,4 +1,6 @@
 import type { ChronicleStatus, DateKind, MediaKind } from "@/lib/config";
+import type { ChronicleProfile } from "@/lib/chronicle-extras";
+import type { ChroniclePhoto } from "@/lib/keepsake/types";
 
 export type ViewMedia = {
   id: string;
@@ -7,6 +9,8 @@ export type ViewMedia = {
   caption: string | null;
   durationSeconds: number | null;
   eventId: string | null;
+  /** Signed URL of the film's preview picture (poster), or null when there is none yet. */
+  posterUrl?: string | null;
 };
 
 export type ChronicleViewModel = {
@@ -27,6 +31,9 @@ export type ChronicleViewModel = {
     media: ViewMedia[];
   }[];
   gallery: ViewMedia[];
+  photos: ChroniclePhoto[];
+  /** Personality profile (public story). Never holds health, care plan, vet, or weight data. */
+  profile?: ChronicleProfile | null;
   specimen?: boolean;
 };
 

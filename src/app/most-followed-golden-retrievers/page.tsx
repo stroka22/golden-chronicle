@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { Breadcrumbs, PageIntro } from "@/components/article-parts";
+import { PageIntro } from "@/components/article-parts";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
+import { HistoryMore } from "@/components/history-links";
+import { guides } from "@/content/guides";
 import { absoluteUrl, JsonLd, websiteId } from "@/components/json-ld";
 import { SocialRankings } from "@/components/social-rankings";
 import {
-  creatorPlatforms,
-  dogLabel,
   feedspotGoldenList,
   formatCountDate,
-  listingHeading,
-  rankedAccounts,
+  formatCountSum,
+  rankedCreators,
   socialAccounts,
   socialAccountsCheckedLabel,
   socialAccountsDescription,
@@ -16,9 +17,6 @@ import {
   socialAccountsPath,
   socialAccountsTitle,
   tuckerMemorial,
-  verificationLabel,
-  withRanks,
-  type SocialAccount,
 } from "@/content/social-accounts";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -35,37 +33,31 @@ const instagramTrackerCount = socialAccounts.filter(
   (account) => account.platform === "instagram" && account.verification === "verified_via_tracker",
 ).length;
 
-function itemDescription(account: SocialAccount) {
-  const dogs = dogLabel(account);
-  const parts = [
-    dogs ? `Dogs: ${dogs}` : null,
-    account.owner ? `Creator: ${account.owner}` : null,
-    `${account.countDisplay} ${account.countType}`,
-    verificationLabel(account),
-    account.description,
-    account.caveat,
-    account.memorial === "tucker"
-      ? `${tuckerMemorial.before} ${tuckerMemorial.sourceLabel}. ${tuckerMemorial.after}`
-      : null,
-  ];
-  return parts.filter((part): part is string => Boolean(part)).join(". ");
-}
-
-function itemList(name: string, accounts: readonly SocialAccount[]) {
-  const rows = withRanks(accounts);
+function creatorJsonList() {
+  const rows = rankedCreators("all");
   return {
     "@type": "ItemList",
-    name,
+    name: "Golden Retriever creators ranked by combined following",
     numberOfItems: rows.length,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
-    itemListElement: rows.map(({ account, rank }) => ({
-      "@type": "ListItem",
-      position: rank,
-      name: listingHeading(account),
-      url: account.profileUrl,
-      ...(account.avatarUrl ? { image: account.avatarUrl } : {}),
-      description: itemDescription(account),
-    })),
+    itemListElement: rows.map(({ card, rank }) => {
+      const primary = card.accounts[0];
+      return {
+        "@type": "ListItem",
+        position: rank,
+        name: card.name,
+        url: primary?.profileUrl,
+        ...(card.avatarUrl ? { image: card.avatarUrl } : {}),
+        description: [
+          card.dogsLabel ? `Dogs: ${card.dogsLabel}` : null,
+          `${formatCountSum(card.total)} combined followers across ${card.accounts.length} platforms`,
+          card.description,
+          card.memorial === "tucker" ? `${tuckerMemorial.before} ${tuckerMemorial.sourceLabel}. ${tuckerMemorial.after}` : null,
+        ]
+          .filter(Boolean)
+          .join(". "),
+      };
+    }),
   };
 }
 
@@ -79,7 +71,7 @@ function socialJsonLd() {
     dateModified: socialAccountsLastChecked,
     inLanguage: "en",
     isPartOf: { "@id": websiteId },
-    mainEntity: creatorPlatforms.map((platform) => itemList(platform.title, rankedAccounts(platform.id))),
+    mainEntity: creatorJsonList(),
   };
 }
 
@@ -87,27 +79,24 @@ export default function MostFollowedGoldenRetrieversPage() {
   return (
     <div data-page="social-rankings" className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
       <JsonLd data={socialJsonLd()} />
-      <Breadcrumbs
-        currentPath={socialAccountsPath}
-        items={[{ label: "Home", href: "/" }, { label: "Most-followed Goldens" }]}
-      />
+      <GuideBreadcrumbs href={socialAccountsPath} title={socialAccountsTitle} />
       <div className="mt-6">
         <PageIntro kicker="Social accounts" title={socialAccountsTitle}>
           <p>
-            Some Golden Retrievers have large public followings. This page ranks accounts that are mainly about the breed,
-            on YouTube, TikTok, Instagram, Facebook, and X.
+            Some Golden Retrievers have large public followings. Each card is one creator’s Goldens, with every platform
+            where that same creator was checked.
           </p>
           <p>
-            Each count is the figure the source showed on {socialAccountsCheckedLabel}, including numbers a platform had
-            already rounded. A row marked “reported” keeps the older date on that row. Counts change daily. The same dog is
-            not given a combined total, because audiences overlap and the platforms do not round in the same way.
+            Each platform count is the figure the source showed on {socialAccountsCheckedLabel}, including numbers a
+            platform had already rounded. The large number on a card is the sum of those figures. It is not a count of
+            unique people, because audiences overlap, and a tracker or reported figure is marked on its badge.
           </p>
         </PageIntro>
       </div>
 
       <SocialRankings />
 
-      <section id="how-counts-were-gathered" aria-labelledby="method-heading" className="mt-16 scroll-mt-6 max-w-2xl">
+      <section id="how-counts-were-gathered" aria-labelledby="method-heading" className="mt-16 scroll-mt-24 max-w-2xl">
         <h2 id="method-heading" className="text-3xl text-[var(--gc-brown-deep)]">
           How these counts were gathered
         </h2>
@@ -136,8 +125,11 @@ export default function MostFollowedGoldenRetrieversPage() {
             {socialAccountsCheckedLabel}.
           </p>
           <p>
-            When two accounts show the same count, they share a rank and are listed alphabetically. Golden Chronicle’s own
-            channel, Leo Says No, is not included.
+            A card’s large total adds the platform figures shown on that card. Where a platform printed a rounded number,
+            that rounded number is what gets added. If any figure came from a tracker or from Feedspot, the badge says so
+            and the card notes that the total includes it. People often follow the same dogs on more than one platform, so
+            the total is not an audience of separate people. When two cards have the same total, they share a rank and are
+            listed alphabetically. Golden Chronicle’s own channel, Leo Says No, is not included.
           </p>
           <p>
             Know a big Golden account we missed?{" "}
@@ -148,6 +140,7 @@ export default function MostFollowedGoldenRetrieversPage() {
           </p>
         </div>
       </section>
+      <HistoryMore href={socialAccountsPath} guide={guides.find((item) => item.href === socialAccountsPath)} />
     </div>
   );
 }

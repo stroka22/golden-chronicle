@@ -50,9 +50,14 @@ export const bloatAndGdv: LibraryArticle = {
         "Do not try to pass a tube, give simethicone, or walk the dog “to burp him” because a video said early bloat can be walked off. The AKC says veterinarians treat shock first and, once the dog is stable, operate: they empty the stomach, rotate it back, and tack it to the body wall, a gastropexy, because the article says up to 90 percent of affected dogs would otherwise have the condition again. That is a description of emergency surgery. It is not a suggestion that every Golden should have a gastropexy at the spay. If a surgeon offers a prophylactic gastropexy for a particular dog, that offer belongs in a conversation about that dog’s chest, age, and relatives, not in a breed-wide rule this page does not have a source for.",
       ],
       links: [
+        { href: "/library/golden-retriever-dry-heaving", label: "Golden Retriever dry heaving" },
         {
           href: "/library/feeding-by-life-stage",
           label: "Feeding a Golden Retriever by life stage",
+        },
+        {
+          href: "/library/meal-size-and-bowls",
+          label: "Meal size and raised bowls",
         },
       ],
     },
@@ -71,6 +76,10 @@ export const bloatAndGdv: LibraryArticle = {
         {
           href: "/library/exercise-needs",
           label: "Exercise needs through a Golden’s life",
+        },
+        {
+          href: "/library/running",
+          label: "Running with a Golden Retriever",
         },
       ],
     },
@@ -111,6 +120,10 @@ export const bloatAndGdv: LibraryArticle = {
         {
           href: "/library/common-health-issues",
           label: "Common health issues in Golden Retrievers",
+        },
+        {
+          href: "/library/collapse-emergencies",
+          label: "Bloat, heatstroke, and collapse",
         },
       ],
     },

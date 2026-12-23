@@ -1,575 +1,671 @@
 import type { Source } from "@/content/types";
-import type { StateCode } from "@/content/us-states";
+import { usStates, type StateCode } from "@/content/us-states";
+import { canadianProvinces } from "@/content/canada";
+import type { DirectoryCard, DirectorySection } from "@/content/directory-types";
+import { isProvinceCode, isStateCode, regionKind, regionName, type RegionCode } from "@/content/regions";
+import type { RescueDraft, RescueListing, RescueSource } from "@/content/rescue-types";
+import { independentRescues } from "@/content/rescues-independent";
+import { nearestStates, stateNeighbors } from "@/content/state-neighbors";
+
+export type { RescueListing, RescueSource };
 
 /**
- * Golden Retriever rescues for /golden-retriever-rescues.
- * United States rows come from the GRCA CARE list revised September 9, 2026.
- * Each website was opened on 2026-12-07. Nothing here was added from memory.
- * Phone numbers and personal emails on those sites are not copied.
+ * Golden Retriever rescues.
+ * The first set is the GRCA CARE table
+ * (https://grca.org/find-a-golden/care-grca-committee-to-assist-rescue-efforts/),
+ * which the page labels “Revised 09/09/2026”.
+ * Each of those sites was opened on 2026-12-07.
+ * Groups in rescues-independent.ts were opened on their own sites on 2026-12-08
+ * and were not taken from that table.
+ * No phone numbers, personal names, or street addresses are stored here.
  */
-
 export const rescuesPath = "/golden-retriever-rescues";
-
-export const rescuesTitle = "Golden Retriever rescues, state by state";
-
+export const rescuesTitle = "Golden Retriever Rescues by State";
+export const rescuesChecked = "2026-12-08";
+export const grcaRescuesChecked = "2026-12-07";
 export const rescuesDescription =
-  "A state-by-state directory of Golden Retriever rescue groups on the GRCA CARE list, checked against each group’s own website on December 7, 2026, plus one Canadian rescue confirmed on its own site.";
+  "Golden Retriever rescues by state and Canadian province. GRCA CARE groups were checked on December 7, 2026. Additional groups were checked on their own sites on December 8, 2026. Informational, not an endorsement.";
 
-export const rescuesChecked = "2026-12-07";
-
-export const grcaCareList = {
+export const grcaCareSource = {
   title: "CARE: GRCA Committee to Assist Rescue Efforts",
   publisher: "Golden Retriever Club of America",
   url: "https://grca.org/find-a-golden/care-grca-committee-to-assist-rescue-efforts/",
-  revised: "2026-09-09",
-} as const satisfies Source & { revised: string };
+} as const satisfies Source;
 
-export type RescueVerification = "verified" | "unreachable";
+export const grccWantAGoldenSource = {
+  title: "Want a Golden?",
+  publisher: "Golden Retriever Club of Canada",
+  url: "https://grcc.net/want-a-golden/",
+} as const satisfies Source;
 
-export type RescueListing = {
-  id: string;
-  name: string;
-  /** State where the card is filed first. */
-  homeState: StateCode;
-  /** Every state a reader in that state should be able to find this group from. */
-  states: readonly StateCode[];
-  area: string;
-  /** City and state only when the group or GRCA states it. No street address. */
-  base: string | null;
-  website: string;
-  verification: RescueVerification;
-  note: string | null;
-};
-
-export const rescues: readonly RescueListing[] = [
+const grcaRescueDrafts: readonly RescueDraft[] = [
   {
     id: "wags",
-    name: "With A Golden Spirit, Inc. (WAGS)",
+    name: "With A Golden Spirit, Inc.",
+    websiteUrl: "http://wagsrescue.homestead.com/",
     homeState: "PA",
-    states: ["PA"],
-    area: "Pennsylvania. The group’s site says southwestern Pennsylvania.",
+    alsoServes: [],
+    areaServed: "Southwestern Pennsylvania.",
     base: null,
-    website: "https://wagsrescue.homestead.com/",
-    verification: "verified",
-    note: "GRCA lists the site as www.wagsrescue.homestead.com. The page title is “WAGS: Golden Retriever Rescue.”",
+    verification: "verified_on_own_site",
+    note: "The group’s site describes WAGS Golden Retriever Rescue in southwestern Pennsylvania.",
   },
   {
     id: "love-a-golden",
     name: "Love a Golden Rescue",
+    websiteUrl: "https://loveagolden.com/",
     homeState: "MO",
-    states: ["MO", "KS"],
-    area: "Missouri. GRCA also lists eastern Kansas.",
+    alsoServes: ["KS"],
+    areaServed: "Missouri, and eastern Kansas.",
     base: null,
-    website: "https://loveagolden.com/",
-    verification: "verified",
-    note: "The site describes a volunteer nonprofit working to rescue Golden Retrievers, and says it has done so since 2001. It does not name a city on the homepage.",
-  },
-  {
-    id: "ragom",
-    name: "Retrieve a Golden of the Midwest (RAGOM)",
-    homeState: "MN",
-    states: ["MN", "IA", "ND", "SD", "WI"],
-    area: "Minnesota. GRCA also lists Iowa, North Dakota, South Dakota, and Wisconsin.",
-    base: "Minnetonka, Minnesota",
-    website: "https://www.ragom.org/",
-    verification: "verified",
-    note: "The site says foster homes and some dog-related roles are in Minnesota, Iowa, North Dakota, South Dakota, and western Wisconsin. The address on the site is in Minnetonka.",
-  },
-  {
-    id: "rescue-a-golden-arizona",
-    name: "Rescue A Golden of Arizona",
-    homeState: "AZ",
-    states: ["AZ"],
-    area: "Arizona.",
-    base: null,
-    website: "https://golden-retriever.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
-    id: "southern-california",
-    name: "Southern California Golden Retriever Rescue",
-    homeState: "CA",
-    states: ["CA"],
-    area: "Southern California, as GRCA lists it.",
+    id: "ragom",
+    name: "Retrieve a Golden of the Midwest",
+    websiteUrl: "https://www.ragom.org/",
+    homeState: "MN",
+    alsoServes: ["IA", "ND", "SD", "WI"],
+    areaServed: "Minnesota, Iowa, North Dakota, South Dakota, and western Wisconsin.",
+    base: "Minnetonka, Minnesota",
+    verification: "verified_on_own_site",
+    note: "The site publishes a Minnetonka street address. This directory records the city only.",
+  },
+  {
+    id: "rag-arizona",
+    name: "Rescue A Golden of Arizona",
+    websiteUrl: "https://golden-retriever.org/",
+    homeState: "AZ",
+    alsoServes: [],
+    areaServed: "Arizona.",
     base: null,
-    website: "https://www.scgrrescue.org/",
-    verification: "verified",
-    note: "The site welcomes readers to Southern California Golden Retriever Rescue and describes foster placement and veterinary care before adoption.",
+    verification: "verified_on_own_site",
+    note: null,
+  },
+  {
+    id: "scgrr",
+    name: "Southern California Golden Retriever Rescue",
+    websiteUrl: "https://scgrrescue.org/",
+    homeState: "CA",
+    alsoServes: [],
+    areaServed: "Southern California.",
+    base: null,
+    verification: "verified_on_own_site",
+    note: "The site describes foster placement and adoption of Golden Retrievers.",
   },
   {
     id: "triad",
     name: "Triad Golden Retriever Rescue",
+    websiteUrl: "https://www.tgrr.org/",
     homeState: "NC",
-    states: ["NC", "VA", "TN", "SC"],
-    area: "North Carolina. GRCA also lists Virginia, Tennessee, and South Carolina.",
+    alsoServes: ["VA", "TN", "SC"],
+    areaServed: "North Carolina, and also Virginia, Tennessee, and South Carolina.",
     base: null,
-    website: "https://tgrr.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
     id: "montana-precious-gold",
-    name: "Montana’s Precious Gold Golden Retriever Rescue",
+    name: "Montana's Precious Gold Golden Retriever Rescue",
+    websiteUrl: "http://www.mtgrr.com/",
     homeState: "MT",
-    states: ["MT", "WY", "SD", "ND", "ID"],
-    area: "Montana. GRCA also lists Wyoming, South Dakota, North Dakota, and Idaho.",
+    alsoServes: ["WY", "SD", "ND", "ID"],
+    areaServed: "Montana, and also Wyoming, South Dakota, North Dakota, and Idaho.",
     base: null,
-    website: "https://www.mtgrr.com/",
-    verification: "verified",
-    note: "The site identifies the group as Montana Precious Gold, a Golden Retriever rescue. The other states are GRCA’s “other areas served” column. The homepage that loaded did not restate them.",
+    verification: "verified_on_own_site",
+    note: null,
   },
   {
     id: "homeward-bound",
     name: "Homeward Bound Golden Retriever Rescue & Sanctuary, Inc.",
+    websiteUrl: "https://homewardboundgoldens.org/",
     homeState: "CA",
-    states: ["CA", "NV"],
-    area: "California. GRCA also lists Reno, Nevada.",
+    alsoServes: ["NV"],
+    areaServed: "California and Reno, Nevada.",
     base: null,
-    website: "https://homewardboundgoldens.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
-    id: "houston",
+    id: "grrh",
     name: "Golden Retriever Rescue of Houston",
+    websiteUrl: "https://www.grrh.org/",
     homeState: "TX",
-    states: ["TX"],
-    area: "Houston, Texas, as GRCA lists the home area.",
+    alsoServes: [],
+    areaServed: "Houston, Texas.",
     base: "Houston, Texas",
-    website: "https://www.grrh.org/",
-    verification: "verified",
-    note: null,
+    verification: "verified_on_own_site",
+    note: "GRCA lists the home area as Houston, Texas. The site is the group’s adoption site.",
   },
   {
     id: "golden-beginnings",
     name: "Golden Beginnings Golden Retriever Rescue",
+    websiteUrl: "https://gbgrr.org/",
     homeState: "TX",
-    states: ["TX"],
-    area: "Houston, Texas.",
+    alsoServes: [],
+    areaServed: "Houston, Texas.",
     base: "Houston, Texas",
-    website: "https://gbgrr.org/",
-    verification: "verified",
-    note: "The page title says “Golden Retriever Rescue in Houston, TX.”",
+    verification: "verified_on_own_site",
+    note: "The site title says Golden Retriever rescue in Houston, Texas. GRCA lists the same home area.",
   },
   {
-    id: "mid-florida",
+    id: "grrmf",
     name: "Golden Retriever Rescue of Mid Florida, Inc.",
+    websiteUrl: "https://www.grrmf.org/",
     homeState: "FL",
-    states: ["FL"],
-    area: "Mid-Florida, as GRCA lists it.",
+    alsoServes: [],
+    areaServed: "Mid-Florida.",
     base: null,
-    website: "https://www.grrmf.org/",
-    verification: "verified",
-    note: "The site says it has been saving Goldens since 1991.",
+    verification: "verified_on_own_site",
+    note: null,
   },
   {
-    id: "adopt-a-golden-nashville",
-    name: "Middle TN Golden Retriever Rescue, doing business as Adopt a Golden Nashville",
+    id: "agn",
+    name: "Middle TN Golden Retriever Rescue (Adopt a Golden Nashville)",
+    websiteUrl: "https://www.adoptagoldennashville.org/",
     homeState: "TN",
-    states: ["TN", "KY", "AL"],
-    area: "Nashville, Tennessee. GRCA also lists southern Kentucky and northern Alabama.",
+    alsoServes: ["KY", "AL"],
+    areaServed: "Nashville, Tennessee, southern Kentucky, and northern Alabama.",
     base: "Nashville, Tennessee",
-    website: "https://www.adoptagoldennashville.org/",
-    verification: "verified",
-    note: "The site says Adopt a Golden Nashville is an all-volunteer 501(c)(3) established in 1998, dedicated to the rescue and placement of Golden Retrievers. The Kentucky and Alabama areas are from GRCA’s list.",
+    verification: "verified_on_own_site",
+    note: "GRCA’s table uses the legal name Middle TN Golden Retriever Rescue DBA Adopt A Golden Nashville. The site uses Adopt a Golden Nashville and describes Golden Retriever rescue.",
   },
   {
-    id: "southern-arizona",
+    id: "sagrr",
     name: "Southern Arizona Golden Retriever Rescue",
+    websiteUrl: "https://www.southern-az-golden-retriever-rescue.org/",
     homeState: "AZ",
-    states: ["AZ"],
-    area: "Southern Arizona, as GRCA lists it.",
+    alsoServes: [],
+    areaServed: "Southern Arizona.",
     base: null,
-    website: "https://www.southern-az-golden-retriever-rescue.org/",
-    verification: "verified",
-    note: "GRCA lists www.sagrr.org. That address redirected to this site, whose title is Southern Arizona Golden Retriever Rescue.",
+    verification: "verified_on_own_site",
+    note: "GRCA lists www.sagrr.org, which redirected to this address.",
   },
   {
     id: "gold-ribbon",
     name: "Gold Ribbon Rescue",
+    websiteUrl: "https://grr-tx.com/",
     homeState: "TX",
-    states: ["TX"],
-    area: "Central Texas, as GRCA lists it.",
+    alsoServes: [],
+    areaServed: "Central Texas.",
     base: null,
-    website: "https://grr-tx.com/",
-    verification: "verified",
-    note: "The page title says the group rescues Goldens.",
+    verification: "verified_on_own_site",
+    note: "The site describes rescue and adoption of Goldens. GRCA lists the home area as central Texas.",
   },
   {
-    id: "grri-nj",
+    id: "grrinj",
     name: "Golden Re-Triever Rescue Inc. of New Jersey",
+    websiteUrl: "https://grrinj.org/",
     homeState: "NJ",
-    states: ["NJ"],
-    area: "New Jersey.",
+    alsoServes: [],
+    areaServed: "New Jersey.",
     base: null,
-    website: "https://grrinj.org/",
-    verification: "verified",
-    note: "The site says GRRI-NJ is a volunteer nonprofit dedicated to supporting and rehoming purebred Golden Retrievers.",
+    verification: "verified_on_own_site",
+    note: null,
   },
   {
-    id: "iowa",
+    id: "grroiowa",
     name: "Golden Retriever Rescue of Iowa",
+    websiteUrl: "https://grroiowa.org/",
     homeState: "IA",
-    states: ["IA"],
-    area: "Iowa.",
+    alsoServes: [],
+    areaServed: "Iowa.",
     base: null,
-    website: "https://grroiowa.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
     id: "golden-bond",
-    name: "Golden Bond Rescue of Oregon Inc.",
+    name: "Golden Bond Rescue of Oregon",
+    websiteUrl: "https://goldenbondrescue.org/",
     homeState: "OR",
-    states: ["OR", "WA"],
-    area: "Oregon. GRCA also lists Washington.",
+    alsoServes: ["WA"],
+    areaServed: "Oregon and the Pacific Northwest.",
     base: null,
-    website: "https://www.goldenbondrescue.com/",
-    verification: "unreachable",
-    note: "GRCA still lists www.goldenbondrescue.com. On December 7, 2026 the address returned a host’s default page saying the domain is not pointed at a site. It is kept here for that reason and marked as unreachable.",
+    verification: "verified_on_own_site",
+    note: "GRCA lists www.goldenbondrescue.com. That host did not serve the rescue’s pages. goldenbondrescue.org did, and its description names Golden Bond Retriever Rescue for Golden Retrievers and retriever mixes.",
   },
   {
-    id: "norcal-rescue",
+    id: "ngrr",
     name: "Norcal Golden Retriever Rescue",
+    websiteUrl: "https://ngrr.org/",
     homeState: "CA",
-    states: ["CA", "NV"],
-    area: "Northern California. GRCA also lists Nevada.",
+    alsoServes: ["NV"],
+    areaServed: "Northern California and Nevada.",
     base: null,
-    website: "https://ngrr.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
     id: "sunshine",
-    name: "Sunshine Golden Retriever Rescue Corp.",
+    name: "Sunshine Golden Retriever Rescue",
+    websiteUrl: "https://sunshinegoldenrescue.com/index.html",
     homeState: "CT",
-    states: ["CT", "ME", "MA", "NY", "NJ", "NH", "RI", "VT"],
-    area: "Connecticut. The site says it serves Connecticut, Maine, Massachusetts, eastern New York, New Jersey, New Hampshire, Rhode Island, and Vermont.",
+    alsoServes: ["ME", "MA", "NY", "NJ", "NH", "VT"],
+    areaServed: "Connecticut, Maine, Massachusetts, eastern New York, New Jersey, New Hampshire, and Vermont.",
     base: null,
-    website: "https://www.sunshinegoldenrescue.com/",
-    verification: "verified",
-    note: "GRCA’s other-areas column says “Northeast US.” The state list above is the one written on the rescue’s site. The site says the volunteers have rescued Golden Retrievers, Golden mixes, and Golden-hearted dogs since 2005.",
+    verification: "verified_on_own_site",
+    note: "The site says it places Golden Retrievers, Golden mixes, and other retriever mixes.",
   },
   {
     id: "idaho",
-    name: "Idaho Golden Retriever Rescue Inc.",
+    name: "Idaho Golden Retriever Rescue",
+    websiteUrl: "https://www.idahogoldenretrieverrescue.org/",
     homeState: "ID",
-    states: ["ID", "UT", "MT", "NV", "WY", "OR", "WA"],
-    area: "Idaho. GRCA also lists Utah, Montana, Nevada, Wyoming, Oregon, and Washington.",
+    alsoServes: ["UT", "MT", "NV", "WY", "OR", "WA"],
+    areaServed: "Idaho, and also Utah, Montana, Nevada, Wyoming, Oregon, and Washington.",
     base: null,
-    website: "https://www.idahogoldenretrieverrescue.org/",
-    verification: "verified",
-    note: "The site says it rescues Golden Retrievers. The extra states are from GRCA’s list.",
+    verification: "verified_on_own_site",
+    note: null,
   },
   {
     id: "south-florida",
-    name: "Golden Rescue South Florida Inc.",
+    name: "Golden Rescue South Florida",
+    websiteUrl: "https://www.goldenrescuesouthflorida.com/",
     homeState: "FL",
-    states: ["FL"],
-    area: "Southeast Florida. The site says from Key West to Cocoa Beach.",
-    base: "Plantation, Florida",
-    website: "https://www.goldenrescuesouthflorida.com/",
-    verification: "verified",
-    note: "The about page says the group is a foster-based 501(c)(3) that has rescued and rehomed Golden Retrievers and “Golden at Heart” dogs since 2005. The mailing address on that page is in Plantation. GRCA’s column says southern Florida.",
+    alsoServes: [],
+    areaServed: "Southern Florida.",
+    base: null,
+    verification: "verified_on_own_site",
+    note: "The site lists adoptable dogs and describes Golden Retrievers in its adoption pages. GRCA lists the home area as southern Florida.",
   },
   {
     id: "grateful-goldens",
     name: "Grateful Goldens Rescue of the Low Country",
+    websiteUrl: "https://www.ggrlc.org/",
     homeState: "SC",
-    states: ["SC"],
-    area: "South Carolina.",
+    alsoServes: [],
+    areaServed: "South Carolina’s Low Country.",
     base: null,
-    website: "https://www.ggrlc.org/",
-    verification: "verified",
-    note: "The site describes a Golden Retriever rescue placing Goldens and Golden mixes.",
+    verification: "verified_on_own_site",
+    note: "The site describes itself as a Golden Retriever rescue placing Goldens and Golden mixes.",
   },
   {
     id: "grand-strand",
     name: "Grand Strand Golden Retriever Rescue",
+    websiteUrl: "https://grandstrandgrr.org/",
     homeState: "SC",
-    states: ["SC", "NC"],
-    area: "South Carolina. GRCA also lists North Carolina.",
-    base: null,
-    website: "https://grandstrandgrr.org/",
-    verification: "verified",
+    alsoServes: ["NC"],
+    areaServed: "South Carolina and North Carolina, around Myrtle Beach.",
+    base: "Myrtle Beach, South Carolina",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
     id: "grrand",
-    name: "Golden Retriever Rescue & Adoption of Needy Dogs (GRRAND)",
+    name: "Golden Retriever Rescue & Adoption of Needy Dogs",
+    websiteUrl: "https://grrand.org/",
     homeState: "KY",
-    states: ["KY", "OH", "IN"],
-    area: "Kentucky. GRCA also lists Ohio and Indiana.",
+    alsoServes: ["OH", "IN"],
+    areaServed: "Kentucky, and also Ohio and Indiana.",
     base: null,
-    website: "https://grrand.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
-    id: "southwest-florida",
-    name: "Golden Retriever Rescue of Southwest Florida Inc.",
+    id: "grrswf",
+    name: "Golden Retriever Rescue of Southwest Florida",
+    websiteUrl: "https://grrswf.org/",
     homeState: "FL",
-    states: ["FL"],
-    area: "Central and southwest Florida, as GRCA lists it.",
+    alsoServes: [],
+    areaServed: "Central and southwest Florida.",
     base: null,
-    website: "https://grrswf.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
-    id: "southern-nevada",
+    id: "grrsn",
     name: "Golden Retriever Rescue Southern Nevada",
+    websiteUrl: "https://grrsn.org/",
     homeState: "NV",
-    states: ["NV", "UT"],
-    area: "Southern Nevada. GRCA also lists Utah.",
+    alsoServes: ["UT"],
+    areaServed: "Southern Nevada and Utah.",
     base: null,
-    website: "https://grrsn.org/",
-    verification: "verified",
-    note: "GRCA’s table spells the name “Golden Retriever Resscue Southern Nevada.” The site title is Golden Retriever Rescue Southern Nevada. This page uses the site’s spelling.",
+    verification: "verified_on_own_site",
+    note: "GRCA’s table spells the name “Golden Retriever Resscue Southern Nevada.” The group’s site uses Rescue.",
   },
   {
     id: "golden-treasures",
-    name: "Golden Treasures Golden Retriever Rescue, Inc.",
+    name: "Golden Treasures Golden Retriever Rescue",
+    websiteUrl: "https://goldentreasuresrescue.org/wp/",
     homeState: "OH",
-    states: ["OH", "PA", "WV", "MI", "IN", "KY"],
-    area: "Ohio. GRCA also lists Pennsylvania, West Virginia, Michigan, Indiana, and Kentucky.",
+    alsoServes: ["PA", "WV", "MI", "IN", "KY"],
+    areaServed: "Ohio, and also Pennsylvania, West Virginia, Michigan, Indiana, and Kentucky.",
     base: "Bath, Ohio",
-    website: "https://goldentreasuresrescue.org/",
-    verification: "verified",
-    note: "The site gives a mailing address in Bath, Ohio, and uses the name Golden Treasures Rescue. The other states are from GRCA’s list.",
+    verification: "verified_on_own_site",
+    note: "The site states a Bath, Ohio mailing address. This directory records the city only.",
   },
   {
-    id: "rescue-resource",
-    name: "Golden Retriever Rescue Resource, Inc.",
+    id: "grrr",
+    name: "Golden Retriever Rescue Resource",
+    websiteUrl: "https://gr-rescue.org/wp/",
     homeState: "OH",
-    states: ["OH", "IN", "MI"],
-    area: "Ohio. GRCA also lists Indiana and Michigan.",
+    alsoServes: ["IN", "MI"],
+    areaServed: "Ohio, and also Indiana and Michigan.",
     base: null,
-    website: "https://gr-rescue.org/",
-    verification: "verified",
-    note: "The page title says “Adopt A Golden Retriever” and “Golden Retriever Rescue Resource.”",
+    verification: "verified_on_own_site",
+    note: "GRCA lists the name as Golden Retriever Rescue Resource, Inc.",
   },
   {
     id: "grcgla-rescue",
     name: "Golden Retriever Club of Greater Los Angeles Rescue",
+    websiteUrl: "https://www.grcglarescue.org/",
     homeState: "CA",
-    states: ["CA"],
-    area: "Los Angeles, California, as GRCA lists it.",
+    alsoServes: [],
+    areaServed: "Los Angeles, Orange, Riverside, San Bernardino, San Diego, and Ventura Counties.",
     base: "Los Angeles, California",
-    website: "https://www.grcglarescue.org/",
-    verification: "verified",
-    note: "The site says it is dedicated to the rescue, rehabilitation, and rehoming of abandoned and homeless Golden Retrievers.",
+    verification: "verified_on_own_site",
+    note: "The site says the group rescues Golden Retrievers and also helps other dogs. It lists a Los Angeles post office box. GRCA’s home area is Los Angeles, California.",
   },
   {
-    id: "everglades-rescue",
-    name: "Everglades Golden Retriever Rescue Inc.",
+    id: "egrr",
+    name: "Everglades Golden Retriever Rescue",
+    websiteUrl: "https://www.egrr.org/",
     homeState: "FL",
-    states: ["FL"],
-    area: "Southeast Florida. The site says from Vero Beach to Key West.",
+    alsoServes: [],
+    areaServed: "Southeast Florida.",
     base: null,
-    website: "https://www.egrr.org/",
-    verification: "verified",
-    note: "The site says the group is an all-volunteer nonprofit providing veterinary care, evaluation, and adoptive homes for Golden Retrievers.",
+    verification: "verified_on_own_site",
+    note: null,
   },
   {
     id: "rockies",
     name: "Golden Retriever Rescue of the Rockies",
+    websiteUrl: "https://www.goldenrescue.com/",
     homeState: "CO",
-    states: ["CO", "UT", "SD", "IA", "TX", "NM", "WY"],
-    area: "Colorado. GRCA also lists Utah, South Dakota, Iowa, Texas, New Mexico, and Wyoming.",
-    base: "Arvada, Colorado",
-    website: "https://www.goldenrescue.com/",
-    verification: "verified",
-    note: "The about page says the home base is Phoebe’s Place in Arvada, and that dogs are there or, rarely, in a foster home in metro Denver. The other states are GRCA’s list. The about page that loaded did not restate them.",
+    alsoServes: ["UT", "SD", "IA", "TX", "NM", "WY"],
+    areaServed: "Colorado, and also Utah, South Dakota, Iowa, Texas, New Mexico, and Wyoming.",
+    base: null,
+    verification: "verified_on_own_site",
+    note: null,
   },
   {
     id: "touch-of-grace",
     name: "A Touch of Grace Golden Retriever Rescue of NE Oklahoma",
+    websiteUrl: "https://www.facebook.com/ATGGoldens/",
     homeState: "OK",
-    states: ["OK"],
-    area: "Northeastern Oklahoma.",
+    alsoServes: [],
+    areaServed: "Northeastern Oklahoma.",
     base: null,
-    website: "https://www.facebook.com/ATGGoldens/",
-    verification: "verified",
-    note: "GRCA lists a Facebook page as the website, not a separate site. The Facebook page title is the rescue’s name. This row links to that page.",
+    verification: "verified_on_own_site",
+    note: "GRCA links this Facebook page rather than a separate website. The page name matches the rescue.",
   },
   {
     id: "grreat",
-    name: "Golden Retriever Rescue Education and Training, Inc. (GRREAT)",
+    name: "Golden Retriever Rescue Education and Training",
+    websiteUrl: "https://www.grreat.org/",
     homeState: "MD",
-    states: ["MD", "VA", "DC", "DE", "PA", "WV"],
-    area: "Maryland. GRCA also lists Virginia, the District of Columbia, Delaware, Pennsylvania, and West Virginia.",
+    alsoServes: ["VA", "DC", "DE", "PA", "WV"],
+    areaServed: "Maryland, and also Virginia, the District of Columbia, Delaware, Pennsylvania, and West Virginia.",
     base: null,
-    website: "https://grreat.org/",
-    verification: "verified",
-    note: null,
+    verification: "verified_on_own_site",
+    note: "The site uses the name GRREAT. GRCA lists Golden Retriever Rescue Education and Training, Inc.",
   },
   {
-    id: "atlanta",
+    id: "grra",
     name: "Golden Retriever Rescue of Atlanta",
+    websiteUrl: "https://www.grra.com/",
     homeState: "GA",
-    states: ["GA", "AL", "NC", "SC"],
-    area: "Georgia. GRCA also lists Alabama, North Carolina, and South Carolina.",
-    base: "Atlanta, Georgia",
-    website: "https://www.grra.com/",
-    verification: "verified",
-    note: "The site says it rescues and rehomes Golden Retrievers and Labrador Retrievers. It is still the Golden Retriever rescue GRCA lists.",
+    alsoServes: ["AL", "NC", "SC"],
+    areaServed: "Georgia, and also Alabama, North Carolina, and South Carolina.",
+    base: null,
+    verification: "verified_on_own_site",
+    note: "The site’s description says the group rehomes Golden Retrievers and Labrador Retrievers.",
   },
   {
-    id: "nebraska",
-    name: "Golden Retriever Rescue in Nebraska, Inc. (GRRIN)",
+    id: "grrin",
+    name: "Golden Retriever Rescue in Nebraska",
+    websiteUrl: "https://grrin.org/",
     homeState: "NE",
-    states: ["NE", "IA", "MO", "KS"],
-    area: "Nebraska. GRCA also lists Iowa, Missouri, and Kansas.",
+    alsoServes: ["IA", "MO", "KS"],
+    areaServed: "Nebraska, and also Iowa, Missouri, and Kansas.",
     base: null,
-    website: "https://grrin.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
-    id: "delaware-valley",
-    name: "Delaware Valley Golden Retriever Rescue, Inc.",
+    id: "dvgrr",
+    name: "Delaware Valley Golden Retriever Rescue",
+    websiteUrl: "https://dvgrr.org/",
     homeState: "PA",
-    states: ["PA", "NJ", "MD", "NY", "DE"],
-    area: "Pennsylvania. GRCA also lists New Jersey, Maryland, New York, and Delaware.",
+    alsoServes: ["NJ", "MD", "NY", "DE"],
+    areaServed: "Pennsylvania, and also New Jersey, Maryland, New York, and Delaware.",
     base: null,
-    website: "https://dvgrr.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
-    id: "michigan",
+    id: "grrom",
     name: "Golden Retriever Rescue of Michigan",
+    websiteUrl: "https://www.grrom.com/",
     homeState: "MI",
-    states: ["MI", "OH", "WI", "IN"],
-    area: "Michigan. GRCA also lists Ohio, Wisconsin, and Indiana.",
+    alsoServes: ["OH", "WI", "IN"],
+    areaServed: "Michigan, and also Ohio, Wisconsin, and Indiana.",
     base: null,
-    website: "https://www.grrom.com/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
     id: "as-good-as-gold",
     name: "As Good as Gold — Golden Retriever Rescue of Illinois",
+    websiteUrl: "https://www.asgoodasgold.org/",
     homeState: "IL",
-    states: ["IL", "WI", "IA", "MO", "IN"],
-    area: "Illinois. GRCA also lists Wisconsin, Iowa, Missouri, and Indiana.",
+    alsoServes: ["WI", "IA", "MO", "IN"],
+    areaServed: "Illinois, and also Wisconsin, Iowa, Missouri, and Indiana.",
     base: null,
-    website: "https://www.asgoodasgold.org/",
-    verification: "verified",
+    verification: "verified_on_own_site",
     note: null,
   },
   {
     id: "grin",
-    name: "Golden Retrievers in Need Rescue Service, Inc. (GRIN)",
+    name: "Golden Retrievers in Need Rescue Service",
+    websiteUrl: "https://www.grinrescue.org/",
     homeState: "OH",
-    states: ["OH", "PA"],
-    area: "Northeastern Ohio. GRCA also lists western Pennsylvania.",
+    alsoServes: ["PA"],
+    areaServed: "Northeastern Ohio and western Pennsylvania.",
     base: null,
-    website: "https://www.grinrescue.org/",
-    verification: "verified",
-    note: "The site says GRIN is a volunteer-run rescue for Golden Retrievers and Golden mixes.",
+    verification: "verified_on_own_site",
+    note: null,
   },
   {
     id: "arizona-golden-rescue",
     name: "Arizona Golden Rescue",
+    websiteUrl: "https://www.arizonagoldenrescue.org/",
     homeState: "AZ",
-    states: ["AZ"],
-    area: "Arizona.",
+    alsoServes: [],
+    areaServed: "Arizona.",
     base: null,
-    website: "https://www.arizonagoldenrescue.org/",
-    verification: "verified",
-    note: "This is a different group from Rescue A Golden of Arizona. The site says it rescues displaced Golden Retrievers and mostly-Golden mixes.",
+    verification: "verified_on_own_site",
+    note: "This is a separate Arizona group from Rescue A Golden of Arizona and from Southern Arizona Golden Retriever Rescue. GRCA lists all three.",
   },
   {
-    id: "seva-grreat",
-    name: "Southeastern Virginia Golden Retriever Rescue, Education and Training, Inc. (SEVA GRREAT)",
+    id: "seva",
+    name: "Southeastern Virginia Golden Retriever Rescue, Education and Training",
+    websiteUrl: "https://www.adoptagolden.com/",
     homeState: "VA",
-    states: ["VA"],
-    area: "Virginia.",
+    alsoServes: [],
+    areaServed: "Southeastern Virginia.",
     base: "Yorktown, Virginia",
-    website: "https://www.adoptagolden.com/",
-    verification: "verified",
-    note: "The site gives a mailing address in Yorktown and says the group rescues abandoned and unwanted Golden Retrievers. A service-area page is linked from the site. This directory does not restate a boundary the homepage did not spell out.",
+    verification: "verified_on_own_site",
+    note: "The site, which uses the name SEVA GRREAT, lists a Yorktown mailing address and describes Golden Retriever rescue. This directory records the city only.",
   },
   {
-    id: "north-texas",
+    id: "grrnt",
     name: "Golden Retriever Rescue of North Texas",
+    websiteUrl: "https://www.goldenretrievers.org/",
     homeState: "TX",
-    states: ["TX"],
-    area: "Texas. The site presents itself as a Dallas–Fort Worth rescue.",
+    alsoServes: [],
+    areaServed: "North Texas.",
     base: "Dallas–Fort Worth, Texas",
-    website: "https://www.goldenretrievers.org/",
-    verification: "verified",
-    note: null,
+    verification: "verified_on_own_site",
+    note: "The site title says Golden Retriever rescue in Dallas–Fort Worth.",
   },
   {
     id: "great-ne-florida",
-    name: "G.R.E.A.T. Rescue of NE Florida, Inc.",
+    name: "G.R.E.A.T. Rescue of NE Florida",
+    websiteUrl: "https://www.greatrescue.org/",
     homeState: "FL",
-    states: ["FL", "GA"],
-    area: "Northeast Florida and southeast Georgia. The site states that service area. GRCA also lists southeast Georgia.",
+    alsoServes: ["GA"],
+    areaServed: "Northeast Florida and southeast Georgia.",
     base: "Jacksonville, Florida",
-    website: "https://www.greatrescue.org/",
-    verification: "verified",
-    note: "The site says G.R.E.A.T. (Golden Retriever Emergency Assistance Team) is a volunteer Golden Retriever rescue, and gives a mailing address in Jacksonville.",
+    verification: "verified_on_own_site",
+    note: "The site says G.R.E.A.T. means Golden Retriever Emergency Assistance Team and lists a Jacksonville mailing address. This directory records the city only.",
   },
 ];
 
-export type CanadaRescue = {
-  id: string;
-  name: string;
-  area: string;
-  base: string;
-  website: string;
-  note: string;
-};
-
-export const canadaRescues: readonly CanadaRescue[] = [
-  {
-    id: "golden-rescue-canada",
-    name: "Golden Rescue (The Canadian Golden Retriever Adoption Service)",
-    area: "The site says it has found homes for Golden Retrievers throughout Canada.",
-    base: "Barrie, Ontario",
-    website: "https://goldenrescue.ca/",
-    note: "Not on the GRCA CARE list. Included because the group’s own site describes a Golden Retriever rescue that has worked since 1990 and places dogs throughout Canada. The mailing address on the site is in Barrie. This page does not reprint the phone number or email.",
-  },
+export const rescues: readonly RescueListing[] = [
+  ...grcaRescueDrafts.map((rescue) => ({
+    ...rescue,
+    source: "grca-care" as const,
+    checked: grcaRescuesChecked,
+  })),
+  ...independentRescues,
 ];
 
-export const rescueFaqs = [
-  {
-    question: "How do I find a Golden Retriever rescue in my state?",
-    answer:
-      "Use the state list on this page. A group appears under its home state and under every other state GRCA lists for it, or under the states its own site names. Open the group’s website for the current dogs and the application. This page is a directory, not an application.",
-  },
-  {
-    question: "Does a listing here mean Golden Chronicle endorses the rescue?",
-    answer:
-      "No. The United States names come from the Golden Retriever Club of America’s CARE list of rescues that meet GRCA’s published affiliation criteria. Golden Chronicle checked that each linked site was a Golden Retriever rescue, or marked the site unreachable. A listing is information, not an endorsement, a placement service, or a promise about a particular dog.",
-  },
-  {
-    question: "Why is a rescue still listed if its website did not load?",
-    answer:
-      "GRCA still lists it. Those rows stay, with the words “Listed by GRCA, site unreachable,” so a dead website is not mistaken for a confirmed one and is not quietly dropped.",
-  },
-  {
-    question: "How does adopting from a Golden rescue usually work?",
-    answer:
-      "The rescues on this list describe some mix of the same steps: read their process, apply, answer questions about your home, and meet a dog who has often been living with a foster family. Many say they provide veterinary care before adoption and that the dog can come back if the match is wrong. The exact steps, fees, and which dogs they take are on each rescue’s site. They are not the same everywhere.",
-  },
-] as const;
+const checkedLabel = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-export function rescueVerificationLabel(rescue: RescueListing) {
-  return rescue.verification === "verified" ? "Verified on own site" : "Listed by GRCA, site unreachable";
+export function rescueSourceLabel(rescue: RescueListing) {
+  const when = checkedLabel.format(new Date(`${rescue.checked}T00:00:00Z`));
+  if (rescue.verification === "listed_by_grca_site_unreachable") {
+    return `GRCA CARE list. The group’s site could not be opened on ${when}.`;
+  }
+  if (rescue.source === "grca-care") return `GRCA CARE list. Site checked ${when}.`;
+  return `Independently verified, checked ${when}. Not on the GRCA CARE list.`;
 }
 
-export function rescuesInState(code: StateCode) {
-  return rescues.filter((rescue) => rescue.states.includes(code));
+export function rescuePlace(rescue: RescueListing) {
+  return rescue.base ?? regionName(rescue.homeState);
 }
 
-export function rescueCounts() {
-  const verified = rescues.filter((rescue) => rescue.verification === "verified").length;
-  const unreachable = rescues.filter((rescue) => rescue.verification === "unreachable").length;
-  return { total: rescues.length, verified, unreachable, canada: canadaRescues.length };
+export function rescueServesLabel(rescue: RescueListing, viewedCode: RegionCode) {
+  const kind = regionKind(viewedCode);
+  const noun = kind === "province" ? "province" : "state";
+  return `Serves this ${noun}, based in ${regionName(rescue.homeState)}`;
 }
+
+function sourceTag(rescue: RescueListing) {
+  return rescue.source === "grca-care" ? "GRCA rescue network" : "Verified Dec 2026";
+}
+
+function toCard(rescue: RescueListing, viewedCode: RegionCode, placement: DirectoryCard["placement"], placementLabel: string | null): DirectoryCard {
+  return {
+    id: rescue.id,
+    name: rescue.name,
+    area: rescue.areaServed,
+    base: rescuePlace(rescue),
+    href: rescue.websiteUrl,
+    linkLabel: "Visit site",
+    note: null,
+    placement,
+    placementLabel,
+    sourceTag: sourceTag(rescue),
+  };
+}
+
+function rescuesTouching(code: RegionCode) {
+  return rescues
+    .filter((rescue) => rescue.homeState === code || rescue.alsoServes.includes(code))
+    .sort((a, b) => {
+      const aHome = a.homeState === code ? 0 : 1;
+      const bHome = b.homeState === code ? 0 : 1;
+      if (aHome !== bHome) return aHome - bHome;
+      return a.name.localeCompare(b.name, "en");
+    });
+}
+
+export function rescueCardsFor(code: RegionCode): DirectoryCard[] {
+  return rescuesTouching(code).map((rescue) =>
+    toCard(
+      rescue,
+      code,
+      rescue.homeState === code ? "based-here" : "also-serves",
+      rescue.homeState === code ? null : rescueServesLabel(rescue, code),
+    ),
+  );
+}
+
+export type CoverageLevel = "based" | "served" | "none";
+
+export function stateCoverage(code: StateCode): CoverageLevel {
+  const here = rescues.filter((rescue) => rescue.homeState === code || rescue.alsoServes.includes(code));
+  if (here.some((rescue) => rescue.homeState === code)) return "based";
+  if (here.length > 0) return "served";
+  return "none";
+}
+
+export const stateCoverageByCode: Record<StateCode, CoverageLevel> = Object.fromEntries(
+  usStates.map((state) => [state.code, stateCoverage(state.code)]),
+) as Record<StateCode, CoverageLevel>;
+
+export function neighborFallback(code: StateCode): { heading: string; cards: DirectoryCard[] } | null {
+  if (stateCoverage(code) !== "none") return null;
+  const neighbors = stateNeighbors[code];
+  const nearest = neighbors.length > 0 ? neighbors : (nearestStates[code] ?? []);
+  const nearbyWord = neighbors.length > 0 ? "neighboring" : "nearest";
+  const cards = nearest.flatMap((neighbor) =>
+    rescues
+      .filter((rescue) => rescue.homeState === neighbor)
+      .sort((a, b) => a.name.localeCompare(b.name, "en"))
+      .map((rescue) =>
+        toCard(rescue, code, "also-serves", `Based in a ${nearbyWord} state`),
+      ),
+  );
+  return {
+    heading:
+      neighbors.length > 0
+        ? `No group in this directory is based in ${regionName(code)} or says it serves ${regionName(code)}. These groups are based in neighboring states.`
+        : `No group in this directory is based in ${regionName(code)} or says it serves ${regionName(code)}. These groups are based in the nearest state in this directory.`,
+    cards,
+  };
+}
+
+export function parseRescueRegion(value: string | undefined) {
+  if (!value) return null;
+  const code = value.trim().toUpperCase();
+  if (isStateCode(code) || isProvinceCode(code)) return code;
+  return null;
+}
+
+function sectionsFor(regions: readonly { code: RegionCode; name: string }[], idPrefix: string): DirectorySection[] {
+  return regions.flatMap((region) => {
+    const cards = rescueCardsFor(region.code);
+    if (cards.length === 0) return [];
+    return [{ id: `${idPrefix}-${region.code.toLowerCase()}`, label: region.name, cards }];
+  });
+}
+
+export function rescueSections(): DirectorySection[] {
+  return [...sectionsFor(usStates, "state"), ...sectionsFor(canadianProvinces, "province")];
+}
+
+export function canadaRescueSections(): DirectorySection[] {
+  return sectionsFor(canadianProvinces, "province");
+}
+
+export function statesWithoutRescues() {
+  return usStates.filter((state) => stateCoverage(state.code) === "none").map((state) => state.name);
+}
+
+export function statesWithoutBasedRescue() {
+  return usStates.filter((state) => !rescues.some((rescue) => rescue.homeState === state.code)).map((state) => state.name);
+}
+
+export function rescuesBasedIn(code: RegionCode) {
+  return rescues.filter((rescue) => rescue.homeState === code).length;
+}
+
+export const rescueVerifiedCount = rescues.filter((rescue) => rescue.verification === "verified_on_own_site").length;
+export const rescueUnreachableCount = rescues.length - rescueVerifiedCount;
+export const grcaRescueCount = rescues.filter((rescue) => rescue.source === "grca-care").length;
+export const independentRescueCount = rescues.filter((rescue) => rescue.source === "independently-verified").length;
+export const canadianRescueCount = rescues.filter((rescue) => isProvinceCode(rescue.homeState)).length;
+
+export const rescueStateCounts = usStates
+  .map((state) => ({
+    code: state.code,
+    name: state.name,
+    basedHere: rescues.filter((rescue) => rescue.homeState === state.code).length,
+    alsoServes: rescues.filter((rescue) => rescue.alsoServes.includes(state.code)).length,
+  }))
+  .filter((state) => state.basedHere + state.alsoServes > 0);

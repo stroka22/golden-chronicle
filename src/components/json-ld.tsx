@@ -109,6 +109,18 @@ export function breadcrumbLd(items: { name: string; path?: string }[]) {
   };
 }
 
+/** BreadcrumbList for top-level hub pages that have no visible breadcrumb trail: Home, then the page. */
+export function HubBreadcrumbJsonLd({ name, path }: { name: string; path: string }) {
+  return (
+    <JsonLd
+      data={breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name, path },
+      ])}
+    />
+  );
+}
+
 export function webApplicationLd({
   title,
   description,

@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { quietButtonClass } from "@/components/ui";
+import { getSession } from "@/lib/data";
 import { getFeaturedChronicle } from "@/lib/featured";
 
 export async function FeaturedChronicle() {
   const chronicle = await getFeaturedChronicle();
+  const signedIn = Boolean((await getSession()).userId);
 
   return (
     <section
@@ -39,7 +41,9 @@ export async function FeaturedChronicle() {
           <p className="mt-4 max-w-2xl leading-7 text-[var(--gc-brown-soft)]">
             No Chronicle has been featured yet. Publish yours to the Registry — featured Chronicles are chosen by our editors.
           </p>
-          <Link href="/signup" className={`${quietButtonClass} mt-4`}>Create your Chronicle</Link>
+          <Link href={signedIn ? "/dashboard" : "/signup"} className={`${quietButtonClass} mt-4`}>
+            {signedIn ? "Your Chronicles" : "Create your Chronicle"}
+          </Link>
         </>
       )}
     </section>

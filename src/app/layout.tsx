@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { BackToTop } from "@/components/back-to-top";
 import { SiteJsonLd } from "@/components/json-ld";
 import { GoogleAnalytics, OutboundClickTracker } from "@/components/measurement";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { AffiliateVerificationTags } from "@/lib/affiliate-verifications";
 import { siteConfig } from "@/lib/config";
+import { publishedGuideCount } from "@/content/guides";
 import { getSession } from "@/lib/data";
 import { gaMeasurementId, publicToken } from "@/lib/public-tokens";
 import "./globals.css";
@@ -65,6 +67,9 @@ export const metadata: Metadata = {
         },
       }
     : {}),
+  other: {
+    "p:domain_verify": "c0ee489741ee6c86db26d0cf5dd4194f",
+  },
 };
 
 export default async function RootLayout({
@@ -90,9 +95,10 @@ export default async function RootLayout({
         >
           Skip to content
         </a>
-        <SiteHeader signedIn={signedIn} />
+        <SiteHeader signedIn={signedIn} guideCount={publishedGuideCount()} />
         <main id="main">{children}</main>
-        <SiteFooter signedIn={signedIn} />
+        <SiteFooter />
+        <BackToTop />
         <Analytics />
         <SpeedInsights />
         <OutboundClickTracker />

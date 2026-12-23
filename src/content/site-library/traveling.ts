@@ -58,6 +58,14 @@ export const traveling: LibraryArticle = {
           href: "/puppy-guide/crate-and-potty-training",
           label: "Crate training and potty training",
         },
+        { href: "/library/car-harnesses", label: "Car safety and restraints" },
+        { href: "/library/motion-sickness", label: "Motion sickness" },
+        {
+          href: "/library/best-travel-crate-for-golden-retriever",
+          label: "Best travel crate for a Golden Retriever",
+        },
+        { href: "/library/flying", label: "Flying with a Golden Retriever" },
+        { href: "/library/boarding-vs-sitter", label: "Boarding or a pet sitter" },
       ],
     },
     {

@@ -64,6 +64,11 @@ const stageDetails: Record<LifeStage, Omit<StageInfo, "id">> = {
 
 export const stages: StageInfo[] = stageOrder.map((id) => ({ id, ...stageDetails[id] }));
 
+// The shorter /knowledge/grooming-and-shedding article shared a slug with the
+// Library guide. The Library page is canonical; next.config redirects the
+// knowledge URL. The source file remains so old imports can be found.
+void groomingAndShedding;
+
 export const articles: Article[] = [
   healthyGrowthPuppyFeeding,
   crateAndHouseTraining,
@@ -73,7 +78,6 @@ export const articles: Article[] = [
   exerciseWhileGrowing,
   hipAndElbowClearancesAt24Months,
   weightExerciseAndLeanLiving,
-  groomingAndShedding,
   eyesAndPigmentaryUveitis,
   cancerAwarenessInGoldens,
   seniorComfortAndMobility,

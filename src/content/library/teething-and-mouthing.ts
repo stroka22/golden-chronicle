@@ -7,7 +7,7 @@ export const teethingAndMouthing: Article = {
   summary:
     "Goldens were bred to carry things, and puppies explore the world with their teeth. How to teach a soft mouth, get through teething, and keep your puppy and your shoes safe.",
   stage: "puppy",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 2,
   sections: [
     {
@@ -49,4 +49,11 @@ export const teethingAndMouthing: Article = {
     },
   ],
   sources: [sources.akcGolden, sources.avmaPetOwners],
+  links: [
+    {
+      href: "/library/bite-inhibition",
+      label: "Mouthing and bite inhibition after teething",
+      description: "What to do when the adult teeth are in and the mouth is still on skin, sleeves, and children’s arms.",
+    },
+  ],
 };

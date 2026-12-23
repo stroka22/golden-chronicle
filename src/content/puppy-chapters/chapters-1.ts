@@ -156,7 +156,7 @@ export const crateAndPotty: PuppyChapter = {
     "How to make a crate a bedroom rather than a penalty box, and how to house train a Golden puppy with a schedule instead of scolding.",
   published: "2026-12-06",
   updated: "2026-12-06",
-  library: ["training-basics"],
+  library: ["training-basics", "house-training-an-adult", "separation-anxiety"],
   sources: [s.akcCrate, s.akcPuppyTimeline],
   sections: [
     {
@@ -205,7 +205,7 @@ export const socialization: PuppyChapter = {
     "How to introduce a Golden puppy to people, places, sounds, and other dogs without overwhelming them or skipping veterinary precautions.",
   published: "2026-12-06",
   updated: "2026-12-06",
-  library: ["training-basics", "common-health-issues"],
+  library: ["training-basics", "common-health-issues", "goldens-and-children", "jumping"],
   sources: [s.akcPuppyTimeline, s.aahaVaccines, s.akcRightForYou],
   sections: [
     {

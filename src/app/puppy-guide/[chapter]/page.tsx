@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
+import { amazonAfterSections } from "@/components/amazon-shop";
 import {
   ArticleJsonLd,
-  Breadcrumbs,
   EntryBody,
   EntryCards,
   ReviewedLine,
@@ -20,6 +21,9 @@ import {
   puppyReadingMinutes,
 } from "@/content/puppy-chapters";
 import type { PuppyChapter } from "@/content/puppy-chapters/types";
+import { TrainingHubLink } from "@/components/training-hub";
+import { isTrainingHubHref } from "@/content/training-hub";
+import { amazonPlacementsFor } from "@/content/amazon-searches";
 import { pageMetadata } from "@/lib/metadata";
 
 type ChapterPageProps = {
@@ -69,13 +73,10 @@ export default async function PuppyChapterPage({ params }: ChapterPageProps) {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
-      <Breadcrumbs
-        currentPath={puppyChapterPath(chapter.slug)}
-        items={[{ label: "Puppy Guide", href: "/puppy-guide" }, { label: chapter.title }]}
-      />
-      <article className="mt-6">
+      <GuideBreadcrumbs href={puppyChapterPath(chapter.slug)} title={chapter.title} />
+      <article data-pagefind-body="" className="mt-6">
         <header>
-          <p className={kickerClass}>
+          <p data-pagefind-ignore="" className={kickerClass}>
             Chapter {chapter.chapter} of {puppyChapters.length}
           </p>
           <h1 className="mt-3 text-4xl text-[var(--gc-brown-deep)] sm:text-5xl">{chapter.title}</h1>
@@ -83,7 +84,10 @@ export default async function PuppyChapterPage({ params }: ChapterPageProps) {
           <ReviewedLine reviewed={chapter.updated} minutes={puppyReadingMinutes(chapter)} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
-        <EntryBody sections={chapter.sections} />
+        <EntryBody
+          sections={chapter.sections}
+          afterSection={amazonAfterSections(amazonPlacementsFor(puppyChapterPath(chapter.slug)))}
+        />
         <VetNote subject="chapter" />
         {related.length > 0 ? (
           <section aria-labelledby="library-heading" className="mt-12">
@@ -94,6 +98,7 @@ export default async function PuppyChapterPage({ params }: ChapterPageProps) {
           </section>
         ) : null}
         <SourceList sources={chapter.sources} />
+        {isTrainingHubHref(puppyChapterPath(chapter.slug)) ? <TrainingHubLink /> : null}
       </article>
 
       <nav aria-label="Puppy Guide chapters" className="mt-14 grid gap-4 sm:grid-cols-2">

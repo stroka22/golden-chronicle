@@ -1,4 +1,4 @@
-export const US_STATES = [
+export const usStates = [
   { code: "AL", name: "Alabama" },
   { code: "AK", name: "Alaska" },
   { code: "AZ", name: "Arizona" },
@@ -52,8 +52,10 @@ export const US_STATES = [
   { code: "WY", name: "Wyoming" },
 ] as const;
 
-export type StateCode = (typeof US_STATES)[number]["code"];
+export type StateCode = (typeof usStates)[number]["code"];
+
+const stateNameByCode = new Map(usStates.map((state) => [state.code, state.name]));
 
 export function stateName(code: string) {
-  return US_STATES.find((state) => state.code === code)?.name ?? code;
+  return stateNameByCode.get(code as StateCode) ?? code;
 }

@@ -6,10 +6,13 @@ export const earInfections: LibraryArticle = {
   title: "Ear infections in Golden Retrievers",
   description:
     "Why hanging ears and swimming set Goldens up for otitis, what head shaking and odor mean, what not to pour in the ear, and which signs belong in an emergency clinic.",
+  metaTitle: "Golden Retriever Ear Infections: Signs, Causes & Vet Care",
+  metaDescription:
+    "Golden Retriever ear infections: why floppy ears and swimming raise the risk, the signs to watch for, what not to put in the ear, and when to call the vet.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-20",
   related: ["common-health-issues", "allergies-and-itchy-skin", "swimming-safety", "grooming-and-shedding"],
   sources: [s.akcEars, s.akcGrooming, s.grcaHealth],
   faqs: [
@@ -27,6 +30,11 @@ export const earInfections: LibraryArticle = {
       question: "Do recurring ear infections mean allergies?",
       answer:
         "Often enough that you should ask. The AKC’s overview says recurrent ear infections are, in many dogs, the first or only sign of a food or environmental allergy, and that those dogs need a longer plan than one bottle of drops. Other causes include foreign material, polyps, and endocrine disease such as hypothyroidism.",
+    },
+    {
+      question: "How can I help prevent ear infections in my Golden Retriever?",
+      answer:
+        "Dry the ear flap and the part of the canal you can see after a swim or a bath, check the ears once a week so you know what normal looks like, and do not over-clean, because the AKC notes that over-cleaning can strip protective oils. If infections keep coming back, ask your veterinarian whether allergies or another cause is behind them.",
     },
     {
       question: "When is an ear problem an emergency?",
@@ -58,6 +66,9 @@ export const earInfections: LibraryArticle = {
           href: "/library/swimming-safety",
           label: "Swimming safety for Golden Retrievers",
         },
+        { href: "/library/ear-hematomas", label: "Ear hematomas" },
+        { href: "/library/chronic-ear-disease", label: "When ear infections keep coming back" },
+        { href: "/library/best-ear-cleaner-for-golden-retrievers", label: "Best ear cleaner for Golden Retrievers" },
       ],
     },
     {
@@ -103,7 +114,7 @@ export const earInfections: LibraryArticle = {
           label: "Common health issues in Golden Retrievers",
         },
         {
-          href: "/knowledge/grooming-and-shedding",
+          href: "/library/grooming-and-shedding",
           label: "Caring for the double coat",
         },
       ],

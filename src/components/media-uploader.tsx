@@ -1,161 +1,237 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import { registryConfig, type ChroniclePrivacy } from "@/lib/config";
-import { checkMediaMetadata, readVideoDuration } from "@/lib/media-file";
+import {
+  filmProgressLabel,
+  skipReasonFor,
+  skippedFilmLines,
+  summarizeFilmBatch,
+  type FilmSkip,
+} from "@/lib/film-batch";
+import { checkMediaMetadata, contentTypeFor, limitLabel, readVideoDuration } from "@/lib/media-file";
+import { filmPosterPath } from "@/lib/film-poster";
+import { captureFilmPoster } from "@/lib/film-poster-capture";
 import { storagePath } from "@/lib/media-path";
 import { createClient } from "@/lib/supabase/client";
 import { registerMedia } from "@/server/actions";
+import { quietButtonClass } from "@/components/ui";
 
+type SupabaseBrowserClient = NonNullable<ReturnType<typeof createClient>>;
+
+/** Saves a JPEG preview frame next to the film. Never throws: a missing poster only means no preview yet. */
+async function storeFilmPoster(supabase: SupabaseBrowserClient, file: File, filmPath: string) {
+  const posterPath = filmPosterPath(filmPath);
+  if (!posterPath) return;
+  try {
+    const poster = await captureFilmPoster(file);
+    if (!poster) return;
+    await supabase.storage.from(registryConfig.bucket).upload(posterPath, poster, {
+      contentType: "image/jpeg",
+      upsert: false,
+    });
+  } catch {
+    // The film itself is stored; the dashboard backfill can make the poster later.
+  }
+}
+
+/**
+ * Adds short films to the one library. Photos have their own path, the sticky Add photos button,
+ * so this uploader only takes films. Several films can be picked at once; they upload one after
+ * another, and a film that fails is skipped without stopping the rest. The caption and milestone
+ * are set afterward by tapping the film.
+ */
 export function MediaUploader({
   chronicleId,
   ownerId,
   privacy,
   shareToken,
-  photosLeft,
   videosLeft,
-  events,
+  sample = false,
 }: {
   chronicleId: string;
-  ownerId: string;
-  privacy: ChroniclePrivacy;
-  shareToken: string;
-  photosLeft: number;
+  ownerId?: string;
+  privacy?: ChroniclePrivacy;
+  shareToken?: string;
   videosLeft: number;
-  events: { id: string; title: string }[];
+  sample?: boolean;
 }) {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState("");
+  const [skippedLines, setSkippedLines] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
-  const disabled = photosLeft <= 0 && videosLeft <= 0;
+  const disabled = videosLeft <= 0;
 
-  async function onFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
+  /** Uploads one film. Returns null when it was added, or why it was skipped. */
+  async function uploadOne(
+    supabase: SupabaseBrowserClient,
+    file: File,
+    owner: { ownerId: string; privacy: ChroniclePrivacy; shareToken: string },
+  ): Promise<FilmSkip | null> {
+    const skip = (reason: FilmSkip["reason"], text: string): FilmSkip => ({ name: file.name, reason, message: text });
+    const contentType = contentTypeFor(file);
 
-    setPending(true);
-    setMessage("");
-    let uploadedPath: string | null = null;
-    try {
-      let duration: number | null = null;
-      if (file.type.startsWith("video/")) {
-        duration = await readVideoDuration(file);
-      }
-      const checked = checkMediaMetadata({
-        contentType: file.type,
-        byteSize: file.size,
-        durationSeconds: duration,
-      });
+    // Check the size and type before reading the film, so an oversized file is reported by its size.
+    if (file.size > registryConfig.maxVideoBytes) {
+      const checked = checkMediaMetadata({ contentType, byteSize: file.size, durationSeconds: 1 });
       if (!checked.ok) {
-        setMessage(checked.message);
-        return;
+        return checked.message.startsWith("Photographs")
+          ? skip("not-film", "Add photos with the Add photos button in Photographs above. This button is for films.")
+          : skip(skipReasonFor(checked.message), checked.message);
       }
-      if (checked.kind === "photo" && photosLeft <= 0) {
-        setMessage("This Chronicle already holds 100 photographs.");
-        return;
-      }
-      if (checked.kind === "video" && videosLeft <= 0) {
-        setMessage("This Chronicle already holds 10 films.");
-        return;
-      }
+    }
 
-      const supabase = createClient();
-      if (!supabase) {
-        setMessage("The registry is not connected yet.");
-        return;
+    let duration: number | null = null;
+    if (contentType.startsWith("video/")) {
+      try {
+        duration = await readVideoDuration(file);
+      } catch {
+        duration = null;
       }
+    }
+    const checked = checkMediaMetadata({ contentType, byteSize: file.size, durationSeconds: duration });
+    if (!checked.ok) return skip(skipReasonFor(checked.message), checked.message);
+    if (checked.kind !== "video") {
+      return skip("not-film", "Add photos with the Add photos button in Photographs above. This button is for films.");
+    }
 
-      const mediaId = crypto.randomUUID();
-      const path = storagePath({
-        ownerId,
-        chronicleId,
-        privacy,
-        shareToken,
-        mediaId,
-        ext: checked.ext,
-      });
-      uploadedPath = path;
+    const mediaId = crypto.randomUUID();
+    const path = storagePath({
+      ownerId: owner.ownerId,
+      chronicleId,
+      privacy: owner.privacy,
+      shareToken: owner.shareToken,
+      mediaId,
+      ext: checked.ext,
+    });
+    try {
       const uploaded = await supabase.storage.from(registryConfig.bucket).upload(path, file, {
-        contentType: file.type,
+        contentType,
         upsert: false,
       });
       if (uploaded.error) {
-        uploadedPath = null;
-        setMessage("The file could not be uploaded. Check its size and type, then try again.");
-        return;
+        return skip("failed", "The film could not be uploaded. Check its size and type, then try again.");
       }
 
-      const captionInput = document.getElementById("new-caption") as HTMLInputElement | null;
-      const eventInput = document.getElementById("new-event") as HTMLSelectElement | null;
       const result = await registerMedia({
         chronicleId,
         mediaId,
         kind: checked.kind,
         ext: checked.ext,
-        caption: captionInput?.value ?? "",
+        caption: "",
         byteSize: checked.byteSize,
         durationSeconds: checked.durationSeconds,
-        eventId: eventInput?.value || null,
+        eventId: null,
       });
       if (!result.ok) {
         await supabase.storage.from(registryConfig.bucket).remove([path]);
-        setMessage(result.message);
-        return;
+        return skip("failed", result.message);
       }
-      if (captionInput) captionInput.value = "";
-      setMessage(checked.kind === "photo" ? "Photograph added." : "Film added.");
-      router.refresh();
-    } catch (error) {
-      if (uploadedPath) {
-        const supabase = createClient();
-        await supabase?.storage.from(registryConfig.bucket).remove([uploadedPath]);
+      // A preview picture is a bonus: if the browser cannot grab a frame, the film is still added.
+      await storeFilmPoster(supabase, file, path);
+      return null;
+    } catch {
+      const poster = filmPosterPath(path);
+      await supabase.storage.from(registryConfig.bucket).remove(poster ? [path, poster] : [path]).catch(() => undefined);
+      return skip("failed", "The upload stopped. Try again.");
+    }
+  }
+
+  async function onFiles(event: ChangeEvent<HTMLInputElement>) {
+    const files = event.target.files ? [...event.target.files] : [];
+    event.target.value = "";
+    if (files.length === 0) return;
+
+    setSkippedLines([]);
+    if (!ownerId || !privacy || !shareToken) {
+      setMessage("The registry is not connected yet.");
+      return;
+    }
+    const supabase = createClient();
+    if (!supabase) {
+      setMessage("The registry is not connected yet.");
+      return;
+    }
+
+    setPending(true);
+    setMessage(filmProgressLabel(0, files.length));
+    let slots = Math.max(0, videosLeft);
+    let added = 0;
+    const skipped: FilmSkip[] = [];
+    try {
+      for (let index = 0; index < files.length; index += 1) {
+        const file = files[index];
+        setMessage(filmProgressLabel(index, files.length));
+        if (slots <= 0) {
+          skipped.push({
+            name: file.name,
+            reason: "limit",
+            message: `This Chronicle already holds ${registryConfig.videosPerChronicle} films.`,
+          });
+          continue;
+        }
+        const problem = await uploadOne(supabase, file, { ownerId, privacy, shareToken });
+        if (problem) {
+          skipped.push(problem);
+        } else {
+          added += 1;
+          slots -= 1;
+        }
       }
-      setMessage(error instanceof Error && error.message.includes("film") ? error.message : "The upload stopped. Try again.");
+      setMessage(summarizeFilmBatch(added, skipped, files.length));
+      setSkippedLines(files.length > 1 ? skippedFilmLines(skipped) : []);
+      if (added > 0) router.refresh();
     } finally {
       setPending(false);
     }
   }
 
   return (
-    <div className="rounded-2xl border border-[var(--gc-line)] bg-white/70 p-4">
-      <div className="grid gap-4">
-        <label className="grid gap-1 text-sm font-semibold" htmlFor="new-caption">
-          Caption
-          <input
-            id="new-caption"
-            maxLength={registryConfig.maxCaptionChars}
-            className="min-h-11 rounded-lg border border-[#e4d3b0] bg-white px-3 font-normal"
-            placeholder="A short line for the plate"
-          />
-        </label>
-        <label className="grid gap-1 text-sm font-semibold" htmlFor="new-event">
-          Attach to a milestone
-          <select id="new-event" className="min-h-11 rounded-lg border border-[#e4d3b0] bg-white px-3 font-normal" defaultValue="">
-            <option value="">None</option>
-            {events.map((event) => (
-              <option key={event.id} value={event.id}>
-                {event.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm font-semibold" htmlFor="plate-file">
-          Photograph or short film
-          <input
-            id="plate-file"
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"
-            disabled={disabled || pending}
-            onChange={onFile}
-            className="font-normal text-[var(--gc-brown-soft)] file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-[var(--gc-accent)] file:px-4 file:text-sm file:font-semibold file:text-[var(--gc-surface)]"
-          />
-        </label>
-      </div>
-      <p className="mt-3 text-sm text-[var(--gc-brown-soft)]" role="status">
-        {pending ? "Placing the plate…" : message}
+    <div className="grid gap-2">
+      <input
+        ref={inputRef}
+        id="film-file"
+        type="file"
+        accept="video/mp4,video/webm,video/quicktime,.mov,.mp4,.m4v,.webm"
+        multiple
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden="true"
+        disabled={disabled || pending}
+        onChange={onFiles}
+      />
+      <button
+        type="button"
+        className={quietButtonClass}
+        disabled={(disabled && !sample) || pending}
+        onClick={() => {
+          if (sample) {
+            setMessage("Sample only. Films aren't stored on this page.");
+            return;
+          }
+          inputRef.current?.click();
+        }}
+      >
+        {pending ? "Adding films…" : disabled ? "Film limit reached" : "Add short films"}
+      </button>
+      <p className="text-xs leading-5 text-[var(--gc-brown-soft)]">
+        Pick one or more. MP4, WebM or MOV, each up to 60 seconds and {limitLabel(registryConfig.maxVideoBytes).replace(" ", "\u00a0")}.{" "}
+        {Math.max(0, videosLeft)} of {registryConfig.videosPerChronicle} left.
       </p>
+      <div className="text-sm leading-6 text-[var(--gc-brown-deep)]" role="status" aria-live="polite">
+        <p>{message}</p>
+        {!pending && skippedLines.length > 0 ? (
+          <ul className="mt-1 grid gap-0.5 text-xs leading-5 text-[var(--gc-brown-soft)]">
+            {skippedLines.map((line, index) => (
+              <li key={index} className="break-words">
+                {line}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </div>
   );
 }

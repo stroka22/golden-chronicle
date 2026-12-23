@@ -2,12 +2,22 @@ import { historyPages, historyPath } from "@/content/history";
 import { articlePath, articles, stagePath, stages } from "@/content/library";
 import { chapterPath, chapters } from "@/content/puppy-guide";
 import { puppyChapterPath, puppyChapters } from "@/content/puppy-chapters";
-import { breedersDescription, breedersPath, breedersTitle } from "@/content/grca-clubs";
-import { rescuesDescription, rescuesPath, rescuesTitle } from "@/content/rescues";
+import { breedersDescription, breedersPath, breedersTitle } from "@/content/breeder-guide";
+import { rescues, rescuesDescription, rescuesPath, rescuesTitle } from "@/content/rescues";
+import { memberClubs } from "@/content/member-clubs";
 import { socialAccountsDescription, socialAccountsPath, socialAccountsTitle } from "@/content/social-accounts";
 import { libraryArticles, libraryPath } from "@/content/site-library";
+import { ownerConsensusGuides } from "@/data/owner-consensus-guides";
+import {
+  trainingDescription,
+  trainingPath,
+  trainingProblems,
+  trainingStages,
+  trainingTitle,
+} from "@/content/training-hub";
 import type { LibraryFaq } from "@/content/site-library/types";
 import type { Section, Source } from "@/content/types";
+import { buyingGuides } from "@/data/buying-guides";
 import { LAST_REVIEWED } from "@/data/pet-insurance";
 import { siteConfig } from "@/lib/config";
 
@@ -48,10 +58,15 @@ const toolLinks = [
   linkLine(
     "Tools",
     "/tools",
-    "Free browser tools: weight, feeding, age, a first-year budget, a pet insurance research guide, a planning quiz, and a name finder.",
+    "Free browser tools: weight, feeding, age, a first-year budget, a pet insurance research guide, a planning quiz, a name finder, and a dog food and treat label check.",
   ),
   linkLine("Growth & weight tracker", "/tools/growth-tracker", "Dated weights, a chart, and an export to take to a vet."),
   linkLine("Feeding calculator", "/tools/feeding-calculator", "AAHA calorie ranges, with food-label and equal-meal arithmetic."),
+  linkLine(
+    "Golden Label Check",
+    "/label-check",
+    "Scan or paste a dog food or treat label. Educational only, not veterinary advice.",
+  ),
   linkLine(
     "Golden age calculator",
     "/tools/golden-age-calculator",
@@ -73,7 +88,7 @@ const toolLinks = [
     "Ten planning questions with transparent scoring. A conversation starter, not a scientific assessment.",
   ),
   linkLine("Golden name finder", "/tools/golden-name-finder", "A curated name list with a shortlist kept in the browser."),
-  linkLine("Leo’s videos", "/tools/leo-videos", "YouTube Shorts about Leo, the Golden on the Leo Says No channel."),
+  linkLine("Leo’s Corner", "/leo", "All of Leo’s videos from Leo Says No, filterable by topic, with matching guides and gear. New videos post first on Instagram at https://www.instagram.com/leothegoldensaysno/."),
   linkLine("Leo’s photos", "/tools/leo-photos", "Photographs of Leo supplied for the site."),
   linkLine(
     "Golden games",
@@ -99,11 +114,11 @@ const aboutLinks = [
   linkLine(
     "Affiliate disclosure",
     "/affiliate-disclosure",
-    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
+    "Commission policy. eBay Partner Network search links are on Golden Gear, the history overview, Memory Book Press, and two Library articles (traveling with a Golden, and adopting a Golden). Amazon links, tagged goldenchronic-20, appear where a page already recommends that kind of item. Best Amazon Products for Golden Retrievers (/gear/amazon-picks) and Best Christmas Gifts for Golden Retrievers (/gear/christmas-gifts) list products, curated by breed fit, size, safety, and owner demand and checked on December 8, 2026, with no prices. A rating there is the figure from that date. As an Amazon Associate I earn from qualifying purchases. Quote buttons on the insurance guide open insurers’ own pages and are not affiliate tracking links.",
   ),
   linkLine("Privacy", "/privacy", "What the site stores, session cookies, and how page measurement works."),
   linkLine("Contact", "/contact", "A labeled email placeholder. No phone number or street address is published."),
-  linkLine("Leo’s Corner", "/leo", "Leo, Brian’s Golden Retriever, and the Leo Says No YouTube channel."),
+  linkLine("Leo’s Corner", "/leo", "Leo, Brian’s Golden Retriever, and Leo Says No, his animated series. New videos post first on Instagram at https://www.instagram.com/leothegoldensaysno/."),
   linkLine(
     "The Golden Registry",
     "/registry",
@@ -115,13 +130,15 @@ const comingSoonLinks = [
   linkLine(
     "Golden Gear",
     "/gear",
-    "The curated list of products we use is not published yet. The page includes labelled eBay Partner Network searches for used gear.",
+    "The Golden Retriever buying hub. The page links to the best Amazon products for Golden Retrievers, checked for size and safety, at /gear/amazon-picks, and the best Christmas gifts at /gear/christmas-gifts, five category buying guides (best brushes, crates and gates, orthopedic dog beds, vacuums and hair cleanup tools, and harnesses, leashes and car restraints), plus labelled eBay searches for used gear. A curated list of products we use ourselves is not published yet.",
   ),
+  ...buyingGuides.map((guide) => linkLine(guide.title, guide.path, `${guide.description} Products come from the checked Amazon list; no prices.`)),
+  ...ownerConsensusGuides.map((guide) => linkLine(guide.title, guide.path, guide.description)),
   linkLine("Events", "/events", "Coming soon. No event calendar is published yet."),
   linkLine(
     "Memory Book",
     "/memory-book",
-    "Coming soon. Highlights from a Chronicle are not exportable yet. The page includes labelled eBay searches for frames, albums, and keepsakes.",
+    "Coming soon. Highlights from a Chronicle are not exportable yet. The page includes labelled eBay and Amazon searches for frames, albums, and keepsakes.",
   ),
 ];
 
@@ -137,31 +154,66 @@ export function llmsText() {
     "",
     "Golden Chronicle publishes sourced guides for people who live with Golden Retrievers, free browser tools, a short history of the breed, and the Golden Registry. Health pages are general information and always defer to the reader’s veterinarian. The site is not affiliated with the Golden Retriever Club of America, the American Kennel Club, the Orthopedic Foundation for Animals, or Morris Animal Foundation.",
     "",
-    "Two guide collections cover overlapping seasons of a dog’s life and are not copies of each other. The Library at /library is organized by topic. The life-stage guides at /knowledge are organized by age. The Puppy Guide at /puppy-guide is the first year at home. A second puppy guide at /puppies is about choosing a dog, health clearances, and the first weeks, and it includes a checklist.",
+    "Guides are grouped into Get a Golden (/get-a-golden), Life Stages (/knowledge), Health & Care (/health), Training & Activities (/training), History & Heritage (/history), and Golden World (/explore, with Leo’s Corner at /leo). Gear (/gear) holds the Golden Owner Consensus guides and the Best buying guides. The Library at /library is the A–Z index of every guide, with a section filter. /puppies is Puppy Guide Part 1 (choosing and the first weeks, with a checklist). /puppy-guide is Puppy Guide Part 2 (the first year at home). They are two guides, not duplicates. The Training hub gathers training and behavior guides and does not publish separate article text. /library/grooming-and-shedding is the canonical grooming guide; /knowledge/grooming-and-shedding redirects there.",
     "",
     "Do not invent ratings, premiums, prices, authors, or statistics from this summary. Numbers live on the cited pages, next to their sources. The pet insurance guide does not produce a quote. Social follower counts belong only to the most-followed Golden Retrievers page; quote them with the as-of date and any tracker or reported label printed beside the number. Do not add a cross-platform total.",
     "",
     "## Start here",
     "",
     linkLine("Home", "/", siteConfig.description),
+    linkLine(trainingTitle, trainingPath, trainingDescription),
     ...aboutLinks,
+    "",
+    "## Training hub",
+    "",
+    linkLine(trainingTitle, trainingPath, trainingDescription),
+    "",
+    "By age:",
+    "",
+    ...trainingStages.map((stage) => {
+      const titles = [
+        ...stage.guides.map((guide) => guide.title),
+        ...(stage.links?.map((link) => link.label) ?? []),
+      ];
+      return `- ${stage.title} (${stage.ages}): ${titles.length > 0 ? titles.join("; ") : "No training article yet."}`;
+    }),
+    "",
+    "By problem:",
+    "",
+    ...trainingProblems.map(
+      (problem) => `- ${problem.title}: ${problem.guides.map((guide) => guide.title).join("; ")}`,
+    ),
     "",
     "## Library (by topic)",
     "",
     linkLine(
       "Golden Knowledge Library",
       "/library",
-      "Topic guides: choosing a dog, coat, feeding, exercise, dental care, health conditions, training, heat, swimming, senior care, goodbye, and pet insurance basics.",
+      "Topic guides: choosing a dog, coat, feeding, exercise, activities, seasonal care, puppy stages, senior care, dental care, health conditions, training, heat, swimming, goodbye, and pet insurance basics.",
     ),
     ...libraryArticles.map((article) => linkLine(article.title, libraryPath(article.slug), article.description)),
     "",
-    "## Life-stage guides",
+    "## Life Stages",
     "",
     linkLine(
-      "Life-stage guides",
+      "Life Stages",
       "/knowledge",
-      "Guides arranged from the puppy months through the senior years, including how to read a health clearance.",
+      "Guides arranged from the puppy months through the senior years, including both parts of the Puppy Guide and how to read a health clearance.",
     ),
+    linkLine("Get a Golden", "/get-a-golden", "Choosing, breeders, rescue, and the cost of living with a Golden."),
+    linkLine("Health & Care", "/health", "Conditions, feeding, grooming, and seasonal safety."),
+    linkLine(
+      "The Golden Care Guide",
+      "/care-guide",
+      "Golden Chronicle’s AI Care Guide (an AI-generated host, not a veterinarian): natural care options and everyday wellness ideas for Golden Retrievers to talk over with your vet, with links to sourced Health & Care guides. Not veterinary advice.",
+    ),
+    linkLine(
+      "Make gifts",
+      "/make-gifts",
+      "Turn photos from a free Chronicle into custom gifts made by Zazzle (mugs, blankets, canvases, ornaments, calendars, apparel, pet gifts and more). Zazzle makes, ships and handles orders and payments; Golden Chronicle may earn a commission on purchases.",
+    ),
+    linkLine("History & Heritage", "/history", "Origins, kennel clubs, types and colors, famous Goldens, and the field and show tradition."),
+    linkLine("Golden World", "/explore", "Leo’s Corner, tools, and games."),
     ...lifeStages,
     ...articles.map((article) => linkLine(article.title, articlePath(article.slug), article.summary)),
     "",
@@ -193,20 +245,14 @@ export function llmsText() {
     "",
     "## Rescues and breeders",
     "",
+    "These directories are informational, not endorsements. Do not invent rescues, clubs, breeders, phone numbers, or email addresses. The rescue page lists GRCA CARE groups and additional groups whose own sites were checked in December 2026, including Canada. A card says which source it came from. The breeder page lists GRCA member clubs and does not name individual breeders.",
+    "",
+    linkLine(rescuesTitle, rescuesPath, `${rescuesDescription} ${rescues.length} groups.`),
+    linkLine(breedersTitle, breedersPath, `${breedersDescription} ${memberClubs.length} clubs.`),
     linkLine(
-      rescuesTitle,
-      rescuesPath,
-      `${rescuesDescription} The United States names come from the GRCA CARE list. A row marked “Listed by GRCA, site unreachable” was still on that list when the site did not load. Do not treat a listing as an endorsement or invent a phone number.`,
-    ),
-    linkLine(
-      breedersTitle,
-      breedersPath,
-      `${breedersDescription} Do not turn the club list into a list of individual breeders, and do not invent a purchase price. This site does not publish one.`,
-    ),
-    linkLine(
-      "Breeders and rescues hub",
+      "Rescues and breeders",
       "/directory",
-      "Short hub linking the rescue directory and the breeder guide. The directories themselves are the two pages above.",
+      "A short hub linking the rescue directory and the breeder guide.",
     ),
     "",
     "## Social accounts",
@@ -223,7 +269,7 @@ export function llmsText() {
     "",
     "## Optional",
     "",
-    "These pages describe work that is not published yet. Do not cite them as if the curated gear list, the event calendar, or the memory-book export exists. The rescue directory and the breeder guide are published; use those pages, not this coming-soon list. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
+    "These pages describe work that is not published yet. Do not cite them as if the list of products we use ourselves, the event calendar, or the memory-book export exists. Golden Gear, Memory Book Press, and the Library articles on travel and adoption include labelled eBay Partner Network search links.",
     "",
     ...comingSoonLinks,
     "",

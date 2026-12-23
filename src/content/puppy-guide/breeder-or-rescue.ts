@@ -7,7 +7,7 @@ export const breederOrRescue: GuideChapter = {
   title: "Breeder or rescue?",
   summary:
     "Two good paths to a Golden. How to find a responsible breeder through GRCA’s local clubs, how to find a Golden Retriever rescue through GRCA’s CARE committee, and what each path asks of you.",
-  reviewed: "2026-12-08",
+  reviewed: "2026-12-06",
   readingMinutes: 3,
   healthNote: false,
   sections: [
@@ -39,9 +39,9 @@ export const breederOrRescue: GuideChapter = {
       ],
     },
     {
-      heading: "Where to start on this site",
+      heading: "Where to look on this site",
       paragraphs: [
-        "The rescue directory lists the groups on GRCA’s CARE list and links each one to its own website. The breeder guide explains the Code of Ethics and the health clearances, then links GRCA member clubs and their referral pages. Neither page lists individual breeders, and neither is an endorsement.",
+        "Golden Chronicle’s rescue directory lists the GRCA CARE groups and additional groups whose own sites were checked, and it links each group’s own site. The breeder page explains the health clearances GRCA asks about and links member clubs’ referral pages. Neither page names individual breeders, and neither is an endorsement. GRCA’s own pages remain the primary sources.",
       ],
     },
   ],
@@ -50,12 +50,12 @@ export const breederOrRescue: GuideChapter = {
     {
       href: "/golden-retriever-rescues",
       label: "Golden Retriever rescues",
-      description: "State-by-state rescue groups from the GRCA CARE list, each linked to its own site.",
+      description: "Golden Retriever rescues by state, each card linking to the group’s own site.",
     },
     {
       href: "/golden-retriever-breeders",
       label: "Finding a responsible breeder",
-      description: "Health clearances, red flags, and GRCA member clubs with their referral pages.",
+      description: "GRCA health clearances, questions to ask, and member-club referral pages. No individual breeders.",
     },
     {
       href: "/library/adopting-a-golden-retriever",

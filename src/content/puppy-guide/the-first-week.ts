@@ -7,7 +7,7 @@ export const theFirstWeek: GuideChapter = {
   title: "The first week",
   summary:
     "Bringing your Golden home: the journey, the first night, simple routines, and keeping the first days calm, kind, and unhurried.",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-08",
   readingMinutes: 3,
   healthNote: false,
   sections: [
@@ -56,4 +56,16 @@ export const theFirstWeek: GuideChapter = {
   ],
   sources: [sources.akcGolden],
   library: ["crate-and-house-training", "puppy-socialization"],
+  links: [
+    {
+      href: "/library/puppy-weeks-8-to-10",
+      label: "A Golden puppy’s first weeks at home",
+      description: "Weeks 8 to 10: a vet visit, a crate that is a bedroom, and socialization that is not a dog park.",
+    },
+    {
+      href: "/library/puppy-diarrhea",
+      label: "Puppy diarrhea in the first week",
+      description: "Which stools can wait for the booked visit, and which ones are a same-day emergency.",
+    },
+  ],
 };

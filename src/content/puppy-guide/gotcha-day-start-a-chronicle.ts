@@ -25,7 +25,7 @@ export const gotchaDayStartAChronicle: GuideChapter = {
         "A title page with your Golden’s name, birthday or adoption day, home, a dedication, and a portrait.",
         "Chapters for the longer stories: where they came from, what they love, who they are.",
         "Life: dated milestones with photographs and short films.",
-        "Plates: a gallery of your favorite photographs.",
+        "Photos and films: one library of your favorite photographs and short films.",
         "A private health history for vet visits, clearances, and notes, which is never published or shared.",
       ],
     },

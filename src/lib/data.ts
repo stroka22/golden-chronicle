@@ -1,6 +1,22 @@
 import { registryConfig, type ChroniclePrivacy, type ChronicleStatus, type DateKind, type MediaKind } from "@/lib/config";
+import { filmPosterPath } from "@/lib/film-poster";
+import { isPhotoMilestone } from "@/lib/keepsake/milestones";
+import { chunk, thumbnailPath } from "@/lib/keepsake/thumbnail";
+import { isKeepsakeLayout, isTrimSize, type ChroniclePhoto, type KeepsakePageDraft, type TrimSize } from "@/lib/keepsake/types";
+import {
+  emptyCarePlan,
+  isShareToken,
+  profileFields,
+  profileFromRow,
+  type CarePlan,
+  type GroomingVisit,
+  type ChronicleProfile,
+  type VetVisit,
+  type WeightEntry,
+} from "@/lib/chronicle-extras";
 import type { BrowseCard, ChronicleViewModel, ViewMedia } from "@/lib/view-model";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type SupabaseServer = NonNullable<Awaited<ReturnType<typeof createClient>>>;
 
@@ -28,6 +44,20 @@ export type EventRow = {
   body: string | null;
   event_date: string;
   position: number;
+};
+
+export type PhotoRow = {
+  id: string;
+  storage_path: string;
+  caption: string | null;
+  taken_on: string | null;
+  milestone: string | null;
+  is_cover: boolean;
+  position: number;
+  width: number | null;
+  height: number | null;
+  byte_size?: number;
+  created_at?: string;
 };
 
 export type HealthRow = {
@@ -60,7 +90,7 @@ const chronicleColumns =
   "id, owner_id, name, slug, status, date_kind, birth_date, passing_date, portrait_path, location, dedication, privacy, created_at";
 
 const cardColumns =
-  "slug, name, status, date_kind, birth_date, passing_date, location, portrait_path, birth_month, birth_day";
+  "id, slug, name, status, date_kind, birth_date, passing_date, location, portrait_path, birth_month, birth_day";
 
 export async function getSession() {
   const supabase = await createClient();
@@ -87,21 +117,61 @@ export async function getVerifiedUser() {
   return { supabase, user: data.user };
 }
 
-async function signPaths(supabase: SupabaseServer, paths: string[]) {
+function missingSchema(error: { code?: string; message?: string } | null) {
+  if (!error) return false;
+  const message = error.message ?? "";
+  return error.code === "42P01" || error.code === "PGRST205" || error.code === "PGRST202" || /schema cache/i.test(message) || /does not exist/i.test(message);
+}
+
+async function signPaths(supabase: SupabaseServer, paths: string[], bucket: string = registryConfig.bucket) {
   const unique = [...new Set(paths.filter((path) => path.length > 0))];
   const signed = new Map<string, string>();
-  for (let index = 0; index < unique.length; index += 40) {
-    const batch = unique.slice(index, index + 40);
-    const { data, error } = await supabase.storage
-      .from(registryConfig.bucket)
-      .createSignedUrls(batch, registryConfig.signedUrlSeconds);
-    if (error || !data) continue;
-    data.forEach((item, itemIndex) => {
-      const path = item.path || batch[itemIndex];
-      if (path && item.signedUrl && !item.error) signed.set(path, item.signedUrl);
-    });
+  // A Chronicle can hold hundreds of photographs plus thumbnails: sign in groups, four requests at a time.
+  const batches = chunk(unique, 100);
+  for (let index = 0; index < batches.length; index += 4) {
+    await Promise.all(
+      batches.slice(index, index + 4).map(async (batch) => {
+        const { data, error } = await supabase.storage
+          .from(bucket)
+          .createSignedUrls(batch, registryConfig.signedUrlSeconds);
+        if (error || !data) return;
+        data.forEach((item, itemIndex) => {
+          const path = item.path || batch[itemIndex];
+          // A thumbnail that was never made comes back with an error and is simply left out.
+          if (path && item.signedUrl && !item.error) signed.set(path, item.signedUrl);
+        });
+      }),
+    );
+  }
+  // Visitors (anon) stopped being able to sign photographs of public Chronicles after a Supabase
+  // Storage update on Dec 16, 2026 (signing answers "Object not found" although the visitor read
+  // policy allows it). Every path passed here comes from a row this request was already allowed to
+  // read (public Chronicle, the owner's own Chronicle, or a valid secret link), so the server signs
+  // the missing ones with its service role. Nothing new becomes readable.
+  const missing = unique.filter((path) => !signed.has(path));
+  if (missing.length > 0) {
+    const admin = createAdminClient();
+    if (admin) {
+      for (const batch of chunk(missing, 100)) {
+        const { data, error } = await admin.storage.from(bucket).createSignedUrls(batch, registryConfig.signedUrlSeconds);
+        if (error || !data) continue;
+        data.forEach((item, itemIndex) => {
+          const path = item.path || batch[itemIndex];
+          if (path && item.signedUrl && !item.error) signed.set(path, item.signedUrl);
+        });
+      }
+    }
   }
   return signed;
+}
+
+/** Signed URLs for the thumbnails of library photographs. A photograph with no thumbnail has no entry. */
+function signThumbnails(supabase: SupabaseServer, photos: { storage_path: string }[]) {
+  const paths = photos.flatMap((photo) => {
+    const thumb = thumbnailPath(photo.storage_path);
+    return thumb ? [thumb] : [];
+  });
+  return signPaths(supabase, paths, registryConfig.photoBucket);
 }
 
 function sortSections(rows: SectionRow[] | null | undefined) {
@@ -116,16 +186,81 @@ function sortMedia(rows: MediaRow[] | null | undefined) {
   return [...(rows ?? [])].sort((a, b) => (a.created_at ?? "").localeCompare(b.created_at ?? ""));
 }
 
+function sortPhotoRows(rows: PhotoRow[]) {
+  return [...rows].sort((a, b) => {
+    const aKey = a.taken_on ?? "9999-99-99";
+    const bKey = b.taken_on ?? "9999-99-99";
+    if (aKey !== bKey) return aKey.localeCompare(bKey);
+    if (a.position !== b.position) return a.position - b.position;
+    return (a.created_at ?? "").localeCompare(b.created_at ?? "");
+  });
+}
+
+export function toChroniclePhotos(
+  rows: PhotoRow[],
+  signed: Map<string, string>,
+  order: "timeline" | "library" = "timeline",
+  thumbs: Map<string, string> = new Map(),
+): ChroniclePhoto[] {
+  const source = order === "timeline" ? sortPhotoRows(rows) : rows;
+  return source.flatMap((row) => {
+    const url = signed.get(row.storage_path);
+    if (!url) return [];
+    const thumbPath = thumbnailPath(row.storage_path);
+    return [
+      {
+        id: row.id,
+        url,
+        // Small copy for grids. Null when none was made (photographs from before thumbnails); callers then use url.
+        thumbUrl: (thumbPath ? thumbs.get(thumbPath) : null) ?? null,
+        // Owner dashboard only: where a missing thumbnail should be written.
+        missingThumb: order === "library" && thumbPath && !thumbs.has(thumbPath) ? { from: row.storage_path, to: thumbPath } : null,
+        caption: row.caption,
+        takenOn: row.taken_on,
+        milestone: isPhotoMilestone(row.milestone) ? row.milestone : null,
+        isCover: row.is_cover,
+        position: row.position,
+        width: row.width,
+        height: row.height,
+      },
+    ];
+  });
+}
+
+/** Signed poster URL for a film, or null when the film has no poster yet. */
+function posterFor(item: { kind: MediaKind; storage_path: string }, posterSigned: Map<string, string>) {
+  if (item.kind !== "video") return null;
+  const poster = filmPosterPath(item.storage_path);
+  return (poster && posterSigned.get(poster)) || null;
+}
+
 export async function toViewModel(
   supabase: SupabaseServer,
   chronicle: ChronicleRow,
   sections: SectionRow[],
   events: EventRow[],
   media: MediaRow[],
+  photos: PhotoRow[] = [],
+  profile: ChronicleProfile | null = null,
 ): Promise<ChronicleViewModel> {
+  // A photograph moved up from the older Plates keeps its original record. Show it once, from the library.
+  const libraryIds = new Set(photos.map((photo) => photo.id));
+  media = media.filter((item) => !(item.kind === "photo" && !item.event_id && libraryIds.has(item.id)));
   const paths = media.map((item) => item.storage_path);
   if (chronicle.portrait_path) paths.push(chronicle.portrait_path);
-  const signed = await signPaths(supabase, paths);
+  const posterPaths = media.flatMap((item) => {
+    const poster = item.kind === "video" ? filmPosterPath(item.storage_path) : null;
+    return poster ? [poster] : [];
+  });
+  const [signed, photoSigned, thumbSigned] = await Promise.all([
+    signPaths(supabase, [...paths, ...posterPaths]),
+    signPaths(
+      supabase,
+      photos.map((item) => item.storage_path),
+      registryConfig.photoBucket,
+    ),
+    signThumbnails(supabase, photos),
+  ]);
   const gallery: ViewMedia[] = media
     .map((item) => {
       const url = signed.get(item.storage_path);
@@ -137,9 +272,12 @@ export async function toViewModel(
         caption: item.caption,
         durationSeconds: item.duration_seconds,
         eventId: item.event_id,
+        posterUrl: posterFor(item, signed),
       };
     })
-    .filter((item): item is ViewMedia => item !== null);
+    .filter((item) => item !== null) as ViewMedia[];
+  const viewPhotos = toChroniclePhotos(photos, photoSigned, "timeline", thumbSigned);
+  const cover = viewPhotos.find((photo) => photo.isCover) ?? null;
 
   return {
     name: chronicle.name,
@@ -149,7 +287,7 @@ export async function toViewModel(
     passingDate: chronicle.passing_date,
     location: chronicle.location,
     dedication: chronicle.dedication,
-    portraitUrl: chronicle.portrait_path ? signed.get(chronicle.portrait_path) ?? null : null,
+    portraitUrl: (chronicle.portrait_path ? signed.get(chronicle.portrait_path) : null) ?? cover?.url ?? null,
     sections: sections.map((section) => ({
       id: section.id,
       title: section.title,
@@ -163,6 +301,8 @@ export async function toViewModel(
       media: gallery.filter((item) => item.eventId === event.id),
     })),
     gallery,
+    photos: viewPhotos,
+    profile,
   };
 }
 
@@ -197,7 +337,32 @@ type SharedPayload = {
   sections: SectionRow[];
   events: EventRow[];
   media: MediaRow[];
+  photos?: PhotoRow[];
 };
+
+function asPhotoRows(value: unknown): PhotoRow[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const row = item as Partial<PhotoRow>;
+    if (typeof row.id !== "string" || typeof row.storage_path !== "string") return [];
+    return [
+      {
+        id: row.id,
+        storage_path: row.storage_path,
+        caption: typeof row.caption === "string" ? row.caption : null,
+        taken_on: typeof row.taken_on === "string" ? row.taken_on : null,
+        milestone: typeof row.milestone === "string" ? row.milestone : null,
+        is_cover: Boolean(row.is_cover),
+        position: typeof row.position === "number" ? row.position : 0,
+        width: typeof row.width === "number" ? row.width : null,
+        height: typeof row.height === "number" ? row.height : null,
+        byte_size: typeof row.byte_size === "number" ? row.byte_size : undefined,
+        created_at: typeof row.created_at === "string" ? row.created_at : undefined,
+      },
+    ];
+  });
+}
 
 function isSharedPayload(value: unknown): value is SharedPayload {
   if (!value || typeof value !== "object") return false;
@@ -222,6 +387,86 @@ export async function loadSharedChronicle(supabase: SupabaseServer, slug: string
     sections: data.sections ?? [],
     events: data.events ?? [],
     media: data.media ?? [],
+    photos: asPhotoRows(data.photos),
+  };
+}
+
+export async function loadChroniclePhotos(supabase: SupabaseServer, chronicleId: string) {
+  const { data, error } = await supabase
+    .from("chronicle_photos")
+    .select("id, storage_path, caption, taken_on, milestone, is_cover, position, width, height, byte_size, created_at")
+    .eq("chronicle_id", chronicleId)
+    .order("position", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return { photos: [] as PhotoRow[], problem: missingSchema(error) ? ("missing" as const) : ("error" as const) };
+  }
+  return { photos: (data ?? []) as PhotoRow[], problem: null };
+}
+
+export type KeepsakeRecord = {
+  id: string;
+  title: string;
+  yearsLabel: string;
+  dedication: string;
+  trimSize: TrimSize;
+  notifyEmail: string;
+  pages: KeepsakePageDraft[];
+};
+
+function mapKeepsake(data: {
+  id?: string;
+  title?: string;
+  years_label?: string | null;
+  dedication?: string | null;
+  trim_size?: string;
+  notify_email?: string | null;
+  keepsake_pages?: {
+    position: number;
+    layout: string;
+    keepsake_page_slots: { photo_id: string; slot: number }[] | null;
+  }[] | null;
+}): KeepsakeRecord {
+  const rawPages = data.keepsake_pages ?? [];
+  const pages = rawPages
+    .slice()
+    .sort((a, b) => a.position - b.position)
+    .flatMap((page) => {
+      if (!isKeepsakeLayout(page.layout)) return [];
+      const photoIds = (page.keepsake_page_slots ?? [])
+        .slice()
+        .sort((a, b) => a.slot - b.slot)
+        .map((slot) => slot.photo_id)
+        .filter((id) => typeof id === "string");
+      if (page.layout === "two_up" && photoIds.length !== 2) return [];
+      if (page.layout !== "two_up" && photoIds.length !== 1) return [];
+      return [{ layout: page.layout, photoIds }];
+    });
+  return {
+    id: String(data.id ?? ""),
+    title: String(data.title ?? ""),
+    yearsLabel: typeof data.years_label === "string" ? data.years_label : "",
+    dedication: typeof data.dedication === "string" ? data.dedication : "",
+    trimSize: isTrimSize(String(data.trim_size)) ? (String(data.trim_size) as TrimSize) : "square_8",
+    notifyEmail: typeof data.notify_email === "string" ? data.notify_email : "",
+    pages,
+  };
+}
+
+export async function loadKeepsakeBooks(supabase: SupabaseServer, chronicleId: string) {
+  const { data, error } = await supabase
+    .from("keepsake_books")
+    .select("id, title, years_label, dedication, trim_size, notify_email, updated_at, keepsake_pages(id, position, layout, keepsake_page_slots(photo_id, slot))")
+    .eq("chronicle_id", chronicleId)
+    .order("updated_at", { ascending: false });
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return { books: [] as KeepsakeRecord[], problem: missingSchema(error) ? ("missing" as const) : ("error" as const) };
+  }
+  return {
+    books: ((data ?? []) as Parameters<typeof mapKeepsake>[0][]).map((row) => mapKeepsake(row)),
+    problem: null,
   };
 }
 
@@ -235,13 +480,22 @@ export async function loadOwnedChronicle(supabase: SupabaseServer, id: string) {
     .maybeSingle();
   if (error || !data) return null;
   const chronicle = data as ChronicleRow;
-  const [{ data: tokenRow }, { data: health }] = await Promise.all([
+  const [{ data: tokenRow }, { data: health }, photoLoad] = await Promise.all([
     supabase.from("chronicle_share_tokens").select("token").eq("chronicle_id", id).maybeSingle(),
     supabase
       .from("health_records")
       .select("id, title, notes, record_date")
       .eq("chronicle_id", id)
       .order("record_date", { ascending: false }),
+    loadChroniclePhotos(supabase, id),
+  ]);
+  const [signedPhotos, signedThumbs] = await Promise.all([
+    signPaths(
+      supabase,
+      photoLoad.photos.map((photo) => photo.storage_path),
+      registryConfig.photoBucket,
+    ),
+    signThumbnails(supabase, photoLoad.photos),
   ]);
   return {
     chronicle,
@@ -250,7 +504,53 @@ export async function loadOwnedChronicle(supabase: SupabaseServer, id: string) {
     media: sortMedia(chronicle.media),
     health: (health ?? []) as HealthRow[],
     shareToken: (tokenRow?.token as string | undefined) ?? null,
+    photos: toChroniclePhotos(photoLoad.photos, signedPhotos, "library", signedThumbs),
+    photoProblem: photoLoad.problem,
   };
+}
+
+/**
+ * The main photo of each Chronicle, for cards and lists: an earlier portrait if one is set,
+ * otherwise the library's cover photograph. Returns signed URLs keyed by Chronicle id.
+ * A missing photo library table just means no cover photos.
+ */
+export async function mainPhotoUrls(
+  supabase: SupabaseServer,
+  rows: { id: string; portrait_path: string | null }[],
+): Promise<Map<string, string>> {
+  const urls = new Map<string, string>();
+  const withPortrait = rows.filter((row) => row.portrait_path);
+  const withoutPortrait = rows.filter((row) => !row.portrait_path);
+  const [portraits, covers] = await Promise.all([
+    signPaths(supabase, withPortrait.map((row) => row.portrait_path as string)),
+    withoutPortrait.length > 0
+      ? supabase
+          .from("chronicle_photos")
+          .select("chronicle_id, storage_path")
+          .in("chronicle_id", withoutPortrait.map((row) => row.id))
+          .eq("is_cover", true)
+      : Promise.resolve({ data: [] as { chronicle_id: string; storage_path: string }[], error: null }),
+  ]);
+  for (const row of withPortrait) {
+    const url = portraits.get(row.portrait_path as string);
+    if (url) urls.set(row.id, url);
+  }
+  const coverRows = covers.error ? [] : (covers.data ?? []);
+  // Cards show the cover small, so the thumbnail is used when there is one.
+  const [signedCovers, signedCoverThumbs] = await Promise.all([
+    signPaths(
+      supabase,
+      coverRows.map((row) => row.storage_path),
+      registryConfig.photoBucket,
+    ),
+    signThumbnails(supabase, coverRows),
+  ]);
+  for (const row of coverRows) {
+    const thumb = thumbnailPath(row.storage_path);
+    const url = (thumb ? signedCoverThumbs.get(thumb) : null) ?? signedCovers.get(row.storage_path);
+    if (url && !urls.has(row.chronicle_id)) urls.set(row.chronicle_id, url);
+  }
+  return urls;
 }
 
 export async function loadDashboard(supabase: SupabaseServer, userId: string) {
@@ -263,9 +563,9 @@ export async function loadDashboard(supabase: SupabaseServer, userId: string) {
     supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle(),
   ]);
   const rows = chronicles ?? [];
-  const signed = await signPaths(
+  const mainPhotos = await mainPhotoUrls(
     supabase,
-    rows.map((row) => row.portrait_path).filter((path): path is string => Boolean(path)),
+    rows.map((row) => ({ id: row.id as string, portrait_path: (row.portrait_path as string | null) ?? null })),
   );
   return {
     displayName: (profile?.display_name as string | null) ?? null,
@@ -277,12 +577,13 @@ export async function loadDashboard(supabase: SupabaseServer, userId: string) {
       privacy: row.privacy as ChroniclePrivacy,
       updatedAt: row.updated_at as string,
       location: (row.location as string | null) ?? null,
-      portraitUrl: row.portrait_path ? signed.get(row.portrait_path as string) ?? null : null,
+      portraitUrl: mainPhotos.get(row.id as string) ?? null,
     })),
   };
 }
 
 type CardRow = {
+  id: string;
   slug: string;
   name: string;
   status: ChronicleStatus;
@@ -294,10 +595,7 @@ type CardRow = {
 };
 
 async function cardsFrom(supabase: SupabaseServer, rows: CardRow[]) {
-  const signed = await signPaths(
-    supabase,
-    rows.map((row) => row.portrait_path).filter((path): path is string => Boolean(path)),
-  );
+  const mainPhotos = await mainPhotoUrls(supabase, rows);
   return rows.map((row): BrowseCard => ({
     slug: row.slug,
     name: row.name,
@@ -306,7 +604,7 @@ async function cardsFrom(supabase: SupabaseServer, rows: CardRow[]) {
     passingDate: row.passing_date,
     dateKind: row.date_kind,
     location: row.location,
-    portraitUrl: row.portrait_path ? signed.get(row.portrait_path) ?? null : null,
+    portraitUrl: mainPhotos.get(row.id) ?? null,
   }));
 }
 
@@ -344,3 +642,200 @@ export async function loadBrowse(supabase: SupabaseServer, month: number) {
 }
 
 export { signPaths, sortEvents, sortMedia, sortSections };
+
+
+const profileColumns = profileFields.map((spec) => spec.column).join(", ");
+
+/** The personality profile, readable by the owner and, for public Chronicles, by anyone (RLS). */
+export async function loadChronicleProfile(supabase: SupabaseServer, chronicleId: string): Promise<ChronicleProfile | null> {
+  const { data, error } = await supabase
+    .from("chronicle_profiles")
+    .select(profileColumns)
+    .eq("chronicle_id", chronicleId)
+    .maybeSingle();
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return null;
+  }
+  return profileFromRow(data as Record<string, unknown> | null);
+}
+
+/** The personality profile on a secret link. The function checks the token; it returns no health data. */
+export async function loadSharedProfile(supabase: SupabaseServer, slug: string, token: string): Promise<ChronicleProfile | null> {
+  if (!isShareToken(token)) return null;
+  const { data, error } = await supabase.rpc("get_shared_chronicle_profile", { p_slug: slug, p_token: token });
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return null;
+  }
+  return profileFromRow(data as Record<string, unknown> | null);
+}
+
+/** Owner-only profile row for the editor (all fields, even when empty). */
+export async function loadProfileForEditor(supabase: SupabaseServer, chronicleId: string) {
+  const { data, error } = await supabase
+    .from("chronicle_profiles")
+    .select(profileColumns)
+    .eq("chronicle_id", chronicleId)
+    .maybeSingle();
+  if (error) {
+    if (!missingSchema(error)) console.error(error.message);
+    return { profile: null, problem: missingSchema(error) ? ("missing" as const) : ("error" as const) };
+  }
+  return { profile: profileFromRow(data as Record<string, unknown> | null), problem: null };
+}
+
+type CareLoad<T> = { value: T; problem: "missing" | "error" | null };
+
+function careProblem(error: { code?: string; message?: string } | null) {
+  if (!error) return null;
+  if (!missingSchema(error)) console.error(error.message);
+  return missingSchema(error) ? ("missing" as const) : ("error" as const);
+}
+
+/** Private care records for the owner dashboard. RLS limits every table to the owner. */
+export async function loadOwnerCare(supabase: SupabaseServer, chronicleId: string): Promise<{
+  carePlan: CareLoad<CarePlan>;
+  visits: CareLoad<VetVisit[]>;
+  weights: CareLoad<WeightEntry[]>;
+  grooming: CareLoad<GroomingVisit[]>;
+}> {
+  const [plan, visits, weights, grooming] = await Promise.all([
+    supabase
+      .from("chronicle_care_plans")
+      .select("food, amount, meals_per_day, treats, avoid, notes")
+      .eq("chronicle_id", chronicleId)
+      .maybeSingle(),
+    supabase
+      .from("vet_visits")
+      .select("id, visit_date, reason, clinic, notes")
+      .eq("chronicle_id", chronicleId)
+      .order("visit_date", { ascending: true }),
+    supabase
+      .from("chronicle_weights")
+      .select("id, weigh_date, weight_kg, note")
+      .eq("chronicle_id", chronicleId)
+      .order("weigh_date", { ascending: false }),
+    supabase
+      .from("grooming_visits")
+      .select("id, visit_date, groomer, location, services, notes")
+      .eq("chronicle_id", chronicleId)
+      .order("visit_date", { ascending: false }),
+  ]);
+  const planRow = plan.data as Record<string, unknown> | null;
+  const text = (value: unknown) => (typeof value === "string" && value ? value : null);
+  return {
+    carePlan: {
+      value: planRow
+        ? {
+            food: text(planRow.food),
+            amount: text(planRow.amount),
+            mealsPerDay: typeof planRow.meals_per_day === "number" ? planRow.meals_per_day : null,
+            treats: text(planRow.treats),
+            avoid: text(planRow.avoid),
+            notes: text(planRow.notes),
+          }
+        : { ...emptyCarePlan },
+      problem: careProblem(plan.error),
+    },
+    visits: {
+      value: ((visits.data ?? []) as { id: string; visit_date: string; reason: string; clinic: string | null; notes: string | null }[]).map((row) => ({
+        id: row.id,
+        visitDate: row.visit_date,
+        reason: row.reason,
+        clinic: row.clinic,
+        notes: row.notes,
+      })),
+      problem: careProblem(visits.error),
+    },
+    weights: {
+      value: ((weights.data ?? []) as { id: string; weigh_date: string; weight_kg: number | string; note: string | null }[]).map((row) => ({
+        id: row.id,
+        weighDate: row.weigh_date,
+        weightKg: Number(row.weight_kg),
+        note: row.note,
+      })),
+      problem: careProblem(weights.error),
+    },
+    grooming: {
+      value: (
+        (grooming.data ?? []) as {
+          id: string;
+          visit_date: string;
+          groomer: string | null;
+          location: string | null;
+          services: string;
+          notes: string | null;
+        }[]
+      ).map((row) => ({
+        id: row.id,
+        visitDate: row.visit_date,
+        groomer: row.groomer,
+        location: row.location,
+        services: row.services,
+        notes: row.notes,
+      })),
+      problem: careProblem(grooming.error),
+    },
+  };
+}
+
+export type ChroniclePreview = {
+  name: string;
+  status: ChronicleStatus;
+  dateKind: DateKind;
+  birthDate: string | null;
+  passingDate: string | null;
+  /** Signed URL of the main photo, or null for the text card. */
+  photoUrl: string | null;
+};
+
+/**
+ * What a link preview may show: name, dates, and the main photo. Public Chronicles load for
+ * anyone; secret-link Chronicles only with a matching token. Never health or care data.
+ */
+export async function loadChroniclePreview(
+  supabase: SupabaseServer,
+  slug: string,
+  token?: string | null,
+): Promise<ChroniclePreview | null> {
+  const { data } = await supabase
+    .from("chronicles")
+    .select("id, name, status, date_kind, birth_date, passing_date, portrait_path")
+    .eq("slug", slug)
+    .eq("privacy", "public")
+    .maybeSingle();
+  if (data) {
+    const row = data as Pick<ChronicleRow, "id" | "name" | "status" | "date_kind" | "birth_date" | "passing_date" | "portrait_path">;
+    const urls = await mainPhotoUrls(supabase, [{ id: row.id, portrait_path: row.portrait_path }]);
+    return {
+      name: row.name,
+      status: row.status,
+      dateKind: row.date_kind,
+      birthDate: row.birth_date,
+      passingDate: row.passing_date,
+      photoUrl: urls.get(row.id) ?? null,
+    };
+  }
+  if (!isShareToken(token)) return null;
+  const shared = await loadSharedChronicle(supabase, slug, token);
+  if (!shared) return null;
+  let photoUrl: string | null = null;
+  if (shared.chronicle.portrait_path) {
+    photoUrl = (await signPaths(supabase, [shared.chronicle.portrait_path])).get(shared.chronicle.portrait_path) ?? null;
+  }
+  if (!photoUrl) {
+    const cover = shared.photos.find((photo) => photo.is_cover);
+    if (cover) {
+      photoUrl = (await signPaths(supabase, [cover.storage_path], registryConfig.photoBucket)).get(cover.storage_path) ?? null;
+    }
+  }
+  return {
+    name: shared.chronicle.name,
+    status: shared.chronicle.status,
+    dateKind: shared.chronicle.date_kind,
+    birthDate: shared.chronicle.birth_date,
+    passingDate: shared.chronicle.passing_date,
+    photoUrl,
+  };
+}

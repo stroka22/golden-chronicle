@@ -36,6 +36,56 @@ html:has([data-page="social-rankings"]) {
   scroll-behavior: auto;
 }
 
+html:has(#filter-youtube:target) [data-creator-card]:not([data-platforms~="youtube"]),
+html:has(#filter-tiktok:target) [data-creator-card]:not([data-platforms~="tiktok"]),
+html:has(#filter-instagram:target) [data-creator-card]:not([data-platforms~="instagram"]),
+html:has(#filter-facebook:target) [data-creator-card]:not([data-platforms~="facebook"]),
+html:has(#filter-x:target) [data-creator-card]:not([data-platforms~="x"]) {
+  display: none;
+}
+
+a[data-creator-filter]:target,
+html:not(:has(a[data-creator-filter]:target)) #filter-all {
+  border-color: var(--gc-gold);
+  background: var(--gc-gold);
+  color: var(--gc-brown-deep);
+}
+
+/* Training hub: one browse mode at a time, with no JavaScript. */
+.training-browse fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.training-browse:has(#browse-problem:checked) [data-training-view="age"],
+.training-browse:not(:has(#browse-problem:checked)) [data-training-view="problem"] {
+  display: none;
+}
+
+.training-browse:has(#browse-age:checked) label[for="browse-age"],
+.training-browse:not(:has(#browse-problem:checked)) label[for="browse-age"],
+.training-browse:has(#browse-problem:checked) label[for="browse-problem"] {
+  background: var(--gc-gold);
+  color: var(--gc-brown-deep);
+}
+
+.training-browse input:focus-visible {
+  outline: none;
+}
+
+.training-browse input:focus-visible + label {
+  outline: 2px solid var(--gc-accent);
+  outline-offset: 3px;
+}
+
+@media print {
+  .training-browse [data-training-view] {
+    display: block !important;
+  }
+}
+
 body {
   margin: 0;
   background:
@@ -53,11 +103,58 @@ h4 {
   font-family: var(--font-serif);
   font-weight: 560;
   letter-spacing: -0.02em;
+  scroll-margin-top: 5rem;
 }
 
 :focus-visible {
   outline: 2px solid var(--gc-accent);
   outline-offset: 3px;
+}
+
+.search-field:focus,
+.search-field:focus-visible {
+  outline: none;
+}
+
+.search-field::-webkit-search-cancel-button,
+.search-field::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.us-rescue-map a:focus-visible {
+  outline: none;
+}
+
+.us-rescue-map path,
+.us-rescue-map circle {
+  stroke: #fff;
+  stroke-width: 1.25;
+}
+
+.us-rescue-map [data-coverage="based"] {
+  fill: #d9a441;
+}
+
+.us-rescue-map [data-coverage="served"] {
+  fill: #f6e7c1;
+}
+
+.us-rescue-map [data-coverage="none"] {
+  fill: #e6e2da;
+}
+
+.us-rescue-map a:hover [data-coverage],
+.us-rescue-map a:focus-visible [data-coverage],
+.us-rescue-map a[aria-current="true"] [data-coverage] {
+  fill: #143047;
+}
+
+@media (scripting: enabled) {
+  .rescue-noscript-only {
+    display: none;
+  }
 }
 
 ::selection {
@@ -83,4 +180,21 @@ h4 {
   font-size: 1.125rem;
   line-height: 1.8;
   white-space: pre-wrap;
+}
+
+/* Christmas gift page: a slow twinkle that stays still for readers who ask for less motion. */
+@keyframes gc-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.gc-twinkle {
+  animation: gc-twinkle 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-twinkle {
+    animation: none;
+    opacity: 0.8;
+  }
 }

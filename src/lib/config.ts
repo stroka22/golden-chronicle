@@ -1,13 +1,27 @@
 /**
- * Free-tier Chronicle caps. Keep these aligned with
- * supabase/migrations/20261206095044_registry_v1.sql.
+ * Free-tier Chronicle caps. Keep these aligned with the database triggers: the original
+ * supabase/migrations/20261206095044_registry_v1.sql and 20261208120000_keepsake_photos.sql set
+ * 100 photographs and 10 films, and supabase/migrations/20261215120000_raise_chronicle_limits.sql
+ * raises them to the numbers below. The keepsake book stays at 100 pages.
  */
 export const registryConfig = {
   bucket: "chronicle-media",
-  photosPerChronicle: 100,
-  videosPerChronicle: 10,
+  photoBucket: "chronicle-photos",
+  photosPerChronicle: 500,
+  photoLibraryPerChronicle: 500,
+  maxLibraryPhotoBytes: 8 * 1024 * 1024,
+  photoLongEdge: 2400,
+  /** Small copy of each library photograph for grids and cards. Stored next to the original. */
+  thumbLongEdge: 640,
+  thumbQuality: 0.78,
+  videosPerChronicle: 50,
   maxPhotoBytes: 50 * 1024 * 1024,
-  maxVideoBytes: 50 * 1024 * 1024,
+  /**
+   * Films up to 200 MiB. Needs supabase/migrations/20261219170000_raise_film_size_limit.sql
+   * (bucket chronicle-media file_size_limit and media_byte_size_check) applied first; the
+   * organization is on the Pro plan, which allows files above 50 MB.
+   */
+  maxVideoBytes: 200 * 1024 * 1024,
   maxVideoSeconds: 60,
   signedUrlSeconds: 60 * 60 * 6,
   maxSections: 40,

@@ -59,7 +59,7 @@ export const choosingABreederOrRescue: LibraryArticle = {
       heading: "After you choose",
       paragraphs: [
         "Book the veterinarian before the dog comes home, and read the puppy guide if you are bringing home a youngster: the house, the first two days, feeding, and crate training are easier when they are decided in advance. If you are adopting an adult, ask the foster what commands the dog knows and what scares them, and keep the first week quieter than you want it to be. New dogs need sleep and a predictable toilet spot more than they need a party.",
-        "Consider insurance before a problem is written into the medical record. The insurance article explains pre-existing conditions in plain language. And keep the records you were given: clearances, vaccine history, microchip number, and the contract. They belong with the dog for life. Golden Chronicle’s breeder and rescue directory is not a substitute for GRCA’s own lists. Until you have read those primary sources, the search is not finished.",
+        "Consider insurance before a problem is written into the medical record. The insurance article explains pre-existing conditions in plain language. And keep the records you were given: clearances, vaccine history, microchip number, and the contract. They belong with the dog for life. Golden Chronicle’s rescue directory and breeder guide link out to GRCA’s lists and to each group’s own site. They are not a substitute for reading those primary sources.",
       ],
     },
   ],

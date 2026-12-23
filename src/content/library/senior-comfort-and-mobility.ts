@@ -38,6 +38,9 @@ export const seniorComfortAndMobility: Article = {
         "Keep nails trimmed and the hair between the paw pads tidy for better grip.",
         "A harness with a handle can help you steady your dog on steps or in and out of the car.",
       ],
+      links: [
+        { href: "/gear/best-orthopedic-dog-beds-for-golden-retrievers", label: "Owner Consensus: best orthopedic dog beds for Golden Retrievers" },
+      ],
     },
     {
       heading: "Keep moving, keep lean",

@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { HubBreadcrumbJsonLd } from "@/components/json-ld";
 import { PageIntro } from "@/components/article-parts";
 import { buttonClass } from "@/components/ui";
 import { puppyChapterPath, puppyChapters, puppyReadingMinutes } from "@/content/puppy-chapters";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Puppy Guide: the first year at home",
+  title: "Puppy Guide, Part 2: the first year at home",
   description:
     "Ten chapters on the first year with a Golden Retriever puppy: the house, the first two days, feeding, crate and potty training, socialization, vaccines, teething, commands, grooming, and the first year.",
   path: "/puppy-guide",
@@ -16,15 +17,20 @@ export default function PuppyGuidePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <PageIntro kicker="Puppy Guide" title="The first year at home">
+      <HubBreadcrumbJsonLd name="Puppy guide" path="/puppy-guide" />
+      <PageIntro kicker="Puppy Guide, Part 2" title="The first year at home">
         <p>
           Ten chapters, in the order most families need them. Read straight through or open the one that matches this week.
           The guidance is general. Your veterinarian, and the breeder or rescue who knows your puppy, can tailor it.
         </p>
         <p>
-          Deciding, choosing a breeder or rescue, and a first-week checklist are in{" "}
+          This is Part 2. Deciding, choosing a breeder or rescue, and a first-week checklist are in{" "}
           <Link href="/puppies" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
-            choosing and the first weeks
+            Part 1, choosing and the first weeks
+          </Link>
+          . Training chapters from this guide, and the behavior articles for later ages, are in the{" "}
+          <Link href="/training" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
+            Training hub
           </Link>
           .
         </p>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FeaturedChronicle } from "@/components/featured-chronicle";
+import { HubBreadcrumbJsonLd } from "@/components/json-ld";
 import { formatIsoDate, monthName, currentMonth } from "@/lib/dates";
 import { loadBrowse } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,7 +12,7 @@ import type { BrowseCard } from "@/lib/view-model";
 export const metadata = pageMetadata({
   title: "The Golden Registry",
   description:
-    "Public Chronicles of Golden Retrievers: recently registered, birthdays this month, and those held in loving memory.",
+    "Public Chronicles of Golden Retrievers: recently registered, and birthdays this month.",
   path: "/registry",
 });
 
@@ -85,6 +86,7 @@ export default async function RegistryPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
+      <HubBreadcrumbJsonLd name="The Golden Registry" path="/registry" />
       <p className="text-xs font-semibold tracking-[0.28em] text-[var(--gc-brown-soft)] uppercase">Public Chronicles</p>
       <h1 className="mt-3 text-5xl">The Golden Registry</h1>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--gc-brown-soft)]">
@@ -108,7 +110,7 @@ export default async function RegistryPage() {
         title="Recently registered"
         lede="The latest public Chronicles, newest first. Twelve are shown."
         cards={browse?.recent ?? []}
-        detail={(card) => (card.status === "in_loving_memory" ? "In Loving Memory" : "Living")}
+        detail={() => "A Golden's Chronicle"}
       />
       <Shelf
         id="birthdays"
@@ -120,13 +122,6 @@ export default async function RegistryPage() {
           const kind = card.dateKind === "adoption" ? "Adoption day" : "Birthday";
           return `${kind} · ${date}`;
         }}
-      />
-      <Shelf
-        id="memory"
-        title="In Loving Memory"
-        lede="Public Chronicles kept for Goldens who have gone ahead."
-        cards={browse?.remembered ?? []}
-        detail={(card) => (card.passingDate ? `Remembered ${formatIsoDate(card.passingDate)}` : "In Loving Memory")}
       />
     </div>
   );
