@@ -241,6 +241,7 @@ export const primaryNav: NavSection[] = [
         links: [
           link("/library/feeding-by-life-stage", "Feeding by life stage"),
           link("/library/grain-free-diets-and-dcm", "Grain-free diets and DCM"),
+          link("/label-check", "Label check"),
           link("/tools/feeding-calculator", "Feeding calculator"),
           link("/library/how-much-to-feed-an-adult", "How much to feed an adult"),
           link("/library/raw-diets", "Raw diets"),
@@ -418,6 +419,7 @@ export const primaryNav: NavSection[] = [
         links: [
           link("/tools/growth-tracker", "Growth tracker"),
           link("/tools/feeding-calculator", "Feeding calculator"),
+          link("/label-check", "Label check"),
           link("/tools/golden-age-calculator", "Age calculator"),
           link("/tools/golden-name-finder", "Name finder"),
         ],

@@ -8,6 +8,7 @@ export const metadata = toolMetadata("Tools for a Golden life", description, "/t
 const cards = [
   { href: "/tools/growth-tracker", title: "Growth & weight tracker", detail: "Your dated weights, a simple chart, and an export to take to your vet.", icon: "chart", category: "Keep a record" },
   { href: "/tools/feeding-calculator", title: "Feeding calculator", detail: "AAHA calorie ranges, with food-label and equal-meal arithmetic.", icon: "bowl", category: "Understand the numbers" },
+  { href: "/label-check", title: "Golden Label Check", detail: "Scan or paste a dog food or treat label. See red flags, sensitivity matches, and AAFCO wording.", icon: "bowl", category: "Read the bag" },
   { href: "/tools/golden-age-calculator", title: "Golden age calculator", detail: "Explore a published aging equation, and why it is not Golden-specific.", icon: "clock", category: "A little perspective" },
   { href: "/tools/first-year-cost-planner", title: "First-year cost planner", detail: "Build a budget from your own quotes. No suggested prices.", icon: "list", category: "Plan ahead" },
   { href: "/tools/pet-insurance", title: "Pet insurance guide", detail: "Published research and official plan terms for Golden Retrievers. Not a quote.", icon: "page", category: "Read the research" },

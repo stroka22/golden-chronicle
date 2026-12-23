@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/tools", copyTouch),
     entry("/tools/growth-tracker", editorial),
     entry("/tools/feeding-calculator", editorial),
+    entry("/label-check", "2026-12-23"),
     entry("/tools/golden-age-calculator", editorial),
     entry("/tools/first-year-cost-planner", editorial),
     entry("/tools/pet-insurance", LAST_REVIEWED),
