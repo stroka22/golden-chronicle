@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const lordTweedmouth: LibraryArticle = {
   slug: "lord-tweedmouth",
+  heroImage: {
+    src: "/images/articles/golden-retriever-scottish-highlands-estate.webp",
+    alt: "A golden-coated Retriever sitting on a misty Scottish Highlands hillside overlooking a stone estate and loch",
+    caption: "The Scottish Highlands, where the Golden Retriever began.",
+  },
   title: "Lord Tweedmouth and Guisachan",
   description:
     "Who developed the Golden Retriever, where the kennel was, and why the circus story does not survive the stud book.",

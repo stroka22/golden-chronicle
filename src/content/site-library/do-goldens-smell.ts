@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const doGoldensSmell: LibraryArticle = {
   slug: "do-goldens-smell",
+  heroImage: {
+    src: "/images/articles/golden-retriever-fresh-bath-towel-coat.webp",
+    alt: "A happy Golden Retriever wrapped in a cream cotton towel after a fresh bath in a sunlit mudroom",
+    caption: "A freshly bathed Golden wrapped in a warm towel.",
+  },
   title: "Do Golden Retrievers smell?",
   description:
     "A clean Golden still smells like a dog. When an odor is the coat, the ears, the mouth, or a bath that never dried.",
