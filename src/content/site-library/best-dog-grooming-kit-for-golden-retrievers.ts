@@ -59,6 +59,7 @@ export const bestDogGroomingKitForGoldenRetrievers: LibraryArticle = {
         "Veterinary ear cleaning solution.",
       ],
       links: [
+        { href: "/library/best-dog-nail-clippers-for-large-dogs", label: "Best dog nail clippers for large dogs" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
       ],
     },

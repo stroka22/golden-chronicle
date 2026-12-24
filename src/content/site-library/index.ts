@@ -350,6 +350,12 @@ import { canGoldenRetrieversEatBananas } from "@/content/site-library/can-golden
 import { goldenRetrieverZoomies } from "@/content/site-library/golden-retriever-zoomies";
 import { goldenRetrieverNoseTurningPink } from "@/content/site-library/golden-retriever-nose-turning-pink";
 import { doGoldenRetrieversNeedAWinterCoat } from "@/content/site-library/do-golden-retrievers-need-a-winter-coat";
+import { goldenRetrieverHowling } from "@/content/site-library/golden-retriever-howling";
+import { goldenRetrieverChasingTail } from "@/content/site-library/golden-retriever-chasing-tail";
+import { goldenRetrieverGrowling } from "@/content/site-library/golden-retriever-growling";
+import { goldenRetrieverAfraidOfWater } from "@/content/site-library/golden-retriever-afraid-of-water";
+import { goldenRetrieverAfraidOfNailCutting } from "@/content/site-library/golden-retriever-afraid-of-nail-cutting";
+import { bestDogNailClippersForLargeDogs } from "@/content/site-library/best-dog-nail-clippers-for-large-dogs";
 import { stageLabels, topicOrder, type LibraryArticle, type LibraryTopic } from "@/content/site-library/types";
 import type { SectionId } from "@/content/taxonomy";
 import { bodyWordCount, readingMinutesFromWords } from "@/content/reading";
@@ -720,6 +726,12 @@ const libraryArticleRecords: LibraryArticle[] = [
   goldenRetrieverZoomies,
   goldenRetrieverNoseTurningPink,
   doGoldenRetrieversNeedAWinterCoat,
+  goldenRetrieverHowling,
+  goldenRetrieverChasingTail,
+  goldenRetrieverGrowling,
+  goldenRetrieverAfraidOfWater,
+  goldenRetrieverAfraidOfNailCutting,
+  bestDogNailClippersForLargeDogs,
   bestEarCleanerForGoldenRetrievers,
   bestPuzzleToysForGoldenRetrievers,
   bestShampooForGoldenRetrievers,

@@ -42,6 +42,7 @@ export const leashReactivity: LibraryArticle = {
         "Film a pass from the side if you can do it safely. Note the distance where the barking starts, whether the dog’s weight goes forward or back, and whether he can take food. That note is what you bring to a trainer. A slogan about dominance is not.",
       ],
       links: [
+        { href: "/library/golden-retriever-growling", label: "Golden Retriever growling" },
         { href: "/library/leash-greetings", label: "Other dogs on the leash" },
         { href: "/library/loose-leash-walking", label: "Loose-leash walking" },
       ],

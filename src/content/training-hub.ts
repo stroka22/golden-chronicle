@@ -356,6 +356,30 @@ export const trainingProblems: TrainingProblem[] = [
     description: "Sudden bursts of running are usually normal. Safety, and when frequent zoomies mean more exercise or stress.",
     guides: [fromLibrary("golden-retriever-zoomies")],
   },
+  {
+    id: "howling",
+    title: "Howling",
+    description: "Howling is communication. Why dogs howl, and when it points to stress, loneliness, or a health problem.",
+    guides: [fromLibrary("golden-retriever-howling")],
+  },
+  {
+    id: "tail-chasing",
+    title: "Tail chasing",
+    description: "When tail chasing is normal play, and when boredom, stress, or a medical problem is behind it.",
+    guides: [fromLibrary("golden-retriever-chasing-tail")],
+  },
+  {
+    id: "growling",
+    title: "Growling",
+    description: "A growl is a message. What different growls mean, and why a growl should never be punished.",
+    guides: [fromLibrary("golden-retriever-growling")],
+  },
+  {
+    id: "afraid-of-water",
+    title: "Afraid of water",
+    description: "Helping a Golden feel comfortable with baths, lakes, or pools at the dog’s own pace.",
+    guides: [fromLibrary("golden-retriever-afraid-of-water")],
+  },
 ];
 
 function uniqueGuides(groups: TrainingGuide[][]) {

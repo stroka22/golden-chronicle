@@ -53,6 +53,7 @@ export const dewclaws: LibraryArticle = {
         "An adult rescue may still have dewclaws. Check them at the first groom. The first-month article is the rest of settling in. Nails are part of it.",
       ],
       links: [
+        { href: "/library/best-dog-nail-clippers-for-large-dogs", label: "Best dog nail clippers for large dogs" },
         { href: "/library/cost-of-owning-a-golden-retriever", label: "Cost of owning" },
         { href: "/library/first-30-days-rescue", label: "The first 30 days" },
       ],

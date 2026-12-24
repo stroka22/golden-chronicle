@@ -42,6 +42,7 @@ export const noiseFear: LibraryArticle = {
         "Signs can be a low body, a raised coat, vocalizing, yawning, lip licking, a racing heart, panting, drooling, or a gut upset. Some dogs hide. Some try to escape. Some become aggressive if they cannot leave. VCA’s behavior veterinarians, already used on the fireworks page, add a practical crate warning: a crate is a haven for some dogs and a place others will injure themselves trying to get out of. Do not shut a panicking dog in and leave.",
       ],
       links: [
+        { href: "/library/golden-retriever-howling", label: "Golden Retriever howling" },
         { href: "/library/fireworks", label: "Fireworks and the Fourth of July" },
       ],
     },

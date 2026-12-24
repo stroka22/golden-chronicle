@@ -42,6 +42,7 @@ export const howOftenToBathe: LibraryArticle = {
         "The double-coat article on the AKC site adds the other edge. Bathing too often can deplete skin oils and dry the coat. Shampoo when the dog is dirty or smells, with a dog shampoo, and rinse until you think you are done and then rinse again. If you are bathing weekly because the dog itches, the itch is the problem. The allergy article is the next read, and the veterinarian chooses the shampoo.",
       ],
       links: [
+        { href: "/library/golden-retriever-afraid-of-water", label: "Golden Retriever afraid of water" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         { href: "/library/faq-bathing", label: "How often do Goldens need a bath?" },
         { href: "/library/allergies-and-itchy-skin", label: "Allergies and itchy skin" },

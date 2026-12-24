@@ -1334,4 +1334,29 @@ export const librarySources = {
     publisher: akc,
     url: "https://www.akc.org/expert-advice/lifestyle/dog-winter-coat/",
   },
+  petmdHowling: {
+    title: "Why Do Dogs Howl? 5 Reasons Your Dog Is Howling",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-do-dogs-howl",
+  },
+  petmdTailChasing: {
+    title: "Why Do Dogs Chase Their Tail?",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-do-dogs-chase-their-tails",
+  },
+  petmdGrowling: {
+    title: "What Dog Growling Means and What To Do",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/behavior/why-do-dogs-growl",
+  },
+  dogsterWaterFear: {
+    title: "Why Is My Dog Scared of Water? 9 Vet-Reviewed Techniques to Help",
+    publisher: "Dogster",
+    url: "https://www.dogster.com/dog-training/why-is-my-dog-scared-of-water/",
+  },
+  petmdTrimNails: {
+    title: "How To Trim Dog Nails",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/general-health/how-to-trim-dog-nails",
+  },
 } as const satisfies Record<string, Source>;

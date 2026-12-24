@@ -103,7 +103,7 @@ Buyer intent:
 - best dog frisbee for chewers / most durable dog frisbee. Autocomplete present.
 - best dog backpack for large dogs / best large dog backpack for hiking. Autocomplete present. Related: /library/hiking.
 - golden retriever collar size / golden retriever collar size puppy / golden retriever neck size. Autocomplete present. Related: /library/best-collar-for-golden-retriever.
-- best dog nail clippers for large dogs / best dog nail clippers for thick nails. Autocomplete present (general dog phrasing). Related: /library/nail-trims, /library/best-nail-grinder-for-golden-retrievers.
+- best dog nail clippers for large dogs / best dog nail clippers for thick nails. Autocomplete present (general dog phrasing). Related: /library/nail-trims, /library/best-nail-grinder-for-golden-retrievers. Published Dec 24, 2026: /library/best-dog-nail-clippers-for-large-dogs.
 - best dog gps tracker / best dog gps tracker without subscription. Autocomplete present (general dog phrasing). Related: /library/microchips. Not the same as /gear/best-wireless-and-gps-dog-fences.
 - best calming treats for dogs / best calming treats for dogs with separation anxiety. Autocomplete present (general dog phrasing). Health topic; keep it vet-framed. Related: /library/separation-anxiety, /library/fireworks.
 - best dog bed for senior dogs / best dog bed for senior golden retriever / best dog bed for senior dogs with arthritis. Autocomplete present. Related: /gear/best-orthopedic-dog-beds-for-golden-retrievers, /library/senior-golden-care.
@@ -124,11 +124,11 @@ Behavior and question intent:
 - golden retriever licking legs. Autocomplete present. Related: /library/golden-retriever-licking-paws, /library/allergies-and-itchy-skin.
 - can golden retrievers eat pumpkin / can golden retrievers eat pumpkin seeds. Autocomplete present. Related: /library/golden-retriever-constipated.
 - can golden retrievers eat peanut butter / can golden retriever puppies eat peanut butter. Autocomplete present. Related: /library/common-poisons (xylitol).
-- golden retriever howling / golden retriever howling at night / golden retriever howling in sleep. Autocomplete present.
-- golden retriever chasing tail / golden retriever puppy chasing tail. Autocomplete present.
-- golden retriever growling / golden retriever growling at other dogs / golden retriever growling at child. Autocomplete present. Related: /library/resource-guarding, /library/are-goldens-aggressive.
-- golden retriever afraid of water / why is my golden retriever afraid of water. Autocomplete present. Related: /library/do-goldens-like-water, /library/swimming-lessons.
-- golden retriever afraid of nail cutting. Autocomplete present. Related: /library/nail-trims.
+- golden retriever howling / golden retriever howling at night / golden retriever howling in sleep. Autocomplete present. Published Dec 24, 2026: /library/golden-retriever-howling.
+- golden retriever chasing tail / golden retriever puppy chasing tail. Autocomplete present. Published Dec 24, 2026: /library/golden-retriever-chasing-tail.
+- golden retriever growling / golden retriever growling at other dogs / golden retriever growling at child. Autocomplete present. Related: /library/resource-guarding, /library/are-goldens-aggressive. Published Dec 24, 2026: /library/golden-retriever-growling.
+- golden retriever afraid of water / why is my golden retriever afraid of water. Autocomplete present. Related: /library/do-goldens-like-water, /library/swimming-lessons. Published Dec 24, 2026: /library/golden-retriever-afraid-of-water.
+- golden retriever afraid of nail cutting. Autocomplete present. Related: /library/nail-trims. Published Dec 24, 2026: /library/golden-retriever-afraid-of-nail-cutting.
 - golden retriever weight chart / golden retriever weight by age / golden retriever puppy weight by age. Autocomplete: "golden retriever weight chart", "golden retriever weight chart by age", "golden retriever weight by age", "golden retriever puppy weight by age". Related: /library/how-big-do-goldens-get. Use only cited figures, such as the AKC breed standard; do not invent a growth chart.
 - golden retriever cold weather / golden retriever cold weather tolerant. Autocomplete present. Related: /library/winter-exercise, /library/do-golden-retrievers-need-a-winter-coat.
 

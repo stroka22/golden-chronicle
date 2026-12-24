@@ -191,7 +191,7 @@ From the third round of long-tail research in `docs/longtail-keywords.md` (Googl
 | Best dog frisbee for chewers | `/library/best-dog-frisbee-for-chewers` | Commercial | Activities | Planned |
 | Best dog backpack for large dogs | `/library/best-dog-backpack-for-large-dogs` | Commercial | Activities | Planned |
 | Golden Retriever collar size | `/library/golden-retriever-collar-size` | Commercial | Training basics | Planned |
-| Best dog nail clippers for large dogs | `/library/best-dog-nail-clippers-for-large-dogs` | Commercial | Grooming | Planned |
+| Best dog nail clippers for large dogs | `/library/best-dog-nail-clippers-for-large-dogs` | Commercial | Grooming | Published |
 | Best dog GPS tracker without subscription | `/library/best-dog-gps-tracker` | Commercial | Safety | Planned |
 | Best calming treats for dogs | `/library/best-calming-treats-for-dogs` | Commercial | Behavior | Planned |
 | Best dog bed for a senior Golden Retriever | `/library/best-dog-bed-for-senior-golden-retrievers` | Commercial | Senior | Planned |
@@ -205,13 +205,28 @@ From the third round of long-tail research in `docs/longtail-keywords.md` (Googl
 | Golden Retriever licking legs | `/library/golden-retriever-licking-legs` | Question | Conditions | Planned |
 | Can Golden Retrievers eat pumpkin? | `/library/can-golden-retrievers-eat-pumpkin` | Question | Nutrition | Planned |
 | Can Golden Retrievers eat peanut butter? | `/library/can-golden-retrievers-eat-peanut-butter` | Question | Nutrition | Planned |
-| Golden Retriever howling | `/library/golden-retriever-howling` | Question | Behavior | Planned |
-| Golden Retriever chasing tail | `/library/golden-retriever-chasing-tail` | Question | Behavior | Planned |
-| Golden Retriever growling | `/library/golden-retriever-growling` | Question | Behavior | Planned |
-| Golden Retriever afraid of water | `/library/golden-retriever-afraid-of-water` | Question | Behavior | Planned |
-| Golden Retriever afraid of nail cutting | `/library/golden-retriever-afraid-of-nail-cutting` | Question | Grooming | Planned |
+| Golden Retriever howling | `/library/golden-retriever-howling` | Question | Behavior | Published |
+| Golden Retriever chasing tail | `/library/golden-retriever-chasing-tail` | Question | Behavior | Published |
+| Golden Retriever growling | `/library/golden-retriever-growling` | Question | Behavior | Published |
+| Golden Retriever afraid of water | `/library/golden-retriever-afraid-of-water` | Question | Behavior | Published |
+| Golden Retriever afraid of nail cutting | `/library/golden-retriever-afraid-of-nail-cutting` | Question | Grooming | Published |
 | Golden Retriever weight chart / weight by age | `/library/golden-retriever-weight-chart` | Question | Life stages | Planned |
 | Golden Retriever cold weather tolerance | `/library/golden-retriever-cold-weather` | Question | Seasonal | Planned |
+
+## Daily article batch: December 24, 2026
+
+This daily batch writes six subjects from research round 3, chosen as a behavior and handling-care set: howling, tail chasing, growling, fear of water, fear of nail cutting, and nail clippers for large dogs. All six are new Library pages:
+
+| Topic | URL | Cluster |
+| --- | --- | --- |
+| Golden Retriever howling | `/library/golden-retriever-howling` | Behavior |
+| Golden Retriever chasing tail | `/library/golden-retriever-chasing-tail` | Behavior |
+| Golden Retriever growling | `/library/golden-retriever-growling` | Behavior |
+| Golden Retriever afraid of water | `/library/golden-retriever-afraid-of-water` | Behavior |
+| Golden Retriever afraid of nail cutting | `/library/golden-retriever-afraid-of-nail-cutting` | Grooming |
+| Best dog nail clippers for large dogs | `/library/best-dog-nail-clippers-for-large-dogs` | Grooming |
+
+The four Training-topic pages are listed as problems on the Training Center hub, which requires every Training-topic Library article. Duplicate check: "golden retriever cold weather" overlaps `/library/do-golden-retrievers-need-a-winter-coat` and `/library/winter-exercise`; "losing hair" and "shedding more than usual" overlap the shedding pages (`/library/do-goldens-shed`, `/library/shedding-season`, `/library/hypothyroidism`); "weight chart" overlaps `/library/how-big-do-goldens-get`; "collar size" overlaps the fit section of `/library/best-collar-for-golden-retriever`. Those four stay Planned and should be treated as improve-existing candidates rather than new pages. The other 17 remain Planned for later daily batches.
 
 ## Clusters
 

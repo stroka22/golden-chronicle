@@ -42,6 +42,7 @@ export const nailTrims: LibraryArticle = {
         "A senior who “suddenly” hates nail trims may be painful in the foot or the spine, not naughty. The pain-signs article is that possibility. Tell the clinic. Do not add a wrestle.",
       ],
       links: [
+        { href: "/library/golden-retriever-afraid-of-nail-cutting", label: "Golden Retriever afraid of nail cutting" },
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },
         { href: "/library/best-nail-grinder-for-golden-retrievers", label: "Best nail grinder for Golden Retrievers" },

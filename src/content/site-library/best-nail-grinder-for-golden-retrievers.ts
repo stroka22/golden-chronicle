@@ -51,6 +51,7 @@ export const bestNailGrinderForGoldenRetrievers: LibraryArticle = {
         "A grinder is not risk-free. Our nail-trims article notes that a grinder can heat the nail if you stay in one spot, and that a dull clipper can split a nail. The tool matters less than stopping before the quick.",
       ],
       links: [
+        { href: "/library/best-dog-nail-clippers-for-large-dogs", label: "Best dog nail clippers for large dogs" },
         { href: "/library/nail-trims", label: "Nail trims for Golden Retrievers" },
       ],
     },

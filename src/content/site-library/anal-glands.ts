@@ -42,6 +42,7 @@ export const analGlands: LibraryArticle = {
         "The signs Merck lists are about pain: trouble sitting, straining or pain to pass stool, scooting, and licking or biting the rear. Impacted sacs feel like hard masses. Infected or abscessed sacs hurt, and the skin can discolor. A tract can rupture out through the skin. None of that is something you sort by smell alone.",
       ],
       links: [
+        { href: "/library/golden-retriever-chasing-tail", label: "Golden Retriever chasing tail" },
         { href: "/library/golden-retriever-constipated", label: "Golden Retriever constipated" },
         { href: "/library/obesity", label: "Obesity as a disease" },
         { href: "/library/allergies-and-itchy-skin", label: "Allergies and itchy skin" },
