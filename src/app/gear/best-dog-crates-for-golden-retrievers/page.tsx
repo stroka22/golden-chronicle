@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   description: crateGuideDescription,
   path: crateGuidePath,
   modifiedTime: crateGuideResearched,
+  heroImage: crateGuide.heroImage,
 });
 
 export default function Page() {

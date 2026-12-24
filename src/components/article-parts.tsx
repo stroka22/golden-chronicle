@@ -1,8 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { articleLd, breadcrumbLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
-import type { HistoryImage, Section, SiteLink, Source, StageInfo } from "@/content/types";
+import type { HeroImage, HistoryImage, Section, SiteLink, Source, StageInfo } from "@/content/types";
 import { getSession } from "@/lib/data";
 import { formatIsoDate } from "@/lib/dates";
 
@@ -214,6 +215,28 @@ export function SourceList({ sources }: { sources: Source[] }) {
 
 export type CardItem = { href: string; title: string; summary: string; meta: string };
 
+/** 16:9 editorial hero photo shown directly below a post's header. */
+export function ArticleHero({ image, className = "mt-8" }: { image: HeroImage; className?: string }) {
+  return (
+    <figure className={`${className} w-full max-w-3xl`} data-pagefind-ignore="">
+      <div className="overflow-hidden rounded-2xl border border-[var(--gc-line)] bg-white/70">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={1200}
+          height={675}
+          priority
+          sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 831px) calc(100vw - 4rem), 768px"
+          className="block aspect-[16/9] h-auto w-full object-cover"
+        />
+      </div>
+      {image.caption ? (
+        <figcaption className="mt-2.5 text-sm leading-6 text-[var(--gc-brown-soft)] italic">{image.caption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 export function HistoryFigure({ image }: { image: HistoryImage }) {
   return (
     <figure className="mt-10">
@@ -300,12 +323,14 @@ export function ArticleJsonLd({
   path,
   reviewed,
   published,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   reviewed: string;
   published?: string;
+  image?: string;
 }) {
-  return <JsonLd data={articleLd({ title, description, path, reviewed, published })} />;
+  return <JsonLd data={articleLd({ title, description, path, reviewed, published, image })} />;
 }

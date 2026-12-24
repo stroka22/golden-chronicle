@@ -9,6 +9,7 @@ export const metadata = pageMetadata({
   description: carGuideDescription,
   path: carGuidePath,
   modifiedTime: researchedIso,
+  heroImage: carGuide.heroImage,
 });
 
 export default function Page() {

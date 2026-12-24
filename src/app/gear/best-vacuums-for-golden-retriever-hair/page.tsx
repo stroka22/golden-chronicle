@@ -1,4 +1,4 @@
-import { OwnerConsensusVacuumGuide } from "@/components/owner-consensus-vacuum-guide";
+import { guide, OwnerConsensusVacuumGuide } from "@/components/owner-consensus-vacuum-guide";
 import {
   vacuumGuideDescription,
   vacuumGuidePath,
@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   description: vacuumGuideDescription,
   path: vacuumGuidePath,
   modifiedTime: vacuumGuideResearched,
+  heroImage: guide.heroImage,
 });
 
 export default function Page() {

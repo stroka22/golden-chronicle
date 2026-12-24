@@ -59,12 +59,15 @@ export function articleLd({
   path,
   reviewed,
   published,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   reviewed: string;
   published?: string;
+  /** Post hero photo path; falls back to the site seal card. */
+  image?: string;
 }) {
   const url = absoluteUrl(path);
   return {
@@ -76,7 +79,7 @@ export function articleLd({
     dateModified: reviewed,
     inLanguage: "en",
     isAccessibleForFree: true,
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl(image ?? "/opengraph-image"),
     url,
     mainEntityOfPage: url,
     author: organizationRef(),

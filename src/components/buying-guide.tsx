@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LeoClip } from "@/components/leo-clip";
-import { ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
+import { ArticleHero, ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { TopPicksBox } from "@/components/amazon-top-picks";
 import { faqLd, JsonLd } from "@/components/json-ld";
@@ -102,6 +102,8 @@ export function BuyingGuidePage({ guide }: { guide: BuyingGuide }) {
         </div>
       </header>
 
+      {guide.heroImage ? <ArticleHero image={guide.heroImage} className="mt-6 sm:mt-8" /> : null}
+
       <TopPicksBox
         heading="Top Picks at a Glance"
         intro="Standout checked products to start with. Each link jumps to its card below."
@@ -198,6 +200,7 @@ export function BuyingGuidePage({ guide }: { guide: BuyingGuide }) {
         description={guide.description}
         path={guide.path}
         reviewed={amazonPicksLastChecked}
+        image={guide.heroImage?.src}
       />
       <JsonLd data={amazonPicksItemList(products, guide.title)} />
       <JsonLd data={faqLd([...guide.faqs])} />

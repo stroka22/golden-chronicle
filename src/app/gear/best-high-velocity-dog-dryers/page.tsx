@@ -9,6 +9,7 @@ export const metadata = pageMetadata({
   description: dryerGuideDescription,
   path: dryerGuidePath,
   modifiedTime: researchedIso,
+  heroImage: dryerGuide.heroImage,
 });
 
 export default function Page() {

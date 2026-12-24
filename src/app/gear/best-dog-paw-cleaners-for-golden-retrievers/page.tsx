@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   description: pawCleanerGuideDescription,
   path: pawCleanerGuidePath,
   modifiedTime: pawCleanerGuideResearched,
+  heroImage: pawCleanerGuide.heroImage,
 });
 
 export default function Page() {

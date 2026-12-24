@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   description: rampGuideDescription,
   path: rampGuidePath,
   modifiedTime: rampGuideResearched,
+  heroImage: rampGuide.heroImage,
 });
 
 export default function Page() {

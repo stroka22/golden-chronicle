@@ -15,7 +15,7 @@ import {
   vacuumThemes,
 } from "@/data/owner-consensus-vacuums";
 
-const guide: ConsensusGuide = {
+export const guide: ConsensusGuide = {
   slug: vacuumGuideSlug,
   path: vacuumGuidePath,
   title: vacuumGuideTitle,

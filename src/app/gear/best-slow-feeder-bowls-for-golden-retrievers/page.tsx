@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   description: feederGuideDescription,
   path: feederGuidePath,
   modifiedTime: feederGuideResearched,
+  heroImage: feederGuide.heroImage,
 });
 
 export default function Page() {
