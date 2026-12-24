@@ -42,6 +42,7 @@ export const doGoldensLikeWater: LibraryArticle = {
         "If you want a dog who will swim, meet the adult dogs and watch them near water. Do not buy a puppy on a caption. If you do not want a wet dog in the house, hear that many Goldens will find the water anyway, and plan the towels.",
       ],
       links: [
+        { href: "/library/golden-retriever-afraid-of-water", label: "Golden Retriever afraid of water" },
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
         { href: "/library/when-puppies-can-swim", label: "When a Golden puppy can swim" },
       ],

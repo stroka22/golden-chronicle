@@ -45,6 +45,7 @@ export const areGoldensAggressive: LibraryArticle = {
         "The children article has the household rules and the figures that statement published. This page will not repeat those figures as if they were a Golden rate. A Golden who has never bitten is still a large dog who needs the same rules as any other dog.",
       ],
       links: [
+        { href: "/library/golden-retriever-growling", label: "Golden Retriever growling" },
         { href: "/library/good-with-kids", label: "Are Golden Retrievers good with kids?" },
         { href: "/library/goldens-and-children", label: "Golden Retrievers and children" },
       ],

@@ -51,6 +51,7 @@ export const separationAnxiety: LibraryArticle = {
         "The American Kennel Club describes true separation anxiety as excessive distress and anxious behavior when the dog is separated from an owner, often starting within minutes of the departure. It says the reason some dogs develop it and others do not is not fully understood, and that a past experience or a genetic tendency may play a part in some dogs. That is not a Golden-specific rate, and this page will not invent one. What you can use is the distinction AKC draws next: a bored dog can be destructive without otherwise looking afraid. A dog with separation anxiety is in distress.",
       ],
       links: [
+        { href: "/library/golden-retriever-howling", label: "Golden Retriever howling" },
         { href: "/library/golden-retriever-follows-me-everywhere", label: "Why does my Golden Retriever follow me everywhere?" },
         {
           href: "/library/training-basics",

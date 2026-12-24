@@ -42,6 +42,7 @@ export const resourceGuarding: LibraryArticle = {
         "Goldens give you more of these moments than a dog who does not carry. The breed standard calls them primarily a hunting dog, friendly and trustworthy in temperament. Friendliness does not cancel guarding. A Golden who brings you a toy and then stiffens when you reach for it is using the carrying job and the guarding job in the same minute. Families miss it because the dog is sweet the rest of the day. The sweet rest of the day is real. The stiff minute is also real, and it is the one that bites a child who wanted the sock back.",
       ],
       links: [
+        { href: "/library/golden-retriever-growling", label: "Golden Retriever growling" },
         {
           href: "/library/bite-inhibition",
           label: "Mouthing and bite inhibition after teething",

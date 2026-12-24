@@ -42,6 +42,7 @@ export const barking: LibraryArticle = {
         "The AKC says a Golden without enough activity gets bored, and that boredom shows up as barking among other things. A dog who has not been out, and who then explodes at the mail slot, may need the walk before the cue. The exercise article is that half. Training a tired, under-walked dog to be silent at the door is a slow way to discover the walk was the missing piece.",
       ],
       links: [
+        { href: "/library/golden-retriever-howling", label: "Golden Retriever howling" },
         { href: "/library/exercise-needs", label: "Exercise needs through a Golden’s life" },
         { href: "/library/jumping", label: "Jumping on people" },
       ],

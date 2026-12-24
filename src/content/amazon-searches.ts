@@ -1345,6 +1345,20 @@ export const amazonPages: readonly AmazonPageLinks[] = [
       ),
     ],
   },
+  {
+    path: libraryPath("best-dog-nail-clippers-for-large-dogs"),
+    sections: [
+      block(
+        "Dog nail clippers on Amazon",
+        [
+          search("clippers-large", "dog nail clippers for large dogs", "Nail clippers for large dogs", "Search, not a checked product. PetMD says larger dogs need stronger clippers for thick nails."),
+          search("clippers-plier", "plier style dog nail clippers", "Plier-style nail clippers", "Search, not a checked product. Keep styptic powder nearby in case you cut the quick."),
+          checked("clippers-grinder", "B07W85ZPL1", "Casfuy nail grinder", "Checked product, a quiet 2-speed grinder for shortening nails gradually. Introduce it slowly, with treats."),
+        ],
+        ["grooming"],
+      ),
+    ],
+  },
 ];
 
 export function amazonPlacementsFor(path: string): readonly AmazonSectionPlacement[] {

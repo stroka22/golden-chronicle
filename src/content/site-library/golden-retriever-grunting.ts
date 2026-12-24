@@ -49,6 +49,7 @@ export const goldenRetrieverGrunting: LibraryArticle = {
         "Golden owners often describe happy grunts when their dog flops onto a bed, and worried owners ask what the sound means. The AKC’s guide to dog sounds says dogs use many sounds to express how they feel, and that context, body language, and tail behavior help tell pleasure, pain, excitement, and anger apart. The same approach applies to grunts and groans.",
       ],
       links: [
+        { href: "/library/golden-retriever-howling", label: "Golden Retriever howling" },
         { href: "/library/do-goldens-bark", label: "Do Golden Retrievers bark a lot?" },
       ],
     },

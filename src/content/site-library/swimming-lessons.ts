@@ -42,6 +42,7 @@ export const swimmingLessons: LibraryArticle = {
         "Fit the jacket at home with treats. A loose vest rides up. A tight one changes the stroke. The life-jacket article is that fitting. The first day at the water is a bad day to meet the vest.",
       ],
       links: [
+        { href: "/library/golden-retriever-afraid-of-water", label: "Golden Retriever afraid of water" },
         { href: "/library/swimming-safety", label: "Swimming safety for Golden Retrievers" },
         { href: "/library/life-jackets", label: "Life jackets for a Golden" },
       ],
