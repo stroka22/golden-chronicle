@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverAfraidOfWater: LibraryArticle = {
   slug: "golden-retriever-afraid-of-water",
+  heroImage: {
+    src: "/images/articles/golden-retriever-hesitant-at-lake-edge.webp",
+    alt: "A hesitant Golden Retriever standing at the edge of a misty lake, looking out over the water among pine trees",
+    caption: "A Golden pausing at the edge of a lake.",
+  },
   title: "Golden Retriever afraid of water",
   description:
     "Why some Golden Retrievers are afraid of baths, lakes, or the pool even though the breed is known for swimming, and gentle, reward-based ways to help a Golden feel comfortable with water at its own pace.",

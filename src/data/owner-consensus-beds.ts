@@ -15,6 +15,11 @@ export const bedGuideDescription =
 export const bedGuide: ConsensusGuide = {
   slug: "best-orthopedic-dog-beds-for-golden-retrievers",
   path: bedGuidePath,
+  heroImage: {
+    src: "/images/articles/senior-golden-retriever-resting-on-orthopedic-bed.webp",
+    alt: "A senior Golden Retriever resting comfortably on a thick sage-green orthopedic dog bed in a cozy living room",
+    caption: "A senior Golden resting on a supportive orthopedic bed.",
+  },
   title: bedGuideTitle,
   shortTitle: "Orthopedic dog beds",
   description: bedGuideDescription,

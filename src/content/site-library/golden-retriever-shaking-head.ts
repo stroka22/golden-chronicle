@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverShakingHead: LibraryArticle = {
   slug: "golden-retriever-shaking-head",
+  heroImage: {
+    src: "/images/articles/golden-retriever-shaking-head-ears-flying.webp",
+    alt: "A Golden Retriever shaking its head with its long ears flying outward, sitting on a cream blanket indoors",
+    caption: "A Golden mid head-shake, ears flying.",
+  },
   title: "Golden Retriever shaking head",
   description:
     "Why a Golden Retriever shakes its head, from water in the ears after swimming to ear infections, allergies, and foreign objects, how head tremors differ, and when head shaking needs a vet.",

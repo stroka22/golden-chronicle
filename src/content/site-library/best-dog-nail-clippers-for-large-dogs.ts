@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const bestDogNailClippersForLargeDogs: LibraryArticle = {
   slug: "best-dog-nail-clippers-for-large-dogs",
+  heroImage: {
+    src: "/images/articles/golden-retriever-nail-trim-with-clippers.webp",
+    alt: "An owner's hands gently holding a relaxed Golden Retriever's paw and trimming a nail with stainless steel clippers",
+    caption: "A calm nail trim with dog nail clippers.",
+  },
   title: "Best dog nail clippers for large dogs",
   description:
     "How to choose nail clippers for a Golden Retriever’s thick nails, the scissor, plier-style, and guillotine clippers PetMD describes, clippers versus a grinder, and how to trim without cutting the quick.",

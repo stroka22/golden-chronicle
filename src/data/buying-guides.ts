@@ -121,6 +121,11 @@ export const buyingGuides: readonly BuyingGuide[] = [
   {
     slug: "best-crates",
     path: "/gear/best-crates",
+    heroImage: {
+      src: "/images/articles/golden-retriever-resting-in-open-wire-crate.webp",
+      alt: "A relaxed Golden Retriever lying on a cream cushion inside an open wire dog crate in a warm living room",
+      caption: "A Golden resting in an open crate.",
+    },
     title: "Best Crates & Gates for Golden Retrievers",
     shortTitle: "Best crates & gates",
     description:
@@ -190,6 +195,11 @@ export const buyingGuides: readonly BuyingGuide[] = [
   {
     slug: "best-dog-beds",
     path: "/gear/best-dog-beds",
+    heroImage: {
+      src: "/images/articles/golden-retriever-sleeping-on-cream-bolster-bed.webp",
+      alt: "A Golden Retriever curled up asleep on a plush cream bolster dog bed beside a sunny window",
+      caption: "A Golden asleep on a cushioned bolster bed.",
+    },
     title: "Best Dog Beds for Golden Retrievers: Sizes, Foam & Covers",
     shortTitle: "Best dog beds",
     description:
@@ -252,6 +262,11 @@ export const buyingGuides: readonly BuyingGuide[] = [
   {
     slug: "best-vacuums",
     path: "/gear/best-vacuums",
+    heroImage: {
+      src: "/images/articles/golden-retriever-hair-and-grooming-tools-floor.webp",
+      alt: "Tufts of golden fur on a hardwood floor beside a pet hair rake and lint roller, with a Golden Retriever lying on a rug behind",
+      caption: "Golden hair and the tools that pick it up.",
+    },
     title: "Hair Cleanup Picks for Golden Retrievers: Tools, Rollers & Handhelds",
     shortTitle: "Hair cleanup picks",
     description:

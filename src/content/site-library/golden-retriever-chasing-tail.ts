@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverChasingTail: LibraryArticle = {
   slug: "golden-retriever-chasing-tail",
+  heroImage: {
+    src: "/images/articles/golden-retriever-chasing-tail-on-lawn.webp",
+    alt: "A Golden Retriever spinning in a circle on a sunny lawn, reaching back to catch its own fluffy tail",
+    caption: "A Golden spinning to catch its tail.",
+  },
   title: "Golden Retriever chasing tail",
   description:
     "Why Golden Retrievers and puppies chase their tails, when tail chasing is normal play, how boredom, stress, attention, and medical problems such as fleas or anal gland trouble can play a part, and when tail chasing needs a vet.",

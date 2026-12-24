@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const ofaLookup: LibraryArticle = {
   slug: "ofa-lookup",
+  heroImage: {
+    src: "/images/articles/golden-retriever-vet-examining-back-and-hips.webp",
+    alt: "A Golden Retriever standing calmly in a bright clinic while a veterinarian's hands rest along its back and hips",
+    caption: "A calm hands-on exam of a Golden's back and hips.",
+  },
   title: "How to look up a dog on OFA",
   description:
     "How to search the Orthopedic Foundation for Animals with a registered name or number, and what a missing dog usually means.",

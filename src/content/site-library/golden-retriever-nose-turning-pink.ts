@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverNoseTurningPink: LibraryArticle = {
   slug: "golden-retriever-nose-turning-pink",
+  heroImage: {
+    src: "/images/articles/golden-retriever-pink-snow-nose-close-up.webp",
+    alt: "Close-up of a Golden Retriever's face showing a pink, mottled nose",
+    caption: "A close look at a Golden's pink-tinged nose.",
+  },
   title: "Golden Retriever nose turning pink",
   description:
     "Why a Golden Retriever’s nose may turn from dark to pink in winter, what snow nose is, why it is harmless and temporary, and which nose changes are different and need a vet visit.",
