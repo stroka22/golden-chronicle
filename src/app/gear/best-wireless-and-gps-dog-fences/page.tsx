@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   description: fenceGuideDescription,
   path: fenceGuidePath,
   modifiedTime: fenceGuideResearched,
+  heroImage: fenceGuide.heroImage,
 });
 
 export default function Page() {

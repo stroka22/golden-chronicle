@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   description: lifeJacketGuideDescription,
   path: lifeJacketGuidePath,
   modifiedTime: lifeJacketGuideResearched,
+  heroImage: lifeJacketGuide.heroImage,
 });
 
 export default function Page() {

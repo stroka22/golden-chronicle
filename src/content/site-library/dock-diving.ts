@@ -10,6 +10,11 @@ export const dockDiving: LibraryArticle = {
   topic: "Safety",
   published: "2026-12-08",
   updated: "2026-12-08",
+  heroImage: {
+    src: "/images/articles/golden-retriever-dock-diving-lake.webp",
+    alt: "Golden Retriever leaping off a wooden dock into a pine-lined lake",
+    caption: "A Golden Retriever in mid-leap from a rustic dock into a lake.",
+  },
   related: ["swimming-safety", "repetitive-fetch", "harmful-algae", "exercise-needs"],
   sources: [s.naddRules, s.akcDock, s.akcDock101, s.akcSwimming, s.akcPuppyExercise],
   faqs: [

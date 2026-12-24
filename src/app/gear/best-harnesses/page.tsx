@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 const guide = buyingGuides.find((item) => item.slug === "best-harnesses")!;
 
-export const metadata = pageMetadata({ title: "Best Harnesses for Golden Retrievers · Golden Chronicle", absoluteTitle: true, description: guide.description, path: guide.path });
+export const metadata = pageMetadata({ title: "Best Harnesses for Golden Retrievers · Golden Chronicle", absoluteTitle: true, description: guide.description, path: guide.path, heroImage: guide.heroImage });
 
 export default function Page() {
   return <BuyingGuidePage guide={guide} />;

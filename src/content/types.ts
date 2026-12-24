@@ -1,5 +1,16 @@
 export type IsoDate = `${number}-${number}-${number}`;
 
+/** Optional 1200x675 (16:9) editorial hero photo for a post, stored under
+ *  public/images/articles/ with a descriptive lowercase hyphenated filename.
+ *  Shown below the article header and used for og:image, twitter:image and
+ *  the Article JSON-LD image. Posts without one keep the site seal card. */
+export type HeroImage = {
+  /** Site path, e.g. "/images/articles/golden-retriever-dock-diving-lake.webp". */
+  src: `/${string}`;
+  alt: string;
+  caption?: string;
+};
+
 export type Source = {
   title: string;
   publisher: string;
@@ -84,6 +95,8 @@ export type Article = Entry<ArticleSlug> & {
   stage: LifeStage;
   faqs?: ArticleFaq[];
   related?: ArticleSlug[];
+  /** Optional editorial hero photo (see HeroImage). */
+  heroImage?: HeroImage;
 };
 
 export type ChapterCta = {

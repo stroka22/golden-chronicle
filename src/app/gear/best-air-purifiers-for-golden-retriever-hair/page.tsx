@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
   description: purifierGuideDescription,
   path: purifierGuidePath,
   modifiedTime: purifierGuideResearched,
+  heroImage: purifierGuide.heroImage,
 });
 
 export default function Page() {

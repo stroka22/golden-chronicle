@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
+import { ArticleHero, ArticleJsonLd, Breadcrumbs, FaqList } from "@/components/article-parts";
 import { AmazonDisclosure } from "@/components/amazon-shop";
 import { faqLd, JsonLd } from "@/components/json-ld";
 import { buttonClass, kickerClass } from "@/components/ui";
@@ -118,6 +118,8 @@ export function OwnerConsensusGuidePage({ guide }: { guide: ConsensusGuide }) {
           <AmazonDisclosure />
         </div>
       </header>
+
+      {guide.heroImage ? <ArticleHero image={guide.heroImage} className="mt-6 sm:mt-8" /> : null}
 
       <nav aria-label="Jump to a category" className="mt-6 sm:mt-8">
         <p className="text-sm font-semibold tracking-[0.12em] text-[var(--gc-brown-soft)] uppercase">Jump to category</p>
@@ -240,6 +242,7 @@ export function OwnerConsensusGuidePage({ guide }: { guide: ConsensusGuide }) {
         description={guide.description}
         path={guide.path}
         reviewed={amazonPicksLastChecked}
+        image={guide.heroImage?.src}
       />
       <JsonLd data={amazonPicksItemList(jsonLdPicks, guide.title)} />
       <JsonLd data={faqLd([...guide.faqs])} />

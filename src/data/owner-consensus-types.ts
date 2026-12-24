@@ -1,3 +1,5 @@
+import type { HeroImage } from "@/content/types";
+
 /** Shared shape for every "Golden Owner Consensus" guide under /gear. */
 
 export type ConsensusPick = {
@@ -46,4 +48,6 @@ export type ConsensusGuide = {
   /** Slugs from buyingGuides to link as related. */
   relatedGuides: readonly string[];
   extraLinks: readonly { label: string; href: string }[];
+  /** Optional editorial hero photo (see HeroImage in src/content/types.ts). */
+  heroImage?: HeroImage;
 };

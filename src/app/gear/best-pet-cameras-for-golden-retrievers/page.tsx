@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   description: cameraGuideDescription,
   path: cameraGuidePath,
   modifiedTime: cameraGuideResearched,
+  heroImage: cameraGuide.heroImage,
 });
 
 export default function Page() {

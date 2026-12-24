@@ -4,6 +4,7 @@ import { CareGuideCallout } from "@/components/care-guide-callout";
 import { BackToTopLink } from "@/components/back-to-top";
 import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import {
+  ArticleHero,
   ArticleJsonLd,
   EntryBody,
   EntryCards,
@@ -57,6 +58,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     description: article.metaDescription ?? article.description,
     path: libraryPath(article.slug),
     modifiedTime: article.updated,
+    heroImage: article.heroImage,
   });
 }
 
@@ -94,6 +96,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
           <ReviewedLine reviewed={article.updated} minutes={libraryReadingMinutes(article)} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
+        {article.heroImage ? <ArticleHero image={article.heroImage} /> : null}
         {videos?.top ? <TrainingVideoPlayer video={videos.top} /> : null}
         <EntryBody
           sections={article.sections}
@@ -146,6 +149,7 @@ export default async function LibraryArticlePage({ params }: ArticlePageProps) {
         path={libraryPath(article.slug)}
         reviewed={article.updated}
         published={article.published}
+        image={article.heroImage?.src}
       />
       {article.faqs && article.faqs.length > 0 ? <JsonLd data={faqLd(article.faqs)} /> : null}
     </div>

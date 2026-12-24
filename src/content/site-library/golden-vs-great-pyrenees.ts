@@ -13,6 +13,11 @@ export const goldenVsGreatPyrenees: LibraryArticle = {
   topic: "Getting a Golden",
   published: "2026-12-08",
   updated: "2026-12-08",
+  heroImage: {
+    src: "/images/articles/golden-retriever-vs-great-pyrenees-yard.webp",
+    alt: "Golden Retriever and Great Pyrenees lying side by side on a sunlit lawn with evergreen trees behind them",
+    caption: "A Golden Retriever and a Great Pyrenees resting together on a lawn at golden hour.",
+  },
   related: ["golden-retriever-vs-labrador", "exercise-needs", "grooming-and-shedding", "apartment-dogs"],
   sources: [s.akcStandard, s.akcPyrenees, s.akcRightForYou],
   faqs: [

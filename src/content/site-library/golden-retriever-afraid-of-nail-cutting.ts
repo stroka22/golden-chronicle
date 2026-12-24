@@ -13,6 +13,11 @@ export const goldenRetrieverAfraidOfNailCutting: LibraryArticle = {
   topic: "Everyday care",
   published: "2026-12-24",
   updated: "2026-12-24",
+  heroImage: {
+    src: "/images/articles/golden-retriever-calm-paw-nail-care.webp",
+    alt: "Calm Golden Retriever resting on a cream blanket while its owner gently holds its paw beside nail clippers",
+    caption: "A relaxed Golden lets its owner hold a paw for a calm nail trim.",
+  },
   related: [
     "nail-trims",
     "best-nail-grinder-for-golden-retrievers",

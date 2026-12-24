@@ -1,4 +1,4 @@
-import type { IsoDate, Section, Source } from "@/content/types";
+import type { HeroImage, IsoDate, Section, Source } from "@/content/types";
 
 export type LibraryFaq = {
   question: string;
@@ -32,6 +32,8 @@ export type LibraryArticle = {
   faqs?: LibraryFaq[];
   sources: Source[];
   related: string[];
+  /** Optional editorial hero photo (see HeroImage). */
+  heroImage?: HeroImage;
 };
 
 export const stageLabels: Record<LibraryStage, { label: string; ages: string }> = {

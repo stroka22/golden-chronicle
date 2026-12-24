@@ -9,6 +9,7 @@ export const metadata = pageMetadata({
   description: bedGuideDescription,
   path: bedGuidePath,
   modifiedTime: researchedIso,
+  heroImage: bedGuide.heroImage,
 });
 
 export default function Page() {

@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   description: mobilityGuideDescription,
   path: mobilityGuidePath,
   modifiedTime: mobilityGuideResearched,
+  heroImage: mobilityGuide.heroImage,
 });
 
 export default function Page() {

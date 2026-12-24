@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { HeroImage } from "@/content/types";
 import { siteConfig } from "@/lib/config";
 
 type PageMetadataInput = {
@@ -7,6 +8,8 @@ type PageMetadataInput = {
   path: string;
   absoluteTitle?: boolean;
   modifiedTime?: string;
+  /** Post hero photo; when set it becomes og:image and twitter:image instead of the seal card. */
+  heroImage?: HeroImage;
 };
 
 // A page-level openGraph object replaces the inherited one, including the root
@@ -19,8 +22,12 @@ export function pageMetadata({
   path,
   absoluteTitle = false,
   modifiedTime,
+  heroImage,
 }: PageMetadataInput): Metadata {
-  const shared = { title, description, url: path, siteName: siteConfig.name, images: openGraphImages };
+  const images = heroImage
+    ? [{ url: heroImage.src, width: 1200, height: 675, alt: heroImage.alt }]
+    : openGraphImages;
+  const shared = { title, description, url: path, siteName: siteConfig.name, images };
   const openGraph: Metadata["openGraph"] = modifiedTime
     ? { ...shared, type: "article", modifiedTime }
     : { ...shared, type: "website" };
@@ -30,6 +37,6 @@ export function pageMetadata({
     description,
     alternates: { canonical: path },
     openGraph,
-    twitter: { card: "summary_large_image", title, description, images: openGraphImages },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }

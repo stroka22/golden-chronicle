@@ -1,4 +1,5 @@
 import { libraryArticles } from "@/content/site-library";
+import type { HeroImage } from "@/content/types";
 import { amazonPicks, type AmazonPick, type AmazonPickCategoryId } from "@/data/amazon-picks";
 
 /**
@@ -37,6 +38,8 @@ export type BuyingGuide = {
   faqs: readonly { question: string; answer: string }[];
   /** Library article slugs, validated against the site library. */
   libraryLinks: readonly string[];
+  /** Optional editorial hero photo (see HeroImage in src/content/types.ts). */
+  heroImage?: HeroImage;
 };
 
 export const buyingGuides: readonly BuyingGuide[] = [
@@ -108,6 +111,11 @@ export const buyingGuides: readonly BuyingGuide[] = [
           "No. The double coat helps insulate against heat and cold, and shaving does not stop shedding. Regular brushing is the routine fix. See our library guide on shaving a Golden.",
       },
     ],
+    heroImage: {
+      src: "/images/articles/golden-retriever-coat-brushing-grooming.webp",
+      alt: "Relaxed Golden Retriever being brushed with a wooden-handle brush on a cream rug",
+      caption: "Gentle brushing keeps a Golden's feathered coat tangle-free.",
+    },
     libraryLinks: ["choosing-a-brush", "grooming-and-shedding", "how-often-to-brush", "shedding-season", "mats-and-feathering", "nail-trims", "best-nail-grinder-for-golden-retrievers", "best-dematting-tool-for-golden-retrievers"],
   },
   {

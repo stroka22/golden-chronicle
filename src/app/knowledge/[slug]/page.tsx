@@ -4,6 +4,7 @@ import { GuideBreadcrumbs } from "@/components/guide-breadcrumbs";
 import { faqLd, JsonLd } from "@/components/json-ld";
 import { amazonAfterSections } from "@/components/amazon-shop";
 import {
+  ArticleHero,
   ArticleJsonLd,
   ChronicleCta,
   EntryBody,
@@ -48,6 +49,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     description: article.metaDescription ?? article.summary,
     path: articlePath(article.slug),
     modifiedTime: article.reviewed,
+    heroImage: article.heroImage,
   });
 }
 
@@ -68,6 +70,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <ReviewedLine reviewed={article.reviewed} minutes={article.readingMinutes} />
           <div className="mt-8 h-px w-16 bg-[var(--gc-gold)]" />
         </header>
+        {article.heroImage ? <ArticleHero image={article.heroImage} /> : null}
         <EntryBody
           sections={article.sections}
           afterSection={amazonAfterSections(amazonPlacementsFor(articlePath(article.slug)))}
@@ -95,6 +98,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         description={article.summary}
         path={articlePath(article.slug)}
         reviewed={article.reviewed}
+        image={article.heroImage?.src}
       />
       {article.faqs && article.faqs.length > 0 ? <JsonLd data={faqLd(article.faqs)} /> : null}
     </div>
