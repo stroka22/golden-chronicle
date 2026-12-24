@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverAfraidOfStairs: LibraryArticle = {
   slug: "golden-retriever-afraid-of-stairs",
+  heroImage: {
+    src: "/images/articles/golden-retriever-hesitant-top-of-wooden-stairs.webp",
+    alt: "A Golden Retriever pausing hesitantly at the top of a warm wooden staircase in a sunlit home",
+    caption: "A Golden hesitating at the top of the stairs.",
+  },
   title: "Golden Retriever afraid of stairs",
   description:
     "Why a Golden Retriever may be afraid of stairs, why to rule out pain with your vet first, and the gradual, reward-based ways to help a dog go up and down stairs with confidence.",

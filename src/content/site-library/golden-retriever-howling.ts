@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverHowling: LibraryArticle = {
   slug: "golden-retriever-howling",
+  heroImage: {
+    src: "/images/articles/golden-retriever-howling-on-porch-at-dusk.webp",
+    alt: "A Golden Retriever sitting on a porch at dusk with its head tilted up, howling beside a pine-green door",
+    caption: "A Golden howling on the porch at dusk.",
+  },
   title: "Golden Retriever howling",
   description:
     "Why Golden Retrievers howl, from long-distance communication and excitement to stress, loneliness, sirens, and other dogs, what howling in sleep can mean, and when howling is worth a call to the vet or a behavior professional.",

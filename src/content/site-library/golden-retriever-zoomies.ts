@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverZoomies: LibraryArticle = {
   slug: "golden-retriever-zoomies",
+  heroImage: {
+    src: "/images/articles/golden-retriever-running-zoomies-backyard.webp",
+    alt: "A joyful Golden Retriever running at full speed across a backyard lawn at golden hour",
+    caption: "A Golden mid-zoomies across the backyard.",
+  },
   title: "Golden Retriever zoomies",
   description:
     "What Golden Retriever zoomies are, why Goldens and puppies get them after baths, at night, or when excited, how to keep a zooming dog safe, and when frequent zoomies may mean your dog needs more exercise or is stressed.",

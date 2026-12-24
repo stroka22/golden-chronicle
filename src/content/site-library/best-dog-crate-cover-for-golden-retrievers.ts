@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const bestDogCrateCoverForGoldenRetrievers: LibraryArticle = {
   slug: "best-dog-crate-cover-for-golden-retrievers",
+  heroImage: {
+    src: "/images/articles/golden-retriever-resting-in-covered-crate.webp",
+    alt: "A Golden Retriever resting inside a wire crate partly draped with a cream and sage fabric cover in a warm living room",
+    caption: "A covered crate gives a Golden a quiet place to rest.",
+  },
   title: "Best dog crate cover for a Golden Retriever",
   description:
     "Whether to cover a Golden Retriever’s crate, what Cornell and the AKC say about covers and den-like crates, how to keep a cover safe for a puppy or a chewer, and what to look for in size and fit.",

@@ -16,6 +16,11 @@ export const rampGuideResearched = "2026-12-15";
 export const rampGuide: ConsensusGuide = {
   slug: "best-dog-ramps-for-golden-retrievers",
   path: rampGuidePath,
+  heroImage: {
+    src: "/images/articles/senior-golden-retriever-walking-up-car-ramp.webp",
+    alt: "A senior Golden Retriever walking up a carpeted folding ramp into the open back of an SUV on an autumn day",
+    caption: "A senior Golden using a ramp into an SUV.",
+  },
   title: rampGuideTitle,
   shortTitle: "Dog ramps for cars & SUVs",
   description: rampGuideDescription,

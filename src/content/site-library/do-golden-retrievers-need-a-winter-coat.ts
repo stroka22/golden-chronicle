@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const doGoldenRetrieversNeedAWinterCoat: LibraryArticle = {
   slug: "do-golden-retrievers-need-a-winter-coat",
+  heroImage: {
+    src: "/images/articles/golden-retriever-wearing-green-coat-in-snow.webp",
+    alt: "A happy Golden Retriever standing in fresh snow wearing a quilted pine-green dog coat, snowy evergreens behind",
+    caption: "A Golden in a quilted coat on a snowy morning.",
+  },
   title: "Do Golden Retrievers need a winter coat?",
   description:
     "Whether a Golden Retriever needs a winter coat or sweater, why age, health, and shaving matter, what the AKC and ASPCA say about cold weather, and how to choose and fit a coat if your Golden needs one.",

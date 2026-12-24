@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const canGoldenRetrieversEatBananas: LibraryArticle = {
   slug: "can-golden-retrievers-eat-bananas",
+  heroImage: {
+    src: "/images/articles/golden-retriever-watching-banana-slices-kitchen.webp",
+    alt: "A Golden Retriever sitting in a bright kitchen watching a small plate of banana slices on the counter",
+    caption: "A Golden eyeing banana slices in the kitchen.",
+  },
   title: "Can Golden Retrievers eat bananas?",
   description:
     "Yes, Golden Retrievers can eat bananas in moderation. What the AKC and PetMD say about portions, natural sugar, banana peels, puppies, and easy ways to serve banana as an occasional treat.",

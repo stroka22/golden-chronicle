@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenRetrieverGrowling: LibraryArticle = {
   slug: "golden-retriever-growling",
+  heroImage: {
+    src: "/images/articles/golden-retriever-guarding-chew-bone-growl.webp",
+    alt: "A Golden Retriever lying on a rug with a chew bone between its paws, lips slightly lifted in a warning growl",
+    caption: "A Golden guarding a chew bone.",
+  },
   title: "Golden Retriever growling",
   description:
     "What Golden Retriever growling means, from play growling and greetings to guarding a toy, a chew, or a favorite spot, why a growl should never be punished, how to respond, and when new growling needs a vet.",
