@@ -314,6 +314,11 @@ export const buyingGuides: readonly BuyingGuide[] = [
   {
     slug: "best-harnesses",
     path: "/gear/best-harnesses",
+    heroImage: {
+      src: "/images/articles/golden-retriever-wearing-no-pull-harness-trail.webp",
+      alt: "A happy Golden Retriever walking on a pine-needle forest trail wearing a padded forest-green front-clip harness",
+      caption: "A well-fitted front-clip harness on a morning trail walk.",
+    },
     title: "Best Harnesses, Leashes & Car Restraints for Golden Retrievers",
     shortTitle: "Best harnesses, leashes & car restraints",
     description:

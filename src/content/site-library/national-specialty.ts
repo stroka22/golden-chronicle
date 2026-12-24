@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const nationalSpecialty: LibraryArticle = {
   slug: "national-specialty",
+  heroImage: {
+    src: "/images/articles/golden-retriever-conformation-show-ring-lawn.webp",
+    alt: "A well-groomed show-line Golden Retriever standing stacked on a manicured lawn at an outdoor dog show with white tents behind",
+    caption: "A show-line Golden posed on the lawn at an outdoor conformation show.",
+  },
   title: "The national specialty",
   description:
     "What a parent-club specialty is for, and why dates and judges live on the organizer’s page.",

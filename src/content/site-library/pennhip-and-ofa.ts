@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const pennhipAndOfa: LibraryArticle = {
   slug: "pennhip-and-ofa",
+  heroImage: {
+    src: "/images/articles/golden-retriever-healthy-vet-hip-checkup.webp",
+    alt: "A calm Golden Retriever sitting on an exam mat while a veterinarian in green scrubs gently examines its leg",
+    caption: "A calm veterinary check-up for a Golden Retriever.",
+  },
   title: "PennHIP and OFA hip screening",
   description:
     "How PennHIP’s distraction index differs from an OFA hip grade, why a CHIC number is not a passing score, and what GRCA accepts on the parents of a litter.",

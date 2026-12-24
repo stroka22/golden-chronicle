@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const whatChicMeans: LibraryArticle = {
   slug: "what-chic-means",
+  heroImage: {
+    src: "/images/articles/golden-retriever-health-tested-portrait-park.webp",
+    alt: "A healthy adult Golden Retriever with bright, clear eyes sitting on a sunlit park path framed by evergreens",
+    caption: "A healthy, vibrant adult Golden Retriever.",
+  },
   title: "What a CHIC number does not mean",
   description:
     "Why an OFA CHIC number means the parent club’s tests were done and made public, not that every result was normal.",

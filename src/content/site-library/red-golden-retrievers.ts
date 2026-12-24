@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const redGoldenRetrievers: LibraryArticle = {
   slug: "red-golden-retrievers",
+  heroImage: {
+    src: "/images/articles/dark-red-golden-retriever-autumn-meadow.webp",
+    alt: "A dark red field-bred Golden Retriever standing alert in a golden-hour meadow with pine trees behind",
+    caption: "A field-bred Golden showing a rich, deep-red coat.",
+  },
   title: "Red Golden Retrievers",
   description:
     "Why “red Golden” is a sales phrase, what the Kennel Club excludes, and what the AKC calls extremely dark.",

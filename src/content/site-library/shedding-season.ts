@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const sheddingSeason: LibraryArticle = {
   slug: "shedding-season",
+  heroImage: {
+    src: "/images/articles/golden-retriever-spring-shedding-undercoat-brush.webp",
+    alt: "A fluffy Golden Retriever sitting on a sunlit wooden porch beside a pile of loose golden undercoat and a grooming rake",
+    caption: "Loose undercoat brushed out during shedding season.",
+  },
   title: "Shedding season and blowing coat",
   description:
     "What the AKC means by a Golden’s moderate year-round shed and the heavier coat blow once or twice a year, and what is not a normal shed.",
