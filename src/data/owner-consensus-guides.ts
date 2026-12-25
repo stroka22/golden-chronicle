@@ -1,3 +1,5 @@
+import { chewToyGuide, chewToyGuideDescription, chewToyGuidePath, chewToyGuideResearched, chewToyGuideTitle } from "./owner-consensus-chew-toys";
+import { coolingMatGuide, coolingMatGuideDescription, coolingMatGuidePath, coolingMatGuideResearched, coolingMatGuideTitle } from "./owner-consensus-cooling-mats";
 import { cameraGuide, cameraGuideDescription, cameraGuidePath, cameraGuideResearched, cameraGuideTitle } from "./owner-consensus-cameras";
 import { bedGuide, bedGuideDescription, bedGuidePath, bedGuideTitle } from "./owner-consensus-beds";
 import { carGuide, carGuideDescription, carGuidePath, carGuideTitle } from "./owner-consensus-car";
@@ -144,5 +146,25 @@ export const ownerConsensusGuides = [
     blurb: "Help 'Em Up lift harnesses, a GingerLead rear sling, and a rear-leg wheelchair for aging Goldens, with notes on sizing, male cutouts, and the owner's back.",
     picks: mobilityGuide.picks,
     faqs: mobilityGuide.faqs,
+  },
+  {
+    path: chewToyGuidePath,
+    title: chewToyGuideTitle,
+    description: chewToyGuideDescription,
+    researched: chewToyGuideResearched,
+    pickCount: chewToyGuide.picks.length,
+    blurb: "A softer puppy KONG, a treat-dispensing Toppl, the tougher KONG Extreme, and a Benebone Wishbone, with notes on teething hardness, sizing up, and supervision.",
+    picks: chewToyGuide.picks,
+    faqs: chewToyGuide.faqs,
+  },
+  {
+    path: coolingMatGuidePath,
+    title: coolingMatGuideTitle,
+    description: coolingMatGuideDescription,
+    researched: coolingMatGuideResearched,
+    pickCount: coolingMatGuide.picks.length,
+    blurb: "Gel pads and water-filled cooling mats sized for big Goldens, with notes on dogs that avoid or chew mats, shade, and heat safety.",
+    picks: coolingMatGuide.picks,
+    faqs: coolingMatGuide.faqs,
   },
 ] as const;

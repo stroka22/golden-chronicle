@@ -5,6 +5,8 @@ import { libraryArticles } from "../content/site-library";
 import { amazonPicksItemList, amazonProductUrl } from "../lib/amazon";
 import { buyingGuides } from "./buying-guides";
 import { cameraGuide } from "./owner-consensus-cameras";
+import { chewToyGuide } from "./owner-consensus-chew-toys";
+import { coolingMatGuide } from "./owner-consensus-cooling-mats";
 import { bedGuide } from "./owner-consensus-beds";
 import { carGuide } from "./owner-consensus-car";
 import { crateGuide } from "./owner-consensus-crates";
@@ -18,7 +20,7 @@ import { pawCleanerGuide } from "./owner-consensus-paw-cleaners";
 import { purifierGuide } from "./owner-consensus-purifiers";
 import { rampGuide } from "./owner-consensus-ramps";
 
-const fullGuides = [dryerGuide, bedGuide, carGuide, fenceGuide, rampGuide, purifierGuide, feederGuide, crateGuide, lifeJacketGuide, cameraGuide, pawCleanerGuide, mobilityGuide];
+const fullGuides = [dryerGuide, bedGuide, carGuide, fenceGuide, rampGuide, purifierGuide, feederGuide, crateGuide, lifeJacketGuide, cameraGuide, pawCleanerGuide, mobilityGuide, chewToyGuide, coolingMatGuide];
 
 describe("every Golden Owner Consensus guide", () => {
   it("has a unique path with a thin route file", () => {
