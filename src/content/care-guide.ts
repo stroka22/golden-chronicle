@@ -1,3 +1,5 @@
+import { officialSocialLinks } from "@/content/social-links";
+
 import { getLibraryArticle, libraryPath } from "@/content/site-library";
 import { articlePath, getArticle } from "@/content/library";
 
@@ -7,10 +9,10 @@ export const careGuideImage = "/images/golden-care-guide.jpg";
 export const careGuideAvatar = "/images/golden-care-guide-avatar.jpg";
 export const careGuideUpdated = "2026-12-17";
 
+/** Official Golden Chronicle accounts; the list itself lives in src/content/social-links.ts. */
 export const careGuideSocial = {
   handle: "@goldenchronicleofficial",
-  instagram: "https://www.instagram.com/goldenchronicleofficial/",
-  youtube: "https://www.youtube.com/@goldenchronicleofficial",
+  links: officialSocialLinks,
   facebookName: "Golden Chronicle",
 } as const;
 

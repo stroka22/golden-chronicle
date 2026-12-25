@@ -226,13 +226,23 @@ export default function CareGuidePage() {
 
         <p className="mt-6 text-sm leading-6 text-[var(--gc-brown-soft)]">
           Educational only, not veterinary advice. Follow along on{" "}
-          <a href={careGuideSocial.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
-            Instagram
-          </a>{" "}
-          and{" "}
-          <a href={careGuideSocial.youtube} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--gc-accent)] underline underline-offset-4">
-            YouTube
-          </a>{" "}
+          {careGuideSocial.links.map((link, index) => {
+            const last = index === careGuideSocial.links.length - 1;
+            const separator = index === 0 ? "" : last ? (careGuideSocial.links.length > 2 ? ", and " : " and ") : ", ";
+            return (
+              <span key={link.id}>
+                {separator}
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[var(--gc-accent)] underline underline-offset-4"
+                >
+                  {link.label}
+                </a>
+              </span>
+            );
+          })}{" "}
           ({careGuideSocial.handle}) for new shorts.
         </p>
       </section>

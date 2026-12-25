@@ -27,7 +27,7 @@ export default function LeoPage() {
     about: {
       "@type": "Thing",
       name: "Leo Says No",
-      sameAs: [leo.instagramUrl, leoChannel.url],
+      sameAs: [leo.instagramUrl, leo.facebookUrl, leo.tiktokUrl, leoChannel.url],
     },
     mainEntity: {
       "@type": "ItemList",
@@ -82,6 +82,15 @@ export default function LeoPage() {
         >
           Also on YouTube ({leoChannel.handle})<span className="sr-only"> (opens in a new tab)</span>
         </a>
+        {", "}
+        <a href={leo.facebookUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--gc-brown-deep)]">
+          Facebook<span className="sr-only"> (Leo Says No, opens in a new tab)</span>
+        </a>
+        {" and "}
+        <a href={leo.tiktokUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--gc-brown-deep)]">
+          TikTok ({leo.tiktokHandle})<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        .
       </p>
 
       <Link
