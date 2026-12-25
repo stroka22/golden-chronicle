@@ -1,7 +1,8 @@
 /**
  * Single source of truth for Golden Chronicle's official social accounts.
  * Used by the site footer, the Organization JSON-LD (sameAs) and the Golden Care Guide page.
- * Only add an account here once its exact URL has been verified as belonging to Golden Chronicle.
+ * URLs confirmed by Brian on December 25, 2026. TikTok is not created yet for Golden Chronicle.
+ * Leo Says No's accounts are separate and live in src/content/leo.ts.
  */
 export type OfficialSocialId = "instagram" | "facebook" | "pinterest" | "youtube";
 
@@ -18,18 +19,20 @@ export const officialSocialLinks: readonly OfficialSocialLink[] = [
     id: "instagram",
     label: "Instagram",
     handle: "@goldenchronicleofficial",
-    url: "https://www.instagram.com/goldenchronicleofficial/",
+    url: "https://www.instagram.com/goldenchronicleofficial",
   },
-  // Facebook: the Page is named "Golden Chronicle", but its exact URL is not verified yet.
-  // Do NOT use https://www.facebook.com/GoldenChronicle — that address belongs to someone else.
-  // Once Brian confirms the exact Page URL, add it here and it will appear in the footer,
-  // the Organization sameAs list and the Care Guide page automatically:
-  // { id: "facebook", label: "Facebook", handle: "Golden Chronicle", url: "<exact Facebook Page URL>" },
+  {
+    id: "facebook",
+    label: "Facebook",
+    handle: "Golden Chronicle",
+    // Brian's confirmed Page URL. Do NOT use facebook.com/GoldenChronicle, which belongs to someone else.
+    url: "https://www.facebook.com/profile.php?id=61597254369858",
+  },
   {
     id: "pinterest",
     label: "Pinterest",
     handle: "@goldenchronicleofficial",
-    url: "https://www.pinterest.com/goldenchronicleofficial/",
+    url: "https://www.pinterest.com/goldenchronicleofficial",
   },
   {
     id: "youtube",

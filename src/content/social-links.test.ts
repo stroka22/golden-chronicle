@@ -7,7 +7,7 @@ import { careGuideSocial } from "./care-guide";
 import { officialSocialLinks, officialSocialUrls } from "./social-links";
 
 test("official social links are HTTPS profile URLs with no duplicates", () => {
-  assert.ok(officialSocialLinks.length >= 3);
+  assert.equal(officialSocialLinks.length, 4);
   for (const link of officialSocialLinks) {
     assert.match(link.url, /^https:\/\//, `${link.id} must use HTTPS`);
     assert.ok(link.label.length > 0 && link.handle.length > 0);
@@ -38,4 +38,23 @@ test("SiteJsonLd Organization includes sameAs with the official social URLs", ()
 
 test("the Care Guide page uses the shared official social list", () => {
   assert.equal(careGuideSocial.links, officialSocialLinks);
+});
+
+test("the four accounts Brian confirmed on Dec 25, 2026 are linked, and no TikTok for Golden Chronicle", () => {
+  assert.deepEqual(
+    officialSocialLinks.map((link) => [link.id, link.url]),
+    [
+      ["instagram", "https://www.instagram.com/goldenchronicleofficial"],
+      ["facebook", "https://www.facebook.com/profile.php?id=61597254369858"],
+      ["pinterest", "https://www.pinterest.com/goldenchronicleofficial"],
+      ["youtube", "https://www.youtube.com/@goldenchronicleofficial"],
+    ],
+  );
+  for (const url of officialSocialUrls) assert.doesNotMatch(url, /tiktok\.com/i);
+});
+
+test("Leo Says No accounts stay out of Golden Chronicle's Organization sameAs", () => {
+  for (const url of officialSocialUrls) {
+    assert.doesNotMatch(url, /leothegoldensaysno|leosaysno|61596545773825/i);
+  }
 });

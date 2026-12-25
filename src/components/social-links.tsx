@@ -40,15 +40,15 @@ export function FooterSocialLinks() {
   return (
     <nav aria-label="Golden Chronicle on social media" className="mt-6 flex flex-col items-center gap-2 border-t border-[var(--gc-line)] pt-6">
       <p className="text-xs font-semibold tracking-[0.18em] text-[#1f3d2e] uppercase">Follow Golden Chronicle</p>
-      <ul className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+      <ul className="mx-auto grid w-64 max-w-full grid-cols-2 gap-2 sm:w-auto sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
         {officialSocialLinks.map((link) => (
-          <li key={link.id}>
+          <li key={link.id} className="flex">
             <a
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Golden Chronicle on ${link.label} (${link.handle}), opens in a new tab`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--gc-line)] bg-[var(--gc-surface)] px-3 sm:gap-2 sm:px-4 text-sm font-semibold text-[#1f3d2e] transition-colors hover:border-[var(--gc-gold)] hover:bg-[var(--gc-gold-soft)]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gc-gold)]"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 sm:w-auto rounded-full border border-[var(--gc-line)] bg-[var(--gc-surface)] px-3 sm:gap-2 sm:px-4 text-sm font-semibold text-[#1f3d2e] transition-colors hover:border-[var(--gc-gold)] hover:bg-[var(--gc-gold-soft)]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gc-gold)]"
             >
               <SocialIcon id={link.id} />
               <span>{link.label}</span>
