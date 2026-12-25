@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { BackToTopLink } from "@/components/back-to-top";
 import { footerCompanyLinks, footerSectionLinks } from "@/content/nav-data";
 import { FooterNewsletterSignup } from "@/components/newsletter-signup";
+import { FooterSocialLinks } from "@/components/social-links";
 
 export async function SiteFooter() {
   await connection();
@@ -39,6 +40,7 @@ export async function SiteFooter() {
             ))}
           </ul>
         </nav>
+        <FooterSocialLinks />
         <div className="mt-6 text-center">
           <p className="mx-auto max-w-2xl text-sm leading-6 text-[var(--gc-brown-soft)]">
             Golden Chronicle may earn a commission from links on this site, including through the eBay Partner Network; as

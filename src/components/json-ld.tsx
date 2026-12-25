@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/config";
+import { officialSocialUrls } from "@/content/social-links";
 
 export function absoluteUrl(path: string) {
   return new URL(path, siteConfig.url).toString();
@@ -37,6 +38,7 @@ export function SiteJsonLd() {
           "@type": "ImageObject",
           url: absoluteUrl("/golden-chronicle-seal.png"),
         },
+        sameAs: [...officialSocialUrls],
       },
       {
         "@type": "WebSite",
