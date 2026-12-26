@@ -23,3 +23,20 @@ test("the Golden Care Guide page is in the sitemap and llms.txt", () => {
   assert.ok(sitemap().some((entry) => entry.url === `${origin}${careGuidePath}`));
   assert.ok(llmsText().includes(`${careGuidePath})`));
 });
+
+test("every Golden Care Guide topic maps to a published or planned Claire video", async () => {
+  const { careGuideAllVideos, careGuideUpcomingTopics, careGuideSeasonalVideos } = await import("../data/care-guide-videos");
+  const published = new Set(careGuideAllVideos.map((video) => video.id));
+  const links = careGuideTopics().flatMap((topic) => topic.links);
+  assert.equal(links.length, 19);
+  for (const link of links) {
+    assert.ok(
+      published.has(link.videoId) || link.videoId in careGuideUpcomingTopics,
+      `${link.href} maps to unknown video ${link.videoId}`,
+    );
+  }
+  for (const id of Object.keys(careGuideUpcomingTopics)) {
+    assert.ok(!published.has(id), `${id} is published; remove it from careGuideUpcomingTopics`);
+  }
+  assert.equal(careGuideSeasonalVideos.length, 4);
+});
