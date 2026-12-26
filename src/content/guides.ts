@@ -354,6 +354,7 @@ const staticRoutes = [
   "/games/daily-trivia",
   "/games/memory-match",
   "/games/fetch",
+  "/rescue-challenge",
   "/directory",
   "/gear",
   "/gear/amazon-picks",

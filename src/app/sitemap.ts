@@ -71,6 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/games/daily-trivia", copyTouch),
     entry("/games/memory-match", copyTouch),
     entry("/games/fetch", copyTouch),
+    entry("/rescue-challenge", "2026-12-26"),
     entry("/directory", copyTouch),
     entry("/gear", buyingGuidesTouch),
     entry("/gear/amazon-picks", copyTouch),
