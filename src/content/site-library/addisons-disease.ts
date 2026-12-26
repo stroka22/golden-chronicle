@@ -6,13 +6,13 @@ export const addisonsDisease: LibraryArticle = {
   title: "Addison’s disease",
   description:
     "What Merck says Addison’s disease is, which breeds that page actually names, and why a waxing-and-waning Golden needs a clinic rather than a theory.",
-  metaTitle: "Addison’s Disease in Dogs: Signs & Care · Golden Chronicle",
+  metaTitle: "Addison’s Disease in Dogs: Symptoms & Care · Golden Chronicle",
   metaDescription:
-    "Addison’s disease in dogs: symptoms Merck lists, like repeated vomiting, diarrhea, and weight loss, how vets diagnose it, and lifelong treatment.",
+    "Addison’s disease in dogs: repeated vomiting, diarrhea, and weight loss, why it can look like a stomach bug, how vets diagnose it, and lifelong care.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["vomiting-and-diarrhea", "collapse-emergencies", "senior-bloodwork", "common-health-issues"],
   sources: [s.merckAdrenal],
   faqs: [
@@ -53,6 +53,7 @@ export const addisonsDisease: LibraryArticle = {
       heading: "The dog who is sick, then fine, then sick",
       paragraphs: [
         "Repeated vomiting and diarrhea, a poor appetite, dehydration, and weight loss that does not match the food are the signs Merck lists. They overlap a dozen more common problems, including the dietary indiscretion a Golden is good at. The difference that should make you stubborn is the repeat, the weight, and a dog who crashes. Bring a note of how many episodes, not a diagnosis you found because the breed is popular.",
+        "A simple log helps that visit: the date, whether there was vomiting or diarrhea, how the appetite was, and whether the dog bounced back. Repeated episodes that look like a stomach bug, especially in a young or middle-aged dog, are worth showing the clinic. Do not settle the outlook from a forum. Merck says treatment is lifelong once the diagnosis is confirmed, and labs are used to adjust it.",
         "Ask the clinic whether bloodwork, including electrolytes, belongs in the visit. The senior-bloodwork article is the habit of asking what a test would change. Addison’s is not only a senior disease. Merck’s “young, female, adult” sentence is why a three-year-old who keeps having “stomach bugs” still gets the question.",
       ],
       links: [

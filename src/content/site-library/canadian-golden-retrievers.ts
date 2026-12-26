@@ -6,10 +6,13 @@ export const canadianGoldenRetrievers: LibraryArticle = {
   title: "Canadian Golden Retrievers",
   description:
     "Why the Golden Retriever Club of Canada says there is one breed, and why “Canadian” on a listing is not a variety or a health claim.",
+  metaTitle: "Canadian Golden Retrievers: One Breed? · Golden Chronicle",
+  metaDescription:
+    "The Golden Retriever Club of Canada says there is one breed. Why “Canadian” on a listing is not a variety, a coat type, or a health claim.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["english-cream-golden-retrievers", "british-vs-american", "field-and-show-golden-retrievers", "choosing-a-breeder-or-rescue"],
   sources: [s.grccCream, s.grccStandard, s.akcStandard, s.grcaCoat],
   faqs: [
@@ -40,6 +43,7 @@ export const canadianGoldenRetrievers: LibraryArticle = {
       paragraphs: [
         "The Golden Retriever Club of Canada says there is one breed, and that cream has always been inside the color range. The Canadian Kennel Club standard describes a lustrous golden from cream to the darkest gold. The AKC standard describes one breed as well, with extremely pale or extremely dark body color called undesirable rather than forbidden. None of those documents creates a “Canadian Golden Retriever” as a separate animal.",
         "Ads use the phrase the way they use “English Cream”: to suggest a lighter dog, a calmer house, and a special origin. The English Cream article already collected the club’s reply to the health and temperament claims. Color is not the measure of breeding quality. GRCA’s coat review says the same about retriever colors and health.",
+        "If a listing says Canadian, ask what the seller means: the dog was born in Canada, the breeder is there, or the coat is a certain shade. Those are different claims, and none of them is a separate variety.",
       ],
       links: [
         { href: "/library/english-cream-golden-retrievers", label: "English Cream Golden Retrievers" },

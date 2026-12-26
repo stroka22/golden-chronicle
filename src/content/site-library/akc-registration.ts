@@ -6,10 +6,13 @@ export const akcRegistration: LibraryArticle = {
   title: "AKC registration, limited versus full",
   description:
     "What the AKC says limited registration changes, who can remove it, and why a paper is not a health clearance.",
+  metaTitle: "AKC Limited vs Full Registration for Dogs · Golden Chronicle",
+  metaDescription:
+    "AKC limited vs full registration: what limited registration changes, who can remove it, and why registration papers are not a health clearance.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["breeder-contracts", "parent-health-tests", "grca-code-of-ethics", "puppy-scams"],
   sources: [s.akcLimited],
   faqs: [
@@ -40,6 +43,7 @@ export const akcRegistration: LibraryArticle = {
       paragraphs: [
         "The American Kennel Club’s limited-registration page says a dog registered that way is ineligible for breed competition at a licensed or member show, and eligible for other licensed or member events. The list on the page includes obedience, rally, agility, tracking, field trials, hunting tests, herding, and Canine Good Citizen, among others. A pet home that will not breed and will not show in conformation is often exactly who a breeder marks limited, to protect a breeding program. That can be a responsible choice. It is still something you should see in the contract before you pay.",
         "The litter owners check the box. They are the ones who can later apply to revoke the limit. The limitation continues regardless of a change of ownership unless those original litter owners apply to remove it. If you were promised full papers and the certificate is the limited one, that is a conversation before the dog comes home, not after.",
+        "Ask to see the registration paperwork, or the application, before you pay, and ask whether it is limited or full. A promise that the puppy is “AKC” does not say which registration you will receive.",
       ],
       links: [
         { href: "/library/breeder-contracts", label: "Breeder contracts and health guarantees" },

@@ -6,10 +6,13 @@ export const britishVsAmerican: LibraryArticle = {
   title: "British and American Golden Retrievers",
   description:
     "What the Kennel Club and the AKC actually differ on, and why “type” is not a health ranking or a separate breed.",
+  metaTitle: "English vs American Golden Retriever · Golden Chronicle",
+  metaDescription:
+    "English vs American Golden Retriever: what the Kennel Club and AKC standards actually differ on, and why “type” is not a health ranking.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["english-cream-golden-retrievers", "field-and-show-golden-retrievers", "canadian-golden-retrievers", "choosing-a-breeder-or-rescue"],
   sources: [s.akcStandard, s.kcGolden, s.grcaCoat],
   faqs: [
@@ -40,6 +43,7 @@ export const britishVsAmerican: LibraryArticle = {
       paragraphs: [
         "The American Kennel Club and The Kennel Club in the United Kingdom each publish a Golden Retriever standard. They are not descriptions of two breeds. They are two registries’ words for the same job: a retrieving dog of a golden color, built to work. Breeders use “American” and “British” or “English” to point at the dogs they see in their own show rings: often a discussion of bone, coat length, and shade. Those are impressions. They are not measurements this page will invent.",
         "The color sentences are the part that is actually written down. The AKC wants a rich golden and calls extremely pale or extremely dark body color undesirable, without listing that shade as a disqualification. The Kennel Club allows any shade of gold or cream and excludes red and mahogany. A cream dog can be correct under one standard’s wording and merely undesirable under the other’s. The English Cream article is that marketing layer, which is thicker than either standard.",
+        "Ask which standard the breeder is working toward, and look at the health results rather than the country adjective. Type is not a health ranking.",
       ],
       links: [
         { href: "/library/english-cream-golden-retrievers", label: "English Cream Golden Retrievers" },

@@ -6,10 +6,13 @@ export const allergiesAndItchySkin: LibraryArticle = {
   title: "Allergies and itchy skin in Golden Retrievers",
   description:
     "Why a Golden who scratches all year needs a diagnosis, how recurrent ear infections fit in, and what a food trial means when a veterinarian is running it.",
+  metaTitle: "Golden Retriever Itchy Skin and Allergies · Golden Chronicle",
+  metaDescription:
+    "Golden Retriever itchy skin needs a diagnosis, not a guess. How ear infections fit in, what a food trial means, and when scratching needs a vet.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["ear-infections", "grooming-and-shedding", "common-health-issues", "ichthyosis"],
   sources: [s.akcEars, s.akcGrooming, s.akcHypothyroid, s.grcaIchthyosis],
   faqs: [
@@ -64,6 +67,7 @@ export const allergiesAndItchySkin: LibraryArticle = {
       heading: "Food trials, fleas, and the things that are not a diagnosis",
       paragraphs: [
         "Some dogs improve when the diet changes. The trial only counts if it is strict. That means the food your veterinarian specifies, for as long as they say, with no table scraps, no flavored chews, no peanut-butter pills, and no “just one” biscuit. A bag that says limited ingredient, bought because the front of it looked serious, is not automatically that trial. Grain-free is not a synonym for hypoallergenic. It is a marketing claim, and it is tangled up in a separate heart question. The article on grain-free diets and dilated cardiomyopathy explains what the FDA has and has not shown. Mention both problems to your vet if you are about to switch foods for the itch.",
+        "If food is part of that conversation, read the ingredient list on the food and on the treats, not only the front of the bag. Golden Label Check is a free scanner for dog food and treat ingredients. It does not diagnose an allergy, and it does not replace the diet your veterinarian chooses for a trial.",
         "Flea control matters even when you have not seen a flea. One bite is enough to set off an allergic dog, and indoor dogs are not exempt. Your veterinarian can tell you what product fits this dog’s age and health. A supermarket spray you also use on the dog’s bedding may be the wrong chemical for a dog. Do not mix products because each one seemed only half effective.",
         "Antihistamines, fatty-acid oils, and coconut oil are the treatments comment sections recommend first. This site does not recommend a drug or a dose. Some of those approaches are reasonable to discuss with a veterinarian. None of them identifies the cause. If the dog is still waking up to scratch after a fair trial of whatever you and your vet agreed on, go back. The next step might be referral to a veterinary dermatologist, a different medicine, or allergy testing. Ask what the test can change about the plan. A test that will not alter treatment is a test you can decline.",
       ],
@@ -78,6 +82,7 @@ export const allergiesAndItchySkin: LibraryArticle = {
         },
         { href: "/library/hot-spots", label: "Hot spots" },
         { href: "/library/golden-retriever-licking-paws", label: "Why is my Golden Retriever licking its paws?" },
+        { href: "/label-check", label: "Golden Label Check: free dog food and treat ingredient scanner" },
       ],
     },
     {

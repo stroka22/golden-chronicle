@@ -8,11 +8,11 @@ export const cataractsAndNuclearSclerosis: LibraryArticle = {
     "Why a cloudy eye in an older Golden is not a diagnosis you can make from the couch, and what Merck says a cataract can do that ordinary aging of the lens does not.",
   metaTitle: "Nuclear Sclerosis vs Cataracts in Dogs · Golden Chronicle",
   metaDescription:
-    "Nuclear sclerosis is the bluish haze of an aging lens; cataracts block light. Learn how vets tell them apart, what the exam checks and when to call.",
+    "Nuclear sclerosis is the bluish haze of an aging lens; cataracts block light. How vets tell them apart, what the exam checks, and when to call.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-14",
+  updated: "2026-12-25",
   related: ["senior-eye-exams", "senior-golden-care", "progressive-retinal-atrophy", "reading-an-eye-clearance"],
   sources: [s.merckLens, s.acvoCataractVsNs, s.vcaLenticularSclerosis, s.grcaGrpu],
   faqs: [
@@ -58,6 +58,7 @@ export const cataractsAndNuclearSclerosis: LibraryArticle = {
       paragraphs: [
         "Nuclear sclerosis is a normal, age-related change in the center of the lens. The American College of Veterinary Ophthalmologists (ACVO) says it is often noticed after 8 to 10 years of age and is not thought to cause significant vision impairment. VCA Animal Hospitals describes it as a bluish, transparent haze that usually shows up in both eyes of a middle-aged or senior dog, and says it needs no treatment.",
         "A cataract is a different problem. ACVO defines it as an opacity in the lens, and how much it affects sight depends on how much of the lens is clouded. Because the two can look alike from across a room, a cloudy eye in your Golden is a reason to book an eye exam, not a reason to wait and see.",
+        "If you are waiting for an appointment, note squinting, redness, or bumping into furniture, and do not start an eye drop left over from another pet. The exam is what tells nuclear sclerosis from a cataract.",
       ],
     },
     {

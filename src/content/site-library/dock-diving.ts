@@ -6,10 +6,13 @@ export const dockDiving: LibraryArticle = {
   title: "Dock diving with a Golden Retriever",
   description:
     "What North America Diving Dogs and the AKC actually require, why the dog has to choose the jump, and how a pet Golden can use water without a title.",
+  metaTitle: "Golden Retriever Dock Diving & Safety · Golden Chronicle",
+  metaDescription:
+    "Golden Retriever dock diving: what North America Diving Dogs and the AKC require, why the dog must choose the jump, and how pets can enjoy water.",
   stage: "all",
   topic: "Safety",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   heroImage: {
     src: "/images/articles/golden-retriever-dock-diving-lake.webp",
     alt: "Golden Retriever leaping off a wooden dock into a pine-lined lake",
@@ -56,6 +59,7 @@ export const dockDiving: LibraryArticle = {
       paragraphs: [
         "NADD’s general rules are blunt about handling. The dog must choose the jump, without being forced, dropped, or tilted. Hands, legs, and feet stay off the dog during the jump. Setting a dog at the very end so there is no choice, a practice the rulebook calls blocking, draws a warning, then a disqualification. Collars that choke, pinch, or shock are not allowed into the water. A fitted life vest is allowed. So is a flat or limited-slip collar.",
         "That rule is also good training. The AKC’s swimming guidance starts with a vest, a first experience that is fun, and an entry the dog chooses. A Golden pushed off a dock can become a dog who fears water, or a dog who panics and climbs the nearest person. If your dog walks to the edge, looks, and turns around, the session is over. You have learned something. You have not failed a title.",
+        "For a pet Golden, start where the dog can walk in and walk out, with a vest if swimming is new. A competition dock is not the first lesson. Turning away at the edge is information, not a failed title.",
       ],
     },
     {

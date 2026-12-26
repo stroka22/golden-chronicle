@@ -6,10 +6,13 @@ export const canGoldensBeLeftAlone: LibraryArticle = {
   title: "Can Goldens be left alone?",
   description:
     "A Golden can learn to be alone. The AKC says you do not start with a workday, and panic when you leave is not a dog who needs a sterner crate.",
+  metaTitle: "How Long Can Goldens Be Left Alone? · Golden Chronicle",
+  metaDescription:
+    "A Golden can learn to be alone, but the AKC says you do not start with a workday. How to build alone time, and why panic is not stubbornness.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["alone-time", "separation-anxiety", "exercise-needs", "boarding-vs-sitter"],
   sources: [s.akcLeavingPuppyAlone, s.akcRightForYou],
   faqs: [
@@ -40,6 +43,7 @@ export const canGoldensBeLeftAlone: LibraryArticle = {
       paragraphs: [
         "Golden Retrievers were bred to work with people. The AKC describes an active, social dog, and the exercise article quotes the consequence of skipping that life: boredom that shows up as chewing, mouthing, barking, and a dog who cannot settle. None of that means the breed is incapable of a nap while you are out. It means absence is something you teach, and exercise is something you still owe.",
         "The alone-time article is the practice: short, calm absences while you are still home, a crate or pen that already means rest, and a quiet return. The AKC says not to open the door because the puppy fussed, and not to make a production of the reunion.",
+        "Practice short absences while you are still nearby, and notice what the dog does, not only whether the house is intact. Pacing, drooling, or trying to get through a door is different from a dog who sleeps. Build the time up only if the shorter absence was calm.",
       ],
       links: [
         { href: "/library/alone-time", label: "Teaching a Golden puppy to be alone" },

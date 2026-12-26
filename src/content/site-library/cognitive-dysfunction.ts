@@ -6,10 +6,13 @@ export const cognitiveDysfunction: LibraryArticle = {
   title: "Canine cognitive dysfunction",
   description:
     "What DISHAA means, why AAHA says the signs are easy to blame on age, and why a veterinarian has to rule other diseases out first.",
+  metaTitle: "Canine Cognitive Dysfunction in Dogs: Signs · Golden Chronicle",
+  metaDescription:
+    "Canine cognitive dysfunction signs are easy to blame on age. What DISHAA means, and why a veterinarian should rule other diseases out first.",
   stage: "senior",
   topic: "Senior years",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["when-is-a-golden-a-senior", "pain-signs", "house-training-an-adult", "senior-golden-care"],
   sources: [s.aahaCcd, s.aahaCcdGuidelines2026, s.aahaSeniorCare, s.merckBehavior],
   faqs: [
@@ -69,10 +72,12 @@ export const cognitiveDysfunction: LibraryArticle = {
       paragraphs: [
         "Keep the day predictable. Same door, same meal times, a night light if vision is also fading, and a quiet bed that does not move. Do not rearrange the furniture the week the dog is getting lost. Ask the clinic before you add a supplement or a new food. The 2026 summary says there is no definitive treatment and that early support, including diets studied for cognitive function, is still worth a conversation with the veterinarian who knows this dog. No product on a shelf is a diagnosis.",
         "Safety changes with confusion. A dog who startles, paces, or no longer signals to go out can fall, soil the house, or slip out a door. Block stairs if they are unsteady. Supervise near pools. The hospice article is the next conversation if comfort, not a search for a cure, is becoming the goal. Until then, the useful act is the appointment, with your notes, before another season of nights goes by unexplained.",
+        "Keep those notes with dates: pacing at night, accidents in the house, or getting stuck behind a door. A free Chronicle to keep all your Golden's records and memories in one safe place.",
       ],
       links: [
         { href: "/library/hospice-care", label: "Hospice care at home" },
         { href: "/knowledge/quality-of-life-and-saying-goodbye", label: "Quality of life and saying goodbye" },
+        { href: "/chronicles", label: "Create your Chronicle." },
       ],
     },
   ],

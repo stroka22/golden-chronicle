@@ -11,10 +11,13 @@ export const pennhipAndOfa: LibraryArticle = {
   title: "PennHIP and OFA hip screening",
   description:
     "How PennHIP’s distraction index differs from an OFA hip grade, why a CHIC number is not a passing score, and what GRCA accepts on the parents of a litter.",
+  metaTitle: "PennHIP vs OFA Hip Screening for Dogs · Golden Chronicle",
+  metaDescription:
+    "PennHIP vs OFA: how the distraction index differs from an OFA hip grade, why a CHIC number is not a passing score, and what GRCA accepts.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["hip-dysplasia", "choosing-a-breeder-or-rescue", "elbow-dysplasia", "common-health-issues"],
   sources: [s.pennhipWhat, s.pennhipLaxity, s.ofaHip, s.ofaChic, s.grcaParents, s.grcaEthics],
   faqs: [
@@ -45,6 +48,7 @@ export const pennhipAndOfa: LibraryArticle = {
       paragraphs: [
         "Puppy buyers are handed two kinds of hip paper and told they are equivalent because GRCA accepts both. Acceptance is not sameness. The Orthopedic Foundation for Animals grades a hip-extended radiograph. PennHIP, run by Antech, measures how far the ball of the hip can be pulled out of the socket and reports that distance as a distraction index. The Golden Retriever Club of America says both procedures are acceptable for the parents of a litter and that they differ. This page is about the difference, so you do not treat a 0.40 and a “good” as translations of each other.",
         "The longer guide to reading a clearance walks through the whole parental set: hips, elbows, eyes, and heart, and how to look a dog up. The hip-dysplasia article is about the disease itself, including what OFA says about lameness and weight. Use those when you need the wider picture. Use this page when the only question is what the hip method did.",
+        "Ask which test was done, at what age, and whether the result is public. A hip conversation that names only the test, without the result and the dog’s age, is not finished.",
       ],
       links: [
         {

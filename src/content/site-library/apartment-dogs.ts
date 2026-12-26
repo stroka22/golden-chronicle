@@ -6,10 +6,13 @@ export const apartmentDogs: LibraryArticle = {
   title: "Are Goldens good apartment dogs?",
   description:
     "A Golden can live in an apartment if the day includes real outings, a quiet greeting, and a plan for the hours you are gone. The floor plan does not shrink the breed.",
+  metaTitle: "Are Golden Retrievers Good Apartment Dogs? · Golden Chronicle",
+  metaDescription:
+    "Yes, if the day includes real outings, a quiet greeting, and a plan for hours alone. Why the floor plan does not shrink a Golden’s needs.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["energy-level", "do-goldens-shed", "do-goldens-bark", "can-goldens-be-left-alone"],
   sources: [s.akcRightForYou, s.akcStandard],
   faqs: [
@@ -39,6 +42,7 @@ export const apartmentDogs: LibraryArticle = {
       heading: "The constraint is the day, not the square footage",
       paragraphs: [
         "People ask this because they have the apartment and they want the dog in the photo. The AKC’s fit-for-you guide is the test: an active, social, shedding dog who wants to be with people. If that week exists inside your actual commute, the apartment can be the den. If it does not, a house with a yard you never use is not a better answer either.",
+        "Walk the route you would actually use: elevator or stairs, the door routine, and where a wet dog will shake off. A Golden who is calm in a quiet showing can still bark at hallway traffic. Read the lease for weight limits and quiet hours before you commit to a puppy.",
         "The energy article will not give you a mile count. It will say a daily outing matters more than a heroic weekend. Stairs to the sidewalk count as the trip outside. They do not count as the exercise.",
       ],
       links: [

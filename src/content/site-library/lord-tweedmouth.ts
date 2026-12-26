@@ -11,13 +11,13 @@ export const lordTweedmouth: LibraryArticle = {
   title: "Lord Tweedmouth and Guisachan",
   description:
     "Who developed the Golden Retriever, where the kennel was, and why the circus story does not survive the stud book.",
-  metaTitle: "Lord Tweedmouth and the Golden Retriever · Golden Chronicle",
+  metaTitle: "Who Was Lord Tweedmouth? Golden Retrievers · Golden Chronicle",
   metaDescription:
-    "Dudley Marjoribanks, 1st Baron Tweedmouth, developed the Golden Retriever at Guisachan, Scotland. Stud book facts, and why the circus dog story is a myth.",
+    "Lord Tweedmouth, Dudley Marjoribanks, developed the Golden Retriever at Guisachan, Scotland. Stud book facts, and why the circus dog story is a myth.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-14",
+  updated: "2026-12-25",
   related: ["field-and-show-golden-retrievers", "golden-vs-flat-coated", "what-a-parent-club-does", "guide-dogs"],
   sources: [s.akcGolden, s.grcaOriginYellow],
   faqs: [
@@ -101,6 +101,7 @@ export const lordTweedmouth: LibraryArticle = {
       paragraphs: [
         "Use it to ignore a seller who says the breed is Russian, or that a pale coat is the original dog. Color is a later standard sentence, and the color article is where it lives.",
         "The gatherings page is the modern visit to the valley. It is not a pedigree service.",
+        "When a post repeats the circus story, check it against the stud book notes on this page. The documented kennel at Guisachan is the part worth keeping.",
       ],
       links: [
         { href: "/history/guisachan-gatherings", label: "Guisachan gatherings" },

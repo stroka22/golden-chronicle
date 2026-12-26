@@ -11,13 +11,13 @@ export const redGoldenRetrievers: LibraryArticle = {
   title: "Red Golden Retrievers",
   description:
     "Why “red Golden” is a sales phrase, what the Kennel Club excludes, and what the AKC calls extremely dark.",
-  metaTitle: "Red Golden Retrievers: What “Red” Means · Golden Chronicle",
+  metaTitle: "Dark Red Golden Retrievers: What It Means · Golden Chronicle",
   metaDescription:
-    "“Red Golden Retriever” is a sales phrase, not a breed. See what the AKC standard says about very dark coats and what the Kennel Club excludes.",
+    "“Red Golden Retriever” is a sales phrase, not a breed. What the AKC standard says about very dark coats, and what the Kennel Club excludes.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["dark-goldens", "akc-color-standard", "english-cream-golden-retrievers", "british-vs-american"],
   sources: [s.akcStandard, s.kcGolden, s.grcaCoat],
   faqs: [
@@ -60,6 +60,7 @@ export const redGoldenRetrievers: LibraryArticle = {
       paragraphs: [
         "Screens push gold toward orange. A deep gold in the sun may be the rich color the AKC describes, or it may be the extremely dark coat the standard calls undesirable. You cannot settle that from a filtered photo. Feathering may be lighter than the body. That lighter edge is not proof the dog is “really red.”",
         "A patch of black or off-color hair is the serious-fault sentence, not a stylish point. Ask to see it. Do not pay extra for it.",
+        "Judge the coat in daylight, from the side, not only in a filtered photo. A shade name on a listing is sales language. Health tests and the parents still matter more than how dark the coat looks.",
       ],
       links: [
         { href: "/library/dark-goldens", label: "Dark Goldens" },

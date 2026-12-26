@@ -6,13 +6,13 @@ export const canineGoodCitizen: LibraryArticle = {
   title: "Canine Good Citizen",
   description:
     "What the AKC’s CGC test actually asks a Golden to do, and what passing it does not make the dog.",
-  metaTitle: "Canine Good Citizen Test (CGC): What It Asks · Golden Chronicle",
+  metaTitle: "AKC Canine Good Citizen Test (CGC) · Golden Chronicle",
   metaDescription:
-    "What does the AKC Canine Good Citizen test ask a dog to do? The ten skills, the items Goldens often find exciting, and what passing the CGC does not mean.",
+    "What the AKC Canine Good Citizen test asks a dog to do: the ten skills, the items Goldens often find exciting, and what passing the CGC does not mean.",
   stage: "all",
   topic: "Training",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["training-basics", "leash-greetings", "loose-leash-walking", "recall"],
   sources: [s.akcCgcAbout, s.akcCgcItems],
   faqs: [
@@ -43,6 +43,7 @@ export const canineGoodCitizen: LibraryArticle = {
       paragraphs: [
         "The AKC’s CGC test items are practical behaviors it says every dog should have to be welcomed in the community. In the order on the test page: accepting a friendly stranger, sitting politely for petting, appearance and grooming, walking on a loose lead, walking through a crowd, sit and down on cue and staying in place, coming when called, a polite reaction to another dog, a confident reaction to a distraction, and a supervised separation with a trusted person.",
         "Read the how-it-works notes before you invent a stricter version. On the petting item, the handler may talk to the dog, and the dog may stand as it is petted. On grooming, the evaluator combs the dog and looks at ears and front feet, and the handler may praise. The dog has to be clean, at a healthy weight, and willing. That is husbandry, which a Golden who has never had feet handled will fail for a boring reason.",
+        "Practice the skills in ordinary places before you book the test: a stranger’s greeting, staying settled while someone walks by, and being handled. A Golden who is delighted by people may need more practice on settling than on learning the cue.",
       ],
       links: [
         { href: "/library/training-basics", label: "Training basics" },

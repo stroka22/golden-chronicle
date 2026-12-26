@@ -54,6 +54,7 @@ export const buyingGuides: readonly BuyingGuide[] = [
     intro: [
       "A Golden has a dense double coat: a water-shedding outer coat over a soft undercoat that lets go in clumps twice a year. The right tool reaches the undercoat without scraping skin or yanking mats.",
       "Everything below is on our checked Amazon list, curated by Golden fit, coat safety, and owner demand. These are products, not our own lab testing.",
+      "Most owners end up using more than one tool: a slicker for feathering, and a rake or deshedding tool when the undercoat lets go. Match the tool to the part of the coat, and stop if the dog pulls away.",
     ],
     categories: ["grooming"],
     lookFor: [
@@ -134,6 +135,7 @@ export const buyingGuides: readonly BuyingGuide[] = [
     intro: [
       "Buy the crate for the adult Golden and let a divider shrink it for the puppy. On our checked list, the 42-inch size is the usual adult Golden size. Measure your own dog to be sure.",
       "Gates do the rest of the work: a tall, wide gate keeps a big, bouncy Golden out of the kitchen and off the stairs. Every product below is on our checked Amazon list, curated by Golden fit, safety, and owner demand.",
+      "Measure your own dog before you buy: nose to the base of the tail, and floor to the top of the head or ears, then compare that with the crate’s usable space. A crate that looks large in a photo can still be short for a grown Golden.",
     ],
     categories: ["crates-gates"],
     lookFor: [

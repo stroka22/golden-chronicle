@@ -6,13 +6,13 @@ export const areGoldensAggressive: LibraryArticle = {
   title: "Are Golden Retrievers aggressive?",
   description:
     "The breed standard describes a friendly dog. The AVMA says any dog can bite, and that prevention is not a breed score.",
-  metaTitle: "Are Golden Retrievers Aggressive? · Golden Chronicle",
+  metaTitle: "Are Goldens Aggressive or Dangerous? · Golden Chronicle",
   metaDescription:
-    "Are Golden Retrievers aggressive or dangerous? The standard says friendly, but the AVMA says any dog can bite. What looks like aggression, and prevention.",
+    "Golden Retrievers are bred to be friendly, but any dog can bite. What guarding, pain, or fear can look like, and when a behavior change needs help.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["goldens-and-children", "resource-guarding", "pain-signs", "good-with-kids"],
   sources: [s.akcStandard, s.avmaDogBite2026, s.merckBehavior, s.avsabHumaneTraining],
   faqs: [
@@ -43,6 +43,7 @@ export const areGoldensAggressive: LibraryArticle = {
       paragraphs: [
         "People ask this because Golden Retrievers are sold as the safe family dog. The AKC standard supports the reputation: friendly, reliable, trustworthy, and not hostile to people in ordinary situations. Read the AVMA’s sentence next. In its April 2026 statement, the association said any dog can bite, that most bites are preventable when people understand how dogs communicate, and that dog-bite prevention is not about breed.",
         "The children article has the household rules and the figures that statement published. This page will not repeat those figures as if they were a Golden rate. A Golden who has never bitten is still a large dog who needs the same rules as any other dog.",
+        "If something happened, write down what came just before the growl, snap, or bite: food, a chew, being startled from sleep, pain when touched, or someone at the door. That note is more useful to a veterinarian than the word aggressive. A friendly breed reputation does not explain the moment, and it should not delay an exam if the change was sudden.",
       ],
       links: [
         { href: "/library/golden-retriever-growling", label: "Golden Retriever growling" },
