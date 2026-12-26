@@ -20,16 +20,25 @@ export function PageIntro({ kicker, title, children }: { kicker: string; title: 
   );
 }
 
+/**
+ * JSON-LD trail for a visible breadcrumb. The last crumb falls back to `currentPath`.
+ * A crumb with no URL at all is left out of the structured data (never emitted without `item`),
+ * because Google requires `item` on every ListItem except the last.
+ */
+export function breadcrumbTrail(items: Crumb[], currentPath?: string): { name: string; path: string }[] {
+  return items.flatMap((item, index) => {
+    const path = item.href ?? (index === items.length - 1 ? currentPath : undefined);
+    return path ? [{ name: item.label, path }] : [];
+  });
+}
+
 export function Breadcrumbs({ items, currentPath }: { items: Crumb[]; currentPath?: string }) {
-  const trail = items.map((item, index) => ({
-    name: item.label,
-    path: item.href ?? (index === items.length - 1 ? currentPath : undefined),
-  }));
+  const trail = breadcrumbTrail(items, currentPath);
   const visible = items.filter((item) => item.visible !== false);
 
   return (
     <nav aria-label="Breadcrumb" data-pagefind-ignore="" className="text-sm text-[var(--gc-brown-soft)]">
-      {items.length > 1 ? <JsonLd data={breadcrumbLd(trail)} /> : null}
+      {trail.length > 1 ? <JsonLd data={breadcrumbLd(trail)} /> : null}
       <ol className="flex flex-wrap items-center gap-x-2">
         {visible.map((item, index) => (
           <li key={`${index}-${item.label}`} className="flex items-center gap-2">

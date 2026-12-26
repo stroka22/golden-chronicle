@@ -101,16 +101,26 @@ export function faqLd(faqs: { question: string; answer: string }[]) {
   };
 }
 
-export function breadcrumbLd(items: { name: string; path?: string }[]) {
+/**
+ * BreadcrumbList JSON-LD. Every ListItem, including the last, gets an absolute `item` URL,
+ * so Google never reports a missing "item" field in "itemListElement".
+ * `path` is required: a crumb without a URL cannot be emitted.
+ */
+export function breadcrumbLd(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      ...(item.path ? { item: absoluteUrl(item.path) } : {}),
-    })),
+    itemListElement: items.map((item, index) => {
+      if (!item.path || !item.name.trim()) {
+        throw new Error(`Breadcrumb position ${index + 1} needs a name and a path`);
+      }
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: absoluteUrl(item.path),
+      };
+    }),
   };
 }
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { breadcrumbLd } from "@/components/json-ld";
 import { siteConfig } from "@/lib/config";
 
 export const panelClass = "rounded-2xl border border-[var(--gc-line)] bg-white/75 p-5 sm:p-7";
@@ -33,16 +34,7 @@ export function GamePage({
     { name: "Games", path: "/games" },
     ...(path === "/games" ? [] : [{ name: title, path }]),
   ];
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((crumb, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: crumb.name,
-      item: new URL(crumb.path, siteConfig.url).toString(),
-    })),
-  };
+  const breadcrumb = breadcrumbLd(crumbs);
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(application).replaceAll("<", "\\u003c") }} />
