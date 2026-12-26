@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LabelCheckApp } from "@/components/label-check/label-check-app";
+import { LabelCheatSheetSignup } from "@/components/label-check/label-cheat-sheet-signup";
 import { JsonLd, breadcrumbLd, webApplicationLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -41,6 +42,7 @@ export default function LabelCheckPage() {
         <p className="mt-4 text-lg leading-8 text-[var(--gc-brown-soft)]">{description}</p>
       </header>
       <LabelCheckApp />
+      <LabelCheatSheetSignup />
     </div>
   );
 }
