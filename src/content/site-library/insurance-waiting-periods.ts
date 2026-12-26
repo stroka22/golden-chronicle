@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const insuranceWaitingPeriods: LibraryArticle = {
   slug: "insurance-waiting-periods",
+  heroImage: {
+    src: "/images/articles/golden-retriever-puppy-watching-owner-laptop.webp",
+    alt: "A Golden Retriever puppy sitting on a kitchen floor and looking up at its owner, who is working on a laptop at the table",
+    caption: "A Golden puppy watching its owner at a laptop.",
+  },
   title: "Pet insurance waiting periods",
   description:
     "Why the gap between enrollment and coverage is often different for accidents, illness, and cruciate tears, and why this page will not quote a number of days.",

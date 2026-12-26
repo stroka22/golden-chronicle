@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const cataractsAndNuclearSclerosis: LibraryArticle = {
   slug: "cataracts-and-nuclear-sclerosis",
+  heroImage: {
+    src: "/images/articles/senior-golden-retriever-resting-on-porch-steps.webp",
+    alt: "A senior Golden Retriever with a pale muzzle lying on stone porch steps and looking toward the camera",
+    caption: "A senior Golden resting on the porch steps.",
+  },
   title: "Cataracts and nuclear sclerosis",
   description:
     "Why a cloudy eye in an older Golden is not a diagnosis you can make from the couch, and what Merck says a cataract can do that ordinary aging of the lens does not.",

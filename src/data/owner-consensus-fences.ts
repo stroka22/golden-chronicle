@@ -23,6 +23,11 @@ export const fenceGuideResearchedLabel = "Dec 13, 2026";
 export const fenceGuide: ConsensusGuide = {
   slug: "best-wireless-and-gps-dog-fences",
   path: fenceGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-wearing-fence-collar-in-yard.webp",
+    alt: "A Golden Retriever sitting on a green lawn wearing a black wireless fence collar, with white boundary flags in the garden behind",
+    caption: "A Golden wearing a fence collar in a yard marked with boundary flags.",
+  },
   title: fenceGuideTitle,
   shortTitle: fenceGuideShortTitle,
   description: fenceGuideDescription,

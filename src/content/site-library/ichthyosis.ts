@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const ichthyosis: LibraryArticle = {
   slug: "ichthyosis",
+  heroImage: {
+    src: "/images/articles/golden-retriever-coat-checked-by-owner.webp",
+    alt: "An owner gently checking the coat along the chest and shoulder of a standing Golden Retriever in a bright living room",
+    caption: "An owner checking a Golden's coat.",
+  },
   title: "Ichthyosis in Golden Retrievers",
   description:
     "What GRCA has published about Golden Retriever ichthyosis, how the common PNPLA1 form differs from the second form the club described in 2021, and what flaking skin needs from a vet.",

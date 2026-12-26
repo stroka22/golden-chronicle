@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const goldenVsLabrador: LibraryArticle = {
   slug: "golden-retriever-vs-labrador",
+  heroImage: {
+    src: "/images/articles/golden-retriever-beside-yellow-labrador-lawn.webp",
+    alt: "A Golden Retriever with a long feathered coat sitting on a lawn beside a yellow Labrador with a short smooth coat",
+    caption: "A Golden and a yellow Labrador sitting side by side.",
+  },
   title: "Golden Retriever vs Labrador Retriever",
   description:
     "How the AKC standards describe size, coat, and color in Golden Retrievers and Labrador Retrievers, and which differences are real rather than folklore.",

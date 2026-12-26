@@ -15,6 +15,11 @@ export const carGuideDescription =
 export const carGuide: ConsensusGuide = {
   slug: "best-car-seat-covers-and-harnesses-for-golden-retrievers",
   path: carGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-secured-in-car-seat-cover-harness.webp",
+    alt: "A Golden Retriever lying on a quilted car seat cover, secured by a black car harness clipped to the seat belt",
+    caption: "A Golden secured on a seat cover with a car harness.",
+  },
   title: carGuideTitle,
   shortTitle: "Car seat covers & harnesses",
   description: carGuideDescription,

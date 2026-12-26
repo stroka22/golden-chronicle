@@ -16,6 +16,11 @@ export const purifierGuideResearched = "2026-12-15";
 export const purifierGuide: ConsensusGuide = {
   slug: "best-air-purifiers-for-golden-retriever-hair",
   path: purifierGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-beside-air-purifier-living-room.webp",
+    alt: "A Golden Retriever lying on a rug in a bright living room beside a tall white air purifier",
+    caption: "A Golden resting beside an air purifier.",
+  },
   title: purifierGuideTitle,
   shortTitle: "Air purifiers for dog hair",
   description: purifierGuideDescription,

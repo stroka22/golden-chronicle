@@ -16,6 +16,11 @@ export const lifeJacketGuideResearched = "2026-12-18";
 export const lifeJacketGuide: ConsensusGuide = {
   slug: "best-dog-life-jackets-for-golden-retrievers",
   path: lifeJacketGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-wearing-orange-life-jacket-dock.webp",
+    alt: "A Golden Retriever standing on a wooden dock wearing a bright orange life jacket, a calm lake and pine forest behind",
+    caption: "A Golden in an orange life jacket on a dock.",
+  },
   title: lifeJacketGuideTitle,
   shortTitle: "Dog life jackets",
   description: lifeJacketGuideDescription,

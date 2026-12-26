@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const pyoderma: LibraryArticle = {
   slug: "pyoderma",
+  heroImage: {
+    src: "/images/articles/golden-retriever-after-bath-wrapped-in-towel.webp",
+    alt: "An owner drying a freshly bathed Golden Retriever with a white towel in a bright bathroom",
+    caption: "A Golden being dried with a towel after a bath.",
+  },
   title: "Pyoderma and skin infections",
   description:
     "What a bacterial skin infection is in a dog, why Merck says the trigger underneath matters more than another week of the same medicine, and how hot spots fit.",

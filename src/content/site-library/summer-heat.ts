@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const summerHeat: LibraryArticle = {
   slug: "summer-heat",
+  heroImage: {
+    src: "/images/articles/golden-retriever-drinking-water-on-cooling-mat-porch.webp",
+    alt: "A Golden Retriever lying on a blue cooling mat on a shaded porch and drinking from a metal water bowl, a leash resting nearby",
+    caption: "A Golden drinking water while resting on a cooling mat in the shade.",
+  },
   title: "Summer heat and Golden Retrievers",
   description:
     "How to change walks, cars, and play when the air is hot anywhere in the country, and the AVMA steps to start if you suspect heatstroke.",
