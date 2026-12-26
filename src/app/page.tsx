@@ -20,9 +20,7 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-// Holiday Leo (Santa hat) from his Instagram profile picture, used through Christmas.
-// After Christmas, switch back to the red-bandana Leo: const LEO_AVATAR = "/leo-pixar-avatar.webp";
-const LEO_AVATAR = "/leo-pixar-avatar-holiday.webp";
+const LEO_AVATAR = "/leo-pixar-avatar.webp";
 
 const chronicleKinds = [
   {
@@ -484,7 +482,7 @@ export default async function Home() {
           >
             <Image
               src={LEO_AVATAR}
-              alt="Pixar-style illustration of Leo, the Golden Retriever from Leo Says No, wearing a Santa hat and red bandana"
+              alt="Pixar-style illustration of Leo, the Golden Retriever from Leo Says No"
               width={400}
               height={400}
               sizes="(min-width: 768px) 176px, 160px"
