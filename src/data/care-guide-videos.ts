@@ -3,6 +3,10 @@
  * To add a newly approved short: put the compressed MP4 (H.264, faststart) in
  * public/videos/care-guide/<id>.mp4 and its poster JPG in public/videos/care-guide/posters/<id>.jpg,
  * then add one entry to careGuideEpisodes below. Nothing else needs to change.
+ *
+ * Topic videos still waiting on approval (Episodes 8-21) are listed in careGuideUpcomingTopics.
+ * Each /care-guide topic points at its video id (videoId in src/content/care-guide.ts). Until the
+ * matching entry exists in careGuideEpisodes, that topic shows a "coming soon" thumbnail.
  */
 
 export type CareGuideVideo = {
@@ -176,3 +180,48 @@ export function careGuideVideosForPath(path: string): CareGuideVideo[] {
     .map((id) => careGuideAllVideos.find((video) => video.id === id))
     .filter((video): video is CareGuideVideo => Boolean(video));
 }
+
+/** Seasonal and bonus shorts, shown in the "Seasonal & bonus shorts" strip on /care-guide. */
+export const careGuideSeasonalVideoIds: readonly string[] = [
+  "winter-paws-salt-ice-melt",
+  "fireworks-and-loud-noises",
+  "christmas-tree-water-tinsel-ornaments",
+  "how-cold-is-too-cold-for-a-walk",
+];
+
+export const careGuideSeasonalVideos: CareGuideVideo[] = careGuideSeasonalVideoIds
+  .map((id) => careGuideAllVideos.find((video) => video.id === id))
+  .filter((video): video is CareGuideVideo => Boolean(video));
+
+export function careGuideVideoById(id: string): CareGuideVideo | undefined {
+  return careGuideAllVideos.find((video) => video.id === id);
+}
+
+/**
+ * Claire shorts planned for Care Guide topics that are not published yet.
+ * The key is the video id the topic card looks for; the value is the working episode title,
+ * shown on the "coming soon" thumbnail.
+ *
+ * To publish one after Brian approves it:
+ *   1. add public/videos/care-guide/<id>.mp4 and public/videos/care-guide/posters/<id>.jpg
+ *   2. add its entry to careGuideEpisodes above
+ *   3. delete its line here
+ * If a finished video ends up with a different file name, change the id here and the matching
+ * videoId in src/content/care-guide.ts.
+ */
+export const careGuideUpcomingTopics: Readonly<Record<string, string>> = {
+  "overtired-puppy-naps": "The Overtired Puppy: Naps Are Training Too", // Episode 8
+  "sniff-walks-nose-work": "Sniff Walks: Letting the Nose Do the Work", // Episode 9
+  "fresh-food-diets": "Fresh Food Diets",
+  "home-cooked-diets": "Home-Cooked Diets",
+  "feeding-by-life-stage": "Feeding by Life Stage",
+  supplements: "Before You Add a Supplement",
+  "grooming-and-shedding": "Grooming & Shedding",
+  "how-often-to-brush": "Brushing Without the Wrestling Match",
+  "how-often-to-bathe": "Bath Day: Why the Rinse Matters Most",
+  "dental-care": "Teeth: Starting a Brushing Routine",
+  "exercise-needs": "Exercise Needs",
+  "weight-exercise-and-lean-living": "Weight & Lean Living",
+  "life-stages": "Life Stages",
+  "wellness-visit-checklist": "Getting the Most From a Wellness Visit",
+};
