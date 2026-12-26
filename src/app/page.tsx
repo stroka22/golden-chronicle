@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HollySprig } from "@/components/christmas-art";
 import { buttonClass, kickerClass, quietButtonClass } from "@/components/ui";
 import { libraryArticles } from "@/content/site-library";
 import { amazonPicks } from "@/data/amazon-picks";
 import { stagePath, stages } from "@/content/library";
 import { socialAccountsCheckedLabel, socialAccountsPath } from "@/content/social-accounts";
 import { leo } from "@/content/leo";
-import { CHRISTMAS_GIFTS_PATH, CHRISTMAS_GIFTS_TITLE } from "@/lib/amazon";
 import { getSession } from "@/lib/data";
 import { visibleGiftProducts } from "@/lib/gifts/zazzle";
 import { pageMetadata } from "@/lib/metadata";
@@ -110,25 +108,7 @@ export default async function Home() {
     <div>
       <section aria-labelledby="home-hero-heading" className="relative overflow-hidden border-b border-[var(--gc-line)] bg-[radial-gradient(ellipse_at_top_right,rgba(217,164,65,0.16),transparent_60%)]">
         <div className="mx-auto max-w-6xl px-4 pt-4 pb-8 sm:px-8 sm:pt-6 lg:pt-8 lg:pb-12">
-          <Link
-            href={CHRISTMAS_GIFTS_PATH}
-            aria-label={`Holiday 2026: ${CHRISTMAS_GIFTS_TITLE}. See the Christmas gift guide`}
-            className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[var(--gc-gold)] bg-[var(--gc-accent)] py-1.5 pr-4 pl-3 text-[#FCF7EE] no-underline transition-colors hover:bg-[#1c405c]"
-          >
-            <HollySprig onDark className="h-6 w-8 shrink-0" />
-            <span aria-hidden="true" className="min-w-0 text-[0.8rem] leading-tight sm:text-sm">
-              <span className="font-semibold tracking-[0.12em] text-[var(--gc-gold-soft)] uppercase">Holiday 2026</span>
-              <span className="mx-1.5 text-[var(--gc-gold)]">·</span>
-              <span className="font-serif">
-                Christmas gifts<span className="hidden sm:inline"> for Goldens</span>
-              </span>
-            </span>
-            <span aria-hidden="true" className="text-[var(--gc-gold-soft)] transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
-          </Link>
-
-          <div className="mt-6 grid items-center gap-8 lg:mt-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
             <div>
               <p className={kickerClass}>Golden Chronicle</p>
               <h1
