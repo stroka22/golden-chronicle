@@ -81,6 +81,51 @@ export const careGuideEpisodes: CareGuideVideo[] = [
     guides: [{ href: "/library/body-condition-score", title: "Body condition score, how to feel the ribs" }],
   },
   {
+    id: "senior-comfort-at-home",
+    title: "Senior Comfort at Home",
+    label: "Episode 3",
+    summary: "Rugs on slippery floors, an easy-in bed, and shorter walks more often for senior Goldens.",
+    description:
+      "The Golden Care Guide shares small home tweaks for senior Goldens: non-slip runner rugs on slick hardwood or tile, a low, supportive easy-in bed near the family, and shorter, gentler walks more often, with a vet check-in if a senior seems stiff or slower getting up.",
+    duration: "0:33",
+    durationIso: "PT33S",
+    uploadDate: "2026-12-25",
+    guides: [
+      { href: "/library/senior-golden-care", title: "Caring for a senior Golden Retriever" },
+      { href: "/library/arthritis", title: "Arthritis in dogs" },
+    ],
+  },
+  {
+    id: "winter-paws-salt-ice-melt",
+    title: "Winter Paws: Salt, Ice Melt & the Post-Walk Wipe",
+    label: "Episode 4",
+    summary: "A quick 60-second paw wipe after winter walks to clear road salt and ice melt.",
+    description:
+      "The Golden Care Guide explains how road salt and ice melt can dry out a Golden's pads, and shows a quick 60-second wipe with a warm damp towel after every walk, paying attention between the toes and pads, plus trimming long feathering between the pads to help stop ice balls.",
+    duration: "0:40",
+    durationIso: "PT40S",
+    uploadDate: "2026-12-25",
+    guides: [
+      { href: "/library/winter-paws", title: "Winter paws, salt, and ice melt" },
+      { href: "/library/paw-care", title: "Paw care and pad cracks" },
+    ],
+  },
+  {
+    id: "fireworks-and-loud-noises",
+    title: "New Year's Eve Fireworks: A Calm-Night Plan",
+    label: "Episode 5",
+    summary: "A cozy safe spot, ID tags and closed doors ready before the fireworks start.",
+    description:
+      "The Golden Care Guide shares a calm-night plan for fireworks: set up a cozy safe spot inside with a soft bed, a favorite chew and gentle background sound, check ID tags and that doors and gates are closed before dark, and ask your vet ahead of time about calming options if fireworks really stress your Golden.",
+    duration: "0:31",
+    durationIso: "PT31S",
+    uploadDate: "2026-12-25",
+    guides: [
+      { href: "/library/fireworks", title: "Fireworks and the Fourth of July" },
+      { href: "/library/noise-fear", title: "Fear of thunderstorms and fireworks" },
+    ],
+  },
+  {
     id: "christmas-tree-water-tinsel-ornaments",
     title: "Christmas Tree Water, Tinsel & Ornaments",
     label: "Episode 6",
@@ -92,6 +137,21 @@ export const careGuideEpisodes: CareGuideVideo[] = [
     uploadDate: "2026-12-21",
     guides: [{ href: "/library/holiday-foods", title: "Holiday foods that are dangerous for dogs" }],
   },
+  {
+    id: "how-cold-is-too-cold-for-a-walk",
+    title: "How Cold Is Too Cold for a Walk?",
+    label: "Episode 7",
+    summary: "The shiver, paw-lift and slow-down signs that say it's time to head home.",
+    description:
+      "The Golden Care Guide explains that a Golden's thick double coat helps in winter but isn't a permission slip to stay out as long as you like, and covers the signs to watch for, such as shivering, lifting a paw off the snow, slowing down or trying to curl up, plus shorter walks and a warm spot inside.",
+    duration: "0:43",
+    durationIso: "PT43S",
+    uploadDate: "2026-12-25",
+    guides: [
+      { href: "/library/winter-exercise", title: "Cold-weather exercise" },
+      { href: "/library/do-golden-retrievers-need-a-winter-coat", title: "Do Golden Retrievers need a winter coat?" },
+    ],
+  },
 ];
 
 export const careGuideAllVideos: CareGuideVideo[] = [careGuideIntroVideo, ...careGuideEpisodes];
@@ -101,6 +161,14 @@ export const careGuideVideoPlacements: Readonly<Record<string, string[]>> = {
   "/library/holiday-foods": ["holiday-table-scraps", "christmas-tree-water-tinsel-ornaments"],
   "/library/treats-and-table-scraps": ["holiday-table-scraps"],
   "/library/body-condition-score": ["feel-the-ribs"],
+  "/library/senior-golden-care": ["senior-comfort-at-home"],
+  "/library/arthritis": ["senior-comfort-at-home"],
+  "/library/winter-paws": ["winter-paws-salt-ice-melt"],
+  "/library/paw-care": ["winter-paws-salt-ice-melt"],
+  "/library/fireworks": ["fireworks-and-loud-noises"],
+  "/library/noise-fear": ["fireworks-and-loud-noises"],
+  "/library/winter-exercise": ["how-cold-is-too-cold-for-a-walk"],
+  "/library/do-golden-retrievers-need-a-winter-coat": ["how-cold-is-too-cold-for-a-walk"],
 };
 
 export function careGuideVideosForPath(path: string): CareGuideVideo[] {
