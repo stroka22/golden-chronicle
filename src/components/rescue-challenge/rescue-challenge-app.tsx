@@ -83,9 +83,9 @@ export function RescueChallengeApp() {
           <p className="text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: pine }}>
             A Golden Chronicle story game
           </p>
-          <h1 className="mt-2 font-serif text-4xl text-[#143047]">{GAME_TITLE}</h1>
-          <p className="mt-3 text-base leading-7 text-[var(--gc-brown-soft)]">
-            Choose a rescue Golden, live seven short days, and watch Trust and Comfort grow. Made for a phone first.
+          <h1 className="mt-2 font-serif text-3xl text-[#143047] sm:text-4xl">{GAME_TITLE}</h1>
+          <p className="mt-2 text-sm leading-6 text-[var(--gc-brown-soft)] sm:text-base sm:leading-7">
+            Choose a rescue Golden, live seven short days, and watch Trust and Comfort grow.
           </p>
         </header>
       ) : (
@@ -171,11 +171,11 @@ function Picker({
   onBegin: () => void;
 }) {
   return (
-    <section aria-labelledby="pick-heading" className="space-y-4">
-      <h2 id="pick-heading" className="font-serif text-2xl text-[#143047]">
+    <section aria-labelledby="pick-heading" className="space-y-3">
+      <h2 id="pick-heading" className="font-serif text-xl text-[#143047] sm:text-2xl">
         Pick your rescue Golden
       </h2>
-      <div className="grid gap-3">
+      <div className="grid gap-2">
         {rescueGoldens.map((golden) => {
           const selected = golden.id === picked;
           return (
@@ -184,11 +184,11 @@ function Picker({
               type="button"
               onClick={() => onPick(golden.id)}
               aria-pressed={selected}
-              className={`flex gap-3 rounded-2xl border p-3 text-left ${selected ? "border-[#8e2c3f] bg-white" : "border-[var(--gc-line)] bg-white/70"}`}
+              className={`flex gap-3 rounded-2xl border p-2.5 text-left ${selected ? "border-[#8e2c3f] bg-white" : "border-[var(--gc-line)] bg-white/70"}`}
             >
-              <RescuePortrait id={golden.id} name={golden.defaultName} className="h-20 w-20 shrink-0" />
+              <RescuePortrait id={golden.id} name={golden.defaultName} className="h-16 w-16 shrink-0" />
               <span>
-                <span className="block font-serif text-2xl text-[#143047]">{golden.defaultName}</span>
+                <span className="block font-serif text-xl text-[#143047]">{golden.defaultName}</span>
                 <span className="mt-1 block text-xs font-semibold tracking-wide uppercase" style={{ color: cranberry }}>
                   {golden.ageLabel}
                 </span>
@@ -208,12 +208,10 @@ function Picker({
           autoComplete="off"
         />
       </label>
-      <p className="text-sm text-[var(--gc-brown-soft)]">Keep the rescue name, or type the name you will actually call.</p>
-      <div className="sticky bottom-3 z-10 bg-[var(--gc-background)]/95 py-2">
-        <button type="button" className={`${buttonClass} w-full`} onClick={onBegin}>
-          Begin the first 7 days
-        </button>
-      </div>
+      <p className="hidden text-sm text-[var(--gc-brown-soft)] sm:block">Keep the rescue name, or type the name you will actually call.</p>
+      <button type="button" className={`${buttonClass} w-full`} onClick={onBegin}>
+        Begin the first 7 days
+      </button>
     </section>
   );
 }

@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function RescueChallengePage() {
   return (
-    <div className="mx-auto max-w-lg px-4 py-6 sm:max-w-2xl sm:px-8 sm:py-10">
+    <div className="mx-auto max-w-lg px-4 py-4 sm:max-w-2xl sm:px-8 sm:py-10">
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },

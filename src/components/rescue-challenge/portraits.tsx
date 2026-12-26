@@ -86,8 +86,6 @@ export function RescuePortrait({
       <ellipse cx="72" cy="158" rx="12" ry="10" fill={goldDeep} />
       <ellipse cx="128" cy="158" rx="12" ry="10" fill={goldDeep} />
       <Face cx={100} cy={86} scale={0.86} earTilt={-14} />
-      <ellipse cx="78" cy="150" rx="14" ry="11" fill={goldDeep} />
-      <ellipse cx="122" cy="150" rx="14" ry="11" fill={goldDeep} />
     </svg>
   );
 }
