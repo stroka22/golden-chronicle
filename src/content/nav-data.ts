@@ -75,10 +75,7 @@ export function gearNav(): NavSection {
         label: "Picks & gifts",
         href: "/gear",
         allLabel: null,
-        links: [
-          link("/gear/amazon-picks", "Most popular Amazon picks"),
-          link("/gear/christmas-gifts", "Christmas gifts for Goldens"),
-        ],
+        links: [link("/gear/amazon-picks", "Most popular Amazon picks")],
       },
     ],
   };
