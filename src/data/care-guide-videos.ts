@@ -324,6 +324,21 @@ export const careGuideEpisodes: CareGuideVideo[] = [
     uploadDate: "2026-12-26",
     guides: [{ href: "/library/wellness-visit-checklist", title: "How to use a wellness visit" }],
   },
+  {
+    id: "puzzle-feeders-rainy-days",
+    title: "Puzzle Feeders for Rainy Days",
+    label: "Episode 22",
+    summary: "Three easy kitchen-cupboard games that give a Golden a busy brain on a rainy day, without a mile of walking.",
+    description:
+      "The Golden Care Guide shares three easy kitchen-cupboard games for a rainy day, since a busy brain can tire a Golden without a mile of walking. Hide a few pieces of their regular meal in a muffin tin and cover each cup with a tennis ball, roll kibble in a towel, or tuck some into a box of crumpled paper. Use part of their usual meal, stay close while they play, and ask your vet what suits your puppy or adult Golden.",
+    duration: "0:37",
+    durationIso: "PT37S",
+    uploadDate: "2026-12-26",
+    guides: [
+      { href: "/library/mental-exercise", title: "Mental exercise" },
+      { href: "/library/best-puzzle-toys-for-golden-retrievers", title: "Best puzzle toys for Golden Retrievers" },
+    ],
+  },
 ];
 
 export const careGuideAllVideos: CareGuideVideo[] = [careGuideIntroVideo, ...careGuideEpisodes];
@@ -342,7 +357,8 @@ export const careGuideVideoPlacements: Readonly<Record<string, string[]>> = {
   "/library/winter-exercise": ["how-cold-is-too-cold-for-a-walk"],
   "/library/do-golden-retrievers-need-a-winter-coat": ["how-cold-is-too-cold-for-a-walk"],
   "/library/puppy-naps": ["overtired-puppy-naps"],
-  "/library/mental-exercise": ["sniff-walks-nose-work"],
+  "/library/mental-exercise": ["sniff-walks-nose-work", "puzzle-feeders-rainy-days"],
+  "/library/best-puzzle-toys-for-golden-retrievers": ["puzzle-feeders-rainy-days"],
   "/library/fresh-food-diets": ["fresh-food-diets"],
   "/library/home-cooked-diets": ["home-cooked-diets"],
   "/library/feeding-by-life-stage": ["feeding-by-life-stage"],
