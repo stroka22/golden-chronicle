@@ -4,9 +4,9 @@
  * public/videos/care-guide/<id>.mp4 and its poster JPG in public/videos/care-guide/posters/<id>.jpg,
  * then add one entry to careGuideEpisodes below. Nothing else needs to change.
  *
- * Topic videos still waiting on approval (Episodes 8-21) are listed in careGuideUpcomingTopics.
- * Each /care-guide topic points at its video id (videoId in src/content/care-guide.ts). Until the
- * matching entry exists in careGuideEpisodes, that topic shows a "coming soon" thumbnail.
+ * Episodes 8-21 were approved and published on 2026-12-26, so every /care-guide topic now has its
+ * Claire short. Each topic points at its video id (videoId in src/content/care-guide.ts). A topic
+ * whose id is missing from careGuideEpisodes falls back to a "coming soon" thumbnail.
  */
 
 export type CareGuideVideo = {
@@ -156,6 +156,174 @@ export const careGuideEpisodes: CareGuideVideo[] = [
       { href: "/library/do-golden-retrievers-need-a-winter-coat", title: "Do Golden Retrievers need a winter coat?" },
     ],
   },
+  {
+    id: "overtired-puppy-naps",
+    title: "The Overtired Puppy: Naps Are Training Too",
+    label: "Episode 8",
+    summary: "A wild, nippy evening puppy is often overtired, and quiet nap breaks are part of training.",
+    description:
+      "The Golden Care Guide explains that a wild, nippy evening Golden puppy usually isn't being naughty but overtired. Young puppies often need 18 to 20 hours of sleep a day, so quiet, predictable nap breaks in a cozy crate or playpen after about an hour of play are part of training, and unusual restlessness is worth talking over with your vet.",
+    duration: "0:38",
+    durationIso: "PT38S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/puppy-naps", title: "Sleep and overtired puppies" }],
+  },
+  {
+    id: "sniff-walks-nose-work",
+    title: "Sniff Walks: Letting the Nose Do the Work",
+    label: "Episode 9",
+    summary: "A slower sniff walk lets your Golden's nose do the work and can settle them better than a fast march.",
+    description:
+      "The Golden Care Guide suggests slowing down for a sniff walk when a Golden comes home from a long walk still bouncing off the walls. Letting a Golden follow their nose for twenty minutes gives their brain a real workout, often settling them better than a fast march while keeping things easy on their joints.",
+    duration: "0:38",
+    durationIso: "PT38S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/mental-exercise", title: "Mental exercise" }],
+  },
+  {
+    id: "fresh-food-diets",
+    title: "Fresh Food Diets",
+    label: "Episode 10",
+    summary: "What a refrigerated fresh diet is, how it differs from home-cooked or raw, and what to ask before switching.",
+    description:
+      "The Golden Care Guide explains that fresh dog food usually means a commercial diet sold refrigerated or frozen, often gently cooked, and that fresh isn't the same as a home-cooked recipe or raw. It still has to be complete and balanced for your Golden's life stage, so before switching bowls, ask your vet who formulated it and how much of it is peas, lentils, or beans.",
+    duration: "0:34",
+    durationIso: "PT34S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/fresh-food-diets", title: "Fresh and gently cooked dog food" }],
+  },
+  {
+    id: "home-cooked-diets",
+    title: "Home-Cooked Diets",
+    label: "Episode 11",
+    summary: "Why online recipes often miss key nutrients, and how a veterinary nutritionist can build a balanced plan.",
+    description:
+      "The Golden Care Guide explains that cooking for a Golden usually comes from love, but recipes found online often miss key nutrients or add too much of others, and cooking helps with food safety without making the bowl complete. A board-certified veterinary nutritionist can build a home-cooked plan that's balanced for your dog, and your vet can give a referral.",
+    duration: "0:34",
+    durationIso: "PT34S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/home-cooked-diets", title: "Home-cooked diets" }],
+  },
+  {
+    id: "feeding-by-life-stage",
+    title: "Feeding by Life Stage",
+    label: "Episode 12",
+    summary: "One Golden, three bowls: how feeding changes from puppy growth to the lean adult and senior years.",
+    description:
+      "The Golden Care Guide explains that what goes in the bowl changes as a Golden grows up. Large-breed puppies do best growing steadily on food made for growth, the adult years are about staying lean, and a senior's needs can change again, so check any food transition with your vet and switch bowls gradually over several days.",
+    duration: "0:32",
+    durationIso: "PT32S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/feeding-by-life-stage", title: "Feeding a Golden Retriever by life stage" }],
+  },
+  {
+    id: "supplements",
+    title: "Before You Add a Supplement",
+    label: "Episode 13",
+    summary: "A supplement a friend swears by is still a question for your vet, and what to bring to that conversation.",
+    description:
+      "The Golden Care Guide explains that a powder or chew a friend swears by is still a question for your vet first. Start with what's already in your Golden's food, since a complete diet may not need anything extra and supplements can overlap or quietly add calories, and bring the food you feed, every extra you already give, and what you hope the new one will do.",
+    duration: "0:34",
+    durationIso: "PT34S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/supplements", title: "Supplements: what not to add" }],
+  },
+  {
+    id: "grooming-and-shedding",
+    title: "Grooming & Shedding",
+    label: "Episode 14",
+    summary: "Why the double coat is worth keeping, how shedding renews it, and a calm grooming rhythm.",
+    description:
+      "The Golden Care Guide explains that a Golden's double coat helps protect the skin from heat and from cold, which is why shaving isn't the shortcut it seems. Shedding is how the coat renews and brushing keeps up with it, and a calm rhythm covers brushing, nails, ears, and feet, with a vet chat if something looks unusual.",
+    duration: "0:37",
+    durationIso: "PT37S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/grooming-and-shedding", title: "Grooming and shedding: living with the Golden coat" }],
+  },
+  {
+    id: "how-often-to-brush",
+    title: "How Often to Brush",
+    label: "Episode 15",
+    summary: "Little and often beats a monthly wrestling match: weekly brushing, and daily during a blowing coat.",
+    description:
+      "The Golden Care Guide explains that for a Golden's coat, little and often beats a monthly wrestling match. In ordinary weeks a thorough brush about once a week is plenty, and when the coat is blowing a daily brush keeps loose undercoat in the brush, not the house, focusing on the feathering behind the ears and legs and keeping sessions short and calm.",
+    duration: "0:39",
+    durationIso: "PT39S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/how-often-to-brush", title: "How often to brush a Golden Retriever" }],
+  },
+  {
+    id: "how-often-to-bathe",
+    title: "Bath Day: Why the Rinse Matters Most",
+    label: "Episode 16",
+    summary: "A bath about once a month for most companion Goldens, and why a thorough rinse matters most.",
+    description:
+      "The Golden Care Guide explains that most companion Goldens do well with a bath about once a month so natural oils stay balanced. The rinse matters most, because leftover shampoo is a hidden cause of itchy skin, so rinse until the coat feels squeaky clean, then rinse once more, and afterwards dry the floppy ears you can see.",
+    duration: "0:40",
+    durationIso: "PT40S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/how-often-to-bathe", title: "How often to bathe a Golden Retriever" }],
+  },
+  {
+    id: "dental-care",
+    title: "Gentle Dental Care: Starting a Finger-Brush Routine",
+    label: "Episode 17",
+    summary: "A slow two-week on-ramp, from lifting the lip to one gentle finger-brush swipe, for tooth checks.",
+    description:
+      "The Golden Care Guide explains that you don't start with a full toothbrush on day one. For the first few days, lift the lip, touch a tooth, and offer a treat, then try one gentle swipe with a finger brush and stop while it's still easy. Over about two weeks, that calm on-ramp helps a Golden accept tooth checks, and your vet can say when a professional cleaning makes sense.",
+    duration: "0:40",
+    durationIso: "PT40S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/dental-care", title: "Dental care for a Golden Retriever" }],
+  },
+  {
+    id: "exercise-needs",
+    title: "Daily Exercise by Age",
+    label: "Episode 18",
+    summary: "Matching walks, play, and rest to each chapter, from short puppy play to gentler senior outings.",
+    description:
+      "The Golden Care Guide explains that Goldens were bred to work beside people, so steady daily movement helps them stay happy, settled, and comfortable. Puppies do well with short play they can stop, healthy adults with daily walks, some play, and a little sniffing or training, and senior years often fit shorter, gentler outings, so ask your vet what suits your Golden.",
+    duration: "0:39",
+    durationIso: "PT39S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/exercise-needs", title: "Exercise needs through a Golden’s life" }],
+  },
+  {
+    id: "weight-exercise-and-lean-living",
+    title: "Weight, Exercise & Lean Living",
+    label: "Episode 19",
+    summary: "Keeping an adult Golden lean with measured meals, treats counted in, and hands-on checks under the coat.",
+    description:
+      "The Golden Care Guide explains that keeping an adult Golden lean is one of the best things you can do for their joints and energy. Measure meals instead of scooping by eye, count treats as part of the day's total, and check by hand since a thick coat can hide a slow gain, then pair steady daily movement with regular weight checks and talk with your vet about keeping your Golden lean.",
+    duration: "0:37",
+    durationIso: "PT37S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/knowledge/weight-exercise-and-lean-living", title: "Lean living: weight and exercise for the adult Golden" }],
+  },
+  {
+    id: "life-stages",
+    title: "Golden Retriever Life Stages",
+    label: "Episode 20",
+    summary: "How a Golden's routine evolves from puppy days through the young adult, prime adult, and senior chapters.",
+    description:
+      "The Golden Care Guide explains that a Golden's daily routine keeps evolving, from puppy days through the young adult stretch, the prime adult years, and the senior chapter. Puppies need short play and plenty of rest, and noticing small shifts early helps you and your vet keep every chapter comfortable.",
+    duration: "0:39",
+    durationIso: "PT39S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/life-stages", title: "Puppy, adolescent, adult, senior" }],
+  },
+  {
+    id: "wellness-visit-checklist",
+    title: "Getting the Most From a Wellness Visit",
+    label: "Episode 21",
+    summary: "A quick note on your phone before an ordinary vet visit: food, changes you've noticed, and your top questions.",
+    description:
+      "The Golden Care Guide explains that before an ordinary wellness visit, a quick note on your phone beats trying to remember it all in the exam room. Jot down the food and treats you give, any changes in appetite or energy, and a limp or lump you've been watching, then bring your top questions, like what to watch and when to come back.",
+    duration: "0:39",
+    durationIso: "PT39S",
+    uploadDate: "2026-12-26",
+    guides: [{ href: "/library/wellness-visit-checklist", title: "How to use a wellness visit" }],
+  },
 ];
 
 export const careGuideAllVideos: CareGuideVideo[] = [careGuideIntroVideo, ...careGuideEpisodes];
@@ -173,6 +341,19 @@ export const careGuideVideoPlacements: Readonly<Record<string, string[]>> = {
   "/library/noise-fear": ["fireworks-and-loud-noises"],
   "/library/winter-exercise": ["how-cold-is-too-cold-for-a-walk"],
   "/library/do-golden-retrievers-need-a-winter-coat": ["how-cold-is-too-cold-for-a-walk"],
+  "/library/puppy-naps": ["overtired-puppy-naps"],
+  "/library/mental-exercise": ["sniff-walks-nose-work"],
+  "/library/fresh-food-diets": ["fresh-food-diets"],
+  "/library/home-cooked-diets": ["home-cooked-diets"],
+  "/library/feeding-by-life-stage": ["feeding-by-life-stage"],
+  "/library/supplements": ["supplements"],
+  "/library/grooming-and-shedding": ["grooming-and-shedding"],
+  "/library/how-often-to-brush": ["how-often-to-brush"],
+  "/library/how-often-to-bathe": ["how-often-to-bathe"],
+  "/library/dental-care": ["dental-care"],
+  "/library/exercise-needs": ["exercise-needs"],
+  "/library/life-stages": ["life-stages"],
+  "/library/wellness-visit-checklist": ["wellness-visit-checklist"],
 };
 
 export function careGuideVideosForPath(path: string): CareGuideVideo[] {
@@ -200,7 +381,7 @@ export function careGuideVideoById(id: string): CareGuideVideo | undefined {
 /**
  * Claire shorts planned for Care Guide topics that are not published yet.
  * The key is the video id the topic card looks for; the value is the working episode title,
- * shown on the "coming soon" thumbnail.
+ * shown on the "coming soon" thumbnail. Empty now that Episodes 8-21 are published.
  *
  * To publish one after Brian approves it:
  *   1. add public/videos/care-guide/<id>.mp4 and public/videos/care-guide/posters/<id>.jpg
@@ -209,19 +390,4 @@ export function careGuideVideoById(id: string): CareGuideVideo | undefined {
  * If a finished video ends up with a different file name, change the id here and the matching
  * videoId in src/content/care-guide.ts.
  */
-export const careGuideUpcomingTopics: Readonly<Record<string, string>> = {
-  "overtired-puppy-naps": "The Overtired Puppy: Naps Are Training Too", // Episode 8
-  "sniff-walks-nose-work": "Sniff Walks: Letting the Nose Do the Work", // Episode 9
-  "fresh-food-diets": "Fresh Food Diets",
-  "home-cooked-diets": "Home-Cooked Diets",
-  "feeding-by-life-stage": "Feeding by Life Stage",
-  supplements: "Before You Add a Supplement",
-  "grooming-and-shedding": "Grooming & Shedding",
-  "how-often-to-brush": "Brushing Without the Wrestling Match",
-  "how-often-to-bathe": "Bath Day: Why the Rinse Matters Most",
-  "dental-care": "Teeth: Starting a Brushing Routine",
-  "exercise-needs": "Exercise Needs",
-  "weight-exercise-and-lean-living": "Weight & Lean Living",
-  "life-stages": "Life Stages",
-  "wellness-visit-checklist": "Getting the Most From a Wellness Visit",
-};
+export const careGuideUpcomingTopics: Readonly<Record<string, string>> = {};
