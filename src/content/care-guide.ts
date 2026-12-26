@@ -81,6 +81,7 @@ const topics: { id: string; kicker: string; shortLabel: string; title: string; i
     refs: [
       { kind: "library", slug: "exercise-needs", note: "Why Goldens need daily activity, and how to adjust walks, play, and rest with age.", videoId: "exercise-needs" },
       { kind: "library", slug: "mental-exercise", note: "Short training, sniffing, food puzzles, and retrieves that tire the mind.", videoId: "sniff-walks-nose-work" },
+      { kind: "library", slug: "best-puzzle-toys-for-golden-retrievers", note: "Puzzle feeders and food games for rainy days, and how to keep puzzle time safe.", videoId: "puzzle-feeders-rainy-days" },
       { kind: "knowledge", slug: "weight-exercise-and-lean-living", note: "Keeping an adult Golden lean with food, treats, and daily exercise in proportion.", videoId: "weight-exercise-and-lean-living" },
       { kind: "library", slug: "puppy-naps", note: "Why an unsettled puppy may simply need a nap.", videoId: "overtired-puppy-naps" },
     ],
