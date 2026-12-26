@@ -362,6 +362,7 @@ const staticRoutes = [
   "/editorial-standards",
   "/about",
   "/privacy",
+  "/terms",
   "/affiliate-disclosure",
   "/contact",
   "/memory-book",
