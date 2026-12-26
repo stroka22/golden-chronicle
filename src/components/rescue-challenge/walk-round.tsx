@@ -324,7 +324,7 @@ export function WalkRound({
     setStarted(true);
     setSecondsLeft(WALK_SECONDS);
     setLive(`${goldenName} is on the park path. Tap a lane, swipe, or use the arrow keys.`);
-    canvasRef.current?.focus();
+    canvasRef.current?.focus({ preventScroll: true });
   }
 
   function pointerLane(clientX: number) {
@@ -335,7 +335,7 @@ export function WalkRound({
   }
 
   return (
-    <section className="rounded-2xl border border-[var(--gc-line)] bg-white/80 p-4" aria-labelledby="walk-round-heading">
+    <section className="scroll-mt-20 rounded-2xl border border-[var(--gc-line)] bg-white/80 p-4" aria-labelledby="walk-round-heading">
       <h2 id="walk-round-heading" className="font-serif text-2xl text-[#143047]">
         Park path
       </h2>

@@ -34,11 +34,16 @@ export function RescueChallengeApp() {
   const [draftName, setDraftName] = useState(getGolden("barnaby").defaultName);
   const [shareNote, setShareNote] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
+  const skipFirstScroll = useRef(true);
 
   const golden = state.goldenId ? getGolden(state.goldenId) : getGolden(picked);
   const day = state.phase === "pick" || state.phase === "finish" ? null : getDay(state.day);
 
   useEffect(() => {
+    if (skipFirstScroll.current) {
+      skipFirstScroll.current = false;
+      return;
+    }
     topRef.current?.scrollIntoView({ block: "start" });
   }, [state.phase, state.day]);
 
@@ -72,7 +77,7 @@ export function RescueChallengeApp() {
   }
 
   return (
-    <div ref={topRef} className="scroll-mt-4 space-y-5">
+    <div ref={topRef} className="scroll-mt-20 space-y-5">
       {state.phase === "pick" ? (
         <header>
           <p className="text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: pine }}>
