@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Golden Retriever Food Label Red-Flag Cheat Sheet</title>
+<style>
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 8.5in; height: 11in; }
+body { background: #F8F2E7; color: #3B2A1A; font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 8.5in; height: 11in; padding: 0.3in 0.42in 0.46in; display: flex; flex-direction: column; overflow: hidden; }
+.frame { position: absolute; inset: 0.16in; border: 1.5px solid #D9A441; border-radius: 10px; pointer-events: none; }
+.frame2 { position: absolute; inset: 0.21in; border: 0.75px solid rgba(217,164,65,.55); border-radius: 7px; pointer-events: none; }
+header { display: flex; align-items: center; gap: 0.22in; padding: 0 0.08in 0.1in; border-bottom: 2px solid #1F4A38; }
+header img.seal { width: 0.98in; height: 0.98in; }
+.kicker { font-size: 9.5pt; letter-spacing: 2.4px; text-transform: uppercase; color: #8E2C3F; font-weight: 700; }
+h1 { font-family: 'Fraunces', 'Source Serif Pro', serif; font-weight: 650; font-size: 25pt; line-height: 1.04; color: #1F4A38; margin-top: 3px; }
+.sub { margin-top: 5px; font-size: 10.5pt; line-height: 1.35; color: #6A4B2A; }
+.cols { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0.2in; margin-top: 0.12in; align-items: stretch; }
+.panel { background: #FCF7EE; border: 1px solid rgba(217,164,65,.55); border-radius: 10px; padding: 0.11in 0.15in 0.1in; }
+.panel h2 { font-family: 'Fraunces', serif; font-weight: 650; font-size: 15pt; display: flex; align-items: center; gap: 7px; padding-bottom: 5px; margin-bottom: 7px; border-bottom: 1px solid rgba(217,164,65,.5); }
+.panel h2 .dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+.red h2 { color: #8E2C3F; } .red h2 .dot { background: #8E2C3F; }
+.green h2 { color: #1F4A38; } .green h2 .dot { background: #1F4A38; }
+ol, ul { list-style: none; }
+.item { display: flex; gap: 8px; margin-bottom: 6px; }
+.item:last-child { margin-bottom: 0; }
+.num { flex: 0 0 19px; height: 19px; border-radius: 50%; color: #F8F2E7; font-weight: 700; font-size: 9.5pt; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.red .num { background: #8E2C3F; }
+.check { flex: 0 0 16px; height: 16px; border: 1.6px solid #1F4A38; border-radius: 3px; margin-top: 2px; background: #fff; }
+.item h3 { font-size: 10.6pt; line-height: 1.2; font-weight: 700; color: #3B2A1A; }
+.item p { font-size: 9.3pt; line-height: 1.3; color: #4E3822; margin-top: 1.5px; }
+.item p em { font-style: normal; font-weight: 600; color: #3B2A1A; }
+.sens { margin-top: 0.12in; background: #FCF7EE; border: 1px solid rgba(217,164,65,.55); border-radius: 10px; padding: 0.1in 0.15in; }
+.sens h2 { font-family: 'Fraunces', serif; font-weight: 650; font-size: 15pt; color: #1F4A38; }
+.sens .lead { font-size: 9.3pt; color: #6A4B2A; margin: 2px 0 7px; }
+.sensgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 0.22in; }
+.s { display: flex; gap: 8px; }
+.s .check { border-color: #8E2C3F; }
+.s h3 { font-size: 10.2pt; font-weight: 700; }
+.s p { font-size: 9.1pt; line-height: 1.28; color: #4E3822; }
+.cta { margin-top: 0.12in; display: flex; align-items: center; gap: 0.2in; background: #1F4A38; color: #F8F2E7; border-radius: 12px; padding: 0.09in 0.2in; border: 2px solid #D9A441; }
+.cta .qr { width: 0.86in; height: 0.86in; background: #FCF7EE; border-radius: 8px; padding: 5px; flex: 0 0 auto; }
+.cta .qr svg { width: 100%; height: 100%; display: block; }
+.cta .small { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; color: #F0C977; font-weight: 700; }
+.cta h2 { font-family: 'Fraunces', serif; font-weight: 650; font-size: 16.5pt; line-height: 1.1; margin-top: 2px; }
+.cta p { font-size: 10pt; line-height: 1.35; margin-top: 4px; color: #F8F2E7; }
+.cta .url { display: inline-block; margin-top: 6px; background: #D9A441; color: #2B1E12; font-weight: 700; font-size: 11pt; padding: 3px 12px; border-radius: 999px; }
+footer { margin-top: auto; padding-top: 0.06in; text-align: center; font-size: 8.6pt; color: #6A4B2A; }
+footer .src { font-size: 7.6pt; margin-top: 2px; }
+</style></head>
+<body><div class="page">
+<div class="frame"></div><div class="frame2"></div>
+<header>
+  <img class="seal" src="seal-360.png" alt="Golden Chronicle seal">
+  <div>
+    <p class="kicker">Free printable · Golden Label Check</p>
+    <h1>Golden Retriever Food Label<br>Red-Flag Cheat Sheet</h1>
+    <p class="sub">Keep this by the pet aisle or tape it inside a cabinet door. Read the ingredient list and the AAFCO statement on the bag in your hand.</p>
+  </div>
+</header>
+
+<div class="cols">
+  <section class="panel red">
+    <h2><span class="dot"></span>5 Label Red Flags to Spot Fast</h2>
+    <ol>
+      <li class="item"><span class="num">1</span><div><h3>Vague, unnamed meats</h3><p>Look for <em>“meat by-product,” “meat and bone meal,” “animal fat,”</em> or <em>“animal digest.”</em> The species isn’t named on those lines, so you can’t tell what your Golden is eating.</p></div></li>
+      <li class="item"><span class="num">2</span><div><h3>Added sugars &amp; syrups</h3><p><em>Corn syrup, cane molasses,</em> sugar, or honey add calories a weight-prone Golden doesn’t need. <em>Propylene glycol,</em> a humectant in some soft treats, is also worth reviewing with your vet.</p></div></li>
+      <li class="item"><span class="num">3</span><div><h3>Artificial dyes &amp; synthetic preservatives</h3><p><em>Red 40, Yellow 5</em> and other artificial colors are cosmetic and add no nutrition. Synthetic preservatives include <em>BHA, BHT</em> and <em>ethoxyquin</em>; mixed tocopherols (vitamin E) are a common alternative.</p></div></li>
+      <li class="item"><span class="num">4</span><div><h3>Ingredient splitting</h3><p>Ingredients are listed by weight. Several forms of the same thing, such as <em>peas, pea protein, pea starch</em> (or corn, corn gluten, corn starch), each sit lower on the list, which can hide their combined share.</p></div></li>
+      <li class="item"><span class="num">5</span><div><h3>No large-breed growth statement on puppy food</h3><p>Goldens are a large breed. For a Golden puppy, look for AAFCO wording that includes <em>“growth of large size dogs (70 lb or more as an adult).”</em> If it’s missing, ask your vet before feeding it.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="panel green">
+    <h2><span class="dot"></span>4 Green Flags for Goldens</h2>
+    <ul>
+      <li class="item"><span class="check"></span><div><h3>A named animal protein first</h3><p>The first ingredient names the animal, such as <em>chicken, salmon, lamb,</em> or <em>beef</em>, or a named meal like <em>chicken meal.</em></p></div></li>
+      <li class="item"><span class="check"></span><div><h3>A clear AAFCO statement for the life stage</h3><p>Look for “formulated to meet” AAFCO Dog Food Nutrient Profiles or “animal feeding tests using AAFCO procedures,” matched to your Golden’s stage: <em>large-breed growth</em> for puppies, adult maintenance, or all life stages that include large-size growth.</p></div></li>
+      <li class="item"><span class="check"></span><div><h3>Transparent omega-3, taurine &amp; joint support</h3><p>Named sources such as <em>fish oil, salmon oil,</em> or <em>flaxseed</em> for omega-3s, listed <em>taurine,</em> and joint ingredients such as <em>glucosamine</em> or <em>chondroitin.</em> Ask your vet whether amounts suit your dog.</p></div></li>
+      <li class="item"><span class="check"></span><div><h3>A clean recall check</h3><p>Search the brand and product in the FDA’s pet food recall list before you buy, and again if the lot or formula changes.</p></div></li>
+    </ul>
+  </section>
+</div>
+
+<section class="sens">
+  <h2>Quick Sensitivity Checklist for Goldens</h2>
+  <p class="lead">Food sensitivities vary by dog. If your Golden has itchy skin, ear trouble, or an upset stomach, tick what your vet has asked you to watch, then scan the ingredient list for these words:</p>
+  <div class="sensgrid">
+    <div class="s"><span class="check"></span><div><h3>Chicken &amp; poultry</h3><p>chicken, chicken meal, chicken fat, poultry, turkey, duck</p></div></div>
+    <div class="s"><span class="check"></span><div><h3>Beef</h3><p>beef, beef meal, beef fat, cattle</p></div></div>
+    <div class="s"><span class="check"></span><div><h3>Dairy</h3><p>milk, whey, cheese, casein, lactose, yogurt</p></div></div>
+    <div class="s"><span class="check"></span><div><h3>Wheat &amp; soy</h3><p>wheat, wheat gluten, soy, soybean meal, soya</p></div></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path stroke="#1F4A38" d="M1 1.5h7m9 0h1m1 0h4m1 0h1m2 0h7M1 2.5h1m5 0h1m4 0h2m2 0h2m1 0h1m2 0h1m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h3m3 0h1m4 0h1m1 0h3m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h5m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h7m2 0h1m1 0h1m2 0h3m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h3m1 0h1m1 0h1m2 0h5M1 9.5h1m1 0h5m2 0h3m1 0h2m2 0h1m1 0h2m1 0h3m1 0h5M1 10.5h3m1 0h1m2 0h2m2 0h1m1 0h1m2 0h5m2 0h1m2 0h2m1 0h2m1 0h1M5 11.5h1m1 0h1m1 0h1m4 0h3m1 0h1m4 0h1m1 0h1m3 0h1m1 0h2M1 12.5h2m3 0h1m4 0h2m1 0h1m2 0h3m4 0h1m1 0h2m1 0h3M1 13.5h1m1 0h2m2 0h1m1 0h2m4 0h1m1 0h1m2 0h7m1 0h3m1 0h2M1 14.5h2m1 0h1m1 0h1m5 0h2m2 0h1m1 0h2m5 0h1m1 0h1m3 0h3M2 15.5h1m2 0h1m1 0h1m5 0h6m2 0h3m2 0h2m2 0h3M3 16.5h3m3 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h4m1 0h3M1 17.5h1m3 0h3m2 0h2m1 0h1m1 0h2m1 0h1m4 0h4m1 0h2m3 0h1M4 18.5h2m3 0h2m1 0h1m1 0h2m3 0h4m1 0h5m1 0h2m1 0h1M1 19.5h1m5 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h2m4 0h3m1 0h2M2 20.5h3m1 0h1m2 0h1m2 0h1m1 0h4m2 0h1m1 0h3m3 0h6M1 21.5h2m4 0h5m1 0h1m1 0h2m2 0h1m2 0h1m2 0h2m1 0h3m1 0h2M1 22.5h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h4m2 0h4m2 0h2m2 0h1m1 0h1M1 23.5h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m3 0h2m1 0h2m2 0h1m1 0h1m3 0h1M1 24.5h1m4 0h1m4 0h1m1 0h2m2 0h1m2 0h3m1 0h4m1 0h5M1 25.5h1m4 0h2m1 0h3m2 0h2m2 0h1m1 0h1m2 0h1m1 0h5m3 0h1M9 26.5h6m2 0h5m2 0h2m3 0h1m1 0h1m1 0h1M1 27.5h7m6 0h1m1 0h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h1M1 28.5h1m5 0h1m1 0h1m1 0h1m3 0h7m2 0h2m3 0h4M1 29.5h1m1 0h3m1 0h1m1 0h5m3 0h1m2 0h4m1 0h6m1 0h2M1 30.5h1m1 0h3m1 0h1m1 0h1m5 0h2m2 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1M1 31.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h4m1 0h8m1 0h2M1 32.5h1m5 0h1m3 0h3m2 0h1m5 0h2m2 0h1m2 0h3M1 33.5h7m1 0h1m2 0h1m2 0h2m1 0h1m4 0h4m1 0h1m3 0h1"/></svg>
+</div>
+  <div>
+    <p class="small">Scan any bag free</p>
+    <h2>Check a label in about 10 seconds</h2>
+    <p>Scan the barcode, snap the ingredient panel, or paste the label. Golden Label Check flags red flags, sensitivity matches, AAFCO wording, and FDA recalls.</p>
+    <span class="url">goldenchronicle.com/label-check</span>
+  </div>
+</section>
+
+<footer>
+  <p>Educational only, not veterinary advice. © Golden Chronicle · goldenchronicle.com</p>
+</footer>
+</div></body></html>
