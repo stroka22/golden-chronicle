@@ -491,6 +491,7 @@ export const footerCompanyLinks: NavLink[] = [
   { href: "/editorial-standards", label: "Editorial standards" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
   { href: "/affiliate-disclosure", label: "Affiliate disclosure" },
 ];
 
@@ -498,6 +499,7 @@ export const mobilePolicyLinks: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 export function everyNavHref(signedIn: boolean): string[] {
