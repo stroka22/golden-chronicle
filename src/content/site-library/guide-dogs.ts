@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const guideDogs: LibraryArticle = {
   slug: "guide-dogs",
+  heroImage: {
+    src: "/images/articles/golden-retriever-guide-dog-harness-sidewalk.webp",
+    alt: "A Golden Retriever wearing a black guide-dog harness walking on a tree-lined sidewalk beside its handler",
+    caption: "A Golden in a guide-dog harness on a sidewalk.",
+  },
   title: "Guide dogs and Golden Retrievers",
   description:
     "A guide dog is a task-trained service dog. One documented Ford-library puppy, and why a pet Golden is not in that job by reputation.",

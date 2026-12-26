@@ -16,6 +16,11 @@ export const cameraGuideResearched = "2026-12-22";
 export const cameraGuide: ConsensusGuide = {
   slug: "best-pet-cameras-for-golden-retrievers",
   path: cameraGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-beside-pet-camera-living-room.webp",
+    alt: "A Golden Retriever lying on a living-room rug beside a small white pet camera",
+    caption: "A Golden resting beside a pet camera in the living room.",
+  },
   title: cameraGuideTitle,
   shortTitle: "Pet cameras",
   description: cameraGuideDescription,

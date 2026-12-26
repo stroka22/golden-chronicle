@@ -16,6 +16,11 @@ export const crateGuideResearched = "2026-12-18";
 export const crateGuide: ConsensusGuide = {
   slug: "best-dog-crates-for-golden-retrievers",
   path: crateGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-puppy-resting-in-large-wire-crate.webp",
+    alt: "A young Golden Retriever lying on a cushion inside a large open wire dog crate in a bright bedroom",
+    caption: "A young Golden resting in a large wire crate.",
+  },
   title: crateGuideTitle,
   shortTitle: "Dog crates",
   description: crateGuideDescription,

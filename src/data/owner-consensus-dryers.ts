@@ -15,6 +15,11 @@ export const dryerGuideDescription =
 export const dryerGuide: ConsensusGuide = {
   slug: "best-high-velocity-dog-dryers",
   path: dryerGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-dried-with-high-velocity-dryer.webp",
+    alt: "A groomer drying a standing Golden Retriever on a grooming table with a black high-velocity dog dryer",
+    caption: "A Golden being dried with a high-velocity dryer.",
+  },
   title: dryerGuideTitle,
   shortTitle: "High-velocity dog dryers",
   description: dryerGuideDescription,

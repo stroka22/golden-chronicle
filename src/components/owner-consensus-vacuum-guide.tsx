@@ -18,6 +18,11 @@ import {
 export const guide: ConsensusGuide = {
   slug: vacuumGuideSlug,
   path: vacuumGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-on-sofa-beside-cordless-vacuum.webp",
+    alt: "A Golden Retriever lounging on a sofa beside a cordless stick vacuum and clumps of shed golden fur on the rug",
+    caption: "A Golden on the sofa while a cordless vacuum picks up shed fur.",
+  },
   title: vacuumGuideTitle,
   shortTitle: vacuumGuideShortTitle,
   description: vacuumGuideDescription,

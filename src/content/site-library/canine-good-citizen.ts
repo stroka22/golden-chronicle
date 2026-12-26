@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const canineGoodCitizen: LibraryArticle = {
   slug: "canine-good-citizen",
+  heroImage: {
+    src: "/images/articles/golden-retriever-canine-good-citizen-class.webp",
+    alt: "A Golden Retriever sitting politely in a training class and looking up at a handler holding a treat",
+    caption: "A Golden sitting politely during a training class.",
+  },
   title: "Canine Good Citizen",
   description:
     "What the AKC’s CGC test actually asks a Golden to do, and what passing it does not make the dog.",

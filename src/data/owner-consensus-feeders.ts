@@ -16,6 +16,11 @@ export const feederGuideResearched = "2026-12-15";
 export const feederGuide: ConsensusGuide = {
   slug: "best-slow-feeder-bowls-for-golden-retrievers",
   path: feederGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-eating-from-slow-feeder-bowl.webp",
+    alt: "A Golden Retriever eating kibble from a gray slow feeder bowl on a sunny kitchen floor",
+    caption: "A Golden eating from a slow feeder bowl.",
+  },
   title: feederGuideTitle,
   shortTitle: "Slow feeder bowls",
   description: feederGuideDescription,

@@ -16,6 +16,11 @@ export const pawCleanerGuideResearched = "2026-12-22";
 export const pawCleanerGuide: ConsensusGuide = {
   slug: "best-dog-paw-cleaners-for-golden-retrievers",
   path: pawCleanerGuidePath,
+  heroImage: {
+    src: "/images/articles/golden-retriever-paw-in-paw-cleaner-cup.webp",
+    alt: "A Golden Retriever sitting on a doormat and offering a muddy paw into a paw cleaner cup held by its owner",
+    caption: "A Golden offering a muddy paw to a paw cleaner cup.",
+  },
   title: pawCleanerGuideTitle,
   shortTitle: "Paw cleaners",
   description: pawCleanerGuideDescription,

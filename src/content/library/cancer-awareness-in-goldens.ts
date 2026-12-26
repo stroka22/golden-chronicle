@@ -4,6 +4,11 @@ import type { Article } from "@/content/types";
 
 export const cancerAwarenessInGoldens: Article = {
   slug: "cancer-awareness-in-goldens",
+  heroImage: {
+    src: "/images/articles/golden-retriever-resting-with-owner-on-sofa.webp",
+    alt: "A Golden Retriever resting its head on its owner's lap on a sofa in warm afternoon light",
+    caption: "A Golden resting with its owner on the sofa.",
+  },
   title: "Cancer awareness in Golden Retrievers",
   summary:
     "Goldens are known to be at higher risk of certain cancers, including hemangiosarcoma and lymphoma. What that means day to day, the changes worth a call to your vet, and the research looking for answers.",

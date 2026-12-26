@@ -16,6 +16,11 @@ export const mobilityGuideResearched = "2026-12-22";
 export const mobilityGuide: ConsensusGuide = {
   slug: "best-dog-lift-harnesses-and-slings-for-golden-retrievers",
   path: mobilityGuidePath,
+  heroImage: {
+    src: "/images/articles/senior-golden-retriever-supported-by-lift-harness.webp",
+    alt: "A senior Golden Retriever walking across a lawn while an owner supports its hindquarters with a blue lift harness and sling",
+    caption: "A senior Golden supported by a lift harness.",
+  },
   title: mobilityGuideTitle,
   shortTitle: "Lift harnesses and slings",
   description: mobilityGuideDescription,

@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const pawCare: LibraryArticle = {
   slug: "paw-care",
+  heroImage: {
+    src: "/images/articles/golden-retriever-paw-held-gently-living-room.webp",
+    alt: "A relaxed Golden Retriever lying on a living-room rug while its owner gently holds and checks its front paw",
+    caption: "An owner gently checking a Golden's paw.",
+  },
   title: "Paw care and pad cracks",
   description:
     "Pad hair, salt, hot pavement, and foxtails: the foot checks the AKC and the ASPCA already put on a Golden’s week.",

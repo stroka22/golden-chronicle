@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const areGoldensAggressive: LibraryArticle = {
   slug: "are-goldens-aggressive",
+  heroImage: {
+    src: "/images/articles/golden-retriever-friendly-greeting-at-front-door.webp",
+    alt: "A friendly Golden Retriever standing at a front door while a visitor crouches to greet it with a gentle hand under its chin",
+    caption: "A friendly Golden greeting a visitor at the door.",
+  },
   title: "Are Golden Retrievers aggressive?",
   description:
     "The breed standard describes a friendly dog. The AVMA says any dog can bite, and that prevention is not a breed score.",

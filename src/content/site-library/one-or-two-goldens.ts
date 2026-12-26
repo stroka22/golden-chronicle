@@ -3,6 +3,11 @@ import type { LibraryArticle } from "@/content/site-library/types";
 
 export const oneOrTwoGoldens: LibraryArticle = {
   slug: "one-or-two-goldens",
+  heroImage: {
+    src: "/images/articles/two-golden-retrievers-resting-together-in-garden.webp",
+    alt: "Two Golden Retrievers lying side by side on a blue mat on a garden patio, with flowers and a water bowl nearby",
+    caption: "Two Goldens resting together in the garden.",
+  },
   title: "One Golden or two",
   description:
     "A second Golden doubles the day. It does not fix loneliness, and two puppies at once are the hardest version of the question.",
