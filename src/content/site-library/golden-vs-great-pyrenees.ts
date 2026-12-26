@@ -8,11 +8,11 @@ export const goldenVsGreatPyrenees: LibraryArticle = {
     "A retriever and a different AKC breed. What to read before you treat one as a calmer, larger Golden.",
   metaTitle: "Great Pyrenees vs Golden Retriever · Golden Chronicle",
   metaDescription:
-    "Great Pyrenees vs Golden Retriever: two separate AKC breeds. Compare purpose, size, coat care, and health tests to ask each breeder about before choosing.",
+    "No. A Great Pyrenees is not a large white Golden. Compare these two AKC breeds on purpose, coat care, size, and the health tests to ask each breeder.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   heroImage: {
     src: "/images/articles/golden-retriever-vs-great-pyrenees-yard.webp",
     alt: "Golden Retriever and Great Pyrenees lying side by side on a sunlit lawn with evergreen trees behind them",
@@ -42,6 +42,7 @@ export const goldenVsGreatPyrenees: LibraryArticle = {
       heading: "Different breeds",
       paragraphs: [
         "The Golden standard describes a hunting retriever: symmetrical, powerful, active, kindly, shown in hard working condition, with a golden coat and feathering. The Great Pyrenees is a separate AKC breed. Treating it as a fluffier or calmer Golden skips the standard that actually describes the dog.",
+        "People often start from a photo of a pale, calm-looking dog and assume a larger, quieter Golden. Color and one quiet moment do not tell you the job the dog was bred for. Meet adult dogs of the breed you are considering, and ask that breed’s club what an ordinary week looks like, rather than borrowing a Golden checklist.",
         "Coat care follows the coat you bring home. The Golden grooming article is weekly brushing and the blow. It is not a manual for a different breed.",
       ],
       links: [{ href: "/library/grooming-and-shedding", label: "Grooming a Golden" }],

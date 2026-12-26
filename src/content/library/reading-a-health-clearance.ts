@@ -6,8 +6,11 @@ export const readingAHealthClearance: Article = {
   title: "Reading a health clearance: OFA, CHIC, and PennHIP explained",
   summary:
     "A plain-English guide to the screenings GRCA recommends for the parents of a litter, what OFA, CHIC, and PennHIP mean, and how to look up a dog’s results yourself.",
+  metaTitle: "How to Read OFA, CHIC & PennHIP Results · Golden Chronicle",
+  metaDescription:
+    "How to read a Golden Retriever health clearance: what OFA, CHIC, and PennHIP mean, which parent screenings GRCA recommends, and how to look results up.",
   stage: "all",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-25",
   readingMinutes: 4,
   sections: [
     {
@@ -62,6 +65,7 @@ export const readingAHealthClearance: Article = {
       heading: "Questions worth asking",
       paragraphs: [
         "If a result is missing, preliminary rather than final, or out of date, ask why; there may be a good answer. If a parent’s or grandparent’s eye exam notes multiple uveal cysts, GRCA’s 2024 alert describes that finding as an early warning flag worth weighing seriously. And ask about anything else on your mind: GRCA calls the exchange of health information between breeders and buyers an expected and customary practice.",
+        "Once the dog is home, keep copies of the parents’ clearances with later vaccine records and test results. A free Chronicle to keep all your Golden's records and memories in one safe place.",
       ],
     },
   ],
@@ -76,6 +80,11 @@ export const readingAHealthClearance: Article = {
       href: "/library/subvalvular-aortic-stenosis",
       label: "Subvalvular aortic stenosis in Golden Retrievers",
       description: "Why the heart clearance waits until 12 months and what a cardiologist’s exam is for.",
+    },
+    {
+      href: "/chronicles",
+      label: "Create your Chronicle.",
+      description: "A free Chronicle to keep all your Golden's records and memories in one safe place.",
     },
   ],
   related: ["hip-and-elbow-clearances-at-24-months", "eyes-and-pigmentary-uveitis"],

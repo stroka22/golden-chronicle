@@ -6,10 +6,13 @@ export const doGoldensShed: LibraryArticle = {
   title: "Do Golden Retrievers shed?",
   description:
     "Yes. The AKC describes a double coat that sheds through the year and blows the undercoat once or twice a year. Shaving it is not the fix.",
+  metaTitle: "Do Golden Retrievers Shed? How Much? · Golden Chronicle",
+  metaDescription:
+    "Yes. Golden Retrievers shed through the year and blow the undercoat once or twice a year. What that looks like at home, and why shaving is not the fix.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["grooming-and-shedding", "shedding-season", "shaving-a-golden", "how-often-to-brush"],
   sources: [s.akcGrooming, s.akcStandard],
   faqs: [
@@ -40,6 +43,7 @@ export const doGoldensShed: LibraryArticle = {
       paragraphs: [
         "A Golden Retriever’s coat is a dense, water-repellent double coat: a firmer outer layer over a softer undercoat. The AKC standard wants that coat, with moderate feathering, not a clipped silhouette. Hair on the floor is the coat doing what it was bred to do. It is not a grooming failure and it is not optional.",
         "The grooming article is the longer version. This page is the short answer people search for before they bring a puppy home. If a house that cannot hold dog hair is a hard limit, a Golden is the wrong breed. No brush cancels the coat.",
+        "Keep a brush where you will actually use it, and expect more hair when the undercoat blows. A sudden bald patch, redness, or itching is not ordinary shedding and belongs with a veterinarian.",
       ],
       links: [
         { href: "/library/grooming-and-shedding", label: "Grooming and shedding" },

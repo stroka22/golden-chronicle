@@ -11,13 +11,13 @@ export const doGoldensSmell: LibraryArticle = {
   title: "Do Golden Retrievers smell?",
   description:
     "A clean Golden still smells like a dog. When an odor is the coat, the ears, the mouth, or a bath that never dried.",
-  metaTitle: "Do Golden Retrievers Smell? Why & Fixes · Golden Chronicle",
+  metaTitle: "Do Golden Retrievers Smell? Causes & Fixes · Golden Chronicle",
   metaDescription:
-    "Do Golden Retrievers smell or stink? A clean Golden still smells like a dog. When odor comes from the coat, ears, mouth, or a bath that never fully dried.",
+    "Yes, Golden Retrievers smell like dogs. A damp double coat, ears, teeth, or anal glands can make it stronger. When odor is normal, and when to call a vet.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["how-often-to-bathe", "ear-infections", "dental-care", "grooming-and-shedding"],
   sources: [s.akcGrooming, s.akcDoubleCoat],
   faqs: [
@@ -43,6 +43,7 @@ export const doGoldensSmell: LibraryArticle = {
       paragraphs: [
         "The AKC’s grooming guidance for a Golden is a weekly brush, more often when the coat is blowing, and a bath with a dog shampoo when the dog needs one. That routine manages dirt and loose hair. It does not produce a scentless animal. If an ad promised a Golden who does not smell, it was selling a wish.",
         "A wet double coat holds odor. Dry the dog down to the skin after swimming or a bath. The shaving article explains why cutting the coat off is not the shortcut.",
+        "Before buying a stronger shampoo, part the coat and smell the skin, then check the ears, the mouth, and the rear. A dog who rolled in something, or who came in wet and stayed damp underneath, is a different problem from a clean, dry Golden whose odor keeps coming back. The second one belongs with the clinic.",
       ],
       links: [
         { href: "/library/how-often-to-bathe", label: "Bathing" },

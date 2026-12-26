@@ -6,10 +6,13 @@ export const creamVsField: LibraryArticle = {
   title: "English Cream versus a field Golden",
   description:
     "Why those two labels are not opposites: one is a marketing color, the other is a breeder’s emphasis, and neither is a separate breed.",
+  metaTitle: "English Cream vs Field Golden Retriever · Golden Chronicle",
+  metaDescription:
+    "English Cream vs field Golden: these labels are not opposites. One is a marketing color, the other is a breeder’s emphasis, and neither is a breed.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["english-cream-golden-retrievers", "field-and-show-golden-retrievers", "color-and-temperament", "akc-color-standard"],
   sources: [s.grcaCoat, s.grccCream, s.akcStandard],
   faqs: [
@@ -40,6 +43,7 @@ export const creamVsField: LibraryArticle = {
       paragraphs: [
         "Search pages treat “English Cream” and “field Golden” as the two choices, calm versus driven. They are not a pair. The English Cream article is a color sold with a country name the Golden Retriever Club of Canada calls incorrect terminology. The field-and-show article is about conformation versus field events, and about what a breeder emphasizes. The AKC standard is one dog: a hunting retriever with a kindly, confident temperament, in a golden coat.",
         "GRCA’s coat-color review says color does not influence health, soundness, or purpose, and that a litter can hold many shades. You cannot look at an ear and know whether the parents ran a hunt test or stood in a ring.",
+        "Ask to meet the parents, or to see recent video of the adults at home, rather than choosing between the two phrases. Energy, coat care, and health paperwork are easier to judge on the dogs themselves than on a label.",
       ],
       links: [
         { href: "/library/english-cream-golden-retrievers", label: "English Cream Golden Retrievers" },

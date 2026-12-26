@@ -6,8 +6,11 @@ export const weightExerciseAndLeanLiving: Article = {
   title: "Lean living: weight and exercise for the adult Golden",
   summary:
     "A lean Golden is a more comfortable Golden. How to read your dog’s body condition, keep food and treats in proportion, and build daily exercise that suits a grown dog.",
+  metaTitle: "Golden Retriever Obesity: Weight & Exercise · Golden Chronicle",
+  metaDescription:
+    "Golden Retriever weight and exercise: how to read body condition, keep food and treats in proportion, and plan daily activity for a lean adult Golden.",
   stage: "adult",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-25",
   readingMinutes: 3,
   sections: [
     {
@@ -41,6 +44,7 @@ export const weightExerciseAndLeanLiving: Article = {
       paragraphs: [
         "AKC recommends a high-quality food appropriate to your dog’s age. Measure each meal with a measuring cup or kitchen scale rather than scooping by eye, and treat the feeding guide on the bag as a starting point. The amount that kept your dog trim last year may not suit them this year, because activity and age change what a dog needs.",
         "Treats count too. AKC calls treats an important aid in training but warns that too many can cause obesity, and advises giving table scraps sparingly, if at all, and avoiding cooked bones and fatty foods. Small treats, a few pieces of the day’s kibble, and plenty of praise all work.",
+        "If you want to see what is listed on a food or treat label before you buy it, Golden Label Check is a free ingredient scanner. It does not set a portion for your dog. The bag’s feeding guide, and your veterinarian, still decide the amount.",
       ],
     },
     {
@@ -55,6 +59,18 @@ export const weightExerciseAndLeanLiving: Article = {
       paragraphs: [
         "Weight usually creeps rather than jumps. Weigh your Golden every month or two, or at the vet, and note the number with the date. A Chronicle’s private health history is a natural place to keep it alongside vet visits, so the trend is easy to see over the years.",
       ],
+    },
+  ],
+  links: [
+    {
+      href: "/label-check",
+      label: "Golden Label Check",
+      description: "A free scanner for dog food and treat ingredients.",
+    },
+    {
+      href: "/chronicles",
+      label: "Create your Chronicle.",
+      description: "A free Chronicle to keep all your Golden's records and memories in one safe place.",
     },
   ],
   sources: [sources.akcGolden, sources.grcaParents, sources.avmaPetOwners],

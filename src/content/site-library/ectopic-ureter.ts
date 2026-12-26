@@ -6,10 +6,13 @@ export const ectopicUreter: LibraryArticle = {
   title: "Ectopic ureter",
   description:
     "What ACVS says a misplaced ureter is, why a leaking puppy is not only a house-training failure, and which breeds the page names.",
+  metaTitle: "Canine Ectopic Ureter: Signs in Puppies · Golden Chronicle",
+  metaDescription:
+    "A canine ectopic ureter is a misplaced tube from the kidney. Why a leaking puppy is not only a house-training problem, and how vets find it.",
   stage: "puppy",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["senior-incontinence", "urinary-tract-infections", "house-training-an-adult", "puppy-weeks-8-to-10"],
   sources: [s.acvsEctopic],
   faqs: [
@@ -35,6 +38,7 @@ export const ectopicUreter: LibraryArticle = {
       paragraphs: [
         "The American College of Veterinary Surgeons describes an ectopic ureter as a ureter, the tube from kidney to bladder, that does not enter the bladder in the normal place. Dogs and cats are born with it. One ureter or both can be affected. The tube may tunnel inside the bladder wall before it opens in the wrong spot, or it may attach in the wrong place without that tunnel. Other congenital problems of the kidneys and urinary tract can be present too.",
         "Signs can show up in a young puppy or kitten, or sometimes in a young adult. ACVS lists continuous or intermittent leaking, urinary accidents, difficulty potty training, leakage when lying down or sleeping, dribbling, and recurrent urinary infections.",
+        "A puppy who leaks while resting or sleeping is not the same as a puppy who has not learned the door yet. Note when the wet spots happen, including overnight, and bring that to the veterinarian instead of only repeating house-training drills.",
       ],
       links: [{ href: "/library/urinary-tract-infections", label: "Urinary infections" }],
     },

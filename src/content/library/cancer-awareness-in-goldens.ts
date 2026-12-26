@@ -7,11 +7,11 @@ export const cancerAwarenessInGoldens: Article = {
   title: "Cancer awareness in Golden Retrievers",
   summary:
     "Goldens are known to be at higher risk of certain cancers, including hemangiosarcoma and lymphoma. What that means day to day, the changes worth a call to your vet, and the research looking for answers.",
-  metaTitle: "Golden Retriever Cancer: Signs & Prevention · Golden Chronicle",
+  metaTitle: "Can Golden Retriever Cancer Be Prevented? · Golden Chronicle",
   metaDescription:
-    "Golden Retriever cancer: how common it is, the cancers Goldens get most, early signs worth a vet call, and what can and can’t help prevent it.",
+    "Can you prevent cancer in Golden Retrievers? Cited sources show no proven prevention. Early signs, common cancers, and what owners can watch for.",
   stage: "adult",
-  reviewed: "2026-12-14",
+  reviewed: "2026-12-25",
   readingMinutes: 6,
   sections: [
     {
@@ -65,6 +65,7 @@ export const cancerAwarenessInGoldens: Article = {
       paragraphs: [
         "No source cited on this site shows a way to prevent cancer in Goldens. Dr. Jaime Modiano’s 2019 article for GRCA says there is no evidence that hemangiosarcoma is prevented by a special diet, by removing toys, or by other lifestyle changes of the kind owners are often sold, and the Golden Retriever Lifetime Study exists precisely because the risk factors are still being sorted out.",
         "What owners can do is catch changes early and get them examined. That is the point of regular wellness visits, hands-on checks, and a prompt call when something is new.",
+        "If a diet, product, or routine is sold as cancer prevention for Goldens, ask what evidence sits behind it. The sources cited here do not show a proven way to prevent these cancers. The practical habit is earlier attention: regular visits, a hands-on check, and a note of anything new.",
       ],
       links: [
         { href: "/library/why-cancer", label: "Why do Goldens get cancer?" },
@@ -74,6 +75,9 @@ export const cancerAwarenessInGoldens: Article = {
       heading: "Everyday habits that help",
       paragraphs: [
         "Regular wellness visits give your vet a baseline and a chance to notice changes early, so ask how often your Golden should be seen at their age. At home, a weekly brushing session doubles as a hands-on check. When you find a lump, note where it is, roughly how big it is, and the date, and share that with your vet. A Chronicle’s private health history is one tidy place to keep those notes.",
+      ],
+      links: [
+        { href: "/chronicles", label: "Create your Chronicle." },
       ],
     },
     {

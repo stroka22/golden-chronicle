@@ -6,11 +6,11 @@ export const guisachanGatherings: HistoryPage = {
   title: "Guisachan gatherings",
   summary:
     "The festivals that bring hundreds of Golden Retrievers back to Guisachan, the Scottish estate where the breed was born: an informal visit in 2001, 188 Goldens in 2006, and 222 in 2013.",
-  metaTitle: "Guisachan Gathering: Goldens in Scotland · Golden Chronicle",
+  metaTitle: "Guisachan Gathering of Golden Retrievers · Golden Chronicle",
   metaDescription:
-    "Hundreds of Golden Retrievers return to Guisachan, the Scottish estate where the breed began: a first visit in 2001, 188 Goldens in 2006 and 222 in 2013.",
+    "Golden Retrievers return to Guisachan, the Scottish estate where the breed began. A first visit in 2001, 188 Goldens in 2006, and 222 in 2013.",
   era: "2001–2013",
-  reviewed: "2026-12-06",
+  reviewed: "2026-12-25",
   readingMinutes: 2,
   sections: [
     {
@@ -32,6 +32,7 @@ export const guisachanGatherings: HistoryPage = {
       paragraphs: [
         "In 2013 the club held another Guisachan Gathering, “to follow on from the Centenary celebrations of the Golden Retriever Club of England.” The count that year rose to “222 Dogs were counted exceeding the previous count of 188,” with a torchlight procession to the house, a Scottish dinner with dancers and a piper, and a championship show.",
         "These gatherings are a rare thing: a whole breed returning, in good spirits, to the single estate where it began. For a Golden and their family, walking the grounds at Guisachan is a kind of homecoming.",
+        "If you are planning a visit, check current information from the organizers rather than an old photo caption. The counts on this page are the ones recorded for 2006 and 2013.",
       ],
     },
   ],

@@ -11,13 +11,13 @@ export const whatChicMeans: LibraryArticle = {
   title: "What a CHIC number does not mean",
   description:
     "Why an OFA CHIC number means the parent club’s tests were done and made public, not that every result was normal.",
-  metaTitle: "CHIC Number for Dogs: What It Means · Golden Chronicle",
+  metaTitle: "What Is a CHIC Number for Dogs? · Golden Chronicle",
   metaDescription:
-    "What is a CHIC number? An OFA CHIC number means the parent club’s health tests were done and made public, not that every result was normal.",
+    "A CHIC number means the parent club’s health tests were done and made public, not that every result was normal. What to read on the record.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-25",
   related: ["ofa-lookup", "pennhip-and-ofa", "reading-an-eye-clearance", "cardiac-clearances"],
   sources: [s.ofaChic, s.grcaParents],
   faqs: [
@@ -48,6 +48,7 @@ export const whatChicMeans: LibraryArticle = {
       paragraphs: [
         "CHIC is the Canine Health Information Center, the program OFA runs with parent clubs. For a Golden, the number means the screenings that club required were recorded and the owner let the public see them, including results that are not normal. The PennHIP article already states OFA’s point: the number does not imply normal results. It implies you are allowed to read them.",
         "That is why a listing that stops at “CHIC #12345” has not finished the sentence. Click through. The ofa-lookup article is how. If the hip line says moderate dysplasia and the CHIC number is real, both things are true.",
+        "Save the public record when you look it up, including the date of each exam. It is easier to ask about a result when you and the breeder are looking at the same lines.",
       ],
       links: [
         { href: "/library/ofa-lookup", label: "How to look up a dog on OFA" },
