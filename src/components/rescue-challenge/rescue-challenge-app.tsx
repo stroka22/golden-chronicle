@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { RescuePortrait } from "@/components/rescue-challenge/portraits";
 import { TrustComfortMeters } from "@/components/rescue-challenge/meters";
 import { WalkRound } from "@/components/rescue-challenge/walk-round";
@@ -33,9 +33,14 @@ export function RescueChallengeApp() {
   const [picked, setPicked] = useState<GoldenId>("barnaby");
   const [draftName, setDraftName] = useState(getGolden("barnaby").defaultName);
   const [shareNote, setShareNote] = useState("");
+  const topRef = useRef<HTMLDivElement>(null);
 
   const golden = state.goldenId ? getGolden(state.goldenId) : getGolden(picked);
   const day = state.phase === "pick" || state.phase === "finish" ? null : getDay(state.day);
+
+  useEffect(() => {
+    topRef.current?.scrollIntoView({ block: "start" });
+  }, [state.phase, state.day]);
 
   function pickGolden(id: GoldenId) {
     setPicked(id);
@@ -67,16 +72,20 @@ export function RescueChallengeApp() {
   }
 
   return (
-    <div className="space-y-5">
-      <header>
-        <p className="text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: pine }}>
-          A Golden Chronicle story game
-        </p>
-        <h1 className="mt-2 font-serif text-4xl text-[#143047]">{GAME_TITLE}</h1>
-        <p className="mt-3 text-base leading-7 text-[var(--gc-brown-soft)]">
-          Choose a rescue Golden, live seven short days, and watch Trust and Comfort grow. Made for a phone first.
-        </p>
-      </header>
+    <div ref={topRef} className="scroll-mt-4 space-y-5">
+      {state.phase === "pick" ? (
+        <header>
+          <p className="text-xs font-semibold tracking-[0.22em] uppercase" style={{ color: pine }}>
+            A Golden Chronicle story game
+          </p>
+          <h1 className="mt-2 font-serif text-4xl text-[#143047]">{GAME_TITLE}</h1>
+          <p className="mt-3 text-base leading-7 text-[var(--gc-brown-soft)]">
+            Choose a rescue Golden, live seven short days, and watch Trust and Comfort grow. Made for a phone first.
+          </p>
+        </header>
+      ) : (
+        <h1 className="sr-only">{GAME_TITLE}</h1>
+      )}
 
       {state.phase === "pick" ? (
         <Picker picked={picked} draftName={draftName} onPick={pickGolden} onName={setDraftName} onBegin={begin} />
@@ -172,7 +181,7 @@ function Picker({
               aria-pressed={selected}
               className={`flex gap-3 rounded-2xl border p-3 text-left ${selected ? "border-[#8e2c3f] bg-white" : "border-[var(--gc-line)] bg-white/70"}`}
             >
-              <RescuePortrait id={golden.id} name={golden.defaultName} className="h-24 w-24 shrink-0" />
+              <RescuePortrait id={golden.id} name={golden.defaultName} className="h-20 w-20 shrink-0" />
               <span>
                 <span className="block font-serif text-2xl text-[#143047]">{golden.defaultName}</span>
                 <span className="mt-1 block text-xs font-semibold tracking-wide uppercase" style={{ color: cranberry }}>
@@ -195,9 +204,11 @@ function Picker({
         />
       </label>
       <p className="text-sm text-[var(--gc-brown-soft)]">Keep the rescue name, or type the name you will actually call.</p>
-      <button type="button" className={`${buttonClass} w-full`} onClick={onBegin}>
-        Begin the first 7 days
-      </button>
+      <div className="sticky bottom-3 z-10 bg-[var(--gc-background)]/95 py-2">
+        <button type="button" className={`${buttonClass} w-full`} onClick={onBegin}>
+          Begin the first 7 days
+        </button>
+      </div>
     </section>
   );
 }
@@ -222,7 +233,7 @@ function Reaction({ state, onContinue }: { state: ChallengeState; onContinue: ()
       <p className="text-base leading-7">{copy.reaction}</p>
       <p className="mt-3 text-sm leading-6 font-semibold text-[#1f3d2e]">{copy.takeaway}</p>
       <p className="mt-3">
-        <Link href={copy.href} className="text-sm font-semibold text-[#143047] underline decoration-[#d9a441] underline-offset-4">
+        <Link href={copy.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#143047] underline decoration-[#d9a441] underline-offset-4">
           {copy.label}
         </Link>
       </p>
@@ -281,7 +292,7 @@ function Finish({
         </p>
         <article className="mt-4 rounded-2xl bg-[#fcf7ee] p-4">
           <h3 className="font-serif text-xl text-[#143047]">{featured.name}</h3>
-          <p className="mt-1 text-sm text-[var(--gc-brown-soft)]">{featured.areaServed}</p>
+          <p className="mt-1 text-sm text-[var(--gc-brown-soft)]">Serves {featured.areaServed.replace(/\.$/, "")}.</p>
           <a
             href={featured.websiteUrl}
             className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#143047] underline decoration-[#d9a441] underline-offset-4"
@@ -294,7 +305,7 @@ function Finish({
         <ul className="mt-3 space-y-2 text-sm">
           {spotlights.slice(1).map((rescue) => (
             <li key={rescue.id}>
-              <a href={rescue.websiteUrl} className="font-semibold text-[#143047] underline decoration-[#d9a441] underline-offset-4" rel="noreferrer" target="_blank">
+              <a href={rescue.websiteUrl} className="inline-flex min-h-11 items-center font-semibold text-[#143047] underline decoration-[#d9a441] underline-offset-4" rel="noreferrer" target="_blank">
                 {rescue.name}
               </a>
               <span className="text-[var(--gc-brown-soft)]"> · {rescue.areaServed}</span>
@@ -302,7 +313,7 @@ function Finish({
           ))}
         </ul>
         <p className="mt-3">
-          <Link href={rescuesPath} className="text-sm font-semibold text-[#143047] underline decoration-[#d9a441] underline-offset-4">
+          <Link href={rescuesPath} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#143047] underline decoration-[#d9a441] underline-offset-4">
             Golden Retriever rescues by state
           </Link>
         </p>

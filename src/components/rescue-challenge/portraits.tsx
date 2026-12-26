@@ -55,7 +55,8 @@ export function RescuePortrait({
         <ellipse cx="58" cy="142" rx="16" ry="22" fill={goldDeep} />
         <ellipse cx="142" cy="142" rx="16" ry="22" fill={goldDeep} />
         <path d="M148 128c18 8 22 28 8 36" fill="none" stroke={goldDeep} strokeWidth="10" strokeLinecap="round" />
-        <Face cx={100} cy={78} muzzle="#e8d3a2" />
+        <Face cx={100} cy={78} muzzle="#efe6d2" />
+        <ellipse cx="100" cy="92" rx="18" ry="8" fill="#f4efe4" />
         <path d="M78 96c8 6 36 6 44 0" fill="none" stroke="#c4b08a" strokeWidth="3" />
         <circle cx="100" cy="168" r="5" fill={pine} />
       </svg>
@@ -71,7 +72,8 @@ export function RescuePortrait({
         <ellipse cx="70" cy="158" rx="10" ry="16" fill={goldDeep} />
         <ellipse cx="118" cy="160" rx="10" ry="16" fill={goldDeep} />
         <Face cx={100} cy={74} earTilt={8} />
-        <circle cx="154" cy="150" r="12" fill={cranberry} />
+        <ellipse cx="100" cy="96" rx="6" ry="8" fill={cranberry} />
+        <circle cx="154" cy="150" r="12" fill="#d9a441" />
         <path d="M148 146c4 4 8 4 12 0" fill="none" stroke={cream} strokeWidth="1.5" />
       </svg>
     );
@@ -83,8 +85,9 @@ export function RescuePortrait({
       <ellipse cx="100" cy="142" rx="36" ry="26" fill={gold} />
       <ellipse cx="72" cy="158" rx="12" ry="10" fill={goldDeep} />
       <ellipse cx="128" cy="158" rx="12" ry="10" fill={goldDeep} />
-      <Face cx={100} cy={86} scale={0.86} earTilt={-10} />
-      <circle cx="100" cy="48" r="7" fill={pine} opacity="0.35" />
+      <Face cx={100} cy={86} scale={0.86} earTilt={-14} />
+      <ellipse cx="78" cy="150" rx="14" ry="11" fill={goldDeep} />
+      <ellipse cx="122" cy="150" rx="14" ry="11" fill={goldDeep} />
     </svg>
   );
 }

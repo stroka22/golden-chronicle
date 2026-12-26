@@ -60,19 +60,67 @@ function drawDog(context: CanvasRenderingContext2D, x: number, y: number) {
 }
 
 function drawItem(context: CanvasRenderingContext2D, item: Item, x: number) {
-  if (item.kind === "ball" || item.kind === "treat") {
-    context.fillStyle = item.kind === "ball" ? "#d9a441" : "#8e2c3f";
+  if (item.kind === "ball") {
+    context.fillStyle = "#d9a441";
     context.beginPath();
-    context.arc(x, item.y, 10, 0, Math.PI * 2);
+    context.arc(x, item.y, 11, 0, Math.PI * 2);
+    context.fill();
+    context.strokeStyle = "#fcf7ee";
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.arc(x - 8, item.y, 8, -0.8, 0.8);
+    context.stroke();
+    return;
+  }
+  if (item.kind === "treat") {
+    context.fillStyle = "#8e2c3f";
+    context.beginPath();
+    context.ellipse(x, item.y, 12, 7, 0, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = "#fcf7ee";
+    context.beginPath();
+    context.arc(x - 8, item.y, 3, 0, Math.PI * 2);
+    context.arc(x + 8, item.y, 3, 0, Math.PI * 2);
     context.fill();
     return;
   }
-  context.fillStyle = item.kind === "squirrel" ? "#6a4b2a" : "#3b2a1a";
-  context.fillRect(x - 11, item.y - 8, 22, 16);
-  context.fillStyle = "#fcf7ee";
-  context.font = "10px sans-serif";
-  context.textAlign = "center";
-  context.fillText(item.kind === "grapes" ? "grape" : item.kind === "salt" ? "salt" : item.kind === "squirrel" ? "!" : "choc", x, item.y + 3);
+  if (item.kind === "chocolate") {
+    context.fillStyle = "#5a3418";
+    context.fillRect(x - 13, item.y - 8, 26, 16);
+    context.fillStyle = "#d9a441";
+    context.fillRect(x - 13, item.y - 2, 26, 4);
+    return;
+  }
+  if (item.kind === "salt") {
+    context.fillStyle = "#f4f1ea";
+    context.beginPath();
+    context.moveTo(x - 12, item.y + 8);
+    context.lineTo(x - 4, item.y - 8);
+    context.lineTo(x + 3, item.y + 2);
+    context.lineTo(x + 12, item.y - 6);
+    context.lineTo(x + 12, item.y + 8);
+    context.closePath();
+    context.fill();
+    context.strokeStyle = "#8aa0b8";
+    context.stroke();
+    return;
+  }
+  if (item.kind === "grapes") {
+    context.fillStyle = "#5b3a78";
+    context.beginPath();
+    context.arc(x - 5, item.y, 6, 0, Math.PI * 2);
+    context.arc(x + 5, item.y, 6, 0, Math.PI * 2);
+    context.arc(x, item.y + 6, 6, 0, Math.PI * 2);
+    context.fill();
+    return;
+  }
+  context.fillStyle = "#6a4b2a";
+  context.beginPath();
+  context.ellipse(x, item.y, 8, 10, 0, 0, Math.PI * 2);
+  context.fill();
+  context.beginPath();
+  context.ellipse(x + 10, item.y - 8, 4, 10, 0.6, 0, Math.PI * 2);
+  context.fill();
 }
 
 export function WalkRound({
@@ -301,7 +349,7 @@ export function WalkRound({
         <canvas
           ref={canvasRef}
           tabIndex={0}
-          className="h-[360px] w-full touch-none rounded-2xl border border-[#e4d3b0] bg-[#dce8d4] sm:h-[420px]"
+          className="h-[300px] w-full touch-none rounded-2xl border border-[#e4d3b0] bg-[#dce8d4] sm:h-[380px]"
           aria-label={`Park path mini-round. ${goldenName} is in lane ${lane + 1} of ${WALK_LANES}.`}
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId);
@@ -325,7 +373,8 @@ export function WalkRound({
           </button>
         ))}
       </div>
-      <p className="mt-3 text-sm font-semibold text-[#143047]">{started ? `${secondsLeft}s left` : "Ready when you are"}</p>
+      <p className="mt-3 text-sm leading-6 text-[var(--gc-brown-soft)]">Gold ball and cranberry treat: collect. Brown bar, white salt, purple grapes, brown squirrel: dodge.</p>
+      <p className="mt-1 text-sm font-semibold text-[#143047]">{started ? `${secondsLeft}s left` : "Ready when you are"}</p>
       <div className="mt-3 flex flex-col gap-2">
         {!started ? (
           <button type="button" className={buttonClass} onClick={start}>
