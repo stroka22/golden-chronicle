@@ -11,9 +11,9 @@ export const cataractsAndNuclearSclerosis: LibraryArticle = {
   title: "Cataracts and nuclear sclerosis",
   description:
     "Why a cloudy eye in an older Golden is not a diagnosis you can make from the couch, and what Merck says a cataract can do that ordinary aging of the lens does not.",
-  metaTitle: "Nuclear Sclerosis vs Cataracts in Dogs · Golden Chronicle",
+  metaTitle: "Nuclear Sclerosis in Dogs vs Cataracts · Golden Chronicle",
   metaDescription:
-    "Nuclear sclerosis is the bluish haze of an aging lens; cataracts block light. How vets tell them apart, what the exam checks, and when to call.",
+    "Nuclear sclerosis in dogs is the bluish haze of an aging lens; cataracts can block light. How vets tell them apart, and whether it affects vision.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",

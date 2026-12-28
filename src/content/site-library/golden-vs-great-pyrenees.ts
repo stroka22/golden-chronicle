@@ -8,7 +8,7 @@ export const goldenVsGreatPyrenees: LibraryArticle = {
     "A retriever and a different AKC breed. What to read before you treat one as a calmer, larger Golden.",
   metaTitle: "Great Pyrenees vs Golden Retriever · Golden Chronicle",
   metaDescription:
-    "No. A Great Pyrenees is not a large white Golden. Compare these two AKC breeds on purpose, coat care, size, and the health tests to ask each breeder.",
+    "Are Great Pyrenees related to Golden Retrievers? No, they are separate AKC breeds. Compare purpose, coat, size, and the health tests to ask each breeder.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",

@@ -11,9 +11,9 @@ export const doGoldensSmell: LibraryArticle = {
   title: "Do Golden Retrievers smell?",
   description:
     "A clean Golden still smells like a dog. When an odor is the coat, the ears, the mouth, or a bath that never dried.",
-  metaTitle: "Do Golden Retrievers Smell? Causes & Fixes · Golden Chronicle",
+  metaTitle: "Do Golden Retrievers Smell? Why & Fixes · Golden Chronicle",
   metaDescription:
-    "Yes, Golden Retrievers smell like dogs. A damp double coat, ears, teeth, or anal glands can make it stronger. When odor is normal, and when to call a vet.",
+    "Do Golden Retrievers smell? Yes, like dogs. A damp double coat, ears, teeth, or anal glands can make it stronger. What is normal, and when to call a vet.",
   stage: "all",
   topic: "Everyday care",
   published: "2026-12-08",

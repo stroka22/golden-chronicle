@@ -8,7 +8,7 @@ export const theGoldenRetrieverClubOfAmerica: HistoryPage = {
     "Founded in 1938, the GRCA is the AKC’s parent club for the Golden Retriever — guardian of the breed standard, a code of ethics, education, rescue, and the Golden Retriever Foundation.",
   metaTitle: "Golden Retriever Club of America (GRCA) · Golden Chronicle",
   metaDescription:
-    "The Golden Retriever Club of America, founded in 1938, is the AKC parent club. What the GRCA does: breed standard, code of ethics, health, and rescue.",
+    "The Golden Retriever Club of America (GRCA), founded in 1938, is the AKC parent club for Goldens. What it does: breed standard, ethics, health, and rescue.",
   era: "1938–today",
   reviewed: "2026-12-25",
   readingMinutes: 2,

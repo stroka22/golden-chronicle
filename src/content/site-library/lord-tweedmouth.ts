@@ -11,9 +11,9 @@ export const lordTweedmouth: LibraryArticle = {
   title: "Lord Tweedmouth and Guisachan",
   description:
     "Who developed the Golden Retriever, where the kennel was, and why the circus story does not survive the stud book.",
-  metaTitle: "Who Was Lord Tweedmouth? Golden Retrievers · Golden Chronicle",
+  metaTitle: "Lord Tweedmouth and the Golden Retriever · Golden Chronicle",
   metaDescription:
-    "Lord Tweedmouth, Dudley Marjoribanks, developed the Golden Retriever at Guisachan, Scotland. Stud book facts, and why the circus dog story is a myth.",
+    "Who was Lord Tweedmouth? Dudley Marjoribanks developed the Golden Retriever at Guisachan, Scotland. Stud book facts, and why the circus story is a myth.",
   stage: "all",
   topic: "Getting a Golden",
   published: "2026-12-08",
