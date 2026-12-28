@@ -1359,4 +1359,49 @@ export const librarySources = {
     publisher: "PetMD",
     url: "https://www.petmd.com/dog/general-health/how-to-trim-dog-nails",
   },
+  ucdavisHart2013: {
+    title: "Neutering Dogs: Effects on Joint Disorders and Cancers in Golden Retrievers (Torres de la Riva, Hart et al., 2013)",
+    publisher: "PLOS ONE",
+    url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0055937",
+  },
+  ucdavisHart2014News: {
+    title: "Neutering health effects more severe for golden retrievers than Labradors (2014)",
+    publisher: "UC Davis",
+    url: "https://www.ucdavis.edu/news/neutering-health-effects-more-severe-golden-retrievers-labradors",
+  },
+  hart2020Breeds: {
+    title: "Assisting Decision-Making on Age of Neutering for 35 Breeds of Dogs: Associated Joint Disorders, Cancers, and Urinary Incontinence (Hart et al., 2020)",
+    publisher: "Frontiers in Veterinary Science",
+    url: "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2020.00388/full",
+  },
+  tindleVoc2026: {
+    title: "Genotoxic exposures to volatile organic compounds in golden retrievers with and without multicentric lymphoma (Tindle et al., 2026)",
+    publisher: "Frontiers in Veterinary Science",
+    url: "https://doi.org/10.3389/fvets.2026.1783854",
+  },
+  tindleDnaDamage2025: {
+    title: "Whole Blood DNA Damage Precedes a Diagnosis of Canine Multicentric Lymphoma and Correlates With Environmental Chemical Exposures (Tindle et al., 2025)",
+    publisher: "Veterinary and Comparative Oncology",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40784785/",
+  },
+  kaneene1999: {
+    title: "Re-analysis of 2,4-D use and the occurrence of canine malignant lymphoma (Kaneene and Miller, 1999)",
+    publisher: "Veterinary and Human Toxicology (PubMed)",
+    url: "https://pubmed.ncbi.nlm.nih.gov/10349709/",
+  },
+  vcaScc: {
+    title: "Squamous Cell Carcinomas in Dogs",
+    publisher: "VCA Animal Hospitals",
+    url: "https://vcahospitals.com/know-your-pet/squamous-skin-cell-carcinoma-in-dogs",
+  },
+  ettingerSeeSomething: {
+    title: "See Something, Do Something: Why wait? Aspirate! (Sue Ettinger, DVM, DACVIM)",
+    publisher: "dvm360",
+    url: "https://www.dvm360.com/view/see-something-do-something-why-wait-aspirate",
+  },
+  aahaSeniorTests: {
+    title: "Diagnostic Tests and Recommended Frequencies for Senior Dogs and Cats (2023 AAHA Senior Care Guidelines)",
+    publisher: "American Animal Hospital Association",
+    url: "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/diagnostic-tests-and-recommended-frequencies-for-senior-dogs-and-cats/",
+  },
 } as const satisfies Record<string, Source>;
