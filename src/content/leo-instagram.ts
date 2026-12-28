@@ -1,6 +1,6 @@
 // Leo's Instagram reels, in the exact order of his Instagram grid
 // (https://www.instagram.com/leothegoldensaysno/), newest grid position first,
-// with the pinned reel first. Last synced Dec 20, 2026. Image posts are left out.
+// with the pinned reel first. Last synced Dec 27, 2026. Image posts are left out.
 //
 // To sync new reels: add each new reel at the top of `catalog` (right after any
 // pinned reel), save its cover as public/leo/ig/<code>.webp (9:16, 540x960,
@@ -32,6 +32,14 @@ type ReelInput = {
 
 const catalog: readonly ReelInput[] = [
   { code: "Dgmd8Stqf-D", title: "Hi, I’m Leo.", pinned: true, matchedVideoId: "8Q17epiHrxE" },
+  { code: "DhcmzKhxP1G", title: "Attendance: Perfect." },
+  { code: "DhaFpUzx9Bn", title: "Hundreds of dollars in Christmas dog toys... and Leo still picked the empty cardboard box." },
+  { code: "DhYI9fNqJh1", title: "Merry Christmas from Leo (and his human)" },
+  { code: "DhXuLgNBr5A", title: "Leo usually has plenty to say, but on Christmas morning he discovered the greatest gift of all wasn’t wrapped under the tree." },
+  { code: "DhU6oP8Rm6Q", title: "Wait… doesn’t Santa get cookies at EVERY house?!" },
+  { code: "DhSXVlBxRQ8", title: "Leo’s very first full-length Christmas special, “A Perfectly Imperfect Christmas,” premieres TOMORROW (Christmas Eve) at 5:00 PM ET on YouTube (LeoSaysNo)!" },
+  { code: "DhP2PRKRRGa", title: "“Santa has undercover employees?!” Leo spent all week earning an EXCEPTIONAL rating from the holiday delivery drivers… only for Dad to completely betray him at the finish line" },
+  { code: "DhNN2ngxcCg", title: "Happy 4th Birthday, Leo! Four years of walks, adventures, belly rubs, and making this family ridiculously happy (plus one very strict birthday rule at the end)." },
   { code: "DhKxZhhRPao", title: "Leo crushed Santa’s reindeer tryouts—right up until he heard “no sleeping until morning.”" },
   { code: "DhIU91FxtSf", title: "Dad spent all day setting up the Christmas village. Leo took one look and appointed himself mayor." },
   { code: "DhFobCsRiAm", title: "Carolers came to sing for us. Leo took it as an audition." },
