@@ -7,7 +7,7 @@ export const careGuidePath = "/care-guide";
 export const careGuideImage = "/images/golden-care-guide.jpg";
 /** Square crop of the portrait, used for the round avatars. */
 export const careGuideAvatar = "/images/golden-care-guide-avatar.jpg";
-export const careGuideUpdated = "2026-12-26";
+export const careGuideUpdated = "2026-12-28";
 
 /** Official Golden Chronicle accounts; the list itself lives in src/content/social-links.ts. */
 export const careGuideSocial = {
@@ -67,7 +67,7 @@ const topics: { id: string; kicker: string; shortLabel: string; title: string; i
       { kind: "library", slug: "grooming-and-shedding", note: "How the double coat works and a calm routine for brushing, bathing, nails, ears, and feet.", videoId: "grooming-and-shedding" },
       { kind: "library", slug: "how-often-to-brush", note: "How often to brush in ordinary weeks and during a blowing coat.", videoId: "how-often-to-brush" },
       { kind: "library", slug: "how-often-to-bathe", note: "A sensible bathing rhythm, and why the rinse matters.", videoId: "how-often-to-bathe" },
-      { kind: "library", slug: "paw-care", note: "Pad hair, salt, hot pavement, and foxtails: the weekly foot check.", videoId: "winter-paws-salt-ice-melt" },
+      { kind: "library", slug: "paw-care", note: "Pad hair, salt, hot pavement, and foxtails: the weekly foot check.", videoId: "weekly-paw-check" },
       { kind: "library", slug: "dental-care", note: "Brushing at home and what a professional cleaning is for.", videoId: "dental-care" },
     ],
   },
