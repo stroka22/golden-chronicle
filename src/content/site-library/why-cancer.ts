@@ -5,83 +5,93 @@ export const whyCancer: LibraryArticle = {
   slug: "why-cancer",
   title: "Why do Goldens get cancer?",
   description:
-    "What GRCA and the Morris Animal Foundation actually say, and why a single percentage or a supplement is not an explanation.",
+    "What GRCA and the Morris Animal Foundation actually say about inherited and environmental risk, and why a single percentage or a supplement is not an explanation.",
   metaTitle: "Why Goldens Get Cancer: What Research Says · Golden Chronicle",
   metaDescription:
-    "Why do Golden Retrievers get cancer? What GRCA and the Morris Animal Foundation say about risk factors, what isn’t proven, and what to do day to day.",
+    "Why do Golden Retrievers get cancer? What GRCA and the Morris Animal Foundation say about inherited and environmental risk factors, and what isn’t proven.",
   stage: "all",
   topic: "Health",
   published: "2026-12-08",
-  updated: "2026-12-14",
+  updated: "2026-12-28",
   related: ["hemangiosarcoma", "lymphoma", "common-health-issues", "lifetime-study-guide"],
-  sources: [s.grcaCancer, s.morrisFaq, s.grcaHsaModiano],
+  sources: [s.grcaCancerPdf, s.grcaCancer, s.morrisFaq, s.grcaHsaModiano, s.ucdavisHart2013],
   faqs: [
     {
       question: "Why are Golden Retrievers so prone to cancer?",
       answer:
-        "The sources cited here do not give one reason. GRCA says Goldens are at higher risk for certain cancers, and Morris Animal Foundation’s Lifetime Study is looking at nutritional, environmental, lifestyle, and genetic risk factors. Researchers have not named a single cause that owners or breeders can control.",
+        "The sources cited here do not give one reason. GRCA’s Rhonda Hovan writes that cancer in Goldens is partially inherited and partially not inherited, and that both inheritance and environmental exposures contribute. Morris Animal Foundation’s Lifetime Study is looking at nutritional, environmental, lifestyle, and genetic risk factors.",
     },
     {
       question: "Is cancer in Golden Retrievers genetic?",
       answer:
-        "Genetics is one of the risk areas the Lifetime Study is examining, but a 2019 GRCA article by Dr. Jaime Modiano says nothing known then supported a single hemangiosarcoma gene that breeders could manage. Genetics is part of the question, not a finished answer.",
+        "Partly. Hovan writes that inherited mutations can be the first steps toward cancer, giving a puppy a predisposition, while later steps happen during the dog’s life. A 2019 GRCA article by Dr. Jaime Modiano says hemangiosarcoma is not amenable to genetic management through breeding strategies.",
     },
     {
-      question: "Is there one reason?",
+      question: "Is there one cause?",
       answer:
-        "Not one that these sources will let a webpage name. Morris Animal Foundation built the Golden Retriever Lifetime Study to look for nutritional, environmental, lifestyle, and genetic risk factors for cancer and other diseases. That list is the honest shape of the question. A post that blames one food, one vaccine, or one lawn chemical is ahead of the study.",
+        "Not one that these sources will let a webpage name. Morris Animal Foundation built the Golden Retriever Lifetime Study to look for nutritional, environmental, lifestyle, and genetic risk factors for cancer and other diseases. A post that blames one food, one vaccine, or one lawn chemical is ahead of the research.",
     },
     {
       question: "Do hip and heart clearances prevent it?",
       answer:
-        "No. GRCA’s breeding screenings cover hips, elbows, eyes, and heart. The club’s cancer materials say Goldens are not routinely screened for cancer. A 2019 article by Dr. Jaime Modiano published by GRCA says nothing known then supported a single hemangiosarcoma gene that breeders could manage. Clearances still matter. They are not a cancer warranty.",
+        "No. GRCA’s breeding screenings cover hips, elbows, eyes, and heart. Goldens are not routinely screened for cancer. Clearances still matter. They are not a cancer warranty.",
     },
     {
       question: "Can I enroll my dog in the lifetime study?",
       answer:
-        "No. The Foundation’s FAQ says enrollment is closed. Dogs joined from 2012 to 2015, and the cohort reached 3,044 Goldens. The study follows those dogs. It is not a test and it is not a forecast for your household. The reader’s guide is how to read an update without turning it into a slogan.",
+        "No. The Foundation’s FAQ says enrollment is closed. Dogs joined from 2012 to 2015, and the cohort reached 3,044 Goldens. The study follows those dogs. It is not a test and it is not a forecast for your household.",
     },
     {
-      question: "What should I actually watch?",
+      question: "What can I do to lower the risk?",
       answer:
-        "Know normal energy, appetite, and gum color. Have lumps checked. Call for unexplained weight loss, a swelling that appears quickly, unusual tiredness, a cough, or a limp that does not match an injury. Sudden collapse, pale gums, a swollen abdomen, or labored breathing is an emergency. The hemangiosarcoma and lymphoma articles are the two cancers families ask about by name.",
+        "No one can guarantee prevention, but owners can lower some risks and catch changes early. Our guide to preventing cancer in Golden Retrievers covers lean body condition, spay and neuter timing, smoke and lawn chemical exposure, monthly lump checks, and senior exams.",
     },
   ],
   sections: [
     {
       heading: "Why do Golden Retrievers get cancer? The short answer",
       paragraphs: [
-        "Nobody has named a single cause. Cancer is a leading concern in the breed, and the Golden Retriever Club of America (GRCA) and Morris Animal Foundation both treat the cause as several kinds of risk, nutritional, environmental, lifestyle, and genetic, that are still being studied. The Golden Retriever Lifetime Study was built to sort them out. Until it does, any page that blames one food, one chemical, or one habit is ahead of the evidence.",
-        "What you can act on today is not prevention but attention: knowing your dog’s normal, getting lumps checked, and calling your vet about changes. The cancer awareness guide lists the signs and how common the club says each cancer is.",
+        "Nobody has named a single cause. In her GRCA article “Understanding Cancer in Golden Retrievers,” Rhonda Hovan writes that cancer in Goldens is “partially inherited, and partially not inherited,” and that neither inheritance nor environmental exposures alone cause it, but both contribute. Morris Animal Foundation describes the risk factors its Golden Retriever Lifetime Study is investigating in the same broad terms: nutritional, environmental, lifestyle, and genetic.",
+        "So the honest answer to “why” is several kinds of risk, still being sorted out, not a single cause you can buy your way out of. If your question is what you can do about it, our prevention guide covers the steps owners can take to lower risk and catch cancer early.",
       ],
       links: [
-        { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer in Golden Retrievers: signs and risk" },
+        { href: "/knowledge/cancer-awareness-in-goldens", label: "How to prevent cancer in Golden Retrievers" },
+      ],
+    },
+    {
+      heading: "How common is cancer in Golden Retrievers?",
+      paragraphs: [
+        "Hovan writes that approximately 60 percent of Goldens will die from cancer, and that the breed’s cancer rate is just slightly less than double the rate in all dogs, which she gives as about one in three. She notes that the breed’s average lifespan is still in the same 10 to 11 year range as all breeds. She also writes that the elevated risk appears across Golden lines from different countries, which suggests something shared across the breed rather than one region’s environment.",
+        "These are numbers about groups of dogs, not a forecast for yours.",
       ],
     },
     {
       heading: "Is cancer in Goldens genetic?",
       paragraphs: [
-        "Part of the picture may be inherited, but the sources here stop short of a simple answer. Dr. Jaime Modiano’s 2019 GRCA article says nothing known at that time supported a single hemangiosarcoma gene that breeders could manage. The Lifetime Study lists genetic risk factors as one of the areas it is studying, next to nutrition, environment, and lifestyle.",
+        "Partly. Hovan explains that inherited mutations can be the first steps toward cancer, giving a puppy a predisposition, while the next steps occur during the dog’s life. She also writes that the difference between a Golden that dies of cancer at 7 and one that lives to 14 is most often not under the control of inherited genes, and is more likely due to random mutations or environmental exposures.",
+        "Dr. Jaime Modiano’s 2019 GRCA article on hemangiosarcoma says the risk seems compounded in several breeds, suggesting heritable traits contribute, but that current knowledge indicates the disease is not amenable to genetic management through breeding strategies. Morris Animal Foundation’s 2026 update describes a genome-wide study that identified a chromosomal region associated with hemangiosarcoma, with researchers still honing in on what is there.",
         "That is why GRCA’s breeding clearances, which cover hips, elbows, eyes, and heart, do not extend to cancer. Ask a breeder about the cancer history in a pedigree, and hear the limit of what any answer can promise.",
+      ],
+      links: [
+        { href: "/library/parent-health-tests", label: "Parent health tests" },
+        { href: "/library/what-chic-means", label: "What a CHIC number is, and is not" },
       ],
     },
     {
-      heading: "The question is real. The one-line answer is not.",
+      heading: "What about environment and lifestyle?",
       paragraphs: [
-        "Cancer is part of an honest conversation about Golden Retrievers. The Golden Retriever Club of America keeps health and research pages on it. Morris Animal Foundation describes the Lifetime Study as a long project whose purpose is to identify nutritional, environmental, lifestyle, and genetic risk factors. That sentence is the answer to “why,” as far as a careful page can go: several kinds of risk, still being studied, not a single cause you can buy your way out of.",
-        "The common-health article already refuses to assign a percentage, because published figures vary with the population and the year. The hemangiosarcoma article is where GRCA’s own figures live, including the ones that come with a date and the ones that do not. Use them as the club’s published overview. Do not use them as a verdict on your dog.",
+        "Environment is the other half of Hovan’s picture. Research using Lifetime Study samples is exploring it: the Foundation’s 2026 update describes a University of Wisconsin-Madison study that found Goldens with lymphoma were significantly more likely to have been exposed to secondhand smoke than unaffected dogs. Findings like these are clues about risk, not proof of a single cause.",
+        "Spay and neuter timing is also studied in this breed. UC Davis research found higher rates of certain cancers in some neutered Goldens than in intact dogs. That is one factor among several, and a decision to make with your veterinarian, not the reason Goldens get cancer.",
       ],
       links: [
-        { href: "/library/common-health-issues", label: "Common health issues in Golden Retrievers" },
+        { href: "/library/spay-and-neuter-timing", label: "Spay and neuter timing" },
         { href: "/library/lifetime-study-guide", label: "The Golden Retriever Lifetime Study, a reader’s guide" },
-        { href: "/knowledge/cancer-awareness-in-goldens", label: "Cancer awareness in Golden Retrievers" },
       ],
     },
     {
       heading: "What is not a cause you can shop for",
       paragraphs: [
-        "Dr. Modiano’s 2019 GRCA article says there is no evidence that hemangiosarcoma is prevented by a special diet, by removing toys, or by other lifestyle changes of the kind owners are often sold. If a product claims to prevent this cancer, that claim is ahead of what these sources show. The grain-free article is a different heart question. It is not a cancer diet.",
-        "Spay and neuter timing is argued in this breed, and the timing article sends that argument back to your veterinarian and to GRCA’s own pages. This page will not turn that debate into the reason Goldens get cancer. The sources here do not support that shortcut.",
+        "Dr. Modiano’s 2019 GRCA article says there are no known methods for effective prevention of hemangiosarcoma, and that altering lifestyle behaviors, eliminating exposure to toys or other factors in the environment, and feeding special diets have no effect on the risk of developing this disease. If a product claims to prevent this cancer, that claim is ahead of what these sources show. The grain-free article is a different heart question. It is not a cancer diet.",
       ],
       links: [
         { href: "/library/hemangiosarcoma", label: "Hemangiosarcoma in Golden Retrievers" },
@@ -89,15 +99,15 @@ export const whyCancer: LibraryArticle = {
       ],
     },
     {
-      heading: "What you can do on an ordinary Tuesday",
+      heading: "From “why” to “what now”",
       paragraphs: [
-        "Know the dog in front of you. A lump gets a needle, not a season of watching. The lumps article is that rule, because a mast cell tumor can hide in a bump that feels harmless. A limp that does not match an injury is the bone-tumor article. Pale gums and collapse are the emergency article, whatever the cause turns out to be.",
-        "If you are choosing a puppy, ask for the parents’ hip, elbow, eye, and heart evaluations. Then hear the limit. Those clearances reduce risk for the conditions they measure. They do not make a puppy immune to cancer. A rescue dog with a known history can be planned for. Either way, the veterinarian who sees the dog will know more than a breed overview.",
+        "Understanding why does not change what helps day to day: knowing your dog’s normal, keeping your Golden lean, checking for lumps, and calling your vet about changes. The prevention guide walks through each of those steps, the warning signs to watch for, and the cancers Goldens are most prone to.",
+        "Educational only, not veterinary advice.",
       ],
       links: [
+        { href: "/knowledge/cancer-awareness-in-goldens", label: "How to prevent cancer in Golden Retrievers" },
         { href: "/library/lumps-and-bumps", label: "Lumps and bumps: when to see a vet" },
-        { href: "/library/lymphoma", label: "Lymphoma in Golden Retrievers" },
-        { href: "/library/what-chic-means", label: "What a CHIC number is, and is not" },
+        { href: "/library/common-health-issues", label: "Common health issues in Golden Retrievers" },
       ],
     },
   ],
