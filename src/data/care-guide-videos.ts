@@ -339,6 +339,18 @@ export const careGuideEpisodes: CareGuideVideo[] = [
       { href: "/library/best-puzzle-toys-for-golden-retrievers", title: "Best puzzle toys for Golden Retrievers" },
     ],
   },
+  {
+    id: "weekly-paw-check",
+    title: "The Weekly Paw Check",
+    label: "Episode 23",
+    summary: "A calm weekly minute to check the hair between the pads, look for small cracks, and see if anything is stuck between the toes.",
+    description:
+      "The Golden Care Guide suggests taking a calm minute once a week to check your Golden's paws: look at the hair between the pads, check for small cracks, and see if anything is stuck between the toes. A calm weekly check can catch little things early, and if something looks off, talk it over with your vet.",
+    duration: "0:31",
+    durationIso: "PT31S",
+    uploadDate: "2026-12-28",
+    guides: [{ href: "/library/paw-care", title: "Paw care and pad cracks" }],
+  },
 ];
 
 export const careGuideAllVideos: CareGuideVideo[] = [careGuideIntroVideo, ...careGuideEpisodes];
@@ -351,7 +363,7 @@ export const careGuideVideoPlacements: Readonly<Record<string, string[]>> = {
   "/library/senior-golden-care": ["senior-comfort-at-home"],
   "/library/arthritis": ["senior-comfort-at-home"],
   "/library/winter-paws": ["winter-paws-salt-ice-melt"],
-  "/library/paw-care": ["winter-paws-salt-ice-melt"],
+  "/library/paw-care": ["weekly-paw-check", "winter-paws-salt-ice-melt"],
   "/library/fireworks": ["fireworks-and-loud-noises"],
   "/library/noise-fear": ["fireworks-and-loud-noises"],
   "/library/winter-exercise": ["how-cold-is-too-cold-for-a-walk"],

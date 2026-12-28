@@ -44,7 +44,7 @@ test("every Golden Care Guide topic maps to a published Claire video, with no co
 test("every published Golden Care Guide video has its MP4 and poster JPG", async () => {
   const { existsSync } = await import("node:fs");
   const { careGuideAllVideos, careGuideVideoSrc, careGuideVideoPoster } = await import("../data/care-guide-videos");
-  assert.equal(careGuideAllVideos.length, 23);
+  assert.equal(careGuideAllVideos.length, 24);
   for (const video of careGuideAllVideos) {
     assert.ok(existsSync(`public${careGuideVideoSrc(video)}`), `missing ${careGuideVideoSrc(video)}`);
     assert.ok(existsSync(`public${careGuideVideoPoster(video)}`), `missing ${careGuideVideoPoster(video)}`);
