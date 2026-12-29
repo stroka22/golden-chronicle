@@ -1,3 +1,6 @@
+import { couchCoverGuide, couchCoverGuideDescription, couchCoverGuidePath, couchCoverGuideResearched, couchCoverGuideTitle } from "./owner-consensus-couch-covers";
+import { ballLauncherGuide, ballLauncherGuideDescription, ballLauncherGuidePath, ballLauncherGuideResearched, ballLauncherGuideTitle } from "./owner-consensus-ball-launchers";
+import { nailGrinderGuide, nailGrinderGuideDescription, nailGrinderGuidePath, nailGrinderGuideResearched, nailGrinderGuideTitle } from "./owner-consensus-nail-grinders";
 import { chewToyGuide, chewToyGuideDescription, chewToyGuidePath, chewToyGuideResearched, chewToyGuideTitle } from "./owner-consensus-chew-toys";
 import { coolingMatGuide, coolingMatGuideDescription, coolingMatGuidePath, coolingMatGuideResearched, coolingMatGuideTitle } from "./owner-consensus-cooling-mats";
 import { cameraGuide, cameraGuideDescription, cameraGuidePath, cameraGuideResearched, cameraGuideTitle } from "./owner-consensus-cameras";
@@ -166,5 +169,35 @@ export const ownerConsensusGuides = [
     blurb: "Gel pads and water-filled cooling mats sized for big Goldens, with notes on dogs that avoid or chew mats, shade, and heat safety.",
     picks: coolingMatGuide.picks,
     faqs: coolingMatGuide.faqs,
+  },
+  {
+    path: nailGrinderGuidePath,
+    title: nailGrinderGuideTitle,
+    description: nailGrinderGuideDescription,
+    researched: nailGrinderGuideResearched,
+    pickCount: nailGrinderGuide.picks.length,
+    blurb: "Rechargeable grinders and manual clippers for thick Golden nails, with advice on paw fur, the quick, and helping nervous dogs.",
+    picks: nailGrinderGuide.picks,
+    faqs: nailGrinderGuide.faqs,
+  },
+  {
+    path: ballLauncherGuidePath,
+    title: ballLauncherGuideTitle,
+    description: ballLauncherGuideDescription,
+    researched: ballLauncherGuideResearched,
+    pickCount: ballLauncherGuide.picks.length,
+    blurb: "Automatic ball launchers and a large handheld thrower, with honest notes on 2.5-inch versus 3-inch balls and supervising fetch.",
+    picks: ballLauncherGuide.picks,
+    faqs: ballLauncherGuide.faqs,
+  },
+  {
+    path: couchCoverGuidePath,
+    title: couchCoverGuideTitle,
+    description: couchCoverGuideDescription,
+    researched: couchCoverGuideResearched,
+    pickCount: couchCoverGuide.picks.length,
+    blurb: "Waterproof throws and anchored sofa covers for shedding Goldens, with notes on waterproof versus water-resistant fabric, fit, and washing.",
+    picks: couchCoverGuide.picks,
+    faqs: couchCoverGuide.faqs,
   },
 ] as const;
