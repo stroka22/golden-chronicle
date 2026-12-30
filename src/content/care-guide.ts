@@ -7,7 +7,7 @@ export const careGuidePath = "/care-guide";
 export const careGuideImage = "/images/golden-care-guide.jpg";
 /** Square crop of the portrait, used for the round avatars. */
 export const careGuideAvatar = "/images/golden-care-guide-avatar.jpg";
-export const careGuideUpdated = "2026-12-28";
+export const careGuideUpdated = "2026-12-30";
 
 /** Official Golden Chronicle accounts; the list itself lives in src/content/social-links.ts. */
 export const careGuideSocial = {
