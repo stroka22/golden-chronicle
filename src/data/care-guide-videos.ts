@@ -351,6 +351,21 @@ export const careGuideEpisodes: CareGuideVideo[] = [
     uploadDate: "2026-12-28T12:00:00-05:00",
     guides: [{ href: "/library/paw-care", title: "Paw care and pad cracks" }],
   },
+  {
+    id: "ear-checks-after-baths-swims",
+    title: "Ear Checks After Baths and Swims",
+    label: "Episode 24",
+    summary: "A quick look and sniff for your adult Golden's floppy ears after a bath or swim, and when to call your vet.",
+    description:
+      "The Golden Care Guide explains that a Golden Retriever's floppy ears can trap moisture after a bath or swim. Gently lift each ear flap for a quick look and sniff, then blot the outside with a soft, dry towel, and never put anything down into the ear canal. If you notice a strange smell, redness, or discharge, or your dog keeps shaking their head, call your vet, and ask your vet which ear care routine is right for your Golden.",
+    duration: "0:43",
+    durationIso: "PT43S",
+    uploadDate: "2026-12-30T12:00:00-05:00",
+    guides: [
+      { href: "/library/how-often-to-bathe", title: "How often to bathe a Golden Retriever" },
+      { href: "/library/swimming-safety", title: "Swimming safety for Golden Retrievers" },
+    ],
+  },
 ];
 
 export const careGuideAllVideos: CareGuideVideo[] = [careGuideIntroVideo, ...careGuideEpisodes];
@@ -377,7 +392,8 @@ export const careGuideVideoPlacements: Readonly<Record<string, string[]>> = {
   "/library/supplements": ["supplements"],
   "/library/grooming-and-shedding": ["grooming-and-shedding"],
   "/library/how-often-to-brush": ["how-often-to-brush"],
-  "/library/how-often-to-bathe": ["how-often-to-bathe"],
+  "/library/how-often-to-bathe": ["how-often-to-bathe", "ear-checks-after-baths-swims"],
+  "/library/swimming-safety": ["ear-checks-after-baths-swims"],
   "/library/dental-care": ["dental-care"],
   "/library/exercise-needs": ["exercise-needs"],
   "/library/life-stages": ["life-stages"],
@@ -396,6 +412,7 @@ export const careGuideSeasonalVideoIds: readonly string[] = [
   "fireworks-and-loud-noises",
   "christmas-tree-water-tinsel-ornaments",
   "how-cold-is-too-cold-for-a-walk",
+  "ear-checks-after-baths-swims",
 ];
 
 export const careGuideSeasonalVideos: CareGuideVideo[] = careGuideSeasonalVideoIds
