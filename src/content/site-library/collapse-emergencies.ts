@@ -72,6 +72,7 @@ export const collapseEmergencies: LibraryArticle = {
         { href: "/library/hemangiosarcoma", label: "Hemangiosarcoma in Golden Retrievers" },
         { href: "/library/pain-signs", label: "Pain signs owners miss" },
         { href: "/library/common-poisons", label: "Chocolate, xylitol, and other poisons" },
+        { href: "/library/golden-retriever-pooping-blood", label: "Golden Retriever pooping blood: red versus black stool" },
       ],
     },
   ],

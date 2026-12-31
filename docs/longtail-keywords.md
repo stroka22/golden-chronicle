@@ -119,11 +119,11 @@ Behavior and question intent:
 - golden retriever shedding more than usual / why is my golden retriever shedding more than usual. Autocomplete present. Related: /library/do-goldens-shed, /library/shedding-season.
 - golden retriever nails splitting / golden retriever brittle nails. Autocomplete present. Related: /library/nail-trims.
 - golden retriever eyes watering / golden retriever one eye watering / golden retriever eyes tearing. Autocomplete present. Health topic. Related: /library/tear-stains.
-- golden retriever pooping blood / golden retriever blood in stool / golden retriever puppy pooping blood. Autocomplete present. Health topic; lead with when it is urgent.
+- golden retriever pooping blood / golden retriever blood in stool / golden retriever puppy pooping blood. Autocomplete present. Health topic; lead with when it is urgent. Published Dec 31, 2026: /library/golden-retriever-pooping-blood.
 - golden retriever ears smell bad / golden retriever smelly ears. Autocomplete present. Related: /library/ear-infections, /library/best-ear-cleaner-for-golden-retrievers.
 - golden retriever licking legs. Autocomplete present. Related: /library/golden-retriever-licking-paws, /library/allergies-and-itchy-skin.
 - can golden retrievers eat pumpkin / can golden retrievers eat pumpkin seeds. Autocomplete present. Related: /library/golden-retriever-constipated.
-- can golden retrievers eat peanut butter / can golden retriever puppies eat peanut butter. Autocomplete present. Related: /library/common-poisons (xylitol).
+- can golden retrievers eat peanut butter / can golden retriever puppies eat peanut butter. Autocomplete present. Related: /library/common-poisons (xylitol). Published Dec 31, 2026: /library/can-golden-retrievers-eat-peanut-butter.
 - golden retriever howling / golden retriever howling at night / golden retriever howling in sleep. Autocomplete present. Published Dec 24, 2026: /library/golden-retriever-howling.
 - golden retriever chasing tail / golden retriever puppy chasing tail. Autocomplete present. Published Dec 24, 2026: /library/golden-retriever-chasing-tail.
 - golden retriever growling / golden retriever growling at other dogs / golden retriever growling at child. Autocomplete present. Related: /library/resource-guarding, /library/are-goldens-aggressive. Published Dec 24, 2026: /library/golden-retriever-growling.

@@ -118,6 +118,8 @@ export const libraryPlacement: Record<string, Placement> = {
   "best-dog-crate-cover-for-golden-retrievers": { section: "training", subgroup: "basics" },
   "golden-retriever-shaking-head": { section: "health", subgroup: "conditions" },
   "can-golden-retrievers-eat-bananas": { section: "health", subgroup: "nutrition" },
+  "can-golden-retrievers-eat-peanut-butter": { section: "health", subgroup: "nutrition" },
+  "golden-retriever-pooping-blood": { section: "health", subgroup: "conditions" },
   "golden-retriever-zoomies": { section: "training", subgroup: "behavior" },
   "golden-retriever-nose-turning-pink": { section: "health", subgroup: "conditions" },
   "do-golden-retrievers-need-a-winter-coat": { section: "health", subgroup: "grooming" },

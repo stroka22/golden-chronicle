@@ -200,11 +200,11 @@ From the third round of long-tail research in `docs/longtail-keywords.md` (Googl
 | Golden Retriever shedding more than usual | `/library/golden-retriever-shedding-more-than-usual` | Question | Grooming | Planned |
 | Golden Retriever nails splitting | `/library/golden-retriever-nails-splitting` | Question | Grooming | Planned |
 | Golden Retriever eyes watering | `/library/golden-retriever-eyes-watering` | Question | Conditions | Planned |
-| Golden Retriever pooping blood | `/library/golden-retriever-pooping-blood` | Question | Conditions | Planned |
+| Golden Retriever pooping blood | `/library/golden-retriever-pooping-blood` | Question | Conditions | Published |
 | Golden Retriever ears smell bad | `/library/golden-retriever-ears-smell-bad` | Question | Conditions | Planned |
 | Golden Retriever licking legs | `/library/golden-retriever-licking-legs` | Question | Conditions | Planned |
 | Can Golden Retrievers eat pumpkin? | `/library/can-golden-retrievers-eat-pumpkin` | Question | Nutrition | Planned |
-| Can Golden Retrievers eat peanut butter? | `/library/can-golden-retrievers-eat-peanut-butter` | Question | Nutrition | Planned |
+| Can Golden Retrievers eat peanut butter? | `/library/can-golden-retrievers-eat-peanut-butter` | Question | Nutrition | Published |
 | Golden Retriever howling | `/library/golden-retriever-howling` | Question | Behavior | Published |
 | Golden Retriever chasing tail | `/library/golden-retriever-chasing-tail` | Question | Behavior | Published |
 | Golden Retriever growling | `/library/golden-retriever-growling` | Question | Behavior | Published |

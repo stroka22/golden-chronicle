@@ -44,6 +44,7 @@ export const obesity: LibraryArticle = {
       links: [
         { href: "/library/feeding-by-life-stage", label: "Feeding a Golden Retriever by life stage" },
         { href: "/library/body-condition-score", label: "Body condition score" },
+        { href: "/library/can-golden-retrievers-eat-peanut-butter", label: "Can Golden Retrievers eat peanut butter?" },
         { href: "/library/weight-loss-feeding", label: "Weight-loss feeding" },
       ],
     },

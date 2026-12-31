@@ -1404,4 +1404,59 @@ export const librarySources = {
     publisher: "American Animal Hospital Association",
     url: "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/diagnostic-tests-and-recommended-frequencies-for-senior-dogs-and-cats/",
   },
+  fdaXylitol: {
+    title: "Paws Off Xylitol; It's Dangerous for Dogs",
+    publisher: "U.S. Food and Drug Administration",
+    url: "https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs",
+  },
+  aspcaXylitol: {
+    title: "Updated Safety Warning on Xylitol: How to Protect Your Pets",
+    publisher: "ASPCA",
+    url: "https://www.aspca.org/news/updated-safety-warning-xylitol-how-protect-your-pets",
+  },
+  akcPeanutButter: {
+    title: "Can Dogs Eat Peanut Butter?",
+    publisher: "American Kennel Club",
+    url: "https://www.akc.org/expert-advice/nutrition/can-dogs-eat-peanut-butter/",
+  },
+  usdaPeanutButter: {
+    title: "FoodData Central, SR Legacy: Peanut butter, smooth style, without salt (FDC ID 172470)",
+    publisher: "U.S. Department of Agriculture",
+    url: "https://fdc.nal.usda.gov/food-search/?query=172470&type=SR%20Legacy",
+  },
+  aahaEnergyBox: {
+    title: "2021 AAHA Nutrition and Weight Management Guidelines: Box 1, Energy Requirement Calculations",
+    publisher: "American Animal Hospital Association",
+    url: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf",
+  },
+  wsavaDogTreats2025: {
+    title: "Feeding treats to your dog (2025 guide)",
+    publisher: "World Small Animal Veterinary Association",
+    url: "https://wsava.org/wp-content/uploads/2025/11/WSAVA_GuidetoTreats_Dogs_251107.pdf",
+  },
+  kongStuffing: {
+    title: "How to Stuff a KONG",
+    publisher: "KONG Company",
+    url: "https://www.kongcompany.com/how-to-stuff-a-kong/",
+  },
+  akcLickMats: {
+    title: "Lick Mats for Dogs: Everything You Need to Know to Choose One",
+    publisher: "American Kennel Club",
+    url: "https://www.akc.org/expert-advice/nutrition/lick-mats-for-dogs/",
+  },
+  akcBloodStool: {
+    title: "Blood in Dog Poop: Signs, Symptoms and Treatment",
+    publisher: "American Kennel Club",
+    url: "https://www.akc.org/expert-advice/health/blood-in-dog-poop/",
+  },
+  petmdBloodyDiarrhea: {
+    title: "Bloody Diarrhea in Dogs",
+    publisher: "PetMD",
+    url: "https://www.petmd.com/dog/symptoms/bloody-diarrhea-in-dogs",
+  },
+  capcHookworms: {
+    title: "Hookworms",
+    publisher: "Companion Animal Parasite Council",
+    url: "https://capcvet.org/guidelines/hookworms",
+  },
 } as const satisfies Record<string, Source>;

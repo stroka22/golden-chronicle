@@ -39,7 +39,7 @@ test("related links point at live routes", () => {
 });
 
 test("clip placements reference real Shorts on live pages", () => {
-  assert.equal(Object.keys(leoClipPlacements).length, 10);
+  assert.equal(Object.keys(leoClipPlacements).length, 12);
   for (const [path, id] of Object.entries(leoClipPlacements)) {
     assert.ok(routeExists(path), path);
     assert.ok(getLeoVideo(id));
