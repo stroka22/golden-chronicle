@@ -347,6 +347,8 @@ import { bestDogGateForLargeDogs } from "@/content/site-library/best-dog-gate-fo
 import { bestDogCrateCoverForGoldenRetrievers } from "@/content/site-library/best-dog-crate-cover-for-golden-retrievers";
 import { goldenRetrieverShakingHead } from "@/content/site-library/golden-retriever-shaking-head";
 import { canGoldenRetrieversEatBananas } from "@/content/site-library/can-golden-retrievers-eat-bananas";
+import { canGoldenRetrieversEatPeanutButter } from "@/content/site-library/can-golden-retrievers-eat-peanut-butter";
+import { goldenRetrieverPoopingBlood } from "@/content/site-library/golden-retriever-pooping-blood";
 import { goldenRetrieverZoomies } from "@/content/site-library/golden-retriever-zoomies";
 import { goldenRetrieverNoseTurningPink } from "@/content/site-library/golden-retriever-nose-turning-pink";
 import { doGoldenRetrieversNeedAWinterCoat } from "@/content/site-library/do-golden-retrievers-need-a-winter-coat";
@@ -723,6 +725,8 @@ const libraryArticleRecords: LibraryArticle[] = [
   bestDogCrateCoverForGoldenRetrievers,
   goldenRetrieverShakingHead,
   canGoldenRetrieversEatBananas,
+  canGoldenRetrieversEatPeanutButter,
+  goldenRetrieverPoopingBlood,
   goldenRetrieverZoomies,
   goldenRetrieverNoseTurningPink,
   doGoldenRetrieversNeedAWinterCoat,

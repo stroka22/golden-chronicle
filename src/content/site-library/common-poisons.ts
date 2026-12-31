@@ -44,6 +44,8 @@ export const commonPoisons: LibraryArticle = {
       links: [
         { href: "/library/holiday-foods", label: "Holiday foods" },
         { href: "/library/grape-toxicity", label: "Grape and raisin toxicity" },
+        { href: "/library/can-golden-retrievers-eat-peanut-butter", label: "Can Golden Retrievers eat peanut butter?" },
+        { href: "/library/golden-retriever-pooping-blood", label: "Golden Retriever pooping blood: red versus black stool" },
         { href: "/library/bloat-and-gdv", label: "Bloat and GDV" },
       ],
     },

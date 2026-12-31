@@ -212,4 +212,6 @@ export const leoClipPlacements: Readonly<Record<string, string>> = {
   "/library/barking": "MSQNZGj65Sc",
   "/library/training-basics": "f_Y1LNq2qX8",
   "/library/how-much-to-feed-an-adult": "se6wtBoULx4",
+  "/library/can-golden-retrievers-eat-peanut-butter": "pocH_GtvxaA",
+  "/library/golden-retriever-pooping-blood": "mdZZr0mGov0",
 };

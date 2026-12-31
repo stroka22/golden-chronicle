@@ -50,6 +50,7 @@ export const vomitingAndDiarrhea: LibraryArticle = {
       ],
       links: [
         { href: "/library/golden-retriever-dry-heaving", label: "Golden Retriever dry heaving" },
+        { href: "/library/golden-retriever-pooping-blood", label: "Golden Retriever pooping blood: red versus black stool" },
         { href: "/library/golden-retriever-constipated", label: "Golden Retriever constipated" },
         { href: "/library/bloat-and-gdv", label: "Bloat and GDV" },
         { href: "/library/puppy-diarrhea", label: "Diarrhea in a new Golden puppy" },
