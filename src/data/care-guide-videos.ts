@@ -366,6 +366,21 @@ export const careGuideEpisodes: CareGuideVideo[] = [
       { href: "/library/swimming-safety", title: "Swimming safety for Golden Retrievers" },
     ],
   },
+  {
+    id: "senior-nights",
+    title: "Senior Nights: Helping an Older Golden Settle",
+    label: "Episode 25",
+    summary: "Small evening changes that may help an older Golden settle at night, and when restlessness is a reason to call your vet.",
+    description:
+      "The Golden Care Guide shares evening changes for an older Golden who paces or wakes up at night: a soft night-light, one last toilet trip right before bedtime, a bed near the family, and a calm, predictable bedtime. If your Golden is panting, whining, or seems confused at night, or the restlessness keeps happening, call your vet, and ask your vet which evening changes suit your dog.",
+    duration: "0:42",
+    durationIso: "PT42S",
+    uploadDate: "2027-01-01T12:00:00-05:00",
+    guides: [
+      { href: "/library/senior-golden-care", title: "Caring for a senior Golden Retriever" },
+      { href: "/library/cognitive-dysfunction", title: "Canine cognitive dysfunction" },
+    ],
+  },
 ];
 
 export const careGuideAllVideos: CareGuideVideo[] = [careGuideIntroVideo, ...careGuideEpisodes];
@@ -375,7 +390,8 @@ export const careGuideVideoPlacements: Readonly<Record<string, string[]>> = {
   "/library/holiday-foods": ["holiday-table-scraps", "christmas-tree-water-tinsel-ornaments"],
   "/library/treats-and-table-scraps": ["holiday-table-scraps"],
   "/library/body-condition-score": ["feel-the-ribs"],
-  "/library/senior-golden-care": ["senior-comfort-at-home"],
+  "/library/senior-golden-care": ["senior-comfort-at-home", "senior-nights"],
+  "/library/cognitive-dysfunction": ["senior-nights"],
   "/library/arthritis": ["senior-comfort-at-home"],
   "/library/winter-paws": ["winter-paws-salt-ice-melt"],
   "/library/paw-care": ["weekly-paw-check", "winter-paws-salt-ice-melt"],
