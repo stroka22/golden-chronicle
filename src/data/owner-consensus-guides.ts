@@ -1,3 +1,5 @@
+import { dogBootGuide, dogBootGuideDescription, dogBootGuidePath, dogBootGuideResearched, dogBootGuideTitle } from "./owner-consensus-dog-boots";
+import { dogGateGuide, dogGateGuideDescription, dogGateGuidePath, dogGateGuideResearched, dogGateGuideTitle } from "./owner-consensus-dog-gates";
 import { couchCoverGuide, couchCoverGuideDescription, couchCoverGuidePath, couchCoverGuideResearched, couchCoverGuideTitle } from "./owner-consensus-couch-covers";
 import { ballLauncherGuide, ballLauncherGuideDescription, ballLauncherGuidePath, ballLauncherGuideResearched, ballLauncherGuideTitle } from "./owner-consensus-ball-launchers";
 import { nailGrinderGuide, nailGrinderGuideDescription, nailGrinderGuidePath, nailGrinderGuideResearched, nailGrinderGuideTitle } from "./owner-consensus-nail-grinders";
@@ -199,5 +201,25 @@ export const ownerConsensusGuides = [
     blurb: "Waterproof throws and anchored sofa covers for shedding Goldens, with notes on waterproof versus water-resistant fabric, fit, and washing.",
     picks: couchCoverGuide.picks,
     faqs: couchCoverGuide.faqs,
+  },
+  {
+    path: dogBootGuidePath,
+    title: dogBootGuideTitle,
+    description: dogBootGuideDescription,
+    researched: dogBootGuideResearched,
+    pickCount: dogBootGuide.picks.length,
+    blurb: "All-season boots, insulated winter boots, and rubber booties for Golden paws in snow, salt, and hot pavement, with sizing by paw width.",
+    picks: dogBootGuide.picks,
+    faqs: dogBootGuide.faqs,
+  },
+  {
+    path: dogGateGuidePath,
+    title: dogGateGuideTitle,
+    description: dogGateGuideDescription,
+    researched: dogGateGuideResearched,
+    pickCount: dogGateGuide.picks.length,
+    blurb: "Extra-tall, extra-wide, and auto-close gates for Goldens that jump, climb, or lean, with notes on mounting and fit gaps.",
+    picks: dogGateGuide.picks,
+    faqs: dogGateGuide.faqs,
   },
 ] as const;
