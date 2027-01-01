@@ -267,7 +267,7 @@ export function CareGuideGallery({
                         type="button"
                         data-video-open=""
                         onClick={(event) => openVideo(video, event.currentTarget, guide)}
-                        aria-label={`Play video: ${link.title} (${video.duration})`}
+                        aria-label={`Play video: ${link.displayTitle ?? link.title} (${video.duration})`}
                         aria-haspopup="dialog"
                         className="group block w-full rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gc-gold)]"
                       >
@@ -283,7 +283,7 @@ export function CareGuideGallery({
                       </Link>
                     )}
                     <h3 className="mt-2.5 font-serif text-base leading-5 text-[var(--gc-brown-deep)] sm:text-lg sm:leading-6">
-                      {link.title}
+                      {link.displayTitle ?? link.title}
                     </h3>
                     <p className="mt-1 hidden text-sm leading-6 text-[var(--gc-brown-soft)] sm:block">{link.note}</p>
                     <p className="mt-auto pt-1.5 text-sm">

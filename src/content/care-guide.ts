@@ -7,7 +7,7 @@ export const careGuidePath = "/care-guide";
 export const careGuideImage = "/images/golden-care-guide.jpg";
 /** Square crop of the portrait, used for the round avatars. */
 export const careGuideAvatar = "/images/golden-care-guide-avatar.jpg";
-export const careGuideUpdated = "2026-12-30";
+export const careGuideUpdated = "2027-01-01";
 
 /** Official Golden Chronicle accounts; the list itself lives in src/content/social-links.ts. */
 export const careGuideSocial = {
@@ -17,6 +17,7 @@ export const careGuideSocial = {
 } as const;
 
 type LinkRef = {
+  displayTitle?: string;
   kind: "library" | "knowledge";
   slug: string;
   note: string;
@@ -27,7 +28,7 @@ type LinkRef = {
   videoId: string;
 };
 
-export type CareGuideLink = { href: string; title: string; note: string; videoId: string };
+export type CareGuideLink = { href: string; title: string; displayTitle?: string; note: string; videoId: string };
 
 export type CareGuideTopic = {
   id: string;
@@ -97,6 +98,7 @@ const topics: { id: string; kicker: string; shortLabel: string; title: string; i
       { kind: "library", slug: "life-stages", note: "The age bands this site uses, from puppy to senior.", videoId: "life-stages" },
       { kind: "knowledge", slug: "senior-comfort-and-mobility", note: "Small changes at home, a lean weight, and gentle exercise for an older Golden.", videoId: "senior-comfort-at-home" },
       { kind: "library", slug: "senior-golden-care", note: "Supporting comfort, mobility, appetite, and daily rhythm, and when to call your vet.", videoId: "senior-comfort-at-home" },
+      { kind: "library", slug: "cognitive-dysfunction", displayTitle: "Senior Nights: Helping an Older Golden Settle", note: "Small evening changes for helping an older Golden settle, and when to call your vet.", videoId: "senior-nights" },
       { kind: "library", slug: "wellness-visit-checklist", note: "What to bring to an ordinary vet visit, and questions worth asking.", videoId: "wellness-visit-checklist" },
     ],
   },
@@ -106,7 +108,7 @@ function resolve(ref: LinkRef): CareGuideLink {
   if (ref.kind === "library") {
     const article = getLibraryArticle(ref.slug);
     if (!article) throw new Error(`Care Guide links to a missing library article: ${ref.slug}`);
-    return { href: libraryPath(article.slug), title: article.title, note: ref.note, videoId: ref.videoId };
+    return { href: libraryPath(article.slug), title: article.title, note: ref.note, videoId: ref.videoId, ...(ref.displayTitle ? { displayTitle: ref.displayTitle } : {}) };
   }
   const article = getArticle(ref.slug);
   if (!article) throw new Error(`Care Guide links to a missing knowledge article: ${ref.slug}`);
