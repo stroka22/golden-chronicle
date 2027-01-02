@@ -381,6 +381,20 @@ export const careGuideEpisodes: CareGuideVideo[] = [
       { href: "/library/cognitive-dysfunction", title: "Canine cognitive dysfunction" },
     ],
   },
+  {
+    id: "gentle-nail-care",
+    title: "Gentle Nail Care",
+    label: "Episode 26",
+    summary: "Calm nail care for Goldens of every age: practice touching the feet, take a little off the tip, and let a vet or groomer help when needed.",
+    description:
+      "The Golden Care Guide shares gentle nail care for puppies, adult Goldens, and seniors. If you hear a click with every step, the nails are due. Practice calm handling by briefly touching a foot, praising your Golden, and letting go. Take a little off the tip and stop, or have your vet or groomer do the trim while you keep practicing at home. If a senior suddenly dislikes nail trims, mention it to your vet.",
+    duration: "0:41",
+    durationIso: "PT41S",
+    uploadDate: "2027-01-02T12:00:00-05:00",
+    guides: [
+      { href: "/library/nail-trims", title: "Nail trims" },
+    ],
+  },
 ];
 
 export const careGuideAllVideos: CareGuideVideo[] = [careGuideIntroVideo, ...careGuideEpisodes];
@@ -410,6 +424,7 @@ export const careGuideVideoPlacements: Readonly<Record<string, string[]>> = {
   "/library/how-often-to-brush": ["how-often-to-brush"],
   "/library/how-often-to-bathe": ["how-often-to-bathe", "ear-checks-after-baths-swims"],
   "/library/swimming-safety": ["ear-checks-after-baths-swims"],
+  "/library/nail-trims": ["gentle-nail-care"],
   "/library/dental-care": ["dental-care"],
   "/library/exercise-needs": ["exercise-needs"],
   "/library/life-stages": ["life-stages"],
